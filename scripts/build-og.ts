@@ -33,6 +33,7 @@ for (const file of [
   "scripts/og/card.ts",
   "scripts/build-og.ts",
   "src/components/Headpiece.astro",
+  "src/components/Unwan.astro",
   "src/lib/hikam/numerals.ts",
   "src/lib/text/arabic.ts",
   "src/styles/tokens.css",
@@ -70,8 +71,8 @@ let rendered = 0;
 let cached = 0;
 
 async function renderCard(page: Page, job: Job, target: string): Promise<void> {
-  const number = job.data.kind === "hikmah" ? job.data.number : 1;
-  await page.goto(`${site.url}/hikam/${number}`, { waitUntil: "load" });
+  const path = job.data.kind === "hikmah" ? `/hikam/${job.data.number}` : "/";
+  await page.goto(`${site.url}${path}`, { waitUntil: "load" });
   await page.evaluate(layoutCard, { data: job.data, css: CARD_CSS });
   await page.screenshot({ path: target, type: "jpeg", quality: JPEG_QUALITY });
 }

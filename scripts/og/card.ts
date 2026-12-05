@@ -19,7 +19,7 @@ export const CARD_CSS = `
   .card::before, .card::after { content: ""; position: absolute; pointer-events: none; }
   .card::before { inset: 16px; border: 2px solid var(--frame-outer); }
   .card::after { inset: 24px; border: 1px solid var(--gold); }
-  .card .headpiece { width: 700px; margin: 0; flex: none; }
+  .card .headpiece, .card .unwan-frame { width: 700px; margin: 0; flex: none; }
   .card .body {
     flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column;
     align-items: center; justify-content: center; text-align: center;
@@ -37,7 +37,6 @@ export const CARD_CSS = `
     text-transform: uppercase; color: var(--gold-ink);
   }
   .card.site .body { gap: 6px; }
-  .card.site .title-ar { font-family: var(--font-arabic-head); font-size: 100px; line-height: 1.3; color: var(--title-ink); margin: 0; }
   .card.site .title-en { font-family: var(--font-display); font-weight: 600; font-size: 64px; margin: 0; letter-spacing: .02em; }
   .card.site .sub { font-family: var(--font-display); font-style: italic; font-size: 30px; color: var(--ink-soft); margin: 4px 0 0; }
 `;
@@ -45,7 +44,8 @@ export const CARD_CSS = `
 export async function layoutCard({ data, css }: { data: CardData; css: string }): Promise<void> {
   const root = document.documentElement;
   root.dataset["theme"] = "light";
-  const headpiece = document.querySelector(".headpiece");
+  // The site card opens with the home page's ʿunwān, an aphorism's with its headpiece.
+  const headpiece = document.querySelector(data.kind === "site" ? ".unwan-frame" : ".headpiece");
   if (!headpiece) throw new Error("page has no headpiece");
   const style = document.createElement("style");
   style.textContent = css;
@@ -75,19 +75,12 @@ export async function layoutCard({ data, css }: { data: CardData; css: string })
   };
 
   if (data.kind === "site") {
-    const title = head.querySelector(".title");
-    if (title) title.textContent = "الحِكَم العَطائِيَّة";
-    for (const roundel of head.querySelectorAll("g[transform]")) roundel.remove();
-    head.style.width = "820px";
-    const ar = el("p", "title-ar", "الحِكَم");
-    ar.lang = "ar";
-    ar.dir = "rtl";
+    head.style.width = "940px";
     body.append(
-      ar,
       el("p", "title-en", "al-Ḥikam"),
       el("p", "sub", "The aphorisms of Ibn ʿAṭāʾillāh al-Iskandarī, Arabic and English"),
     );
-    await loadFonts(["100px 'Aref Ruqaa'", "64px 'Cormorant Garamond'"], "الحِكَم al-Ḥikam");
+    await loadFonts(["38px 'Aref Ruqaa'", "64px 'Cormorant Garamond'"], "الحِكَم العَطائِيَّة al-Ḥikam");
     return;
   }
 
