@@ -1,3 +1,21 @@
+/*
+ * Same-origin navigations cross-fade, with the top bar and sidebar held
+ * still, so moving between pages never flashes a blank or half-styled shell.
+ */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+::view-transition-group(root) {
+  animation-duration: 0.15s;
+}
+
 :root {
   scroll-padding-top: calc(var(--topbar-height) + 0.75rem);
 }
@@ -31,6 +49,7 @@
 }
 
 .topbar {
+  view-transition-name: topbar;
   grid-area: top;
   position: sticky;
   top: 0;
@@ -185,6 +204,7 @@
 }
 
 .sidebar {
+  view-transition-name: sidebar;
   grid-area: side;
   position: sticky;
   top: var(--topbar-height);

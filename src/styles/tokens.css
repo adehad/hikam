@@ -49,6 +49,29 @@
   font-display: swap;
 }
 
+/*
+ * Georgia scaled to the metrics of the web faces, so text keeps its size and
+ * line breaks if it paints before they load. Values from the fonts' hhea and
+ * advance widths over a sample sentence.
+ */
+@font-face {
+  font-family: "EB Garamond Fallback";
+  src: local("Georgia");
+  size-adjust: 86.74%;
+  ascent-override: 116.1%;
+  descent-override: 34.36%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond Fallback";
+  src: local("Georgia");
+  size-adjust: 88.81%;
+  ascent-override: 104.05%;
+  descent-override: 32.32%;
+  line-gap-override: 0%;
+}
+
 @font-face {
   font-family: "Uthmanic Hafs";
   src: url("/fonts/UthmanicHafs_v22.woff2") format("woff2");
@@ -103,8 +126,8 @@
   --scroll-thumb: light-dark(rgb(107 92 72 / 38%), rgb(212 178 106 / 30%));
   --scroll-thumb-hover: light-dark(rgb(176 138 62 / 75%), rgb(212 178 106 / 60%));
 
-  --font-body: "EB Garamond", Georgia, serif;
-  --font-display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --font-body: "EB Garamond", "EB Garamond Fallback", Georgia, serif;
+  --font-display: "Cormorant Garamond", "Cormorant Garamond Fallback", Georgia, serif;
   --font-arabic: "Amiri", "Scheherazade New", serif;
   --font-arabic-head: "Aref Ruqaa", "Amiri", serif;
   --font-quran: "Uthmanic Hafs", "Amiri", serif;

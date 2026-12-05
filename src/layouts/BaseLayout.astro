@@ -27,6 +27,20 @@ const branch = previewBranch(process.env);
 const path = Astro.url.pathname.replace(/(\.html|\/)$/, "");
 const section = path === "/glossary" ? "glossary" : path === "/export" ? "export" : null;
 const exportHref = currentNumber === undefined ? "/export" : `/export?set=${currentNumber}`;
+/** Prerender a page when the pointer rests on its link, so it opens fully drawn. */
+const speculationRules = {
+  prerender: [
+    {
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: ["/edit", "/export/print", "/api/*"] } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
+};
 const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${currentNumber}`;
 ---
 
@@ -40,6 +54,7 @@ const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <script is:inline type="speculationrules" set:html={JSON.stringify(speculationRules)} />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f4ea" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1329" />
     {description && <meta name="description" content={description} />}
