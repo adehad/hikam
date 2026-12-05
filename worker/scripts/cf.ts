@@ -56,3 +56,14 @@ export function execute(target: D1Target, statements: readonly string[]): void {
     rmSync(dir, { recursive: true, force: true });
   }
 }
+
+/** Runs one query and returns its rows as objects. */
+export function query<T>(target: D1Target, sql: string): T[] {
+  const output = cf([...d1Args(["raw"], target), "--quiet", "--sql", sql], { capture: true });
+  const [result] = JSON.parse(output) as Array<{
+    results: { columns: string[]; rows: unknown[][] };
+  }>;
+  if (!result) return [];
+  const { columns, rows } = result.results;
+  return rows.map((row) => Object.fromEntries(columns.map((c, i) => [c, row[i]])) as T);
+}

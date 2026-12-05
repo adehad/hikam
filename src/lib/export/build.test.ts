@@ -1,0 +1,126 @@
+import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { glossaryTerms } from "../../../data/glossary.ts";
+import { arabicSource, hikam } from "../../../data/hikam.ts";
+import { format } from "../../../scripts/export-d1.ts";
+import type { HikmahInput } from "../../schema/hikmah.ts";
+import { buildExport, type D1Rows } from "./build.ts";
+
+const root = resolve(import.meta.dir, "../../..");
+const repo = { arabicSource, hikam, glossaryTerms };
+const none: D1Rows = { revisions: [], glossary: [], commentaries: [], resolutions: [] };
+
+const anchors = JSON.stringify([
+  {
+    lang: "en",
+    quote: { exact: "rest", prefix: "Give yourself ", suffix: " from" },
+    position: { start: 14, end: 18 },
+  },
+]);
+const body = JSON.stringify({
+  type: "doc",
+  content: [{ type: "paragraph", content: [{ type: "text", text: "On rest." }] }],
+});
+
+const rows: D1Rows = {
+  revisions: [
+    { hikmah_id: "hikmah-004", lang: "en", text: "Give yourself respite.", translator: null },
+    { hikmah_id: "hikmah-002", lang: "ar", text: "إرادَتُكَ التَّجْريدَ.", translator: null },
+  ],
+  glossary: [
+    { slug: "zzz-new", arabic: "جديد", transliteration: "jadīd", rendering: "new", note: null },
+    { slug: "aaa-new", arabic: "قديم", transliteration: "qadīm", rendering: "old", note: "n" },
+  ],
+  commentaries: [
+    { id: "b", hikmah_id: "hikmah-004", anchors, body, created_at: 20, updated_at: 20 },
+    { id: "a", hikmah_id: "hikmah-004", anchors, body, created_at: 10, updated_at: 30 },
+    { id: "c", hikmah_id: "hikmah-001", anchors, body, created_at: 50, updated_at: 50 },
+  ],
+  resolutions: [
+    { id: "4-ghayruka", resolution: "Keep lower case.", resolved_at: 5 },
+    { id: "3-sawabiq", resolution: null, resolved_at: 6 },
+  ],
+};
+
+function reversed(r: D1Rows): D1Rows {
+  return {
+    revisions: r.revisions.toReversed(),
+    glossary: r.glossary.toReversed(),
+    commentaries: r.commentaries.toReversed(),
+    resolutions: r.resolutions.toReversed(),
+  };
+}
+
+describe("export from D1", () => {
+  test("with no site edits the repository modules come back byte for byte", () => {
+    const files = buildExport(none, repo);
+    for (const path of ["data/hikam.ts", "data/glossary.ts"]) {
+      expect(format(path, files[path] ?? "")).toBe(readFileSync(resolve(root, path), "utf8"));
+    }
+  });
+
+  test("output does not depend on row order", () => {
+    expect(buildExport(reversed(rows), repo)).toEqual(buildExport(rows, repo));
+  });
+
+  test("orders commentaries by aphorism, then creation, and resolutions by id", () => {
+    const files = buildExport(rows, repo);
+    const ids = [...(files["data/commentaries.ts"] ?? "").matchAll(/"id": "(\w)"/g)].map(
+      (m) => m[1],
+    );
+    expect(ids).toEqual(["c", "a", "b"]);
+    expect(files["data/review-resolutions.ts"]).toMatch(/3-sawabiq[\s\S]*4-ghayruka/);
+  });
+
+  test("applies the newest revisions", () => {
+    const files = buildExport(rows, repo);
+    const hikamTs = files["data/hikam.ts"] ?? "";
+    expect(hikamTs).toContain('"text": "Give yourself respite."');
+    expect(hikamTs).toContain('"arabic": "إرادَتُكَ التَّجْريدَ."');
+    const four = hikam.find((h) => h.id === "hikmah-004");
+    expect(hikamTs).toContain(`"translator": "${four?.english?.translator}"`);
+  });
+
+  test("a site revision can supply the first English of an aphorism", () => {
+    const first = hikam[0] as HikmahInput;
+    const bare = [{ ...first, english: null }];
+    const files = buildExport(
+      {
+        ...none,
+        revisions: [
+          { hikmah_id: first.id, lang: "en", text: "New.", translator: "Dr Yusuf Chaudhary" },
+        ],
+      },
+      { ...repo, hikam: bare },
+    );
+    expect(files["data/hikam.ts"]).toContain(
+      '"translator": "Dr Yusuf Chaudhary",\n      "terms": []',
+    );
+  });
+
+  test("site glossary terms join the repository's in slug order", () => {
+    const files = buildExport(rows, repo);
+    const slugs = [...(files["data/glossary.ts"] ?? "").matchAll(/"slug": "([^"]+)"/g)].map(
+      (m) => m[1] ?? "",
+    );
+    expect(slugs[0]).toBe("aaa-new");
+    expect(slugs.at(-1)).toBe("zzz-new");
+    expect(slugs).toEqual(slugs.toSorted());
+  });
+
+  test("invalid data is refused before anything is written", () => {
+    const marked = {
+      ...none,
+      revisions: [{ hikmah_id: "hikmah-001", lang: "ar", text: "اللّٰه", translator: null }],
+    };
+    expect(() => buildExport(marked, repo)).toThrow();
+    const badBody = {
+      ...none,
+      commentaries: [
+        { ...rows.commentaries[0]!, body: '{"type":"doc","content":[{"type":"script"}]}' },
+      ],
+    };
+    expect(() => buildExport(badBody, repo)).toThrow();
+  });
+});

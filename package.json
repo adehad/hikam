@@ -25,7 +25,8 @@
     "review-doc": "bun scripts/write-review-doc.ts",
     "migrate": "bun worker/scripts/migrate.ts",
     "password": "bun worker/scripts/admin-credential-sql.ts",
-    "seed": "bun worker/scripts/seed-sql.ts"
+    "seed": "bun worker/scripts/seed-sql.ts",
+    "export:d1": "bun scripts/export-d1.ts"
   },
   "dependencies": {
     "@tiptap/core": "^3.35.1",
