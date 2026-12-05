@@ -161,7 +161,7 @@ const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${
       </header>
       <Sidebar {...(currentNumber === undefined ? {} : { currentNumber })} />
       <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
-      <main id="main" tabindex="-1">
+      <main id="main" tabindex="-1" data-current={currentNumber}>
         <slot />
       </main>
     </div>
@@ -226,12 +226,15 @@ const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${
 </html>
 
 <script>
-  import { EDITOR_HINT_KEY, readStored } from "../lib/ui-state.ts";
+  import { EDITOR_HINT_KEY, LAST_READ_KEY, readStored, writeStored } from "../lib/ui-state.ts";
   import { initSiteMenu } from "../scripts/site-menu.ts";
   import { initTooltips } from "../scripts/tooltips.ts";
 
   initSiteMenu();
   initTooltips();
+
+  const current = document.getElementById("main")?.dataset["current"];
+  if (current) writeStored(LAST_READ_KEY, current);
 
   if (readStored(EDITOR_HINT_KEY) !== null) {
     void import("../scripts/edit-mode.ts").then((m) => m.editSession());
