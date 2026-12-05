@@ -119,31 +119,37 @@ A commentary attaches to an Arabic span, an English span, or one of each (a sync
 
 ## Editing on the site
 
-The master signs in at `/edit`. No page links to it, and it is served with `noindex` both as a meta tag and as an `X-Robots-Tag` header (`public/_headers`). It is deliberately absent from `robots.txt`, which would advertise it. Once signed in, a pencil in the top bar marks edit mode, beside the sign-out button, and the aphorism pages load the editing tools; readers never load them.
+The master signs in at `/edit`. No page links to it, and it is served with `noindex` both as a meta tag and as an `X-Robots-Tag` header (`public/_headers`). It is deliberately absent from `robots.txt`, which would advertise it. Once signed in, a pencil in the top bar switches edit mode on and off, beside the sign-out button, and the aphorism pages load the editing tools; readers never load them. With edit mode off the page reads as it does for anyone.
 
-| Tool                      | What it does                                                                                                               |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Annotate                  | Select words in the Arabic or the English, then write a ḥāshiya. "Pair with" adds the matching span in the other language. |
-| Commentary editor         | Tiptap: bold, italic, links, Arabic runs, glossary terms (pick one or create it inline) and Qur'an verses.                 |
-| Edit Arabic, Edit English | Saves a new base-text revision in D1, with a note and the earlier versions to restore from.                                |
-| Review flag               | Shows the open review questions on the aphorism; each can be resolved with a note, or reopened.                            |
+| To                         | Do                                                                                                                                                                                                                               |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Edit the Arabic, English   | Click the text: it becomes a field in place. The pencil beside it, or the plus on a missing translation, does the same from the keyboard. Its sliders hold a change note, earlier versions and, for the English, the translator. |
+| Edit the translator's note | Click the note in the margin. Where an aphorism has none, "Add a translator's note" starts one; the bin removes it.                                                                                                              |
+| Annotate                   | Select words in the Arabic or the English (a double-click selects one word). A small toolbar by the selection offers a ḥāshiya on those words, or on them and the matching words in the other language (a synced pair).          |
+| Edit a ḥāshiya             | Open it and click its text, or its pencil. The commentary editor is Tiptap: bold, italic, links, Arabic runs, glossary terms (pick one or create it inline) and Qur'an verses.                                                   |
+| Answer review questions    | The flag above the text lists the open questions on the aphorism; each can be resolved with a note, or reopened.                                                                                                                 |
+
+Every editor saves with the check button or Ctrl+Enter (⌘↵ on a Mac), and the translator's note also with Enter. Escape or the cross cancels; with unsaved changes it asks for a second press. Editor controls are icons, each named for screen readers and with a tooltip.
+
+The top bar may provide its own controls: `edit-mode.ts` binds `[data-editor-toggle]` and `[data-editor-logout]` and unhides them and any `[data-menu-section="editor"]` for the master, and adds its own pair to the top bar only where they are missing.
 
 ### How it is stored
 
 - Commentaries keep the editor document as JSON. The server derives the plain text, the glossary links and the Qur'an references from it, and rejects any node or mark the editor does not offer. The reader renders the document to HTML through a whitelist that escapes every text and attribute (`src/lib/commentary/render.ts`).
 - The newest base-text revision for an aphorism and language replaces the repository text on the page. Anchors re-attach by quote, so notes survive rewording; a note whose quote is gone is listed as "text changed".
+- Translator's notes are revisions too (`translator_note_revisions`): the newest per aphorism replaces the repository note, and a blank one removes it. `GET /api/hikam/:id/text` returns it as `translatorNote`; `PUT /api/hikam/:id/translator-note` saves one.
 - Each deploy seeds the glossary and review questions from `data/`. A seed updates the wording but keeps resolutions, and keeps glossary terms edited on the site.
 
 ### Export
 
 `bun run export:d1 --remote` (or `--local`, and `--preview` for the preview database) reads D1 through `cf d1 raw` and rewrites the data modules:
 
-| Module                       | Receives                                        |
-| ---------------------------- | ----------------------------------------------- |
-| `data/hikam.ts`              | The newest revision of each text                |
-| `data/glossary.ts`           | Terms created or edited on the site, by slug    |
-| `data/commentaries.ts`       | Every commentary, by aphorism and creation time |
-| `data/review-resolutions.ts` | Resolved review questions, by id                |
+| Module                       | Receives                                               |
+| ---------------------------- | ------------------------------------------------------ |
+| `data/hikam.ts`              | The newest revision of each text and translator's note |
+| `data/glossary.ts`           | Terms created or edited on the site, by slug           |
+| `data/commentaries.ts`       | Every commentary, by aphorism and creation time        |
+| `data/review-resolutions.ts` | Resolved review questions, by id                       |
 
 Every module is validated with its zod schema before anything is written, then formatted with oxfmt. The output depends only on the data, so running the export twice changes nothing. Review the diff and commit it like any other change.
 

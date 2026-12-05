@@ -8,6 +8,7 @@ import { isInlineEditing } from "./inline-edit.ts";
 import { el, type AphorismPage } from "./page.ts";
 import { initReviewFlag } from "./review.ts";
 import { offsetsFromRange } from "./text-offsets.ts";
+import { initTranslatorNoteTools } from "./translator-note.ts";
 
 export type Selected = { lang: Language; start: number; end: number; range: Range };
 
@@ -35,6 +36,7 @@ export async function initMaster(page: AphorismPage): Promise<void> {
   page.masterTools.append(hint());
   initSelection(page, (selected, pair) => openComposer({ selected, pair }));
   initBaseTextTools(page);
+  initTranslatorNoteTools(page);
   initEmptyState(page);
   document.addEventListener(EDITING_EVENT, () => {
     if (page.openId !== null) page.openNote(page.openId, { focus: false });

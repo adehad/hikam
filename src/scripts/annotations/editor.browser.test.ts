@@ -260,5 +260,38 @@ test("with editing switched off the text is not editable", async () => {
   await clickWord(page, "en", "planning");
   await page.clock.runFor(2000);
   expect(await page.locator(".inline-editor-field").count()).toBe(0);
+  expect(await page.locator(".add-note").isVisible()).toBe(false);
+  await page.close();
+});
+
+test("a translator's note can be added where there is none, and edited in place", async () => {
+  const page = await open();
+  await page.getByRole("button", { name: "Add a translator's note" }).click();
+  const field = page.locator(".translator-note .inline-editor-field");
+  await field.pressSequentially("A first note.");
+  await field.press("Enter");
+  await field.waitFor({ state: "detached" });
+  expect(api.posts.at(-1)).toEqual({
+    path: "/api/hikam/hikmah-004/translator-note",
+    body: { note: "A first note." },
+  });
+  const text = page.locator("[data-translator-note-text]");
+  expect(await text.textContent()).toBe("A first note.");
+
+  await text.click();
+  await field.press("Control+End");
+  await field.pressSequentially(" More.");
+  await field.press("Enter");
+  await field.waitFor({ state: "detached" });
+  expect(await text.textContent()).toBe("A first note. More.");
+  await page.close();
+});
+
+test("removing the note leaves the empty state", async () => {
+  const page = await open({ notes: "An old note." });
+  await page.locator("[data-translator-note-text]").click();
+  await page.getByRole("button", { name: "Remove the note" }).click();
+  await page.locator(".add-note:not([hidden])").waitFor();
+  expect(api.note).toEqual({ note: null, createdAt: 1 });
   await page.close();
 });
