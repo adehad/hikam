@@ -119,7 +119,7 @@ A commentary attaches to an Arabic span, an English span, or one of each (a sync
 
 ## Editing on the site
 
-The master signs in at `/edit`. No page links to it, and it is served with `noindex` both as a meta tag and as an `X-Robots-Tag` header (`public/_headers`). It is deliberately absent from `robots.txt`, which would advertise it. Once signed in, a pencil in the top bar switches edit mode on and off, beside the sign-out button, and the aphorism pages load the editing tools; readers never load them. With edit mode off the page reads as it does for anyone.
+The master signs in at `/edit`. No page links to it, and it is served with `noindex` both as a meta tag and as an `X-Robots-Tag` header (`public/_headers`). It is deliberately absent from `robots.txt`, which would advertise it. Once signed in, a quiet pencil appears in the top bar beside the preview notice and switches edit mode on and off, the right-hand menu gains an editor section with the sign-out button, and the aphorism pages load the editing tools, which readers never load. With edit mode off the page reads as it does for anyone.
 
 | To                         | Do                                                                                                                                                                                                                               |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -131,7 +131,7 @@ The master signs in at `/edit`. No page links to it, and it is served with `noin
 
 Every editor saves with the check button or Ctrl+Enter (⌘↵ on a Mac), and the translator's note also with Enter. Escape or the cross cancels; with unsaved changes it asks for a second press. Editor controls are icons, each named for screen readers and with a tooltip.
 
-The top bar may provide its own controls: `edit-mode.ts` binds `[data-editor-toggle]` and `[data-editor-logout]` and unhides them and any `[data-menu-section="editor"]` for the master, and adds its own pair to the top bar only where they are missing.
+The layout renders the editor controls hidden on every page: `edit-mode.ts` binds `[data-editor-toggle]` and `[data-editor-logout]`, and unhides them and `[data-menu-section="editor"]` for the master.
 
 ### How it is stored
 
@@ -173,7 +173,7 @@ Its colours are the `--s-*` tokens in `src/styles/tokens.css`, so it follows the
 
 ## Print and PDF
 
-`/export` picks the aphorisms (`12`, `1-12`, `3, 6, 21, 46` or `all`; a list keeps its order), the format, the theme and whether to include the commentaries and the translator's notes. Each aphorism page links to it with that aphorism chosen. The form opens `/export/print`, which lays out one sheet per aphorism for the browser's print dialog, where Save as PDF gives the file.
+`/export` picks the aphorisms (`12`, `1-12`, `3, 6, 21, 46` or `all`; a list keeps its order), the format, the theme and whether to include the commentaries and the translator's notes. On an aphorism page the export icon in the top bar opens it with that aphorism chosen. The form opens `/export/print`, which lays out one sheet per aphorism for the browser's print dialog, where Save as PDF gives the file.
 
 | Format     | Sheet                  |
 | ---------- | ---------------------- |
@@ -239,7 +239,7 @@ Every page carries Open Graph and Twitter card tags, written by `src/components/
 
 `.github/workflows/deploy.yml` runs on every push. Both paths run the CI gates, build, apply the D1 migrations, store the master password hash, and seed the glossary and review questions.
 
-| Branch    | Deploys                                                                                                     | Database        | Banner                                         |
+| Branch    | Deploys                                                                                                     | Database        | Notice                                         |
 | --------- | ----------------------------------------------------------------------------------------------------------- | --------------- | ---------------------------------------------- |
 | `main`    | `bun run deploy` (`cf deploy`): the reviewed site                                                           | `hikam`         | None                                           |
 | Any other | `bun run deploy:preview` (`cf previews deploy`): one Workers Preview per branch, its URL in the job summary | `hikam-preview` | "Preview of branch <name>: unreviewed changes" |
@@ -248,7 +248,7 @@ Every page carries Open Graph and Twitter card tags, written by `src/components/
 
 Cloudflare sets `X-Robots-Tag: noindex` on every `workers.dev` Preview URL and replaces any value the site sends, so `/edit` on a preview shows `noindex` rather than the `noindex, nofollow` from `public/_headers`. The page's robots meta tag still says `noindex,nofollow`.
 
-The banner comes from the build. `src/lib/build/branch.ts` reads the branch from, in order, `HIKAM_BRANCH`, Workers Builds' `WORKERS_CI_BRANCH`, and GitHub's `GITHUB_HEAD_REF` and `GITHUB_REF_NAME`. Any branch but `main` gets the banner; a local build with none of these set does not. To see it locally:
+The notice is a chip in the top bar beside the brand, its full text in a tooltip and, on a phone, in the menu. It comes from the build. `src/lib/build/branch.ts` reads the branch from, in order, `HIKAM_BRANCH`, Workers Builds' `WORKERS_CI_BRANCH`, and GitHub's `GITHUB_HEAD_REF` and `GITHUB_REF_NAME`. Any branch but `main` gets the notice; a local build with none of these set does not. To see it locally:
 
 ```sh
 HIKAM_BRANCH=my-branch bun run build

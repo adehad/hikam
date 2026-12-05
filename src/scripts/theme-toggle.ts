@@ -21,7 +21,7 @@ function apply(choice: ThemeChoice): void {
   const label = `Theme: ${LABELS[choice]}. Switch to ${LABELS[nextThemeChoice(choice)]}`;
   for (const button of document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]")) {
     button.setAttribute("aria-label", label);
-    button.title = label;
+    button.dataset["tip"] = `Theme: ${LABELS[choice]}`;
   }
 }
 

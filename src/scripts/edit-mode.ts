@@ -1,6 +1,5 @@
 import { SessionSchema, api } from "../lib/api-client.ts";
 import { EDITING_KEY, EDITOR_HINT_KEY, readStored, writeStored } from "../lib/ui-state.ts";
-import { icon } from "./annotations/icons.ts";
 
 /** Fired on document when editing is switched on or off. */
 export const EDITING_EVENT = "hikam:editing";
@@ -57,53 +56,18 @@ async function signOut(): Promise<void> {
 /**
  * Bind the shell's editor controls: `[data-editor-toggle]` switches editing,
  * `[data-editor-logout]` signs out, and `[data-menu-section="editor"]` holds
- * them; all start hidden for readers. Without them in the shell, a toggle
- * and a sign-out button are added to the top bar.
+ * them. The layout renders all three hidden for readers.
  */
 function showEditorControls(): void {
-  let toggles = [...document.querySelectorAll<HTMLElement>("[data-editor-toggle]")];
-  let logouts = [...document.querySelectorAll<HTMLElement>("[data-editor-logout]")];
-  if (toggles.length === 0 || logouts.length === 0) {
-    const bar = topbarControls();
-    if (bar && toggles.length === 0) toggles = [bar.toggle];
-    if (bar && logouts.length === 0) logouts = [bar.logout];
-  }
   for (const section of document.querySelectorAll<HTMLElement>('[data-menu-section="editor"]')) {
     section.hidden = false;
   }
-  for (const toggle of toggles) {
+  for (const toggle of document.querySelectorAll<HTMLElement>("[data-editor-toggle]")) {
     toggle.hidden = false;
     toggle.addEventListener("click", () => setEditing(!isEditing()));
   }
-  for (const logout of logouts) {
+  for (const logout of document.querySelectorAll<HTMLElement>("[data-editor-logout]")) {
     logout.hidden = false;
     logout.addEventListener("click", () => void signOut());
   }
-}
-
-function topbarControls(): { toggle: HTMLElement; logout: HTMLElement } | null {
-  const topbar = document.querySelector(".topbar");
-  if (!topbar) return null;
-  const bar = document.createElement("div");
-  bar.className = "edit-mode";
-
-  const toggle = document.createElement("button");
-  toggle.type = "button";
-  toggle.className = "edit-mode-badge";
-  toggle.dataset["editorToggle"] = "";
-  toggle.setAttribute("aria-label", "Edit mode");
-  toggle.title = "Edit mode: click text to edit, select words to annotate";
-  toggle.innerHTML = icon("pencil", 20);
-
-  const logout = document.createElement("button");
-  logout.type = "button";
-  logout.className = "icon-button";
-  logout.dataset["editorLogout"] = "";
-  logout.setAttribute("aria-label", "Sign out");
-  logout.title = "Sign out";
-  logout.innerHTML = icon("signOut", 18);
-
-  bar.append(toggle, logout);
-  topbar.querySelector(".theme-toggle")?.before(bar);
-  return { toggle, logout };
 }

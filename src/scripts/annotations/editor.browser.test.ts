@@ -36,7 +36,8 @@ function html(script: string, css: string, notes: string | null): string {
     english: { text: ENGLISH, translator: "Dr Yusuf Chaudhary", notes },
   });
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css}</style></head>
-<body><header class="topbar"><div class="theme-toggle"></div></header>
+<body><header class="topbar"><button type="button" data-editor-toggle hidden></button>
+<button type="button" data-editor-logout hidden></button></header>
 <main><article class="folio" data-folio><div class="text-block">
 <div class="master-tools" data-master-tools hidden></div>
 <div class="hikmah-text">

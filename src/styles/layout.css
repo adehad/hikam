@@ -34,25 +34,10 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.5rem 1rem;
+  height: var(--topbar-height);
+  padding: 0 1rem;
   background: var(--paper-side);
   border-bottom: 1px solid var(--paper-edge);
-}
-
-.preview-banner {
-  margin: 0;
-  padding: 0.25rem 1rem;
-  background: var(--gold-wash-strong);
-  border-bottom: 1px solid var(--gold);
-  color: var(--ink);
-  font-size: 0.85rem;
-  text-align: center;
-}
-
-.preview-banner code {
-  font-family: ui-monospace, monospace;
-  font-size: 0.8rem;
-  overflow-wrap: anywhere;
 }
 
 .brand {
@@ -76,44 +61,113 @@
   font-size: 1.4rem;
 }
 
-.topnav {
+.topbar-status {
   display: flex;
-  gap: 1.1rem;
-  margin-inline-start: auto;
-}
-
-.edit-mode {
-  display: flex;
-  gap: 0.5rem;
   align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
-.edit-mode-badge {
-  display: inline-grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+.preview-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.15rem 0.6rem 0.15rem 0.45rem;
   border: 1px solid var(--gold);
-  border-radius: 50%;
-  padding: 0;
+  border-radius: 999px;
   background: var(--gold-wash);
-  color: var(--title-ink);
-  cursor: pointer;
+  color: var(--gold-ink);
+  font-size: 0.8rem;
+  line-height: 1.3;
 }
 
-.edit-mode-badge[aria-pressed="false"] {
-  border-color: var(--rule);
-  background: none;
+.preview-chip .icon {
+  flex-shrink: 0;
+}
+
+.preview-chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-chip code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+.icon-button.quiet {
+  width: 2rem;
+  height: 2rem;
   color: var(--ink-faint);
 }
 
-.topnav a {
-  color: var(--ink-soft);
-  text-decoration: none;
+/*
+ * The editor's controls are rendered hidden; scripts/edit-mode.ts reveals them
+ * for the master's session. Their display rules must not override that.
+ */
+[data-editor-toggle][hidden],
+[data-editor-logout][hidden],
+[data-menu-section][hidden] {
+  display: none;
 }
 
-.topnav a:hover {
-  color: var(--rubric);
+.topnav {
+  display: flex;
+  gap: 0.25rem;
+  margin-inline-start: auto;
+}
+
+.topbar .icon-button {
+  border-color: transparent;
+}
+
+.topbar .icon-button:hover {
+  border-color: var(--rule);
+}
+
+.topnav [aria-current="page"] {
+  border-color: var(--gold);
+  background: var(--gold-wash);
+  color: var(--title-ink);
+}
+
+.editor-toggle[aria-pressed="true"] {
+  color: var(--gold-ink);
+}
+
+/* On wide screens the menu holds only the editor's controls. */
+:root:not(:has([data-menu-section="editor"]:not([hidden]))) .menu-toggle {
+  display: none;
+}
+
+/* On a phone the preview chip shrinks to its icon, so the menu spells it out. */
+.menu-site,
+.menu-notice {
+  display: none;
+}
+
+.menu-notice {
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--gold-wash);
+  color: var(--gold-ink);
+  font-size: 0.9rem;
+}
+
+.menu-notice .icon {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.menu-notice code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
 }
 
 .theme-toggle svg {
@@ -129,10 +183,10 @@
 .sidebar {
   grid-area: side;
   position: sticky;
-  top: 3.5rem;
+  top: var(--topbar-height);
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - 3.5rem);
+  height: calc(100dvh - var(--topbar-height));
   overflow: hidden;
   background: var(--paper-side);
   border-inline-end: 1px solid var(--paper-edge);
@@ -326,18 +380,6 @@ main:focus {
   }
 }
 
-/* Room for the edit-mode controls beside the brand on a phone. */
-@media (max-width: 480px) {
-  .topbar {
-    gap: 0.5rem;
-    padding-inline: 0.75rem;
-  }
-
-  :root[data-master] .brand-ar {
-    display: none;
-  }
-}
-
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
   .sidebar {
     transition:
@@ -346,9 +388,218 @@ main:focus {
   }
 }
 
-@media (max-width: 420px) {
-  .topbar,
+/* Glossary and Export move from the bar into the menu. */
+@media (max-width: 600px) {
   .topnav {
-    gap: 0.6rem;
+    display: none;
+  }
+
+  .menu-toggle,
+  :root:not(:has([data-menu-section="editor"]:not([hidden]))) .menu-toggle {
+    display: inline-grid;
+    margin-inline-start: auto;
+  }
+
+  .menu-site {
+    display: block;
+  }
+
+  .menu-notice {
+    display: flex;
+  }
+
+  .preview-chip {
+    padding: 0.3rem;
+  }
+
+  .preview-chip-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  .topbar:has([data-editor-toggle]:not([hidden])) .brand-ar,
+  .topbar:has(.preview-chip) .brand-ar {
+    display: none;
+  }
+}
+
+/* ---------- Tooltips on icon controls ---------- */
+
+[data-tip] {
+  position: relative;
+}
+
+[data-tip]::after {
+  content: attr(data-tip);
+  content: attr(data-tip) / "";
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 50%;
+  z-index: 40;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 0.8rem/1.3 var(--font-body);
+  letter-spacing: normal;
+  white-space: nowrap;
+  text-transform: none;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  translate: -50% 0;
+}
+
+[data-tip-align="start"]::after {
+  left: 0;
+  translate: none;
+}
+
+[data-tip-align="end"]::after {
+  right: 0;
+  left: auto;
+  translate: none;
+}
+
+[data-tip]:focus-visible::after {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  [data-tip]:hover::after {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.12s 0.35s;
+  }
+}
+
+:root[data-tips-hidden] [data-tip]::after {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* ---------- Right-hand menu ---------- */
+
+.site-menu {
+  inset-block: 0;
+  inset-inline: auto 0;
+  width: min(20rem, 85vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--paper-edge);
+  background: var(--paper-side);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.site-menu::backdrop {
+  background: var(--backdrop);
+}
+
+/* Fills the dialog, so a click whose target is the dialog itself is on the backdrop. */
+.site-menu-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.site-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--topbar-height);
+  padding: 0 0.75rem 0 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-menu-head h2 {
+  margin: 0;
+  color: var(--title-ink);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.menu-section {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.menu-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.25rem 1rem 0.35rem;
+  color: var(--rubric);
+  font-size: 0.75rem;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu-item .icon {
+  flex-shrink: 0;
+  color: var(--ink-faint);
+}
+
+.menu-item:hover {
+  background: var(--hover);
+  color: var(--rubric);
+}
+
+.menu-item[aria-current="page"] {
+  background: var(--gold-wash);
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu {
+    translate: 100% 0;
+    transition:
+      translate 0.2s ease,
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+
+  .site-menu[open] {
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .site-menu[open] {
+      translate: 100% 0;
+    }
   }
 }
