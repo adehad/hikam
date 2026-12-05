@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "bun run data && astro build",
+    "build:search": "bun scripts/build-search-index.ts",
+    "build": "bun run data && bun run build:search && astro build",
     "preview": "astro preview",
     "check": "astro check",
     "lint": "oxlint --deny-warnings",
@@ -18,6 +19,7 @@
   },
   "dependencies": {
     "astro": "^7.4.14",
+    "flexsearch": "^0.8.212",
     "zod": "^4.6.7"
   },
   "devDependencies": {
