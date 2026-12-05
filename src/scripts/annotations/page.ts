@@ -8,6 +8,7 @@ import {
 import { renderDoc } from "../../lib/commentary/render.ts";
 import { translatorCaption } from "../../lib/hikam/caption.ts";
 import { arabicIndicDigits } from "../../lib/text/arabic.ts";
+import { EDITOR_HINT_KEY, readStored } from "../../lib/ui-state.ts";
 import type { Anchor, Language } from "../../schema/anchor.ts";
 import { clearLayer, setLayer, type Layer } from "./highlights.ts";
 import { rangeFromOffsets } from "./text-offsets.ts";
@@ -53,6 +54,7 @@ export class AphorismPage {
   readonly number: number;
   readonly folio: HTMLElement;
   readonly panel: HTMLElement;
+  readonly masterTools: HTMLElement;
   texts: BaseTexts;
   notes: Note[] = [];
   /** Extra footer buttons for an open note; the editor adds Edit here. */
@@ -78,6 +80,7 @@ export class AphorismPage {
     };
     this.folio = required("[data-folio]");
     this.panel = required("#hashiya");
+    this.masterTools = required("[data-master-tools]");
     this.index = required("[data-note-index]");
     this.leader = required<SVGSVGElement>("[data-leader]");
     this.containers = {
@@ -564,4 +567,8 @@ export async function initAphorismPage(): Promise<void> {
   page.bindEvents();
   await page.load();
   page.openFromHash();
+  if (readStored(EDITOR_HINT_KEY) !== null) {
+    const { initMaster } = await import("./master.ts");
+    await initMaster(page);
+  }
 }

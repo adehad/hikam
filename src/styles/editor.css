@@ -1,0 +1,326 @@
+/* The master's editing tools, loaded only for a signed-in session. */
+
+.master-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.master-row {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.review-flag {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--rubric);
+  border-radius: 3px;
+  background: none;
+  color: var(--rubric);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.review-flag.resolved {
+  border-color: var(--rule);
+  color: var(--verdigris);
+}
+
+.annotate-button {
+  position: absolute;
+  z-index: 5;
+  box-shadow: var(--shadow);
+}
+
+.composer-anchors {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.composer-anchor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: baseline;
+}
+
+.composer-anchor .lang {
+  color: var(--ink-faint);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.composer-anchor .quote {
+  flex: 1;
+  font-style: italic;
+}
+
+.composer-anchor .quote[lang="ar"] {
+  font-size: 1.15rem;
+  font-style: normal;
+}
+
+.composer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.tool {
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.tool[lang="ar"] {
+  font-size: 1rem;
+}
+
+.tool-bold {
+  font-weight: 700;
+}
+
+.tool-italic {
+  font-style: italic;
+}
+
+.tool:hover {
+  border-color: var(--gold);
+}
+
+.tool[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold-wash);
+  color: var(--ink);
+}
+
+.composer-surface {
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+}
+
+.composer-editor {
+  min-height: 8rem;
+  padding: 0.6rem 0.7rem;
+  outline: none;
+}
+
+.composer-surface:focus-within {
+  border-color: var(--gold);
+}
+
+.composer-editor .quran-node.ProseMirror-selectednode {
+  outline: 2px solid var(--gold);
+}
+
+.composer-popover {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+  padding: 0.6rem;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: var(--paper-side);
+}
+
+.popover-title {
+  margin: 0;
+  color: var(--rubric);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.popover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.popover-error {
+  color: var(--rubric);
+  font-size: 0.85rem;
+}
+
+.popover-error:empty {
+  display: none;
+}
+
+.field {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+}
+
+.field input,
+.field select,
+.field textarea,
+.composer-popover > input,
+.review-item textarea,
+.text-editor-text {
+  width: 100%;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.term-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.term-option {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.35rem 0.4rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.term-option:hover,
+.term-option:focus-visible {
+  background: var(--hover);
+}
+
+.term-option.create {
+  color: var(--lapis);
+}
+
+.verse-preview .ayah {
+  margin: 0;
+}
+
+.composer-status {
+  min-height: 1.2em;
+  margin: 0.4rem 0 0;
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+}
+
+/* ---------- Base text editor ---------- */
+
+.text-editor {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.text-editor-text[lang="ar"] {
+  font-family: var(--font-arabic);
+  font-size: 1.5rem;
+  line-height: 2;
+}
+
+.text-editor-text:not([lang]) {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.text-history summary {
+  color: var(--lapis);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.revision-list {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline-start: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.revision-list li {
+  display: grid;
+  gap: 0.15rem;
+  justify-items: start;
+}
+
+.revision-when {
+  color: var(--ink-faint);
+}
+
+.revision-note {
+  font-style: italic;
+}
+
+.revision-text {
+  white-space: pre-line;
+}
+
+/* ---------- Review questions ---------- */
+
+.review-list {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-item {
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.review-item.resolved .review-question {
+  color: var(--ink-faint);
+}
+
+.review-question {
+  margin: 0 0 0.25rem;
+}
+
+.review-context {
+  margin: 0 0 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.review-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  list-style: none;
+}

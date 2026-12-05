@@ -1,6 +1,11 @@
 /** localStorage keys, shared by the pre-paint inline script and the client modules. */
 export const THEME_KEY = "hikam-theme";
 export const SIDEBAR_KEY = "hikam-sidebar";
+/**
+ * Set at sign-in so only the master's browser asks the API about its session;
+ * the session itself is an HttpOnly cookie that scripts cannot see.
+ */
+export const EDITOR_HINT_KEY = "hikam-editor";
 
 export const THEME_CHOICES = ["auto", "light", "dark"] as const;
 export type ThemeChoice = (typeof THEME_CHOICES)[number];

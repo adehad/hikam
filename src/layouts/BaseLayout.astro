@@ -10,9 +10,11 @@ interface Props {
   title: string;
   description?: string;
   currentNumber?: number;
+  /** Keep the page out of search engines. */
+  noindex?: boolean;
 }
 
-const { title, description, currentNumber } = Astro.props;
+const { title, description, currentNumber, noindex = false } = Astro.props;
 const fullTitle = title === "al-Ḥikam" ? title : `${title} · al-Ḥikam`;
 ---
 
@@ -24,6 +26,7 @@ const fullTitle = title === "al-Ḥikam" ? title : `${title} · al-Ḥikam`;
     <title>{fullTitle}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
     <script is:inline define:vars={{ THEME_KEY, SIDEBAR_KEY }}>
       // Runs before first paint so the stored theme and sidebar state never flash.
       var root = document.documentElement;
@@ -81,3 +84,11 @@ const fullTitle = title === "al-Ḥikam" ? title : `${title} · al-Ḥikam`;
     </div>
   </body>
 </html>
+
+<script>
+  import { EDITOR_HINT_KEY, readStored } from "../lib/ui-state.ts";
+
+  if (readStored(EDITOR_HINT_KEY) !== null) {
+    void import("../scripts/edit-mode.ts").then((m) => m.editSession());
+  }
+</script>

@@ -64,6 +64,32 @@
   margin-inline-start: auto;
 }
 
+.edit-mode {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.edit-mode-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--gold-wash);
+  color: var(--title-ink);
+}
+
+.topnav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.topnav a:hover {
+  color: var(--rubric);
+}
+
 .theme-toggle svg {
   display: none;
 }
@@ -221,6 +247,18 @@ main:focus {
     display: inline-grid;
     float: inline-end;
     margin-inline-start: 0.5rem;
+  }
+}
+
+/* Room for the edit-mode controls beside the brand on a phone. */
+@media (max-width: 480px) {
+  .topbar {
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  :root[data-master] .brand-ar {
+    display: none;
   }
 }
 

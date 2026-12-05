@@ -41,6 +41,7 @@ const pageData = {
         {next === undefined ? <span></span> : <a href={`/hikam/${next}`}>{next} ›</a>}
       </div>
       <Headpiece number={hikmah.number} />
+      <div class="master-tools" data-master-tools hidden></div>
       <HikmahText hikmah={hikmah} />
       <div class="legend" data-legend hidden aria-label="Annotation key">
         <span>
