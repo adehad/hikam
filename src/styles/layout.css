@@ -39,6 +39,22 @@
   border-bottom: 1px solid var(--paper-edge);
 }
 
+.preview-banner {
+  margin: 0;
+  padding: 0.25rem 1rem;
+  background: var(--gold-wash-strong);
+  border-bottom: 1px solid var(--gold);
+  color: var(--ink);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.preview-banner code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
 .brand {
   display: flex;
   flex-shrink: 0;

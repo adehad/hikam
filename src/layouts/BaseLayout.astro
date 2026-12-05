@@ -4,6 +4,7 @@ import "../styles/base.css";
 import "../styles/layout.css";
 import Sidebar from "../components/Sidebar.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
+import { previewBranch } from "../lib/build/branch.ts";
 import { SIDEBAR_KEY, THEME_KEY } from "../lib/ui-state.ts";
 
 interface Props {
@@ -16,6 +17,7 @@ interface Props {
 
 const { title, description, currentNumber, noindex = false } = Astro.props;
 const fullTitle = title === "al-Ḥikam" ? title : `${title} · al-Ḥikam`;
+const branch = previewBranch(process.env);
 ---
 
 <!doctype html>
@@ -51,6 +53,11 @@ const fullTitle = title === "al-Ḥikam" ? title : `${title} · al-Ḥikam`;
     <a class="skip-link" href="#main">
       Skip to content
     </a>
+    {branch && (
+      <p class="preview-banner" role="note">
+        Preview of branch <code>{branch}</code>: unreviewed changes
+      </p>
+    )}
     <div class="app">
       <header class="topbar">
         <button

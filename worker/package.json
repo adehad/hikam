@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "cf dev",
     "build": "cf build",
+    "deploy": "cf deploy",
+    "deploy:preview": "cf previews deploy",
     "deploy:check": "cf deploy --dry-run"
   },
   "dependencies": {

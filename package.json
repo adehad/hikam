@@ -13,6 +13,8 @@
     "preview": "astro preview",
     "dev:worker": "bun run --cwd worker dev",
     "build:worker": "bun run --cwd worker build",
+    "deploy": "bun run --cwd worker deploy",
+    "deploy:preview": "bun run --cwd worker deploy:preview",
     "deploy:check": "bun run --cwd worker deploy:check",
     "check": "astro check && tsc -p worker --noEmit && tsc -p sw --noEmit",
     "lint": "oxlint --deny-warnings",
