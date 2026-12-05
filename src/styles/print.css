@@ -293,6 +293,25 @@ body.print-view {
   margin: 0 0 0.4em;
 }
 
+/* The ḥāshiya's قوله and اهـ, as on the aphorism page. */
+.note-head > .note-quote:not(.note-quote ~ .note-quote)::before {
+  content: "قوله";
+  content: "قوله" / "";
+  margin-inline-end: 0.35em;
+  color: var(--rubric);
+  font-family: var(--font-arabic);
+  font-style: normal;
+}
+
+.note-body > p:last-child::after {
+  content: "اهـ";
+  content: "اهـ" / "";
+  margin-inline-start: 0.35em;
+  color: var(--rubric);
+  font-family: var(--font-arabic);
+  font-size: 0.85em;
+}
+
 .note-body [lang="ar"] {
   font-size: 1.15em;
 }

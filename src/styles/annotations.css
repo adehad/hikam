@@ -111,6 +111,40 @@
   font-style: italic;
 }
 
+/*
+ * A ḥāshiya opens its lemma with a rubric قوله and closes with اهـ. Both are
+ * generated with empty alternative text, so they are neither copied nor read
+ * aloud; browsers without that syntax fall back to the plain content.
+ */
+.h-lemma > :first-child::before {
+  content: "قوله";
+  content: "قوله" / "";
+  margin-inline-end: 0.45em;
+  color: var(--rubric);
+  font-family: var(--font-arabic);
+  font-size: 1.15rem;
+  font-style: normal;
+}
+
+.h-body > p:last-child::after,
+.h-body:not(:has(> p:last-child))::after {
+  content: "اهـ";
+  content: "اهـ" / "";
+  color: var(--rubric);
+  font-family: var(--font-arabic);
+  font-size: 0.85em;
+  font-style: normal;
+}
+
+.h-body > p:last-child::after {
+  margin-inline-start: 0.4em;
+}
+
+.h-body:not(:has(> p:last-child))::after {
+  display: block;
+  text-align: end;
+}
+
 .h-orphan {
   color: var(--rubric);
   font-size: 0.85rem;
