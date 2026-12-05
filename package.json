@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build:search": "bun scripts/build-search-index.ts",
-    "build": "bun run data && bun run build:search && astro build",
+    "build:quran": "bun scripts/build-quran.ts",
+    "build": "bun run data && bun run build:search && bun run build:quran && astro build",
     "preview": "astro preview",
     "check": "astro check",
     "lint": "oxlint --deny-warnings",
