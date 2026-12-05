@@ -294,7 +294,8 @@
   }
 }
 
-@media (max-width: 760px) {
+/* Keep the width in sync with the folio's container query in pages/hikam/[n].astro. */
+@container main (max-width: 52rem) {
   :root[data-editing] .translator-note {
     display: block;
   }
@@ -302,7 +303,9 @@
   :root[data-editing] .translator-note-open {
     display: none;
   }
+}
 
+@media (max-width: 760px) {
   .base-edit {
     inset-inline-end: 0;
     /* No gutter beside the text on a phone: the pencil sits above the first line, clear of the words. */

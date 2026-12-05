@@ -197,11 +197,29 @@ const pageData = {
     pointer-events: none;
   }
 
-  @media (max-width: 760px) {
+  /*
+   * Where the folio is too narrow for the text and the margin side by side,
+   * the margin drops under the text and notes open in a bottom sheet. Keep the
+   * width in sync with the sheet rules in annotations.css and editor.css;
+   * scripts/annotations/page.ts reads --margin-sheet.
+   */
+  @container main (max-width: 52rem) {
     .folio {
+      --margin-sheet: 1;
+
       grid-template-columns: minmax(0, 1fr);
     }
 
+    .text-block {
+      margin-inline-end: 2.1rem;
+    }
+
+    .margin {
+      padding-top: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
     .text-block {
       --pad-inline: 1rem;
 

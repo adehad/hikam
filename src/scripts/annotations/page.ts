@@ -13,9 +13,6 @@ import type { Anchor, Language } from "../../schema/anchor.ts";
 import { clearLayer, setLayer, type Layer } from "./highlights.ts";
 import { rangeFromOffsets } from "./text-offsets.ts";
 
-/** Keep in sync with the narrow-screen breakpoint in layout.css. */
-const SHEET_QUERY = "(max-width: 760px)";
-
 type PageData = {
   id: string;
   number: number;
@@ -69,7 +66,6 @@ export class AphorismPage {
   private readonly containers: Record<Language, HTMLElement>;
   private readonly index: HTMLElement;
   private readonly leader: SVGSVGElement;
-  private readonly sheet = window.matchMedia(SHEET_QUERY);
   openId: string | null = null;
   private panelAnchor: Range | null = null;
   private returnFocus: HTMLElement | null = null;
@@ -249,8 +245,9 @@ export class AphorismPage {
       } else node.setAttribute("aria-current", String(current));
     }
     if (location.hash !== `#note-${id}`) history.replaceState(null, "", `#note-${id}`);
-    if (this.sheet.matches && firstRange) scrollAboveSheet(firstRange);
-    if (options.focus !== false) panel.focus({ preventScroll: !this.sheet.matches });
+    const sheet = this.isSheet();
+    if (sheet && firstRange) scrollAboveSheet(firstRange);
+    if (options.focus !== false) panel.focus({ preventScroll: !sheet });
   }
 
   closePanel(): void {
@@ -360,13 +357,21 @@ export class AphorismPage {
     return fragment;
   }
 
+  /**
+   * Whether the margin has collapsed under the text, with notes in a bottom
+   * sheet. The folio's container query decides, and flags it with --margin-sheet.
+   */
+  private isSheet(): boolean {
+    return getComputedStyle(this.folio).getPropertyValue("--margin-sheet").trim() === "1";
+  }
+
   /** Place the margin note beside its span and draw the leader line to it. */
   position(): void {
     this.leader.replaceChildren();
     const margin = this.panel.parentElement;
     if (!margin) return;
     margin.style.removeProperty("min-height");
-    if (this.panel.hidden || this.sheet.matches) {
+    if (this.panel.hidden || this.isSheet()) {
       this.panel.style.removeProperty("--note-top");
       return;
     }
@@ -476,8 +481,14 @@ export class AphorismPage {
       if (event.key === "Escape" && !this.panel.hidden && !composing) this.closePanel();
     });
     window.addEventListener("hashchange", () => this.openFromHash());
-    window.addEventListener("resize", () => this.position());
-    this.sheet.addEventListener("change", () => this.position());
+    // Text reflows, and the margin may collapse, whenever the folio's width changes.
+    let width = 0;
+    new ResizeObserver(([entry]) => {
+      const next = entry?.contentRect.width ?? 0;
+      if (next === width) return;
+      width = next;
+      this.position();
+    }).observe(this.folio);
     void document.fonts.ready.then(() => this.position());
   }
 
@@ -529,7 +540,7 @@ function firstLineRect(range: Range): DOMRect | null {
   return new DOMRect(left, first.top, right - left, first.height);
 }
 
-/** On a narrow screen the sheet covers the lower half; keep the span in the upper part. */
+/** The sheet covers the lower half of the viewport; keep the span in the upper part. */
 function scrollAboveSheet(range: Range): void {
   const rect = range.getBoundingClientRect();
   const target = window.innerHeight * 0.2;

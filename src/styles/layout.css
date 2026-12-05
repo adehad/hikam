@@ -34,7 +34,10 @@
   top: 1rem;
 }
 
+/* --main-start: where the main column begins, for fixed panels that span it. */
 .app {
+  --main-start: var(--sidebar-width);
+
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   grid-template-rows: auto 1fr;
@@ -45,6 +48,8 @@
 }
 
 :root[data-sidebar="collapsed"] .app {
+  --main-start: 0px;
+
   grid-template-columns: 0 minmax(0, 1fr);
 }
 
@@ -356,6 +361,7 @@
 main {
   grid-area: main;
   padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
+  container: main / inline-size;
 }
 
 main:focus {
@@ -373,6 +379,8 @@ main:focus {
 @media (max-width: 760px) {
   .app,
   :root[data-sidebar="collapsed"] .app {
+    --main-start: 0px;
+
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "top"
