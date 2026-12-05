@@ -20,7 +20,7 @@ type PageData = {
   id: string;
   number: number;
   arabic: string;
-  english: { text: string; translator: string } | null;
+  english: { text: string; translator: string; notes: string | null } | null;
 };
 
 export type NoteSpan = { anchor: Anchor; range: Range | null };
@@ -36,6 +36,8 @@ export type BaseTexts = {
   ar: string;
   en: string | null;
   translator: string | null;
+  /** The translator's note shown in the margin. */
+  note: string | null;
 };
 
 const KIND_LABEL: Record<Note["kind"], string> = {
@@ -59,6 +61,8 @@ export class AphorismPage {
   notes: Note[] = [];
   /** Extra footer buttons for an open note; the editor adds Edit here. */
   noteActions: (note: Note) => HTMLElement[] = () => [];
+  /** A click on an open note's body; the editor opens it for editing. */
+  onNoteBody: ((note: Note) => void) | null = null;
   /** Called after the base text or the notes are re-rendered. */
   onRender: () => void = () => {};
 
@@ -77,6 +81,7 @@ export class AphorismPage {
       ar: data.arabic,
       en: data.english?.text ?? null,
       translator: data.english?.translator ?? null,
+      note: data.english?.notes ?? null,
     };
     this.folio = required("[data-folio]");
     this.panel = required("#hashiya");
@@ -103,11 +108,12 @@ export class AphorismPage {
       api(`/hikam/${this.hikmahId}/commentaries`, CommentariesResponseSchema),
     ]);
     if (texts.status === "fulfilled") {
-      const { ar, en } = texts.value;
+      const { ar, en, translatorNote } = texts.value;
       if (ar) this.texts.ar = ar.text;
       if (en) {
         this.texts = { ...this.texts, en: en.text, translator: en.translator };
       }
+      if (translatorNote) this.texts.note = translatorNote.note;
     }
     const list = commentaries.status === "fulfilled" ? commentaries.value.commentaries : [];
     this.render(list);
@@ -150,6 +156,17 @@ export class AphorismPage {
     if (caption) {
       caption.textContent = this.texts.translator ? translatorCaption(this.texts.translator) : "";
     }
+    this.renderTranslatorNote();
+  }
+
+  renderTranslatorNote(): void {
+    const note = this.texts.en === null ? null : this.texts.note;
+    const section = document.querySelector<HTMLElement>("[data-translator-note]");
+    const text = document.querySelector<HTMLElement>("[data-translator-note-text]");
+    const open = document.querySelector<HTMLElement>("[data-translator-note-open]");
+    if (text) text.textContent = note ?? "";
+    if (section) section.hidden = note === null;
+    if (open) open.hidden = note === null;
   }
 
   private resolve(anchor: Anchor): Range | null {
@@ -303,6 +320,11 @@ export class AphorismPage {
 
     const body = el("div", "h-body commentary");
     body.innerHTML = renderDoc(note.commentary.body);
+    body.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest("a") || !document.getSelection()?.isCollapsed) return;
+      this.onNoteBody?.(note);
+    });
 
     const foot = el("div", "h-foot");
     const status = el("span", "h-status");

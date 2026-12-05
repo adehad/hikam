@@ -14,12 +14,15 @@ import {
 import { z } from "zod";
 import { commentaryExtensions } from "./extensions.ts";
 import { capturePairSelection, type Selected } from "./master.ts";
-import { closeButton, el, textButton, type AphorismPage, type Note } from "./page.ts";
+import { icon, iconButton, toolbar as toolbarElement, type IconName } from "./icons.ts";
+import { el, textButton, type AphorismPage, type Note } from "./page.ts";
 import { rangeFromOffsets } from "./text-offsets.ts";
 
-export type ComposerOptions = { selected: Selected } | { note: Note };
+/** `pair` starts by asking for the matching words in the other language. */
+export type ComposerOptions = { selected: Selected; pair?: boolean } | { note: Note };
 
 const LANG_NAME: Record<Language, string> = { ar: "Arabic", en: "English" };
+const SAVE_KEYS = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘↵" : "Ctrl+Enter";
 const SavedSchema = z.object({ id: z.string() });
 
 let current: { editor: Editor } | null = null;
@@ -46,28 +49,26 @@ export function openComposer(page: AphorismPage, options: ComposerOptions): void
 
   const head = el("div", "h-kind");
   const tag = el("span", "tag", title);
-  head.append(
-    tag,
-    closeButton(() => close()),
-  );
+  head.append(tag);
 
   const anchorList = el("div", "composer-anchors");
   const status = el("p", "composer-status");
   status.setAttribute("role", "status");
 
-  const toolbar = el("div", "composer-toolbar");
-  toolbar.setAttribute("role", "toolbar");
-  toolbar.setAttribute("aria-label", "Formatting");
+  const toolbar = toolbarElement("Formatting", "composer-toolbar");
   const popover = el("div", "composer-popover");
   popover.hidden = true;
   const surface = el("div", "composer-surface");
 
-  const foot = el("div", "h-foot");
-  const save = textButton(existing ? "Save" : "Publish", () => submit(), "primary");
-  const cancel = textButton("Cancel", () => close());
-  foot.append(cancel);
-  if (existing) foot.append(textButton("Delete", () => remove(), "danger"));
-  foot.append(save);
+  const foot = el("div", "inline-editor-foot");
+  const actions = toolbarElement(title, "inline-editor-bar");
+  const save = iconButton("check", existing ? "Save" : "Publish", () => submit(), "primary");
+  actions.append(
+    save,
+    iconButton("close", "Cancel", () => cancel()),
+  );
+  if (existing) actions.append(iconButton("trash", "Delete", () => remove(), "danger"));
+  foot.append(actions, el("span", "inline-editor-hint", `${SAVE_KEYS} to save · Esc to cancel`));
 
   panel.append(head, anchorList, toolbar, popover, surface, status, foot);
 
@@ -85,9 +86,42 @@ export function openComposer(page: AphorismPage, options: ComposerOptions): void
     },
   });
   current = { editor };
+  let dirty = false;
+  let armedCancel = false;
+  editor.on("update", () => {
+    dirty = true;
+    armedCancel = false;
+  });
+  surface.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      void submit();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      cancel();
+    }
+  });
+
+  const startPair = (lang: Language) => {
+    status.textContent = `Select the matching words in the ${LANG_NAME[lang]} text.`;
+    capturePairSelection((selected) => {
+      if (selected.lang !== lang) return;
+      const text = page.text(lang);
+      if (text === null) return;
+      anchors.set(lang, createAnchor(text, lang, selected.start, selected.end));
+      capturePairSelection(null);
+      document.getSelection()?.removeAllRanges();
+      status.textContent = "";
+      dirty = true;
+      renderAnchors();
+      editor.commands.focus("end");
+    });
+  };
 
   const renderAnchors = () => {
     anchorList.replaceChildren();
+    const pairRows: HTMLElement[] = [];
     for (const lang of ["ar", "en"] as const) {
       const anchor = anchors.get(lang);
       const row = el("div", "composer-anchor");
@@ -100,36 +134,43 @@ export function openComposer(page: AphorismPage, options: ComposerOptions): void
         row.append(el("span", "lang", LANG_NAME[lang]), quote);
         if (anchors.size === 2)
           row.append(
-            textButton("Remove", () => {
+            iconButton("close", `Unpair the ${LANG_NAME[lang]}`, () => {
               anchors.delete(lang);
+              dirty = true;
               renderAnchors();
             }),
           );
       } else if (page.text(lang) !== null) {
-        row.append(
-          textButton(`Pair with an ${LANG_NAME[lang]} span`, () => {
-            status.textContent = `Select the matching words in the ${LANG_NAME[lang]} text.`;
-            capturePairSelection((selected) => {
-              if (selected.lang !== lang) return;
-              const text = page.text(lang);
-              if (text === null) return;
-              anchors.set(lang, createAnchor(text, lang, selected.start, selected.end));
-              capturePairSelection(null);
-              document.getSelection()?.removeAllRanges();
-              status.textContent = "";
-              renderAnchors();
-            });
-          }),
-        );
+        const pair = el("button", "add-pair");
+        pair.type = "button";
+        pair.innerHTML = `${icon("pair", 16)}<span>Pair with the ${LANG_NAME[lang]}</span>`;
+        pair.addEventListener("click", () => startPair(lang));
+        row.append(pair);
+        pairRows.push(row);
+        continue;
       }
       if (row.childElementCount > 0) anchorList.append(row);
     }
+    anchorList.append(...pairRows);
     page.setDraft([...anchors.values()].flatMap((a) => draftRange(page, a) ?? []));
   };
   renderAnchors();
 
   buildToolbar(toolbar, editor, popover);
   editor.commands.focus("end");
+  if ("selected" in options && options.pair) {
+    startPair(options.selected.lang === "ar" ? "en" : "ar");
+  }
+
+  function cancel(): void {
+    if (dirty && !armedCancel) {
+      armedCancel = true;
+      status.textContent = "Unsaved changes. Cancel again to discard them.";
+      editor.commands.focus();
+      return;
+    }
+    close();
+  }
 
   function close(): void {
     capturePairSelection(null);
@@ -155,7 +196,8 @@ export function openComposer(page: AphorismPage, options: ComposerOptions): void
       anchors: [...anchors.values()].toSorted((a, b) => a.lang.localeCompare(b.lang)),
       body: body.data,
     };
-    save.disabled = true;
+    if (save.getAttribute("aria-disabled") === "true") return;
+    save.setAttribute("aria-disabled", "true");
     status.textContent = "Saving…";
     try {
       const saved = existing
@@ -172,7 +214,7 @@ export function openComposer(page: AphorismPage, options: ComposerOptions): void
       page.openNote(saved.id);
     } catch (error) {
       status.textContent = error instanceof ApiError ? `Not saved: ${error.message}` : "Not saved.";
-      save.disabled = false;
+      save.removeAttribute("aria-disabled");
     }
   }
 
@@ -208,7 +250,9 @@ function draftRange(page: AphorismPage, anchor: Anchor): Range | null {
 }
 
 type Tool = {
+  /** A glyph drawn as text, where there is no icon. */
   label: string;
+  icon?: IconName;
   title: string;
   active?: (editor: Editor) => boolean;
   run: (editor: Editor, popover: HTMLElement) => void;
@@ -231,25 +275,29 @@ const TOOLS: Tool[] = [
     run: (e) => e.chain().focus().toggleItalic().run(),
   },
   {
-    label: "Link",
+    label: "",
+    icon: "link",
     title: "Link",
     active: (e) => e.isActive("link"),
     run: (e, popover) => showLinkForm(e, popover),
   },
   {
-    label: "عربي",
+    label: "ع",
     title: "Arabic run",
+    className: "tool-arabic",
     active: (e) => e.isActive("arabic"),
     run: (e) => e.chain().focus().toggleMark("arabic").run(),
   },
   {
-    label: "Term",
+    label: "",
+    icon: "term",
     title: "Glossary term",
     active: (e) => e.isActive("term"),
     run: (e, popover) => void showTermPicker(e, popover),
   },
   {
-    label: "Qur'an",
+    label: "",
+    icon: "verse",
     title: "Insert a Qur'an verse",
     run: (e, popover) => showVersePicker(e, popover),
   },
@@ -261,7 +309,8 @@ function buildToolbar(toolbar: HTMLElement, editor: Editor, popover: HTMLElement
     button.type = "button";
     button.title = tool.title;
     button.setAttribute("aria-label", tool.title);
-    if (tool.label === "عربي") button.lang = "ar";
+    if (tool.icon) button.innerHTML = icon(tool.icon);
+    if (tool.className === "tool-arabic") button.lang = "ar";
     button.addEventListener("mousedown", (event) => event.preventDefault());
     button.addEventListener("click", () => tool.run(editor, popover));
     toolbar.append(button);

@@ -23,6 +23,7 @@ const pageData = {
   english: hikmah.english && {
     text: hikmah.english.text,
     translator: hikmah.english.translator,
+    notes: hikmah.english.notes ?? null,
   },
 };
 ---
@@ -62,23 +63,25 @@ const pageData = {
     </div>
     <aside class="margin" aria-label="Commentary">
       <section class="hashiya" id="hashiya" tabindex="-1" hidden></section>
-      {translatorNote && (
-        <>
-          <section class="translator-note" aria-labelledby="translator-note-title">
-            <h2 id="translator-note-title">Translator's note</h2>
-            <p data-translator-note-text>{translatorNote}</p>
-          </section>
-          <button
-            type="button"
-            class="translator-note-open"
-            data-translator-note-open
-            aria-controls="hashiya"
-            aria-expanded="false"
-          >
-            Translator's note
-          </button>
-        </>
-      )}
+      <section
+        class="translator-note"
+        data-translator-note
+        aria-labelledby="translator-note-title"
+        hidden={!translatorNote}
+      >
+        <h2 id="translator-note-title">Translator's note</h2>
+        <p data-translator-note-text>{translatorNote}</p>
+      </section>
+      <button
+        type="button"
+        class="translator-note-open"
+        data-translator-note-open
+        aria-controls="hashiya"
+        aria-expanded="false"
+        hidden={!translatorNote}
+      >
+        Translator's note
+      </button>
       <nav class="note-index" data-note-index aria-label="Notes on this aphorism" hidden>
         <h2>Ḥawāshī</h2>
         <ol></ol>

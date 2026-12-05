@@ -1,5 +1,321 @@
 /* The master's editing tools, loaded only for a signed-in session. */
 
+/* Editing switched off: the page reads as it does for anyone. */
+:root:not([data-editing]) .master-only {
+  display: none !important;
+}
+
+/* ---------- Icon buttons ---------- */
+
+.edit-icon {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.edit-icon.primary {
+  border-color: var(--gold);
+  background: var(--gold-wash);
+  color: var(--ink);
+}
+
+.edit-icon.danger {
+  color: var(--rubric);
+}
+
+.edit-icon[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.edit-icon:focus-visible,
+.tool:focus-visible,
+.add-note:focus-visible,
+.add-pair:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .edit-icon:hover {
+    border-color: var(--gold);
+    color: var(--rubric);
+  }
+}
+
+@media (pointer: coarse) {
+  .edit-icon {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+}
+
+/* ---------- Hints ---------- */
+
+.master-hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.2rem;
+  justify-content: center;
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+}
+
+.master-hint span {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.notes-empty {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-top: 1.2rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+}
+
+.notes-empty svg {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--gold);
+}
+
+.notes-empty p {
+  margin: 0;
+}
+
+.margin:has(.hashiya:not([hidden])) .notes-empty {
+  visibility: hidden;
+}
+
+/* ---------- Click-to-edit ---------- */
+
+.base-text {
+  position: relative;
+}
+
+.base-edit {
+  position: absolute;
+  inset-block-start: -0.25rem;
+  inset-inline-end: -1.6rem;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+[data-base="ar"] .base-edit {
+  inset-inline-end: auto;
+  inset-inline-start: -1.6rem;
+}
+
+.base-text:hover .base-edit,
+.base-edit:focus-visible {
+  opacity: 1;
+}
+
+.base-text:has(.inline-editor) .base-edit {
+  display: none;
+}
+
+@media (hover: none) {
+  .base-edit {
+    opacity: 1;
+  }
+}
+
+:root[data-editing] [data-anchor-lang],
+:root[data-editing] [data-translator-note-text],
+:root[data-editing] .hashiya .h-body {
+  cursor: text;
+  border-radius: 4px;
+  transition: background-color 0.15s;
+}
+
+@media (hover: hover) {
+  :root[data-editing] [data-anchor-lang]:not(.has-hit):hover,
+  :root[data-editing] [data-translator-note-text]:hover,
+  :root[data-editing] .hashiya .h-body:hover {
+    background-color: var(--hover);
+  }
+}
+
+.inline-editor {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.inline-editor-field {
+  field-sizing: content;
+  width: 100%;
+  min-block-size: 2lh;
+  max-block-size: 70vh;
+  margin: 0.5rem 0 0;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  resize: none;
+}
+
+.inline-editor-field:focus {
+  outline: 2px solid var(--gold-wash-strong);
+  outline-offset: 1px;
+}
+
+.inline-editor-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.inline-editor-bar {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.inline-editor-hint {
+  order: -1;
+  margin-inline-end: auto;
+  color: var(--ink-faint);
+  font-size: 0.8rem;
+}
+
+.inline-editor-status {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.inline-editor-status:empty {
+  display: none;
+}
+
+.inline-editor-extra {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper-side);
+}
+
+/* ---------- Selection tools ---------- */
+
+.selection-tools {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.selection-tools .edit-icon {
+  border-color: transparent;
+}
+
+.selection-tools .edit-icon.primary {
+  border-color: var(--gold);
+}
+
+/* ---------- Translator's note ---------- */
+
+.translator-note-head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.translator-note:has(.inline-editor) .translator-note-head .edit-icon {
+  visibility: hidden;
+}
+
+.translator-note-head .edit-icon {
+  min-inline-size: 1.75rem;
+  min-block-size: 1.75rem;
+}
+
+.translator-note [data-translator-note-text] {
+  white-space: pre-line;
+}
+
+.translator-note.is-empty {
+  background: none;
+  border-inline-start-style: dashed;
+}
+
+.add-note,
+.add-pair {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-top: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px dashed var(--gold);
+  border-radius: 4px;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.add-pair {
+  margin-top: 0;
+  font-size: 0.85rem;
+}
+
+@media (hover: hover) {
+  .add-note:hover,
+  .add-pair:hover {
+    background: var(--gold-wash);
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 760px) {
+  :root[data-editing] .translator-note {
+    display: block;
+  }
+
+  :root[data-editing] .translator-note-open {
+    display: none;
+  }
+
+  .base-edit {
+    inset-inline-end: 0;
+    /* No gutter beside the text on a phone: the pencil sits above the first line, clear of the words. */
+    inset-block-start: -2.25rem;
+  }
+
+  [data-base="ar"] .base-edit {
+    inset-inline-start: 0;
+  }
+}
+
+/* ---------- Review flag ---------- */
+
 .master-tools {
   display: flex;
   flex-wrap: wrap;
@@ -9,9 +325,24 @@
   margin-bottom: 0.75rem;
 }
 
-.master-row {
+/* A save's status takes the hint's place while it shows, so the text below never moves. */
+.master-tools [data-master-status] {
   display: flex;
-  gap: 0.4rem;
+  order: -1;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  text-align: center;
+}
+
+.master-tools [data-master-status]:empty,
+.master-tools:has(> [data-master-status]:not(:empty)) > .master-hint {
+  display: none;
+}
+
+.master-tools [data-master-status].is-fading {
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
 }
 
 .review-flag {
@@ -28,12 +359,6 @@
 .review-flag.resolved {
   border-color: var(--rule);
   color: var(--verdigris);
-}
-
-.annotate-button {
-  position: absolute;
-  z-index: 5;
-  box-shadow: var(--shadow);
 }
 
 .composer-anchors {
@@ -76,8 +401,10 @@
 }
 
 .tool {
-  min-width: 2rem;
-  min-height: 2rem;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
   padding: 0 0.45rem;
   border: 1px solid var(--rule);
   border-radius: 3px;
@@ -89,7 +416,9 @@
 }
 
 .tool[lang="ar"] {
-  font-size: 1rem;
+  font-family: var(--font-arabic);
+  font-size: 1.1rem;
+  line-height: 1;
 }
 
 .tool-bold {
@@ -175,8 +504,7 @@
 .field select,
 .field textarea,
 .composer-popover > input,
-.review-item textarea,
-.text-editor-text {
+.review-item textarea {
   width: 100%;
   padding: 0.35rem 0.45rem;
   border: 1px solid var(--rule);
@@ -234,32 +562,6 @@
   margin: 0.4rem 0 0;
   color: var(--ink-faint);
   font-size: 0.85rem;
-}
-
-/* ---------- Base text editor ---------- */
-
-.text-editor {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0.5rem 0;
-}
-
-.text-editor-text {
-  field-sizing: content;
-  min-height: 4lh;
-  max-height: 70vh;
-  resize: vertical;
-}
-
-.text-editor-text[lang="ar"] {
-  font-family: var(--font-arabic);
-  font-size: 1.5rem;
-  line-height: 2;
-}
-
-.text-editor-text:not([lang]) {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
 }
 
 .text-history summary {

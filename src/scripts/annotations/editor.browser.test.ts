@@ -1,0 +1,264 @@
+import { afterAll, beforeAll, beforeEach, expect, setDefaultTimeout, test } from "bun:test";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { chromium, type Browser, type Page } from "@playwright/test";
+
+/*
+ * Loads the aphorism page scripts as the signed-in master, against an API
+ * answered in memory, and drives click-to-edit, the translator's note and
+ * the annotate tools.
+ */
+
+const ROOT = resolve(import.meta.dir, "../../..");
+const ENGLISH = "Give yourself rest from planning: do not take it on yourself.";
+const ARABIC = "أَرِحْ نَفْسَكَ مِنَ التَّدْبيرِ.";
+
+type Api = {
+  en: string | null;
+  note: { note: string | null; createdAt: number } | null;
+  commentaries: unknown[];
+  posts: Array<{ path: string; body: unknown }>;
+};
+
+setDefaultTimeout(20_000);
+
+let api: Api;
+let dir: string;
+let browser: Browser;
+let server: ReturnType<typeof Bun.serve>;
+
+function html(script: string, css: string, notes: string | null): string {
+  const data = JSON.stringify({
+    id: "hikmah-004",
+    number: 4,
+    arabic: ARABIC,
+    english: { text: ENGLISH, translator: "Dr Yusuf Chaudhary", notes },
+  });
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css}</style></head>
+<body><header class="topbar"><div class="theme-toggle"></div></header>
+<main><article class="folio" data-folio><div class="text-block">
+<div class="master-tools" data-master-tools hidden></div>
+<div class="hikmah-text">
+  <div class="base-text" data-base="ar"><p lang="ar" dir="rtl" data-anchor-lang="ar">${ARABIC}</p></div>
+  <figure class="base-text" data-base="en"><p data-anchor-lang="en">${ENGLISH}</p>
+    <figcaption data-translator></figcaption></figure>
+  <p data-english-pending hidden>English translation forthcoming.</p>
+</div>
+<div data-legend hidden></div></div>
+<aside class="margin"><section class="hashiya" id="hashiya" tabindex="-1" hidden></section>
+<section class="translator-note" data-translator-note ${notes === null ? "hidden" : ""}>
+  <h2>Translator's note</h2><p data-translator-note-text>${notes ?? ""}</p></section>
+<button type="button" data-translator-note-open ${notes === null ? "hidden" : ""}>Translator's note</button>
+<nav data-note-index hidden><ol></ol></nav></aside>
+<svg data-leader></svg></article></main>
+<script type="application/json" id="hikmah-data">${data}</script>
+<script type="module">${script}</script></body></html>`;
+}
+
+beforeAll(async () => {
+  dir = mkdtempSync(join(tmpdir(), "hikam-editor-"));
+  const entry = join(dir, "entry.ts");
+  writeFileSync(
+    entry,
+    `import { initAphorismPage } from ${JSON.stringify(join(import.meta.dir, "page.ts"))};\n` +
+      `void initAphorismPage();\n`,
+  );
+  const bundle = await Bun.build({ entrypoints: [entry], target: "browser", format: "esm" });
+  if (!bundle.success) throw new AggregateError(bundle.logs, "bundle failed");
+  const script = (await bundle.outputs.find((o) => o.kind === "entry-point")?.text()) ?? "";
+  const css = ["tokens.css", "base.css", "layout.css", "annotations.css", "editor.css"]
+    .map((file) => readFileSync(join(ROOT, "src/styles", file), "utf8"))
+    .join("\n");
+
+  server = Bun.serve({
+    hostname: "127.0.0.1",
+    port: 0,
+    async fetch(request) {
+      const url = new URL(request.url);
+      const path = url.pathname;
+      if (path === "/api/auth/session") return json({ authenticated: true });
+      if (path === "/api/hikam/hikmah-004/text") {
+        const en = api.en === null ? null : revision(api.en);
+        return json({ ar: null, en, translatorNote: api.note });
+      }
+      if (path === "/api/hikam/hikmah-004/commentaries") {
+        return json({ commentaries: api.commentaries });
+      }
+      if (path === "/api/hikam/hikmah-004/review-questions") return json({ questions: [] });
+      if (request.method !== "GET") {
+        const body: unknown = await request.json();
+        api.posts.push({ path, body });
+        if (path === "/api/hikam/hikmah-004/text/en") {
+          api.en = (body as { text: string }).text;
+          return json({ id: 1, changed: true }, 201);
+        }
+        if (path === "/api/hikam/hikmah-004/translator-note") {
+          const note = (body as { note: string }).note.trim() || null;
+          api.note = { note, createdAt: 1 };
+          return json({ note, changed: true }, 201);
+        }
+        if (path === "/api/commentaries") {
+          const input = body as { anchors: unknown; body: unknown };
+          api.commentaries.push({
+            id: "note1",
+            hikmahId: "hikmah-004",
+            anchors: input.anchors,
+            body: input.body,
+            createdAt: 1,
+            updatedAt: 1,
+          });
+          return json({ id: "note1" }, 201);
+        }
+      }
+      if (path !== "/") return new Response(null, { status: 404 });
+      const notes = url.searchParams.get("notes");
+      return new Response(html(script, css, notes), {
+        headers: { "content-type": "text/html; charset=utf-8" },
+      });
+    },
+  });
+  browser = await chromium.launch();
+});
+
+function json(body: unknown, status = 200): Response {
+  return Response.json(body, { status });
+}
+
+function revision(text: string) {
+  return { id: 1, text, translator: "Dr Yusuf Chaudhary", note: null, createdAt: 1 };
+}
+
+beforeEach(() => {
+  api = { en: null, note: null, commentaries: [], posts: [] };
+});
+
+afterAll(async () => {
+  await browser?.close();
+  await server?.stop(true);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+async function open(
+  options: { notes?: string; editing?: boolean; clock?: boolean } = {},
+): Promise<Page> {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  if (options.clock) await page.clock.install();
+  await page.addInitScript((editing) => {
+    localStorage.setItem("hikam-editor", "1");
+    if (!editing) localStorage.setItem("hikam-editing", "off");
+  }, options.editing ?? true);
+  const query = options.notes === undefined ? "" : `?notes=${encodeURIComponent(options.notes)}`;
+  await page.goto(`${server.url}${query}`);
+  await page.locator("[data-master-tools]:not([hidden])").waitFor({ state: "attached" });
+  return page;
+}
+
+async function clickWord(page: Page, lang: "ar" | "en", word: string, clicks = 1) {
+  const point = await page.evaluate(
+    (target) => {
+      const p = document.querySelector(`[data-anchor-lang="${target.lang}"]`)!;
+      const text = p.firstChild as Text;
+      const range = document.createRange();
+      const at = text.data.indexOf(target.word);
+      range.setStart(text, at + 1);
+      range.setEnd(text, at + 2);
+      const box = range.getBoundingClientRect();
+      return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+    },
+    { lang, word },
+  );
+  await page.mouse.click(point.x, point.y, { clickCount: clicks });
+}
+
+test("a click on the English opens it for editing in place, and Ctrl+Enter saves", async () => {
+  const page = await open();
+  await clickWord(page, "en", "planning");
+  const field = page.locator(".inline-editor-field");
+  await field.waitFor();
+  expect(await page.locator('[data-anchor-lang="en"]').isHidden()).toBe(true);
+  const caret = await field.evaluate((f: HTMLTextAreaElement) => f.selectionStart);
+  expect(Math.abs(caret - ENGLISH.indexOf("planning") - 1)).toBeLessThanOrEqual(1);
+
+  await field.press("Control+End");
+  await field.pressSequentially(" Revised.");
+  await field.press("Control+Enter");
+  await field.waitFor({ state: "detached" });
+  expect(api.posts.at(-1)?.body).toMatchObject({ text: `${ENGLISH} Revised.` });
+  await page.waitForFunction(
+    (text) => document.querySelector('[data-anchor-lang="en"]')?.textContent === text,
+    `${ENGLISH} Revised.`,
+  );
+  await page.close();
+});
+
+test("Escape discards edits only when pressed twice", async () => {
+  const page = await open();
+  await clickWord(page, "ar", "نَفْسَكَ");
+  const field = page.locator(".inline-editor-field");
+  await field.waitFor();
+  await field.pressSequentially("x");
+  await field.press("Escape");
+  expect(await field.isVisible()).toBe(true);
+  await field.press("Escape");
+  await field.waitFor({ state: "detached" });
+  expect(api.posts).toEqual([]);
+  await page.close();
+});
+
+test("a double-click selects a word to annotate instead of opening the editor", async () => {
+  const page = await open();
+  await clickWord(page, "en", "planning", 2);
+  const tools = page.locator(".selection-tools");
+  await tools.waitFor();
+  expect(await page.locator(".inline-editor-field").count()).toBe(0);
+  await tools.getByRole("button", { name: "Annotate the English" }).click();
+  const editor = page.locator(".composer-editor");
+  await editor.waitFor();
+  await editor.pressSequentially("On planning.");
+  await editor.press("Control+Enter");
+  await page.locator(".note-marker").waitFor();
+  const posted = api.posts.at(-1)?.body as { anchors: Array<{ quote: { exact: string } }> };
+  expect(posted.anchors[0]?.quote.exact).toBe("planning");
+  await page.close();
+});
+
+async function saveEnglish(page: Page): Promise<void> {
+  await clickWord(page, "en", "planning");
+  await page.clock.runFor(1000);
+  const field = page.locator(".inline-editor-field");
+  await field.press("Control+End");
+  await field.pressSequentially(" Revised.");
+  await field.press("Control+Enter");
+  await page.getByRole("status").filter({ hasText: "Text saved." }).waitFor();
+}
+
+test("a save's status fades after a few seconds", async () => {
+  const page = await open({ clock: true });
+  await saveEnglish(page);
+  await page.clock.runFor(4000);
+  await page.locator(".composer-status.is-fading").waitFor({ state: "attached" });
+  await page.waitForFunction(
+    () => document.querySelector("[data-master-status]")?.textContent === "",
+  );
+  await page.close();
+});
+
+test("with reduced motion the status goes without fading", async () => {
+  const page = await open({ clock: true });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await saveEnglish(page);
+  await page.clock.runFor(4000);
+  const status = page.locator("[data-master-status]");
+  expect(await status.textContent()).toBe("");
+  expect(await status.getAttribute("class")).not.toContain("is-fading");
+  await page.close();
+});
+
+test("with editing switched off the text is not editable", async () => {
+  const page = await open({ editing: false, clock: true });
+  await clickWord(page, "en", "planning");
+  await page.clock.runFor(2000);
+  expect(await page.locator(".inline-editor-field").count()).toBe(0);
+  await page.close();
+});
