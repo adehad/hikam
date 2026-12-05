@@ -1,5 +1,6 @@
 ---
 import { translatorCaption } from "../lib/hikam/caption.ts";
+import { isSenseLined } from "../lib/hikam/sense-lines.ts";
 import type { Hikmah } from "../schema/hikmah.ts";
 
 interface Props {
@@ -7,6 +8,7 @@ interface Props {
 }
 
 const { hikmah } = Astro.props;
+const english = hikmah.english?.text ?? "";
 ---
 
 <div class="hikmah-text">
@@ -18,8 +20,13 @@ const { hikmah } = Astro.props;
   <div class="divider" aria-hidden="true">
     ❦
   </div>
-  <figure class="base-text hikmah-english" data-base="en" hidden={!hikmah.english}>
-    <p data-anchor-lang="en">{hikmah.english?.text ?? ""}</p>
+  <figure
+    class="base-text hikmah-english"
+    data-base="en"
+    data-sense-lines={isSenseLined(english) ? "" : undefined}
+    hidden={!hikmah.english}
+  >
+    <p data-anchor-lang="en">{english}</p>
     <figcaption data-translator>
       {hikmah.english && translatorCaption(hikmah.english.translator)}
     </figcaption>
@@ -70,6 +77,19 @@ const { hikmah } = Astro.props;
     white-space: pre-line;
   }
 
+  /* Sense lines read down a ragged left edge, not centred; a wrapped line hangs. */
+  .hikmah-english[data-sense-lines] p {
+    width: fit-content;
+    max-width: 32rem;
+    margin-inline: auto;
+    font-family: var(--font-body);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.55;
+    text-align: start;
+    text-indent: 1.5em hanging each-line;
+  }
+
   .hikmah-english figcaption,
   .hikmah-english-pending {
     margin-top: 0.9rem;
@@ -88,6 +108,11 @@ const { hikmah } = Astro.props;
 
     .hikmah-english p {
       font-size: 1.25rem;
+    }
+
+    .hikmah-english[data-sense-lines] p {
+      font-size: 1.05rem;
+      text-indent: 1em hanging each-line;
     }
 
     .divider {

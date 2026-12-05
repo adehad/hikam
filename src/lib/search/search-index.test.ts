@@ -21,7 +21,7 @@ const DOCS: SearchDoc[] = [
   {
     id: 3,
     arabic: "سَوابِقُ الهِمَمِ لا تَخْرِقُ أَسْوارَ الأَقْدارِ",
-    english: "The onrush of aspirations does not breach the ramparts of divine decree.",
+    english: "The onrush of aspirations\ndoes not breach the ramparts of divine decree.",
   },
   {
     id: 5,
@@ -61,6 +61,11 @@ describe("search index", () => {
   test("prefixes match while typing", () => {
     expect(searchIds(index, "rampar")).toEqual([3]);
     expect(searchIds(index, "سوا")).toEqual([3]);
+  });
+
+  test("a line break separates words like a space", () => {
+    expect(searchIds(index, "aspirations")).toEqual([3]);
+    expect(searchIds(index, "does")).toEqual([3]);
   });
 
   test("an exported index answers the same after import", () => {

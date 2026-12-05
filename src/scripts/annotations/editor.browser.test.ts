@@ -196,6 +196,28 @@ test("a click on the English opens it for editing in place, and Ctrl+Enter saves
   await page.close();
 });
 
+test("Enter breaks the English into sense lines, which save and render as lines", async () => {
+  const page = await open();
+  const figure = page.locator('[data-base="en"]');
+  expect(await figure.getAttribute("data-sense-lines")).toBeNull();
+  await clickWord(page, "en", "planning");
+  const field = page.locator(".inline-editor-field");
+  await field.waitFor();
+  const at = ENGLISH.indexOf(" do not");
+  await field.evaluate((f: HTMLTextAreaElement, i) => f.setSelectionRange(i, i + 1), at);
+  await field.press("Enter");
+  await field.press("Control+Enter");
+  await field.waitFor({ state: "detached" });
+  const lined = `${ENGLISH.slice(0, at)}\n${ENGLISH.slice(at + 1)}`;
+  expect(api.posts.at(-1)?.body).toMatchObject({ text: lined });
+  await page.waitForFunction(
+    (text) => document.querySelector('[data-anchor-lang="en"]')?.textContent === text,
+    lined,
+  );
+  expect(await figure.getAttribute("data-sense-lines")).toBe("");
+  await page.close();
+});
+
 test("Escape discards edits only when pressed twice", async () => {
   const page = await open();
   await clickWord(page, "ar", "نَفْسَكَ");

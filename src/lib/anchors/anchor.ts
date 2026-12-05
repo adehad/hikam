@@ -3,6 +3,11 @@ import type { Anchor, Language } from "../../schema/anchor.ts";
 
 const CONTEXT_LENGTH = 32;
 
+/** Fold for the fuzzy pass: diacritics, and any whitespace (a line break) as a space. */
+function fold(text: string): string {
+  return normalizeArabic(text).replace(/\s/g, " ");
+}
+
 export function createAnchor(text: string, lang: Language, start: number, end: number): Anchor {
   if (start < 0 || end > text.length || end <= start) {
     throw new RangeError(`invalid range ${start}..${end} for text of length ${text.length}`);
@@ -24,7 +29,8 @@ export type ResolvedAnchor = {
   /**
    * `position`: the stored offsets still hold the quote.
    * `quote`: the quote was found elsewhere in the text.
-   * `fuzzy`: found only after folding diacritics, so the vowelling changed.
+   * `fuzzy`: found only after folding diacritics and whitespace, so the
+   * vowelling or the line breaks changed.
    */
   method: "position" | "quote" | "fuzzy";
 };
@@ -47,13 +53,13 @@ export function resolveAnchor(text: string, anchor: Anchor): ResolvedAnchor | nu
   }
 
   const folded = foldWithOffsets(text);
-  const foldedExact = normalizeArabic(exact);
+  const foldedExact = fold(exact);
   if (foldedExact.length === 0) return null;
   const foldedHit = bestOccurrence(
     folded.text,
     foldedExact,
-    normalizeArabic(prefix),
-    normalizeArabic(suffix),
+    fold(prefix),
+    fold(suffix),
     folded.toFolded(start),
   );
   if (foldedHit === null) return null;
@@ -116,7 +122,7 @@ function foldWithOffsets(text: string): {
   const foldedBefore: number[] = [];
   for (let i = 0; i < text.length; i++) {
     foldedBefore.push(out.length);
-    const piece = normalizeArabic(text.charAt(i));
+    const piece = fold(text.charAt(i));
     for (let k = 0; k < piece.length; k++) origin.push(i);
     out += piece;
   }

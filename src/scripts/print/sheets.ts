@@ -8,6 +8,7 @@ import {
   type PlacedNote,
   type Segment,
 } from "../../lib/print/segments.ts";
+import { isSenseLined } from "../../lib/hikam/sense-lines.ts";
 import { arabicIndicDigits } from "../../lib/text/arabic.ts";
 
 export type PrintItem = {
@@ -278,6 +279,7 @@ function textBlocks(item: PrintItem, placed: PlacedNote<Commentary>[]): HTMLElem
   english.append(el("div", "b-divider", "❦"));
   const text = el("p", "b-english-text");
   text.lang = "en";
+  text.classList.toggle("sense-lines", isSenseLined(item.english.text));
   text.append(...markedEnglish(item.english.text, placed));
   english.append(text);
   return [arabic, english];

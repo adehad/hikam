@@ -7,6 +7,7 @@ import {
 } from "../../lib/api-client.ts";
 import { renderDoc } from "../../lib/commentary/render.ts";
 import { translatorCaption } from "../../lib/hikam/caption.ts";
+import { isSenseLined } from "../../lib/hikam/sense-lines.ts";
 import { arabicIndicDigits } from "../../lib/text/arabic.ts";
 import { EDITOR_HINT_KEY, readStored } from "../../lib/ui-state.ts";
 import type { Anchor, Language } from "../../schema/anchor.ts";
@@ -147,7 +148,10 @@ export class AphorismPage {
     const english = this.containers.en.closest<HTMLElement>("[data-base]");
     const pending = document.querySelector<HTMLElement>("[data-english-pending]");
     this.containers.en.textContent = this.texts.en ?? "";
-    if (english) english.hidden = this.texts.en === null;
+    if (english) {
+      english.hidden = this.texts.en === null;
+      english.toggleAttribute("data-sense-lines", isSenseLined(this.texts.en ?? ""));
+    }
     if (pending) pending.hidden = this.texts.en !== null;
     const caption = document.querySelector<HTMLElement>("[data-translator]");
     if (caption) {

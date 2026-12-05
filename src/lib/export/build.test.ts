@@ -31,7 +31,7 @@ const body = JSON.stringify({
 
 const rows: D1Rows = {
   revisions: [
-    { hikmah_id: "hikmah-004", lang: "en", text: "Give yourself respite.", translator: null },
+    { hikmah_id: "hikmah-004", lang: "en", text: "Give yourself\nrespite.", translator: null },
     { hikmah_id: "hikmah-002", lang: "ar", text: "إرادَتُكَ التَّجْريدَ.", translator: null },
   ],
   glossary: [
@@ -87,7 +87,7 @@ describe("export from D1", () => {
   test("applies the newest revisions", () => {
     const files = buildExport(rows, repo);
     const hikamTs = files["data/hikam.ts"] ?? "";
-    expect(hikamTs).toContain('"text": "Give yourself respite."');
+    expect(hikamTs).toContain('"text": "Give yourself\\nrespite."');
     expect(hikamTs).toContain('"arabic": "إرادَتُكَ التَّجْريدَ."');
     const four = hikam.find((h) => h.id === "hikmah-004");
     expect(hikamTs).toContain(`"translator": "${four?.english?.translator}"`);

@@ -175,6 +175,17 @@ body.print-view {
   white-space: pre-line;
 }
 
+.b-english-text.sense-lines {
+  width: fit-content;
+  max-width: 34em;
+  margin-inline: auto;
+  font-family: var(--font-body);
+  font-size: 1.2em;
+  font-weight: 400;
+  text-align: start;
+  text-indent: 1.5em hanging each-line;
+}
+
 /* ---------- Commentary highlights and notes ---------- */
 
 .hl-en {

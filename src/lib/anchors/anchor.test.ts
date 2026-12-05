@@ -62,6 +62,20 @@ describe("resolveAnchor", () => {
     expect(revowelled.slice(resolved?.start, resolved?.end)).toBe("الزّلَلِ");
   });
 
+  test("survives a space inside the quote becoming a line break", () => {
+    const prose = ENGLISH.replace("\n", " ");
+    const anchor = anchorOn(prose, "deeds is that hope", "en");
+    const resolved = resolveAnchor(ENGLISH, anchor);
+    expect(resolved).toEqual({ ...anchor.position, method: "fuzzy" });
+  });
+
+  test("survives a line break inside the quote becoming a space", () => {
+    const anchor = anchorOn(ENGLISH, "deeds\nis that hope", "en");
+    const prose = `Truly, ${ENGLISH.replace("\n", " ")}`;
+    const resolved = resolveAnchor(prose, anchor);
+    expect(prose.slice(resolved?.start, resolved?.end)).toBe("deeds is that hope");
+  });
+
   test("returns null when the quote is gone", () => {
     const anchor = anchorOn(ENGLISH, "lapse", "en");
     expect(resolveAnchor(ENGLISH.replace("lapse", "slip"), anchor)).toBeNull();

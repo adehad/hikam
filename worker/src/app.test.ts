@@ -407,6 +407,23 @@ describe("base text revisions", () => {
     expect(await again.json()).toMatchObject({ changed: false });
   });
 
+  test("line breaks inside the English are kept, and adding one is a change", async () => {
+    const cookie = await sessionCookie("10.0.3.4");
+    const save = (text: string) =>
+      request("/hikam/hikmah-014/text/en", {
+        method: "POST",
+        cookie,
+        json: { text, translator: "Dr Yusuf Chaudhary" },
+      });
+    expect((await save("Bury your existence in the earth of obscurity.")).status).toBe(201);
+    const broken = await save("Bury your existence\nin the earth of obscurity.\n");
+    expect(broken.status).toBe(201);
+    const { en } = (await (await request("/hikam/hikmah-014/text")).json()) as {
+      en: { text: string };
+    };
+    expect(en.text).toBe("Bury your existence\nin the earth of obscurity.");
+  });
+
   test("Arabic is stored NFC with no translator", async () => {
     const cookie = await sessionCookie("10.0.3.3");
     const decomposed = "سَوَابِقُ".normalize("NFD");
