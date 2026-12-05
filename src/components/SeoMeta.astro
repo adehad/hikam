@@ -1,0 +1,25 @@
+---
+import { buildMeta, SITE_IMAGE_PATH, type PageMeta } from "../lib/seo/meta.ts";
+import { siteOrigin } from "../lib/seo/origin.ts";
+
+interface Props {
+  title: string;
+  description?: string | undefined;
+  image?: { path: string; alt: string } | undefined;
+}
+
+const { title, description, image } = Astro.props;
+const page: PageMeta = {
+  title,
+  description,
+  path: Astro.url.pathname,
+  image: image?.path ?? SITE_IMAGE_PATH,
+  imageAlt: image?.alt ?? "al-Ḥikam, the aphorisms of Ibn ʿAṭāʾillāh al-Iskandarī",
+};
+const { canonical, tags } = buildMeta(page, siteOrigin(process.env));
+---
+
+<link rel="canonical" href={canonical} />
+{tags.map(({ content, ...key }) => (
+  <meta {...key} content={content} />
+))}

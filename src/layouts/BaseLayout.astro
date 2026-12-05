@@ -3,6 +3,7 @@ import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/layout.css";
 import Sidebar from "../components/Sidebar.astro";
+import SeoMeta from "../components/SeoMeta.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import { previewBranch } from "../lib/build/branch.ts";
 import { SIDEBAR_KEY, THEME_KEY } from "../lib/ui-state.ts";
@@ -13,9 +14,11 @@ interface Props {
   currentNumber?: number;
   /** Keep the page out of search engines. */
   noindex?: boolean;
+  /** Link-preview card; defaults to the site card. */
+  image?: { path: string; alt: string };
 }
 
-const { title, description, currentNumber, noindex = false } = Astro.props;
+const { title, description, currentNumber, noindex = false, image } = Astro.props;
 const fullTitle = title === "al-Ḥikam" ? title : `${title} · al-Ḥikam`;
 const branch = previewBranch(process.env);
 ---
@@ -34,6 +37,7 @@ const branch = previewBranch(process.env);
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1329" />
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex,nofollow" />}
+    {!noindex && <SeoMeta title={fullTitle} description={description} image={image} />}
     <script is:inline define:vars={{ THEME_KEY, SIDEBAR_KEY }}>
       // Runs before first paint so the stored theme and sidebar state never flash.
       var root = document.documentElement;

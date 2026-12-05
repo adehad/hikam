@@ -4,7 +4,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Headpiece from "../../components/Headpiece.astro";
 import HikmahText from "../../components/HikmahText.astro";
 import "../../styles/annotations.css";
-import { hikam, preview } from "../../lib/hikam/data.ts";
+import { hikam } from "../../lib/hikam/data.ts";
+import { ogDescription, ogImagePath } from "../../lib/seo/meta.ts";
 import { scriptJson } from "../../lib/script-json.ts";
 
 export const getStaticPaths = (() =>
@@ -28,7 +29,11 @@ const pageData = {
 
 <BaseLayout
   title={`Aphorism ${hikmah.number}`}
-  description={preview(hikmah.english?.text ?? hikmah.arabic, 150)}
+  description={ogDescription(hikmah.english?.text ?? hikmah.arabic)}
+  image={{
+    path: ogImagePath(hikmah.number),
+    alt: `Aphorism ${hikmah.number} of al-Ḥikam, in Arabic and English`,
+  }}
   currentNumber={hikmah.number}
 >
   <article class="folio" data-folio>
