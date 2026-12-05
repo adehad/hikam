@@ -24,7 +24,12 @@ const fullTitle = title === "al-Ḥikam" ? title : `${title} · al-Ḥikam`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f4ea" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1329" />
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     <script is:inline define:vars={{ THEME_KEY, SIDEBAR_KEY }}>
@@ -90,5 +95,8 @@ const fullTitle = title === "al-Ḥikam" ? title : `${title} · al-Ḥikam`;
 
   if (readStored(EDITOR_HINT_KEY) !== null) {
     void import("../scripts/edit-mode.ts").then((m) => m.editSession());
+  }
+  if (import.meta.env.PROD && "serviceWorker" in navigator) {
+    void navigator.serviceWorker.register("/sw.js");
   }
 </script>

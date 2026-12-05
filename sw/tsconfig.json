@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": [],
+    "lib": ["es2024", "webworker"],
+    // Workbox's plugin types declare optional members that exactOptionalPropertyTypes rejects.
+    "exactOptionalPropertyTypes": false
+  },
+  "include": ["*.ts"],
+  "exclude": []
+}

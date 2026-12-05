@@ -7,3 +7,5 @@ generated/
 __pycache__/
 .venv/
 public/quran/
+test-results/
+playwright-report/

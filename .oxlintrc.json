@@ -12,6 +12,7 @@
   },
   "ignorePatterns": ["dist/**", ".astro/**", "node_modules/**", "worker/.cloudflare/**"],
   "rules": {
+    "no-underscore-dangle": ["error", { "allow": ["__WB_MANIFEST"] }],
     "import/no-unassigned-import": [
       "error",
       {

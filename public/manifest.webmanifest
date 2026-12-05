@@ -1,0 +1,78 @@
+{
+  "id": "/",
+  "name": "al-Ḥikam of Ibn ʿAṭāʾillāh",
+  "short_name": "al-Ḥikam",
+  "description": "The aphorisms of Ibn ʿAṭāʾillāh al-Iskandarī, Arabic and English, with commentary. Aphorisms you have read stay available offline.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#f8f4ea",
+  "background_color": "#f5f0e4",
+  "categories": ["books", "education"],
+  "icons": [
+    { "src": "/pwa-64x64.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/pwa-512x512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/maskable-icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/aphorism-wide-light.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "An aphorism under its illuminated headpiece, with a margin note open"
+    },
+    {
+      "src": "/screenshots/aphorism-wide-dark.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "The same aphorism in the night theme"
+    },
+    {
+      "src": "/screenshots/search-wide-light.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Searching the aphorisms in English or Arabic"
+    },
+    {
+      "src": "/screenshots/glossary-wide-light.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "The glossary, with each term's renderings and aphorisms"
+    },
+    {
+      "src": "/screenshots/aphorism-narrow-light.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "A margin note in the bottom sheet on a phone"
+    },
+    {
+      "src": "/screenshots/drawer-narrow-light.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "The list of aphorisms in the drawer on a phone"
+    },
+    {
+      "src": "/screenshots/aphorism-narrow-dark.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "The night theme on a phone"
+    }
+  ]
+}
