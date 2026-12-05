@@ -1,0 +1,239 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { hikam } from "../../lib/hikam/data.ts";
+import { SHEET_SIZES } from "../../lib/print/options.ts";
+
+const first = hikam[0]?.number ?? 1;
+const last = hikam.at(-1)?.number ?? 1;
+const sizes = Object.entries(SHEET_SIZES).map(([value, size]) => ({
+  value,
+  label: size.label,
+  detail:
+    value === "a4"
+      ? "210 × 297 mm, portrait"
+      : `${size.width.toFixed(3).replace(/\.?0+$/, "")} × ${size.height} in`,
+}));
+---
+
+<BaseLayout title="Export" description="Print the aphorisms or save them as PDF slides and pages.">
+  <article class="export">
+    <h1>Export</h1>
+    <p class="lede">
+      Print aphorisms or save them as PDF, one to a slide or page, in the manuscript frame.
+    </p>
+    <form
+      action="/export/print"
+      method="get"
+      data-export-form
+      data-numbers={JSON.stringify(hikam.map((h) => h.number))}
+    >
+      <fieldset>
+        <legend>Aphorisms</legend>
+        <label class="field">
+          <span>Which aphorisms</span>
+          <input
+            name="set"
+            required
+            autocomplete="off"
+            spellcheck="false"
+            placeholder={`e.g. 12, 1-12, 3, 6, 21, 46 or all`}
+            aria-describedby="set-help set-status"
+          />
+        </label>
+        <p id="set-help" class="help">
+          A number, a range, a list of either, or{" "}
+          <button type="button" data-all>
+            all
+          </button>{" "}
+          {`(${first} to ${last}).`} A list keeps the order you type.
+        </p>
+        <p id="set-status" class="status" data-set-status aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Format</legend>
+        {sizes.map((size, i) => (
+          <label class="choice">
+            <input type="radio" name="size" value={size.value} checked={i === 0} />
+            <span>{size.label}</span>
+            <small>{size.detail}</small>
+          </label>
+        ))}
+      </fieldset>
+
+      <fieldset>
+        <legend>Theme</legend>
+        <label class="choice">
+          <input type="radio" name="theme" value="light" checked />
+          <span>Light</span>
+          <small>Manuscript</small>
+        </label>
+        <label class="choice">
+          <input type="radio" name="theme" value="dark" />
+          <span>Dark</span>
+          <small>Night</small>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Include</legend>
+        <label class="choice">
+          <input type="checkbox" name="annotations" value="1" />
+          <span>Commentaries</span>
+          <small>Highlights in the text, with the notes after it</small>
+        </label>
+        <label class="choice">
+          <input type="checkbox" name="notes" value="1" />
+          <span>Translator's notes</span>
+        </label>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit">Open print view</button>
+      </div>
+
+      <details class="cli">
+        <summary>Command line</summary>
+        <p>The same export as a PDF file, from a checkout of the site:</p>
+        <pre><code data-cli></code></pre>
+      </details>
+    </form>
+  </article>
+</BaseLayout>
+
+<script>
+  import { initExportForm } from "../../scripts/print/form.ts";
+  initExportForm();
+</script>
+
+<style>
+  .export {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+  }
+
+  h1 {
+    margin: 0 0 0.25rem;
+    color: var(--title-ink);
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 600;
+  }
+
+  .lede {
+    margin: 0 0 1.5rem;
+    color: var(--ink-soft);
+  }
+
+  fieldset {
+    margin: 0 0 1.25rem;
+    padding: 0.75rem 1rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--paper);
+  }
+
+  legend {
+    padding: 0 0.35rem;
+    color: var(--gold-ink);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .field span {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  input[name="set"] {
+    padding: 0.45rem 0.5rem;
+    border: 1px solid var(--ink-faint);
+    border-radius: 3px;
+    background: var(--surround);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  .help,
+  .status {
+    margin: 0.4rem 0 0;
+    color: var(--ink-faint);
+    font-size: 0.9rem;
+  }
+
+  .status[data-invalid] {
+    color: var(--rubric);
+  }
+
+  .help button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--lapis);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .choice {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    padding: 0.2rem 0;
+    cursor: pointer;
+  }
+
+  .choice input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: var(--gold-ink);
+  }
+
+  .choice small {
+    color: var(--ink-faint);
+    font-size: 0.9rem;
+  }
+
+  .actions button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.4rem;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    background: var(--gold-wash);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .actions button:hover {
+    background: var(--gold-wash-strong);
+  }
+
+  .cli {
+    margin-top: 1.5rem;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  .cli summary {
+    cursor: pointer;
+  }
+
+  .cli pre {
+    overflow-x: auto;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    font-size: 0.85rem;
+  }
+</style>

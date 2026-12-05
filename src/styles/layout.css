@@ -77,6 +77,8 @@
 }
 
 .topnav {
+  display: flex;
+  gap: 1.1rem;
   margin-inline-start: auto;
 }
 
@@ -283,5 +285,12 @@ main:focus {
     transition:
       transform 0.2s ease,
       visibility 0.2s;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar,
+  .topnav {
+    gap: 0.6rem;
   }
 }

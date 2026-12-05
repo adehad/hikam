@@ -82,6 +82,9 @@ const pageData = {
     <svg class="leader" data-leader aria-hidden="true"></svg>
   </article>
   <nav class="pager" aria-label="Aphorisms">
+    <a class="export-link" href={`/export?set=${hikmah.number}`}>
+      Export this aphorism
+    </a>
     {prev !== undefined && (
       <a href={`/hikam/${prev}`} rel="prev">
         ‹ Aphorism {prev}
@@ -201,6 +204,15 @@ const pageData = {
 
   .pager a[rel="next"] {
     margin-inline-start: auto;
+  }
+
+  .pager .export-link {
+    order: 1;
+    margin-inline: auto;
+  }
+
+  .pager a[rel="next"] {
+    order: 2;
   }
 
   @media (max-width: 760px) {
