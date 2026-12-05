@@ -26,3 +26,13 @@ export function romanNumeral(n: number): string {
   }
   return out;
 }
+
+export type Roundel = { text: string; fontSize: number; width: number; fit: number | undefined };
+
+/** A headpiece roundel that stretches into a pill for long numerals, so CCLXIV still fits. */
+export function roundel(text: string): Roundel {
+  const length = [...text].length;
+  const fontSize = length <= 3 ? 20 : length <= 5 ? 17 : 15;
+  const width = Math.max(32, Math.ceil(length * fontSize * 0.62) + 14);
+  return { text, fontSize, width, fit: length > 4 ? width - 14 : undefined };
+}

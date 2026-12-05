@@ -1,0 +1,61 @@
+---
+import "../../styles/tokens.css";
+import "../../styles/base.css";
+import "../../styles/annotations.css";
+import "../../styles/print.css";
+import Headpiece from "../../components/Headpiece.astro";
+import { hikam } from "../../lib/hikam/data.ts";
+import { scriptJson } from "../../lib/script-json.ts";
+
+const data = hikam.map((h) => ({
+  id: h.id,
+  number: h.number,
+  arabic: h.arabic,
+  english: h.english && {
+    text: h.english.text,
+    translator: h.english.translator,
+    notes: h.english.notes ?? null,
+  },
+}));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Print · al-Ḥikam</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // The export chooses its own theme, independent of the site's stored one.
+      var theme = new URLSearchParams(location.search).get("theme");
+      document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+    </script>
+  </head>
+  <body class="print-view">
+    <div class="print-bar">
+      <a href="/export" data-change>
+        Change selection
+      </a>
+      <p data-summary>Preparing…</p>
+      <button type="button" data-print disabled>
+        Print or save as PDF
+      </button>
+      <p class="print-hint">
+        In the print dialog choose Save as PDF, with margins set to None and background graphics on.
+        The page size is set for you.
+      </p>
+    </div>
+    <main class="sheets" data-sheets></main>
+    <template data-headpiece>
+      <Headpiece number={1} />
+    </template>
+    <script type="application/json" id="print-data" set:html={scriptJson(data)} />
+  </body>
+</html>
+
+<script>
+  import { initPrintView } from "../../scripts/print/page.ts";
+  void initPrintView();
+</script>
