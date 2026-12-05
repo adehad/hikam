@@ -1,8 +1,10 @@
 import "../../styles/editor.css";
 import type { Language } from "../../schema/anchor.ts";
+import { initBaseTextTools } from "./base-text.ts";
 import type { ComposerOptions } from "./composer.ts";
 import { editSession } from "../edit-mode.ts";
 import { textButton, type AphorismPage } from "./page.ts";
+import { initReviewFlag } from "./review.ts";
 import { offsetsFromRange } from "./text-offsets.ts";
 
 export type Selected = { lang: Language; start: number; end: number; range: Range };
@@ -21,6 +23,8 @@ export async function initMaster(page: AphorismPage): Promise<void> {
   if (page.openId !== null) page.openNote(page.openId, { focus: false });
 
   initSelection(page, (selected) => openComposer({ selected }));
+  initBaseTextTools(page);
+  await initReviewFlag(page);
 }
 
 /** The selection inside one base text, trimmed of surrounding whitespace. */

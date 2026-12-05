@@ -244,6 +244,13 @@
   margin: 0.5rem 0;
 }
 
+.text-editor-text {
+  field-sizing: content;
+  min-height: 4lh;
+  max-height: 70vh;
+  resize: vertical;
+}
+
 .text-editor-text[lang="ar"] {
   font-family: var(--font-arabic);
   font-size: 1.5rem;
