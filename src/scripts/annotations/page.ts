@@ -138,6 +138,7 @@ export class AphorismPage {
       if (open) this.openNote(open.commentary.id, { focus: false });
       else this.closePanel();
     }
+    this.position();
     this.onRender();
   }
 
@@ -373,6 +374,7 @@ export class AphorismPage {
     margin.style.removeProperty("min-height");
     if (this.panel.hidden || this.isSheet()) {
       this.panel.style.removeProperty("--note-top");
+      coverHungNote(margin);
       return;
     }
     const marginBox = margin.getBoundingClientRect();
@@ -436,7 +438,10 @@ export class AphorismPage {
   }
 
   bindEvents(): void {
-    new ResizeObserver(() => this.position()).observe(this.panel);
+    const resized = new ResizeObserver(() => this.position());
+    resized.observe(this.panel);
+    const translatorNote = document.querySelector("[data-translator-note]");
+    if (translatorNote) resized.observe(translatorNote);
     for (const container of Object.values(this.containers)) {
       container.addEventListener("click", (event) => {
         if (!(event instanceof MouseEvent)) return;
@@ -455,8 +460,10 @@ export class AphorismPage {
         this.hoverNote(null);
       });
     }
-    const translatorNote = document.querySelector<HTMLElement>("[data-translator-note-open]");
-    translatorNote?.addEventListener("click", () => this.openTranslatorNote(translatorNote));
+    const translatorNoteOpen = document.querySelector<HTMLElement>("[data-translator-note-open]");
+    translatorNoteOpen?.addEventListener("click", () =>
+      this.openTranslatorNote(translatorNoteOpen),
+    );
     this.folio.addEventListener("click", (event) => {
       const target = event.target instanceof Element ? event.target : null;
       const trigger = target?.closest<HTMLElement>("a.note-marker, button[data-note-id]");
@@ -527,6 +534,14 @@ function readingOrder(a: Omit<Note, "number">, b: Omit<Note, "number">): number 
   };
   const [ka, kb] = [key(a), key(b)];
   return (ka[0] ?? 0) - (kb[0] ?? 0) || (ka[1] ?? 0) - (kb[1] ?? 0);
+}
+
+/** A translator's note hung beside the English is out of flow; keep the margin tall enough for it. */
+function coverHungNote(margin: HTMLElement): void {
+  const note = margin.querySelector<HTMLElement>(":scope > [data-translator-note]");
+  if (!note || note.hidden || getComputedStyle(note).position !== "absolute") return;
+  const bottom = note.getBoundingClientRect().bottom - margin.getBoundingClientRect().top;
+  margin.style.minHeight = `${bottom + 32}px`;
 }
 
 /** The span's box on its first line, merged across bidi runs. */

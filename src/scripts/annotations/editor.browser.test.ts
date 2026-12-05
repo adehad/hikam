@@ -38,7 +38,7 @@ function html(script: string, css: string, notes: string | null): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css}</style></head>
 <body><header class="topbar"><button type="button" data-editor-toggle hidden></button>
 <button type="button" data-editor-logout hidden></button></header>
-<main><article class="folio" data-folio style="position: relative"><div class="text-block">
+<main><article class="folio" data-folio style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 20.5rem"><div class="text-block">
 <div class="headpiece-bar" data-headpiece-bar style="position: sticky; top: var(--topbar-height); z-index: 2; height: 4rem; background: var(--paper)"></div>
 <div style="height: 400px"></div>
 <div class="master-tools" data-master-tools hidden></div>
@@ -316,5 +316,28 @@ test("removing the note leaves the empty state", async () => {
   await page.getByRole("button", { name: "Remove the note" }).click();
   await page.locator(".add-note:not([hidden])").waitFor();
   expect(api.note).toEqual({ note: null, createdAt: 1 });
+  await page.close();
+});
+
+test("an empty margin is hidden for reading and shown for editing", async () => {
+  const page = await open({ editing: false });
+  const margin = page.locator(".margin");
+  expect(await margin.isVisible()).toBe(false);
+  await page.locator("[data-editor-toggle]").click();
+  await page.locator(".add-note").waitFor();
+  expect(await margin.isVisible()).toBe(true);
+  await page.close();
+});
+
+test("a translator's note added in edit mode keeps the margin for reading", async () => {
+  const page = await open();
+  await page.getByRole("button", { name: "Add a translator's note" }).click();
+  const field = page.locator(".translator-note .inline-editor-field");
+  await field.pressSequentially("A first note.");
+  await field.press("Enter");
+  await field.waitFor({ state: "detached" });
+  await page.locator("[data-editor-toggle]").click();
+  await page.locator("html:not([data-editing])").waitFor({ state: "attached" });
+  expect(await page.locator(".margin").isVisible()).toBe(true);
   await page.close();
 });

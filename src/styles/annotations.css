@@ -264,6 +264,39 @@
   display: none;
 }
 
+/*
+ * With only a translator's note in the margin, it hangs beside the English it
+ * comments on. Out of flow, it cannot grow the folio; AphorismPage.position
+ * sets the margin's min-height to cover it.
+ */
+@supports (anchor-name: --a) {
+  [data-base="en"] {
+    anchor-name: --english;
+  }
+
+  .margin {
+    anchor-name: --margin;
+  }
+
+  @container main (width > 52rem) {
+    .margin:has(> .translator-note:not([hidden])):not(
+        :has(> .note-index:not([hidden]), > .hashiya:not([hidden]))
+      ) {
+      position: static;
+    }
+
+    .margin:has(> .translator-note:not([hidden])):not(
+        :has(> .note-index:not([hidden]), > .hashiya:not([hidden]))
+      )
+      > .translator-note {
+      position: absolute;
+      top: anchor(--english top);
+      right: calc(anchor(--margin right) + 1.75rem);
+      left: calc(anchor(--margin left) + 1.6rem);
+    }
+  }
+}
+
 /* ---------- Note index ---------- */
 
 .margin:has(.hashiya:not([hidden])) :is(.note-index, .translator-note) {
@@ -387,6 +420,30 @@
     text-align: start;
     text-transform: uppercase;
     cursor: pointer;
+  }
+}
+
+/* ---------- A folio without a margin ---------- */
+
+/*
+ * The margin shows only while it holds something: a ḥāshiya, the note index,
+ * the translator's note or, in edit mode, the editor's prompts. With all of
+ * them hidden the folio is one column.
+ */
+:root:not([data-editing]) .folio:not(:has(> .margin > :not([hidden], .master-only))) > .margin {
+  display: none;
+}
+
+@container main (width > 52rem) {
+  :root:not([data-editing]) .folio:not(:has(> .margin > :not([hidden], .master-only))) {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 46rem;
+  }
+
+  :root:not([data-editing])
+    .folio:not(:has(> .margin > :not([hidden], .master-only)))
+    > .text-block {
+    margin-inline-end: 2.1rem;
   }
 }
 
