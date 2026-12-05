@@ -13,7 +13,20 @@ export const hikam = [
       text: "Among the signs of reliance upon one's deeds is that hope grows less when a lapse occurs.",
       translator: "Dr Yusuf Chaudhary",
       notes: "nuqṣān is a lessening of hope, not its loss.",
-      terms: [],
+      terms: [
+        {
+          slug: "itimad-ala-al-amal",
+          rendering: "reliance upon one's deeds",
+        },
+        {
+          slug: "raja",
+          rendering: "hope",
+        },
+        {
+          slug: "zalal",
+          rendering: "lapse",
+        },
+      ],
     },
   },
   {
@@ -26,7 +39,24 @@ export const hikam = [
       text: "To want detachment (tajrīd) when Allah has placed you among the means (asbāb) is a form of hidden desire; and to want the means when Allah has placed you in detachment is a descent from lofty aspiration (himma).",
       translator: "Dr Yusuf Chaudhary",
       notes: "min al-shahwa read partitively ('a form of').",
-      terms: [],
+      terms: [
+        {
+          slug: "tajrid",
+          rendering: "detachment",
+        },
+        {
+          slug: "asbab",
+          rendering: "the means",
+        },
+        {
+          slug: "shahwa",
+          rendering: "desire",
+        },
+        {
+          slug: "himma",
+          rendering: "aspiration",
+        },
+      ],
     },
   },
   {
@@ -39,7 +69,16 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "sawābiq read with the commentators as the forceful, outstripping resolves of the spiritually powerful.",
-      terms: [],
+      terms: [
+        {
+          slug: "sawabiq-al-himam",
+          rendering: "the onrush of aspirations",
+        },
+        {
+          slug: "aqdar",
+          rendering: "divine decree",
+        },
+      ],
     },
   },
   {
@@ -51,7 +90,16 @@ export const hikam = [
       text: "Give yourself rest from planning (tadbīr): what another has taken on for you, do not take on yourself.",
       translator: "Dr Yusuf Chaudhary",
       notes: "ghayruka means Allah.",
-      terms: [],
+      terms: [
+        {
+          slug: "tadbir",
+          rendering: "planning",
+        },
+        {
+          slug: "ghayruka",
+          rendering: "another",
+        },
+      ],
     },
   },
   {
@@ -62,7 +110,16 @@ export const hikam = [
     english: {
       text: "Your striving for what you have been guaranteed, and your falling short in what has been asked of you, are proof that your inner sight (baṣīra) has been effaced.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "basira",
+          rendering: "inner sight",
+        },
+        {
+          slug: "intimas",
+          rendering: "effacement",
+        },
+      ],
     },
   },
   {
@@ -75,7 +132,20 @@ export const hikam = [
       text: "Should the appointed time of the gift be delayed despite your insistent supplication (duʿāʾ), do not let that drive you to despair. He has pledged you an answer, but with what He selects for you rather than what you select for yourself, and when He wills rather than when you wish.",
       translator: "Dr Yusuf Chaudhary",
       notes: "yurīd / turīd varied as 'wills / wish'.",
-      terms: [],
+      terms: [
+        {
+          slug: "amad-al-ata",
+          rendering: "the appointed time of the gift",
+        },
+        {
+          slug: "dua",
+          rendering: "supplication",
+        },
+        {
+          slug: "ijaba",
+          rendering: "answer",
+        },
+      ],
     },
   },
   {
@@ -87,7 +157,16 @@ export const hikam = [
     english: {
       text: "Let not the failure of the promised thing to come about make you doubt the promise, even if its time had been fixed, lest that wound your inner sight and put out the light of your innermost being (sarīra).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "basira",
+          rendering: "inner sight",
+        },
+        {
+          slug: "sarira",
+          rendering: "innermost being",
+        },
+      ],
     },
   },
   {
@@ -99,7 +178,16 @@ export const hikam = [
     english: {
       text: "When He opens to you a way (wijha) of coming to know Him, pay no mind that your deeds are few, for He opened it only because He means to make Himself known to you. Are you not aware that His making Himself known (taʿarruf) is something He brings to you, while deeds are something you carry to Him as a gift? How can what you carry to Him compare with what He brings to you!",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "wijha",
+          rendering: "a way",
+        },
+        {
+          slug: "tarruf",
+          rendering: "His making Himself known",
+        },
+      ],
     },
   },
   {
@@ -110,7 +198,16 @@ export const hikam = [
     english: {
       text: "The kinds of deeds vary because the inward arrivals (wāridāt) of the spiritual states vary.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "waridat",
+          rendering: "inward arrivals",
+        },
+        {
+          slug: "ahwal",
+          rendering: "spiritual states",
+        },
+      ],
     },
   },
   {
@@ -121,7 +218,16 @@ export const hikam = [
     english: {
       text: "Deeds are standing forms, and their spirits are the presence within them of the secret of sincerity (ikhlāṣ).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "sirr",
+          rendering: "secret",
+        },
+        {
+          slug: "ikhlas",
+          rendering: "sincerity",
+        },
+      ],
     },
   },
   {
@@ -132,7 +238,12 @@ export const hikam = [
     english: {
       text: "Bury your existence in the soil of obscurity (khumūl); whatever springs up from seed left unburied never ripens fully.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "khumul",
+          rendering: "obscurity",
+        },
+      ],
     },
   },
   {
@@ -143,7 +254,16 @@ export const hikam = [
     english: {
       text: "Nothing benefits the heart like a withdrawal (ʿuzla) by which it enters the field of reflection (fikra).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "uzla",
+          rendering: "withdrawal",
+        },
+        {
+          slug: "fikra",
+          rendering: "reflection",
+        },
+      ],
     },
   },
   {
@@ -157,7 +277,32 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "janāba is the legal state of major ritual impurity, used as a metaphor for heedlessness.",
-      terms: [],
+      terms: [
+        {
+          slug: "akwan",
+          rendering: "created things",
+        },
+        {
+          slug: "shahawat",
+          rendering: "appetites",
+        },
+        {
+          slug: "hadrat-allah",
+          rendering: "Allah's presence",
+        },
+        {
+          slug: "janaba",
+          rendering: "major impurity",
+        },
+        {
+          slug: "ghaflat",
+          rendering: "lapses into heedlessness",
+        },
+        {
+          slug: "asrar",
+          rendering: "divine secrets",
+        },
+      ],
     },
   },
   {
@@ -171,7 +316,24 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "maʿārif: the plural of maʿrifa, the knowings of Allah granted to the heart. āthār: created effects that point to their Maker.",
-      terms: [],
+      terms: [
+        {
+          slug: "kawn",
+          rendering: "the created world",
+        },
+        {
+          slug: "haqq",
+          rendering: "the Real",
+        },
+        {
+          slug: "marif",
+          rendering: "knowledge of Allah",
+        },
+        {
+          slug: "athar",
+          rendering: "traces",
+        },
+      ],
     },
   },
   {
@@ -182,7 +344,12 @@ export const hikam = [
     english: {
       text: "One of the things that point you to His overwhelming power (qahr), glorified is He, is that He veils you from Him with things that have no existence beside Him.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "qahr",
+          rendering: "overwhelming power",
+        },
+      ],
     },
   },
   {
@@ -196,7 +363,20 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "The four prepositions (bi, fī, li, and the causative aẓhara) are kept distinct: made manifest, manifest through, in, to.",
-      terms: [],
+      terms: [
+        {
+          slug: "zahir",
+          rendering: "the Manifest",
+        },
+        {
+          slug: "hadith",
+          rendering: "the originated",
+        },
+        {
+          slug: "qidam",
+          rendering: "eternity",
+        },
+      ],
     },
   },
   {
@@ -207,7 +387,16 @@ export const hikam = [
     english: {
       text: "Whoever wishes to bring about at a given moment something other than what Allah has made manifest in it has left no part of ignorance untouched.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "waqt",
+          rendering: "moment",
+        },
+        {
+          slug: "jahl",
+          rendering: "ignorance",
+        },
+      ],
     },
   },
   {
@@ -218,7 +407,16 @@ export const hikam = [
     english: {
       text: "Your putting off deeds until you have free time is one of the follies of the ego (nafs).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "runat-al-nafs",
+          rendering: "follies of the ego",
+        },
+        {
+          slug: "nafs",
+          rendering: "the ego",
+        },
+      ],
     },
   },
   {
@@ -229,7 +427,12 @@ export const hikam = [
     english: {
       text: "Do not ask Him to take you out of one state so as to employ you in another; had He wished, He would have employed you without taking you out.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "hala",
+          rendering: "state",
+        },
+      ],
     },
   },
   {
@@ -242,7 +445,28 @@ export const hikam = [
       text: "Whenever a wayfarer's aspiration (himma) would halt at what has been unveiled to it, the voices of Reality (ḥaqīqa) cry out: 'What you seek is still before you.' And whenever created things show off their outward beauty, their realities cry out: 'We are nothing but a trial, so do not fall into disbelief' (Qurʾān 2:102).",
       translator: "Dr Yusuf Chaudhary",
       notes: "tabarrajat: to display one's charms, as in Qurʾān 33:33.",
-      terms: [],
+      terms: [
+        {
+          slug: "himma",
+          rendering: "aspiration",
+        },
+        {
+          slug: "salik",
+          rendering: "wayfarer",
+        },
+        {
+          slug: "hawatif-al-haqiqa",
+          rendering: "the voices of Reality",
+        },
+        {
+          slug: "mukawwanat",
+          rendering: "created things",
+        },
+        {
+          slug: "haqaiq",
+          rendering: "realities",
+        },
+      ],
     },
   },
   {
@@ -256,7 +480,20 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "Four prepositional contrasts: ṭalabuka minhu (asking from Him, as if He would not give unasked), ṭalabuka lahu (seeking Him, as if He were absent), ṭalabuka li-ghayrihi, ṭalabuka min ghayrihi. The English keeps them parallel; the commentarial sense may need a note on the site.",
-      terms: [],
+      terms: [
+        {
+          slug: "ittiham",
+          rendering: "suspicion",
+        },
+        {
+          slug: "ghayba",
+          rendering: "absence",
+        },
+        {
+          slug: "haya",
+          rendering: "shame",
+        },
+      ],
     },
   },
   {
@@ -267,7 +504,16 @@ export const hikam = [
     english: {
       text: "Not a breath do you breathe but He has a decree in you that He carries out.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "nafas",
+          rendering: "breath",
+        },
+        {
+          slug: "qadar",
+          rendering: "decree",
+        },
+      ],
     },
   },
   {
@@ -280,7 +526,16 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "furūgh al-aghyār: the emptying of the heart, or of one's circumstances, of distractions.",
-      terms: [],
+      terms: [
+        {
+          slug: "aghyar",
+          rendering: "things other than Him",
+        },
+        {
+          slug: "muraqaba",
+          rendering: "watchful attention",
+        },
+      ],
     },
   },
   {
@@ -292,7 +547,16 @@ export const hikam = [
     english: {
       text: "Do not be surprised that troubles occur as long as you are in this abode, for it brings forth only what befits its description and what its nature requires.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "akdar",
+          rendering: "troubles",
+        },
+        {
+          slug: "dar",
+          rendering: "this abode",
+        },
+      ],
     },
   },
   {
@@ -303,7 +567,12 @@ export const hikam = [
     english: {
       text: "No request that you seek through your Lord is held back, and no request that you seek through yourself is made easy.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "matlab",
+          rendering: "request",
+        },
+      ],
     },
   },
   {
@@ -314,7 +583,16 @@ export const hikam = [
     english: {
       text: "A return to Allah at the outset is among the marks of success at the close.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "nujh",
+          rendering: "success",
+        },
+        {
+          slug: "ruju-ila-allah",
+          rendering: "return to Allah",
+        },
+      ],
     },
   },
   {
@@ -338,7 +616,16 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "ghayb and shahāda are paired as in the Qurʾānic 'knower of the unseen and the visible'.",
-      terms: [],
+      terms: [
+        {
+          slug: "sarair",
+          rendering: "innermost beings",
+        },
+        {
+          slug: "ghayb-shahada",
+          rendering: "the unseen / the visible",
+        },
+      ],
     },
   },
   {
@@ -352,7 +639,24 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "ʿarafa al-ḥaqq li-ahlihi is compressed: lit. 'knew the Real (or the truth) for its people', i.e. gave the Real its due. Rendering is interpretive.",
-      terms: [],
+      terms: [
+        {
+          slug: "yastadillu-bihi-alayhi",
+          rendering: "takes Him as the proof / seeks proof of Him",
+        },
+        {
+          slug: "haqq",
+          rendering: "the Real",
+        },
+        {
+          slug: "wusul",
+          rendering: "arrival",
+        },
+        {
+          slug: "athar",
+          rendering: "traces",
+        },
+      ],
     },
   },
   {
@@ -363,7 +667,16 @@ export const hikam = [
     english: {
       text: "'Let the one with abundance spend out of his abundance' (Qurʾān 65:7): these are those who have arrived at Him. 'And the one whose provision is straitened' (Qurʾān 65:7): these are those journeying towards Him.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "wasilun",
+          rendering: "those who have arrived",
+        },
+        {
+          slug: "sairun",
+          rendering: "those journeying",
+        },
+      ],
     },
   },
   {
@@ -375,7 +688,24 @@ export const hikam = [
     english: {
       text: "Those travelling to Him find their way by the lights of turning towards Him (tawajjuh); those who have arrived possess the lights of facing Him (muwājaha). The former are owned by the lights; the latter own the lights, because they are Allah's and belong to nothing less than Him. 'Say: Allah! Then let them be, playing in their vain discourse' (Qurʾān 6:91).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "rahilun",
+          rendering: "those travelling",
+        },
+        {
+          slug: "tawajjuh",
+          rendering: "turning towards Him",
+        },
+        {
+          slug: "muwajaha",
+          rendering: "facing Him",
+        },
+        {
+          slug: "wasilun",
+          rendering: "those who have arrived",
+        },
+      ],
     },
   },
   {
@@ -387,7 +717,16 @@ export const hikam = [
       text: "To be eager to discover the faults concealed within you is better than to be eager to discover the unseen things concealed from you.",
       translator: "Dr Yusuf Chaudhary",
       notes: "The rhyme ʿuyūb / ghuyūb cannot be kept in English.",
-      terms: [],
+      terms: [
+        {
+          slug: "uyub",
+          rendering: "faults",
+        },
+        {
+          slug: "ghuyub",
+          rendering: "unseen things",
+        },
+      ],
     },
   },
   {
@@ -399,7 +738,20 @@ export const hikam = [
     english: {
       text: "The Real is not veiled; rather, you are the one veiled from beholding Him. For were anything to veil Him, whatever veiled Him would cover Him; were He to have a covering, it would enclose His being; and whatever encloses a thing holds sway over it. 'He is the Dominant (al-Qāhir), above His servants' (Qurʾān 6:18).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "haqq",
+          rendering: "the Real",
+        },
+        {
+          slug: "hasir",
+          rendering: "enclosing",
+        },
+        {
+          slug: "qahir",
+          rendering: "the Dominant",
+        },
+      ],
     },
   },
   {
@@ -411,7 +763,20 @@ export const hikam = [
     english: {
       text: "Step out of the traits of your human nature (basharīya), out of every trait at odds with your servanthood (ʿubūdiyya), that you may answer the call of the Real and be near His presence.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "bashariya",
+          rendering: "human nature",
+        },
+        {
+          slug: "ubudiyya",
+          rendering: "servanthood",
+        },
+        {
+          slug: "hadra",
+          rendering: "presence",
+        },
+      ],
     },
   },
   {
@@ -423,7 +788,24 @@ export const hikam = [
     english: {
       text: "The root of all disobedience, heedlessness and desire is contentment with the ego (nafs); the root of all obedience, wakefulness and restraint is your discontent with it. Companionship with an ignorant man who is not pleased with himself is better for you than companionship with a scholar who is. For what knowledge does a self-satisfied scholar possess? And what ignorance does an ignorant man possess who is dissatisfied with himself?",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "nafs",
+          rendering: "the ego",
+        },
+        {
+          slug: "ghafla",
+          rendering: "heedlessness",
+        },
+        {
+          slug: "yaqaza",
+          rendering: "wakefulness",
+        },
+        {
+          slug: "iffa",
+          rendering: "restraint",
+        },
+      ],
     },
   },
   {
@@ -437,7 +819,16 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "The triad echoes ʿilm, ʿayn and ḥaqq al-yaqīn. li-wujūdihi read as 'before (in the face of) His existence'.",
-      terms: [],
+      terms: [
+        {
+          slug: "basira",
+          rendering: "inner sight",
+        },
+        {
+          slug: "shua-ayn-haqq",
+          rendering: "ray / eye / truth",
+        },
+      ],
     },
   },
   {
@@ -460,7 +851,16 @@ export const hikam = [
     english: {
       text: "Let not your aspiration's (himma) intent pass beyond Him to another, for hopes do not pass by the Generous One (al-Karīm).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "himma",
+          rendering: "aspiration",
+        },
+        {
+          slug: "karim",
+          rendering: "the Generous One",
+        },
+      ],
     },
   },
   {
@@ -474,7 +874,16 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "Wordplay on rafaʿa (to raise a petition; to lift a burden) is kept with 'raise / lift'.",
-      terms: [],
+      terms: [
+        {
+          slug: "haja",
+          rendering: "need",
+        },
+        {
+          slug: "murid-brought-upon",
+          rendering: "brought down upon",
+        },
+      ],
     },
   },
   {
@@ -486,7 +895,16 @@ export const hikam = [
     english: {
       text: "If you do not think well of Him because of the beauty of His attributes, then think well of Him because of how He has dealt with you. Has He ever accustomed you to anything but good? Has He ever bestowed on you anything but favours?",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "husn-al-zann",
+          rendering: "thinking well",
+        },
+        {
+          slug: "minan",
+          rendering: "favours",
+        },
+      ],
     },
   },
   {
@@ -511,7 +929,20 @@ export const hikam = [
       text: "Do not travel from one created thing to another, or you will be like the donkey at the mill: it walks, and the place it goes to is the very place it left. Rather, travel from created things to their Creator: 'And to your Lord is the final end' (Qurʾān 53:42). Consider his saying (Allah bless him and give him peace): 'Whoever's emigration (hijra) is to Allah and His Messenger, his emigration is to Allah and His Messenger; and whoever's emigration is to some worldly thing he would gain, or a woman he would marry, his emigration is to that for which he emigrated.' So understand his words (upon him be blessing and peace), and reflect on this matter if you are a person of understanding. And peace.",
       translator: "Dr Yusuf Chaudhary",
       notes: "Honorifics written out in words.",
-      terms: [],
+      terms: [
+        {
+          slug: "kawn-akwan",
+          rendering: "created thing / created things",
+        },
+        {
+          slug: "mukawwin",
+          rendering: "their Creator",
+        },
+        {
+          slug: "hijra",
+          rendering: "emigration",
+        },
+      ],
     },
   },
   {
@@ -522,7 +953,12 @@ export const hikam = [
     english: {
       text: "Do not keep company with one whose state does not rouse you and whose words do not guide you to Allah.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "hal",
+          rendering: "state",
+        },
+      ],
     },
   },
   {
@@ -533,7 +969,12 @@ export const hikam = [
     english: {
       text: "It may be that you were doing wrong, and what made you see yourself as doing good was your keeping company with someone in a worse state than you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ihsan",
+          rendering: "doing good",
+        },
+      ],
     },
   },
   {
@@ -544,7 +985,16 @@ export const hikam = [
     english: {
       text: "No deed that issues from the heart of a renunciant (zāhid) is small, and no deed that issues from a heart full of worldly desire is great.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "zahid",
+          rendering: "renunciant",
+        },
+        {
+          slug: "raghib",
+          rendering: "one full of worldly desire",
+        },
+      ],
     },
   },
   {
@@ -557,7 +1007,20 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "maqāmāt al-inzāl is obscure. Read with the commentators as the spiritual stations in which Allah places the servant (inzāl, 'causing to alight'). Other readings take it as the stations of revelation, i.e. realising the meanings sent down.",
-      terms: [],
+      terms: [
+        {
+          slug: "ahwal",
+          rendering: "spiritual states",
+        },
+        {
+          slug: "tahaqquq",
+          rendering: "being firmly established",
+        },
+        {
+          slug: "maqamat-al-inzal",
+          rendering: "the stations where one has been set down",
+        },
+      ],
     },
   },
   {
@@ -569,7 +1032,28 @@ export const hikam = [
     english: {
       text: "Do not abandon remembrance (dhikr) because you are not present with Allah in it, for your heedlessness when you have no remembrance of Him is graver than your heedlessness while remembering Him. Perhaps He will raise you from remembrance with heedlessness to remembrance with wakefulness, and from remembrance with wakefulness to remembrance with presence, and from remembrance with presence to remembrance with absence from all but the One remembered. 'That is no hard thing for Allah' (Qurʾān 14:20).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "dhikr",
+          rendering: "remembrance",
+        },
+        {
+          slug: "ghafla",
+          rendering: "heedlessness",
+        },
+        {
+          slug: "yaqaza",
+          rendering: "wakefulness",
+        },
+        {
+          slug: "hudur",
+          rendering: "presence",
+        },
+        {
+          slug: "ghayba",
+          rendering: "absence",
+        },
+      ],
     },
   },
   {
@@ -582,7 +1066,16 @@ export const hikam = [
       text: "Among the signs of the heart's death are an absence of sorrow over acts of obedience (muwāfaqāt) that have passed you by, and a lack of remorse over the lapses you have committed.",
       translator: "Dr Yusuf Chaudhary",
       notes: "muwāfaqāt: lit. acts in conformity with the divine command.",
-      terms: [],
+      terms: [
+        {
+          slug: "muwafaqat",
+          rendering: "acts of obedience",
+        },
+        {
+          slug: "zallat",
+          rendering: "lapses",
+        },
+      ],
     },
   },
   {
@@ -594,7 +1087,16 @@ export const hikam = [
     english: {
       text: "Let no sin loom so large for you that it bars you from thinking well of Allah, exalted is He; for whoever knows his Lord deems his sin small beside His generosity.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "husn-al-zann",
+          rendering: "thinking well",
+        },
+        {
+          slug: "karam",
+          rendering: "generosity",
+        },
+      ],
     },
   },
   {
@@ -605,7 +1107,20 @@ export const hikam = [
     english: {
       text: "No sin is minor when His justice faces you, and none is major when His bounty meets you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "saghira-kabira",
+          rendering: "minor sin / major sin",
+        },
+        {
+          slug: "adl",
+          rendering: "justice",
+        },
+        {
+          slug: "fadl",
+          rendering: "bounty",
+        },
+      ],
     },
   },
   {
@@ -629,7 +1144,12 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "Wordplay on awrada / wārid / wārid (bring upon / arrival / one who arrives) is kept with 'arrival / arrive'.",
-      terms: [],
+      terms: [
+        {
+          slug: "warid",
+          rendering: "inward arrival",
+        },
+      ],
     },
   },
   {
@@ -640,7 +1160,20 @@ export const hikam = [
     english: {
       text: "He brought the inward arrival upon you to take you out of the hands of things other than Him (aghyār) and to free you from bondage to traces (āthār).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "warid",
+          rendering: "inward arrival",
+        },
+        {
+          slug: "aghyar",
+          rendering: "things other than Him",
+        },
+        {
+          slug: "athar",
+          rendering: "traces",
+        },
+      ],
     },
   },
   {
@@ -651,7 +1184,16 @@ export const hikam = [
     english: {
       text: "He brought the inward arrival (wārid) upon you to release you from your existence, which is a prison, into your witnessing (shuhūd), which is an open expanse.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "warid",
+          rendering: "inward arrival",
+        },
+        {
+          slug: "shuhud",
+          rendering: "witnessing",
+        },
+      ],
     },
   },
   {
@@ -663,7 +1205,12 @@ export const hikam = [
       text: "Lights are the mounts of hearts and of innermost secrets (asrār).",
       translator: "Dr Yusuf Chaudhary",
       notes: "asrār: plural of sirr, the innermost faculty of the soul.",
-      terms: [],
+      terms: [
+        {
+          slug: "asrar",
+          rendering: "innermost secrets",
+        },
+      ],
     },
   },
   {
@@ -675,7 +1222,16 @@ export const hikam = [
     english: {
       text: "Light is the heart's army, just as the ego's (nafs) army is darkness. When Allah wishes to grant His servant victory, He reinforces him with legions of lights and severs the supply of darkness and of things other than Him (aghyār).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "nafs",
+          rendering: "the ego",
+        },
+        {
+          slug: "aghyar",
+          rendering: "things other than Him",
+        },
+      ],
     },
   },
   {
@@ -686,7 +1242,16 @@ export const hikam = [
     english: {
       text: "To light belongs unveiling (kashf); to inner sight (baṣīra), judgement; and to the heart, turning towards and turning away.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "kashf",
+          rendering: "unveiling",
+        },
+        {
+          slug: "basira",
+          rendering: "inner sight",
+        },
+      ],
     },
   },
   {
@@ -698,7 +1263,12 @@ export const hikam = [
     english: {
       text: "Do not let obedience gladden you because it came from you; rather, be glad of it because it came to you from Allah. 'Say: in Allah's bounty and His mercy, let them rejoice in that; it is better than all they amass' (Qurʾān 10:58).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ta",
+          rendering: "obedience",
+        },
+      ],
     },
   },
   {
@@ -710,7 +1280,20 @@ export const hikam = [
     english: {
       text: "He has cut off those journeying to Him and those who have arrived at Him from seeing their deeds and witnessing their states. As for those journeying, it is because they have not yet realised truthfulness (ṣidq) with Allah in them. As for those who have arrived, it is because He has made them absent from them through witnessing Him.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "sairun",
+          rendering: "those journeying",
+        },
+        {
+          slug: "wasilun",
+          rendering: "those who have arrived",
+        },
+        {
+          slug: "sidq",
+          rendering: "truthfulness",
+        },
+      ],
     },
   },
   {
@@ -721,7 +1304,16 @@ export const hikam = [
     english: {
       text: "The branches of abasement grow tall only from the seed of greed (ṭamaʿ).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "dhull",
+          rendering: "abasement",
+        },
+        {
+          slug: "tama",
+          rendering: "greed",
+        },
+      ],
     },
   },
   {
@@ -732,7 +1324,12 @@ export const hikam = [
     english: {
       text: "Nothing leads you on like illusion (wahm).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "wahm",
+          rendering: "illusion",
+        },
+      ],
     },
   },
   {
@@ -743,7 +1340,12 @@ export const hikam = [
     english: {
       text: "You are free of whatever you have despaired of, and a slave to whatever you covet.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "tami",
+          rendering: "coveting",
+        },
+      ],
     },
   },
   {
@@ -754,7 +1356,16 @@ export const hikam = [
     english: {
       text: "Whoever does not turn to Allah through the gentle kindnesses of His benevolence is dragged to Him in the chains of trial.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ihsan",
+          rendering: "benevolence",
+        },
+        {
+          slug: "imtihan",
+          rendering: "trial",
+        },
+      ],
     },
   },
   {
@@ -766,7 +1377,16 @@ export const hikam = [
       text: "Whoever is not grateful for blessings exposes them to loss, and whoever is grateful for them has tied them fast with their own tether.",
       translator: "Dr Yusuf Chaudhary",
       notes: "ʿiqāl is the cord that hobbles a camel's foreleg.",
-      terms: [],
+      terms: [
+        {
+          slug: "niam",
+          rendering: "blessings",
+        },
+        {
+          slug: "iqal",
+          rendering: "tether",
+        },
+      ],
     },
   },
   {
@@ -779,7 +1399,12 @@ export const hikam = [
       text: "When He continues to do you good while you continue to do Him wrong, fear that this may be a drawing on by degrees (istidrāj). 'We shall draw them on by degrees from where they do not know' (Qurʾān 7:182).",
       translator: "Dr Yusuf Chaudhary",
       notes: "istidrāj: being led gradually to ruin through continued favours.",
-      terms: [],
+      terms: [
+        {
+          slug: "istidraj",
+          rendering: "drawing on by degrees",
+        },
+      ],
     },
   },
   {
@@ -792,7 +1417,24 @@ export const hikam = [
       text: "It is part of the aspirant's (murīd) ignorance that he behaves without courtesy (adab) and, when his punishment is delayed, says: 'Had this been discourtesy, He would have cut off His support and decreed my banishment.' Yet support may be cut off from him without his perceiving it, even if only by the withholding of increase; and he may be set in the station of distance without knowing it, even if it be only that He leaves you to your own wishes.",
       translator: "Dr Yusuf Chaudhary",
       notes: "The shift from 'him' to 'you' in the last clause is in the Arabic and is kept.",
-      terms: [],
+      terms: [
+        {
+          slug: "murid",
+          rendering: "aspirant",
+        },
+        {
+          slug: "adab",
+          rendering: "courtesy",
+        },
+        {
+          slug: "imdad-madad",
+          rendering: "support",
+        },
+        {
+          slug: "maqam-al-bud",
+          rendering: "the station of distance",
+        },
+      ],
     },
   },
   {
@@ -805,7 +1447,24 @@ export const hikam = [
       text: "Should you see a servant whom Allah, exalted is He, has set to the keeping of litanies (awrād) and kept constant in them with long-continued support, do not belittle what his Master has granted him because you do not see on him the marks of the knowers of Allah or the radiance of the lovers. Were there no inward arrival (wārid), there would be no litany (wird).",
       translator: "Dr Yusuf Chaudhary",
       notes: "Wordplay wārid / wird cannot be kept in English.",
-      terms: [],
+      terms: [
+        {
+          slug: "awrad-wird",
+          rendering: "litanies / litany",
+        },
+        {
+          slug: "arifin",
+          rendering: "the knowers of Allah",
+        },
+        {
+          slug: "muhibbin",
+          rendering: "the lovers",
+        },
+        {
+          slug: "warid",
+          rendering: "inward arrival",
+        },
+      ],
     },
   },
   {
@@ -817,7 +1476,20 @@ export const hikam = [
     english: {
       text: "Some people the Real has set up for His service, and some He has singled out for His love. 'To each, these and those, We extend from the gift of your Lord; and the gift of your Lord is not withheld' (Qurʾān 17:20).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "haqq",
+          rendering: "the Real",
+        },
+        {
+          slug: "khidma",
+          rendering: "service",
+        },
+        {
+          slug: "mahabba",
+          rendering: "love",
+        },
+      ],
     },
   },
   {
@@ -828,7 +1500,16 @@ export const hikam = [
     english: {
       text: "Divine inward arrivals (wāridāt) seldom come except suddenly, to guard them from being claimed by servants on account of their own preparedness.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "waridat",
+          rendering: "inward arrivals",
+        },
+        {
+          slug: "istidad",
+          rendering: "preparedness",
+        },
+      ],
     },
   },
   {
@@ -852,7 +1533,12 @@ export const hikam = [
     english: {
       text: "He made the abode of the Hereafter the place where His believing servants receive their reward only because this abode is too small for what He wishes to give them, and because He esteems them too highly to repay them in an abode with no permanence.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "dar-al-akhira",
+          rendering: "the abode of the Hereafter",
+        },
+      ],
     },
   },
   {
@@ -863,7 +1549,16 @@ export const hikam = [
     english: {
       text: "One who finds the fruit of his deed here and now has a sign that it will be accepted hereafter.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ajilan-ajilan",
+          rendering: "here and now / hereafter",
+        },
+        {
+          slug: "qabul",
+          rendering: "acceptance",
+        },
+      ],
     },
   },
   {
@@ -886,7 +1581,16 @@ export const hikam = [
       text: "When He has granted you obedience and, through Him, freedom from reliance on it, know that He has lavished His blessings upon you, outward and inward.",
       translator: "Dr Yusuf Chaudhary",
       notes: "Echoes Qurʾān 31:20.",
-      terms: [],
+      terms: [
+        {
+          slug: "ta",
+          rendering: "obedience",
+        },
+        {
+          slug: "ghina-bihi-anha",
+          rendering: "freedom from reliance on it, through Him",
+        },
+      ],
     },
   },
   {
@@ -908,7 +1612,12 @@ export const hikam = [
     english: {
       text: "Grief over missing an act of obedience, without rising to perform it, is among the signs of delusion (ightirār).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ightirar",
+          rendering: "delusion",
+        },
+      ],
     },
   },
   {
@@ -922,7 +1631,24 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "ishāra: the Sufi language of hint and pointing, as opposed to plain statement (ʿibāra).",
-      terms: [],
+      terms: [
+        {
+          slug: "arif",
+          rendering: "knower of Allah",
+        },
+        {
+          slug: "ishara",
+          rendering: "allusion",
+        },
+        {
+          slug: "fana",
+          rendering: "extinction",
+        },
+        {
+          slug: "shuhud",
+          rendering: "witnessing",
+        },
+      ],
     },
   },
   {
@@ -933,7 +1659,16 @@ export const hikam = [
     english: {
       text: "Hope (rajāʾ) is what is accompanied by action; otherwise it is mere wishing (umniyya).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "raja",
+          rendering: "hope",
+        },
+        {
+          slug: "umniyya",
+          rendering: "mere wishing",
+        },
+      ],
     },
   },
   {
@@ -944,7 +1679,24 @@ export const hikam = [
     english: {
       text: "What the knowers of Allah seek from Allah, exalted is He, is truthfulness in servanthood (ʿubūdiyya) and the fulfilment of the rights of Lordship (rubūbiyya).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "arifin",
+          rendering: "the knowers of Allah",
+        },
+        {
+          slug: "sidq",
+          rendering: "truthfulness",
+        },
+        {
+          slug: "ubudiyya",
+          rendering: "servanthood",
+        },
+        {
+          slug: "rububiyya",
+          rendering: "Lordship",
+        },
+      ],
     },
   },
   {
@@ -956,7 +1708,16 @@ export const hikam = [
     english: {
       text: "He expanded you (basṭ) lest He leave you in contraction (qabḍ), and contracted you lest He leave you in expansion; and He drew you out of both, that you might belong to nothing but Him.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "qabd",
+          rendering: "contraction",
+        },
+        {
+          slug: "bast",
+          rendering: "expansion",
+        },
+      ],
     },
   },
   {
@@ -967,7 +1728,20 @@ export const hikam = [
     english: {
       text: "The knowers of Allah are more fearful when expanded than when contracted, and only a few keep within the bounds of courtesy (adab) in expansion.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "arifun",
+          rendering: "the knowers of Allah",
+        },
+        {
+          slug: "bast-qabd",
+          rendering: "expansion / contraction",
+        },
+        {
+          slug: "adab",
+          rendering: "courtesy",
+        },
+      ],
     },
   },
   {
@@ -978,7 +1752,20 @@ export const hikam = [
     english: {
       text: "In expansion the ego (nafs) takes its share through joy, while in contraction the ego has no share.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "bast-qabd",
+          rendering: "expansion / contraction",
+        },
+        {
+          slug: "nafs",
+          rendering: "the ego",
+        },
+        {
+          slug: "hazz",
+          rendering: "share",
+        },
+      ],
     },
   },
   {
@@ -1000,7 +1787,12 @@ export const hikam = [
     english: {
       text: "When He opens for you the door of understanding in His withholding, the withholding becomes the very gift.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ayn-al-ata",
+          rendering: "the very gift",
+        },
+      ],
     },
   },
   {
@@ -1013,7 +1805,20 @@ export const hikam = [
       text: "Created things are outwardly a deception and inwardly a lesson. The ego looks at their deceptive outside; the heart looks at the lesson within.",
       translator: "Dr Yusuf Chaudhary",
       notes: "The rhyme ghirra / ʿibra cannot be kept.",
-      terms: [],
+      terms: [
+        {
+          slug: "akwan",
+          rendering: "created things",
+        },
+        {
+          slug: "ghirra-ibra",
+          rendering: "deception / lesson",
+        },
+        {
+          slug: "nafs",
+          rendering: "the ego",
+        },
+      ],
     },
   },
   {
@@ -1024,7 +1829,12 @@ export const hikam = [
     english: {
       text: "If you wish to have an honour that does not perish, do not seek honour in an honour that perishes.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "izz",
+          rendering: "honour",
+        },
+      ],
     },
   },
   {
@@ -1037,7 +1847,16 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "ṭayy al-arḍ is the saintly marvel of crossing great distances in a moment; the aphorism redefines it.",
-      terms: [],
+      terms: [
+        {
+          slug: "tayy",
+          rendering: "folding up of distance",
+        },
+        {
+          slug: "dunya",
+          rendering: "this world",
+        },
+      ],
     },
   },
   {
@@ -1048,7 +1867,12 @@ export const hikam = [
     english: {
       text: "Giving from creatures is deprivation, and withholding from Allah is benevolence (iḥsān).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ihsan",
+          rendering: "benevolence",
+        },
+      ],
     },
   },
   {
@@ -1060,7 +1884,12 @@ export const hikam = [
       text: "Our Lord is too exalted for the servant to deal with Him in cash and be repaid by Him on credit.",
       translator: "Dr Yusuf Chaudhary",
       notes: "Commercial metaphor: Allah rewards at once, not only later.",
-      terms: [],
+      terms: [
+        {
+          slug: "naqdan-nasiatan",
+          rendering: "in cash / on credit",
+        },
+      ],
     },
   },
   {
@@ -1071,7 +1900,12 @@ export const hikam = [
     english: {
       text: "It is reward enough for your obedience that He has approved you as worthy of it.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ta",
+          rendering: "obedience",
+        },
+      ],
     },
   },
   {
@@ -1083,7 +1917,12 @@ export const hikam = [
     english: {
       text: "It is reward enough for those who act that He opens their hearts in obedience to Him and brings upon them the presence of intimacy with Him (muʾānasa).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "muanasa",
+          rendering: "intimacy with Him",
+        },
+      ],
     },
   },
   {
@@ -1106,7 +1945,24 @@ export const hikam = [
     english: {
       text: "When He gives, He lets you see His kindness (birr); when He withholds, He lets you see His overwhelming power (qahr). In all of it He is making Himself known to you and coming towards you with His gentle grace (luṭf).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "birr",
+          rendering: "kindness",
+        },
+        {
+          slug: "qahr",
+          rendering: "overwhelming power",
+        },
+        {
+          slug: "mutarrif",
+          rendering: "making Himself known",
+        },
+        {
+          slug: "lutf",
+          rendering: "gentle grace",
+        },
+      ],
     },
   },
   {
@@ -1130,7 +1986,16 @@ export const hikam = [
     english: {
       text: "Sometimes He opens for you the door of obedience yet leaves the door of acceptance closed; and sometimes He decrees a sin for you, and it becomes a means of arrival.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "qabul",
+          rendering: "acceptance",
+        },
+        {
+          slug: "wusul",
+          rendering: "arrival",
+        },
+      ],
     },
   },
   {
@@ -1142,7 +2007,20 @@ export const hikam = [
       text: "A sin that bequeaths abasement and neediness is better than an act of obedience that bequeaths self-glory and arrogance.",
       translator: "Dr Yusuf Chaudhary",
       notes: "ʿizz is 'honour' in 86 and 'self-glory' here, where it is blameworthy.",
-      terms: [],
+      terms: [
+        {
+          slug: "dhull",
+          rendering: "abasement",
+        },
+        {
+          slug: "iftiqar",
+          rendering: "neediness",
+        },
+        {
+          slug: "izz",
+          rendering: "self-glory",
+        },
+      ],
     },
   },
   {
@@ -1153,7 +2031,16 @@ export const hikam = [
     english: {
       text: "There are two blessings from which no existing thing is exempt, and which every created thing must have: the blessing of being brought into existence (ījād), and the blessing of continued support (imdād).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ijad",
+          rendering: "bringing into existence",
+        },
+        {
+          slug: "imdad",
+          rendering: "support",
+        },
+      ],
     },
   },
   {
@@ -1164,7 +2051,16 @@ export const hikam = [
     english: {
       text: "He blessed you first by bringing you into existence, and second by supporting you without interruption.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ijad",
+          rendering: "bringing into existence",
+        },
+        {
+          slug: "imdad",
+          rendering: "support",
+        },
+      ],
     },
   },
   {
@@ -1178,7 +2074,20 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "asbāb here means the occasions (hardships, needs) that befall a person, not the means of livelihood as in 2.",
-      terms: [],
+      terms: [
+        {
+          slug: "faqa",
+          rendering: "neediness",
+        },
+        {
+          slug: "asbab",
+          rendering: "occasions",
+        },
+        {
+          slug: "awarid",
+          rendering: "passing accidents",
+        },
+      ],
     },
   },
   {
@@ -1189,7 +2098,16 @@ export const hikam = [
     english: {
       text: "The best of your moments is a moment in which you witness your neediness and are brought back to your lowliness.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "faqa",
+          rendering: "neediness",
+        },
+        {
+          slug: "dhilla",
+          rendering: "lowliness",
+        },
+      ],
     },
   },
   {
@@ -1200,7 +2118,12 @@ export const hikam = [
     english: {
       text: "When He makes His creatures strange to you, know that He means to open to you the door to intimacy (uns) with Him.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "uns",
+          rendering: "intimacy",
+        },
+      ],
     },
   },
   {
@@ -1222,7 +2145,16 @@ export const hikam = [
     english: {
       text: "The knower of Allah (ʿārif) never ceases to be in urgent need (iḍṭirār), and finds rest with nothing other than Allah.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "arif",
+          rendering: "knower of Allah",
+        },
+        {
+          slug: "idtirar",
+          rendering: "urgent need",
+        },
+      ],
     },
   },
   {
@@ -1235,7 +2167,16 @@ export const hikam = [
       text: "He illumined outward things with the lights of His traces (āthār), and illumined innermost beings (sarāʾir) with the lights of His attributes. For that reason the lights of outward things set, while the lights of hearts and innermost beings do not set. Hence it has been said: 'The day's sun sets at nightfall, but the sun of hearts never goes down.'",
       translator: "Dr Yusuf Chaudhary",
       notes: "The closing quotation is a line of verse.",
-      terms: [],
+      terms: [
+        {
+          slug: "athar",
+          rendering: "traces",
+        },
+        {
+          slug: "sarair",
+          rendering: "innermost beings",
+        },
+      ],
     },
   },
   {
@@ -1247,7 +2188,20 @@ export const hikam = [
     english: {
       text: "Let the pain of affliction be lightened for you by your knowing that it is He, glorified is He, who is trying you. The One from whom the divine decrees come to meet you is the One who has habituated you to His good choosing.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "bala",
+          rendering: "affliction",
+        },
+        {
+          slug: "aqdar",
+          rendering: "divine decree",
+        },
+        {
+          slug: "husn-al-ikhtiyar",
+          rendering: "good choosing",
+        },
+      ],
     },
   },
   {
@@ -1258,7 +2212,16 @@ export const hikam = [
     english: {
       text: "Whoever supposes that His gentle grace (luṭf) can be separated from His decree (qadar) does so from shortness of sight.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "lutf",
+          rendering: "gentle grace",
+        },
+        {
+          slug: "qadar",
+          rendering: "decree",
+        },
+      ],
     },
   },
   {
@@ -1269,7 +2232,12 @@ export const hikam = [
     english: {
       text: "What is feared for you is not that the path will become unclear to you; what is feared for you is that caprice (hawā) will overpower you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "hawa",
+          rendering: "caprice",
+        },
+      ],
     },
   },
   {
@@ -1282,7 +2250,24 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "Commentators apply this to the saints (and the prophets), whose election is hidden by their ordinary humanity. The second clause is dense: Allah's greatness shows itself in making His servants manifest their servanthood.",
-      terms: [],
+      terms: [
+        {
+          slug: "khususiyya",
+          rendering: "special election",
+        },
+        {
+          slug: "bashariya",
+          rendering: "human nature",
+        },
+        {
+          slug: "rububiyya",
+          rendering: "Lordship",
+        },
+        {
+          slug: "ubudiyya",
+          rendering: "servanthood",
+        },
+      ],
     },
   },
   {
@@ -1294,7 +2279,12 @@ export const hikam = [
       text: "Do not press your Lord over the delay of what you ask for; rather, press yourself over the delay of your courtesy (adab).",
       translator: "Dr Yusuf Chaudhary",
       notes: "Wordplay on ṭālaba / maṭlab ('press / request') is partly kept with 'press'.",
-      terms: [],
+      terms: [
+        {
+          slug: "adab",
+          rendering: "courtesy",
+        },
+      ],
     },
   },
   {
@@ -1305,7 +2295,20 @@ export const hikam = [
     english: {
       text: "When He makes you outwardly compliant with His command and grants you inwardly surrender (istislām) to His overwhelming power, He has done you a great favour.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "istislam",
+          rendering: "surrender",
+        },
+        {
+          slug: "qahr",
+          rendering: "overwhelming power",
+        },
+        {
+          slug: "minna",
+          rendering: "favour",
+        },
+      ],
     },
   },
   {
@@ -1317,7 +2320,16 @@ export const hikam = [
       text: "Not everyone whose special election (takhṣīṣ) is established has completed his purification (takhlīṣ).",
       translator: "Dr Yusuf Chaudhary",
       notes: "Rhyme takhṣīṣ / takhlīṣ cannot be kept.",
-      terms: [],
+      terms: [
+        {
+          slug: "takhsis",
+          rendering: "special election",
+        },
+        {
+          slug: "takhlis",
+          rendering: "purification",
+        },
+      ],
     },
   },
   {
@@ -1331,7 +2343,16 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "mā lā yukhlafu wujūduhu read as 'that whose existence cannot be replaced', i.e. a litany missed in this world cannot be performed in the next.",
-      terms: [],
+      terms: [
+        {
+          slug: "wird",
+          rendering: "litany",
+        },
+        {
+          slug: "warid",
+          rendering: "inward arrival",
+        },
+      ],
     },
   },
   {
@@ -1342,7 +2363,20 @@ export const hikam = [
     english: {
       text: "Support comes according to preparedness, and lights dawn according to the purity of innermost secrets.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "imdad",
+          rendering: "support",
+        },
+        {
+          slug: "istidad",
+          rendering: "preparedness",
+        },
+        {
+          slug: "asrar",
+          rendering: "innermost secrets",
+        },
+      ],
     },
   },
   {
@@ -1353,7 +2387,16 @@ export const hikam = [
     english: {
       text: "The heedless man, when morning comes, considers what he will do; the man of intellect considers what Allah will do with him.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ghafil",
+          rendering: "heedless",
+        },
+        {
+          slug: "aqil",
+          rendering: "man of intellect",
+        },
+      ],
     },
   },
   {
@@ -1365,7 +2408,20 @@ export const hikam = [
     english: {
       text: "Worshippers and renunciants feel estranged from everything only because they are absent from Allah in everything. Had they witnessed Him in everything, nothing would estrange them.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ubbad",
+          rendering: "worshippers",
+        },
+        {
+          slug: "zuhhad",
+          rendering: "renunciants",
+        },
+        {
+          slug: "ghayba",
+          rendering: "absence",
+        },
+      ],
     },
   },
   {
@@ -1376,7 +2432,16 @@ export const hikam = [
     english: {
       text: "In this abode He has commanded you to look upon His created things; in that abode He will lift the veil for you from the perfection of His Essence.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "mukawwanat",
+          rendering: "created things",
+        },
+        {
+          slug: "dhat",
+          rendering: "Essence",
+        },
+      ],
     },
   },
   {
@@ -1400,7 +2465,20 @@ export const hikam = [
       text: "When the Real knew that you were prone to weariness, He gave you acts of obedience in many forms; and knowing the greed in you, He barred them to you at certain times, so that your concern would be to establish the prayer (iqāmat al-ṣalāt), not merely to have prayed. For not everyone who prays establishes the prayer.",
       translator: "Dr Yusuf Chaudhary",
       notes: "The barred times are those in which voluntary prayer is disliked.",
-      terms: [],
+      terms: [
+        {
+          slug: "haqq",
+          rendering: "the Real",
+        },
+        {
+          slug: "tat",
+          rendering: "acts of obedience",
+        },
+        {
+          slug: "iqamat-al-salat",
+          rendering: "establishing the prayer",
+        },
+      ],
     },
   },
   {
@@ -1411,7 +2489,16 @@ export const hikam = [
     english: {
       text: "The prayer is a purification of hearts from the filth of sins, and an opening of the door to the unseen.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "salat",
+          rendering: "the prayer",
+        },
+        {
+          slug: "ghuyub",
+          rendering: "the unseen",
+        },
+      ],
     },
   },
   {
@@ -1425,7 +2512,24 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "muṣāfāt: mutual sincerity and purity of love between servant and Lord. amdād rendered 'blessings' (lit. supplies, reinforcements).",
-      terms: [],
+      terms: [
+        {
+          slug: "munajat",
+          rendering: "intimate converse",
+        },
+        {
+          slug: "musafat",
+          rendering: "pure exchange",
+        },
+        {
+          slug: "asrar",
+          rendering: "innermost secrets",
+        },
+        {
+          slug: "amdad",
+          rendering: "blessings",
+        },
+      ],
     },
   },
   {
@@ -1438,7 +2542,20 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "murīb is ambiguous: 'one in doubt' or 'one who is suspect'. Read as one unsure of his sincerity, who should be content to escape blame.",
-      terms: [],
+      terms: [
+        {
+          slug: "iwad",
+          rendering: "recompense",
+        },
+        {
+          slug: "sidq",
+          rendering: "truthfulness",
+        },
+        {
+          slug: "murib",
+          rendering: "one who doubts his own sincerity",
+        },
+      ],
     },
   },
   {
@@ -1449,7 +2566,12 @@ export const hikam = [
     english: {
       text: "Seek no recompense (ʿiwaḍ) for a deed you did not do. It is reward enough for your deed that He accepted it.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "iwad",
+          rendering: "recompense",
+        },
+      ],
     },
   },
   {
@@ -1460,7 +2582,12 @@ export const hikam = [
     english: {
       text: "When He wishes to show His bounty to you, He creates and then attributes it to you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "fadl",
+          rendering: "bounty",
+        },
+      ],
     },
   },
   {
@@ -1471,7 +2598,16 @@ export const hikam = [
     english: {
       text: "Your faults would be endless were He to leave you to yourself, and your merits inexhaustible were He to show His generosity upon you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "madhamm-madaih",
+          rendering: "faults / merits",
+        },
+        {
+          slug: "jud",
+          rendering: "generosity",
+        },
+      ],
     },
   },
   {
@@ -1482,7 +2618,16 @@ export const hikam = [
     english: {
       text: "Hold fast to His attributes of Lordship (rubūbiyya), and be fully realised in your attributes of servanthood (ʿubūdiyya).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "rububiyya",
+          rendering: "Lordship",
+        },
+        {
+          slug: "ubudiyya",
+          rendering: "servanthood",
+        },
+      ],
     },
   },
   {
@@ -1505,7 +2650,12 @@ export const hikam = [
       text: "How can the customary order be broken for you when you have not broken the customs of your own self?",
       translator: "Dr Yusuf Chaudhary",
       notes: "kharq al-ʿawāʾid is the standard term for saintly marvels.",
-      terms: [],
+      terms: [
+        {
+          slug: "kharq-al-awaid",
+          rendering: "breaking the customary order",
+        },
+      ],
     },
   },
   {
@@ -1516,7 +2666,12 @@ export const hikam = [
     english: {
       text: "What matters is not that there be asking; what matters is that you be granted good courtesy (adab).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "adab",
+          rendering: "courtesy",
+        },
+      ],
     },
   },
   {
@@ -1527,7 +2682,24 @@ export const hikam = [
     english: {
       text: "Nothing asks on your behalf like urgent need (iḍṭirār), and nothing brings gifts to you faster than lowliness and neediness.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "idtirar",
+          rendering: "urgent need",
+        },
+        {
+          slug: "dhilla",
+          rendering: "lowliness",
+        },
+        {
+          slug: "iftiqar",
+          rendering: "neediness",
+        },
+        {
+          slug: "mawahib",
+          rendering: "gifts",
+        },
+      ],
     },
   },
   {
@@ -1539,7 +2711,16 @@ export const hikam = [
     english: {
       text: "Were your reaching Him conditional on your wrongs being extinguished and your pretensions erased, you would never reach Him. But when He wills to bring you to Him, He conceals your attribute beneath His own and your quality beneath His own, and brings you to Him by what comes to you from Him, not by what goes to Him from you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "dawa",
+          rendering: "pretensions",
+        },
+        {
+          slug: "wasf-nat",
+          rendering: "attribute / quality",
+        },
+      ],
     },
   },
   {
@@ -1550,7 +2731,16 @@ export const hikam = [
     english: {
       text: "But for the beauty of His veiling (satr), not one deed would deserve acceptance.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "satr",
+          rendering: "veiling",
+        },
+        {
+          slug: "qabul",
+          rendering: "acceptance",
+        },
+      ],
     },
   },
   {
@@ -1561,7 +2751,12 @@ export const hikam = [
     english: {
       text: "When you obey Him, you need His forbearance (ḥilm) more than when you disobey Him.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "hilm",
+          rendering: "forbearance",
+        },
+      ],
     },
   },
   {
@@ -1573,7 +2768,16 @@ export const hikam = [
     english: {
       text: "Veiling (satr) is of two kinds: being veiled from disobedience, and being veiled in it. The common folk ask Allah to veil them in it, fearing the loss of their standing with creatures; the elect ask Allah to veil them from it, fearing to fall from the regard of the True King.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "satr",
+          rendering: "veiling",
+        },
+        {
+          slug: "amma-al-khassa",
+          rendering: "the common folk / the elect",
+        },
+      ],
     },
   },
   {
@@ -1584,7 +2788,12 @@ export const hikam = [
     english: {
       text: "Anyone who honours you is honouring only His beautiful veiling of you. So give praise to the One who veiled you, and not to whoever honoured and thanked you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "satr",
+          rendering: "veiling",
+        },
+      ],
     },
   },
   {
@@ -1596,7 +2805,12 @@ export const hikam = [
     english: {
       text: "No one has truly kept you company except one who keeps you company knowing your faults, and that is none but your Generous Master. The best companion is one who seeks you for your own sake, not for anything that comes back to him from you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "mawlaka-al-karim",
+          rendering: "your Generous Master",
+        },
+      ],
     },
   },
   {
@@ -1608,7 +2822,16 @@ export const hikam = [
     english: {
       text: "Were the light of certainty (yaqīn) to dawn upon you, you would see the Hereafter nearer to you than your journey to it, and you would see the beauties of this world already overcast by the eclipse of extinction.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "yaqin",
+          rendering: "certainty",
+        },
+        {
+          slug: "kisfat-al-fana",
+          rendering: "the eclipse of extinction",
+        },
+      ],
     },
   },
   {
@@ -1619,7 +2842,12 @@ export const hikam = [
     english: {
       text: "What veils you from Allah is not that something exists alongside Him, for nothing exists alongside Him; you are veiled from Him by the illusion that something exists alongside Him.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "tawahhum",
+          rendering: "illusion",
+        },
+      ],
     },
   },
   {
@@ -1630,7 +2858,12 @@ export const hikam = [
     english: {
       text: "Were it not for His manifestation in created things, no sight would fall upon them. And were His attributes to become manifest, His created things would vanish.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "mukawwanat",
+          rendering: "created things",
+        },
+      ],
     },
   },
   {
@@ -1642,7 +2875,16 @@ export const hikam = [
       text: "He made all things manifest because He is the Hidden (al-Bāṭin), and He folded away the existence of all things because He is the Manifest (al-Ẓāhir).",
       translator: "Dr Yusuf Chaudhary",
       notes: "Divine names from Qurʾān 57:3.",
-      terms: [],
+      terms: [
+        {
+          slug: "batin",
+          rendering: "the Hidden",
+        },
+        {
+          slug: "zahir",
+          rendering: "the Manifest",
+        },
+      ],
     },
   },
   {
@@ -1654,7 +2896,16 @@ export const hikam = [
     english: {
       text: "He permitted you to look at what is in created things, but He did not give you leave to stop at the created things themselves. He said, 'Look at what is in the heavens' (Qurʾān 10:101); He did not say, 'Look at the heavens and the earth.' By saying 'Look at what is in them', He opened for you the door of understanding; and He did not say 'Look at the heavens', lest He direct you merely to the existence of bodies.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "mukawwanat",
+          rendering: "created things",
+        },
+        {
+          slug: "ajram",
+          rendering: "bodies",
+        },
+      ],
     },
   },
   {
@@ -1665,7 +2916,20 @@ export const hikam = [
     english: {
       text: "Created things are established by His establishing them, and effaced by the Oneness (aḥadiyya) of His Essence.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "akwan",
+          rendering: "created things",
+        },
+        {
+          slug: "ahadiyya",
+          rendering: "Oneness",
+        },
+        {
+          slug: "dhat",
+          rendering: "Essence",
+        },
+      ],
     },
   },
   {
@@ -1700,7 +2964,12 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "Commentators: the certainty he has of his own faults, set aside for people's good opinion of him.",
-      terms: [],
+      terms: [
+        {
+          slug: "yaqin-zann",
+          rendering: "certainty / opinion",
+        },
+      ],
     },
   },
   {
@@ -1711,7 +2980,12 @@ export const hikam = [
     english: {
       text: "When He looses tongues in your praise though you do not merit it, praise Him with the praise He does merit.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "thana",
+          rendering: "praise",
+        },
+      ],
     },
   },
   {
@@ -1723,7 +2997,20 @@ export const hikam = [
     english: {
       text: "When renunciants are praised, they contract, because they see the praise as coming from creatures; when the knowers of Allah are praised, they expand, because they see it as from the True King.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "zuhhad",
+          rendering: "renunciants",
+        },
+        {
+          slug: "arifun",
+          rendering: "the knowers of Allah",
+        },
+        {
+          slug: "inqabadu-inbasatu",
+          rendering: "contract / expand",
+        },
+      ],
     },
   },
   {
@@ -1735,7 +3022,20 @@ export const hikam = [
     english: {
       text: "If, when you are given, the giving expands you, and when you are denied, the denial contracts you, then that is proof of your lingering childishness and your lack of truthfulness in servanthood (ʿubūdiyya).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "tufuliyya",
+          rendering: "childishness",
+        },
+        {
+          slug: "sidq",
+          rendering: "truthfulness",
+        },
+        {
+          slug: "ubudiyya",
+          rendering: "servanthood",
+        },
+      ],
     },
   },
   {
@@ -1747,7 +3047,12 @@ export const hikam = [
     english: {
       text: "Should you fall into a sin, let it not make you lose hope of uprightness (istiqāma) with your Lord; it may be the last sin decreed for you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "istiqama",
+          rendering: "uprightness",
+        },
+      ],
     },
   },
   {
@@ -1759,7 +3064,16 @@ export const hikam = [
     english: {
       text: "If you wish Him to open for you the door of hope, witness what comes to you from Him. If you wish Him to open for you the door of fear, witness what goes to Him from you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "raja",
+          rendering: "hope",
+        },
+        {
+          slug: "khawf",
+          rendering: "fear",
+        },
+      ],
     },
   },
   {
@@ -1770,7 +3084,12 @@ export const hikam = [
     english: {
       text: "In the night of contraction (qabḍ) He may give you a benefit you did not gain in the bright day of expansion (basṭ). 'You do not know which of them is nearer to you in benefit' (Qurʾān 4:11).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "qabd-bast",
+          rendering: "contraction / expansion",
+        },
+      ],
     },
   },
   {
@@ -1781,7 +3100,16 @@ export const hikam = [
     english: {
       text: "The rising-places of lights are hearts and innermost secrets.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "matali",
+          rendering: "rising-places",
+        },
+        {
+          slug: "asrar",
+          rendering: "innermost secrets",
+        },
+      ],
     },
   },
   {
@@ -1792,7 +3120,12 @@ export const hikam = [
     english: {
       text: "A light is deposited in hearts, supplied by the light that comes from the treasuries of the unseen.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ghuyub",
+          rendering: "the unseen",
+        },
+      ],
     },
   },
   {
@@ -1803,7 +3136,12 @@ export const hikam = [
     english: {
       text: "By one light He unveils His traces (āthār) to you, and by another He unveils His attributes.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "athar",
+          rendering: "traces",
+        },
+      ],
     },
   },
   {
@@ -1814,7 +3152,20 @@ export const hikam = [
     english: {
       text: "Hearts may stop short at the lights, just as egos (nufūs) are veiled by the dense forms of things other than Him (aghyār).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "nufus",
+          rendering: "egos",
+        },
+        {
+          slug: "kathaif",
+          rendering: "dense forms",
+        },
+        {
+          slug: "aghyar",
+          rendering: "things other than Him",
+        },
+      ],
     },
   },
   {
@@ -1826,7 +3177,16 @@ export const hikam = [
     english: {
       text: "He has covered the lights of innermost beings (sarāʾir) with the dense forms of outward things, honouring them too highly to let them be cheapened by display or proclaimed by the voice of renown.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "sarair",
+          rendering: "innermost beings",
+        },
+        {
+          slug: "kathaif",
+          rendering: "dense forms",
+        },
+      ],
     },
   },
   {
@@ -1838,7 +3198,16 @@ export const hikam = [
     english: {
       text: "Glory be to Him who has made the sign pointing to His saints (awliyāʾ) none other than the sign pointing to Himself, and who brings to them only those He wishes to bring to Himself.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "awliya",
+          rendering: "saints",
+        },
+        {
+          slug: "dalil",
+          rendering: "sign",
+        },
+      ],
     },
   },
   {
@@ -1849,7 +3218,12 @@ export const hikam = [
     english: {
       text: "Sometimes He lets you look into His unseen dominion (malakūt), yet veils you from looking into the secrets of His servants.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "malakut",
+          rendering: "unseen dominion",
+        },
+      ],
     },
   },
   {
@@ -1861,7 +3235,16 @@ export const hikam = [
     english: {
       text: "Whoever looks into the secrets of servants without taking on the character of divine mercy finds that his insight becomes a trial (fitna) to him and draws ruin upon him.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "takhalluq",
+          rendering: "taking on the character",
+        },
+        {
+          slug: "fitna",
+          rendering: "trial",
+        },
+      ],
     },
   },
   {
@@ -1872,7 +3255,12 @@ export const hikam = [
     english: {
       text: "The ego's (nafs) share in disobedience is outward and plain; its share in obedience is inward and hidden; and what is hidden is hard to cure.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "hazz-al-nafs",
+          rendering: "the ego's share",
+        },
+      ],
     },
   },
   {
@@ -1883,7 +3271,12 @@ export const hikam = [
     english: {
       text: "Ostentation (riyāʾ) may creep in upon you where no creature is looking at you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "riya",
+          rendering: "ostentation",
+        },
+      ],
     },
   },
   {
@@ -1894,7 +3287,16 @@ export const hikam = [
     english: {
       text: "Your longing for people to know of your special election (khuṣūṣiyya) is proof that you are not truthful in your servanthood (ʿubūdiyya).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "khususiyya",
+          rendering: "special election",
+        },
+        {
+          slug: "ubudiyya",
+          rendering: "servanthood",
+        },
+      ],
     },
   },
   {
@@ -1916,7 +3318,16 @@ export const hikam = [
     english: {
       text: "Whoever knows the Real beholds Him in all things; whoever is extinguished in Him is absent from all things; and whoever loves Him puts nothing before Him.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "haqq",
+          rendering: "the Real",
+        },
+        {
+          slug: "faniya",
+          rendering: "extinguished",
+        },
+      ],
     },
   },
   {
@@ -1927,7 +3338,12 @@ export const hikam = [
     english: {
       text: "What veils the Real from you is only the intensity of His nearness to you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "haqq",
+          rendering: "the Real",
+        },
+      ],
     },
   },
   {
@@ -1950,7 +3366,16 @@ export const hikam = [
     english: {
       text: "Do not let your asking be a means of obtaining His gifts, or your understanding of Him will be slight. Let your asking be to show servanthood (ʿubūdiyya) and to discharge the rights of Lordship (rubūbiyya).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ubudiyya",
+          rendering: "servanthood",
+        },
+        {
+          slug: "rububiyya",
+          rendering: "Lordship",
+        },
+      ],
     },
   },
   {
@@ -1972,7 +3397,16 @@ export const hikam = [
     english: {
       text: "The decree of pre-eternity (azal) is too exalted to be attached to causes.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "azal",
+          rendering: "pre-eternity",
+        },
+        {
+          slug: "ilal",
+          rendering: "causes",
+        },
+      ],
     },
   },
   {
@@ -1984,7 +3418,24 @@ export const hikam = [
     english: {
       text: "His care for you is not because of anything from you. Where were you when His care came to meet you and His protection turned towards you? In His pre-eternity there was neither sincerity of deeds nor any spiritual state; there was nothing there but pure bounty and immense giving.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "inaya",
+          rendering: "care",
+        },
+        {
+          slug: "riaya",
+          rendering: "protection",
+        },
+        {
+          slug: "azal",
+          rendering: "pre-eternity",
+        },
+        {
+          slug: "ikhlas",
+          rendering: "sincerity",
+        },
+      ],
     },
   },
   {
@@ -1996,7 +3447,16 @@ export const hikam = [
     english: {
       text: "He knew that servants would long for the secret of His care to be made known, so He said: 'He singles out for His mercy whomever He wills' (Qurʾān 3:74). And He knew that if He left them with that alone, they would abandon action, relying on pre-eternity; so He said: 'Truly the mercy of Allah is near to those who do good' (Qurʾān 7:56).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "sirr-al-inaya",
+          rendering: "the secret of His care",
+        },
+        {
+          slug: "azal",
+          rendering: "pre-eternity",
+        },
+      ],
     },
   },
   {
@@ -2007,7 +3467,12 @@ export const hikam = [
     english: {
       text: "Everything rests upon the divine will (mashīʾa), because the occurrence of what the Real has not willed is impossible; but the will itself rests upon nothing.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "mashia",
+          rendering: "divine will",
+        },
+      ],
     },
   },
   {
@@ -2018,7 +3483,20 @@ export const hikam = [
     english: {
       text: "Courtesy (adab) may lead them to abandon asking, relying on His apportioning and occupied with remembering Him rather than asking of Him.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "adab",
+          rendering: "courtesy",
+        },
+        {
+          slug: "qisma",
+          rendering: "apportioning",
+        },
+        {
+          slug: "dhikr",
+          rendering: "remembrance",
+        },
+      ],
     },
   },
   {
@@ -2041,7 +3519,16 @@ export const hikam = [
     english: {
       text: "The coming of times of need is a festival for aspirants (murīdūn).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "faqat",
+          rendering: "times of need",
+        },
+        {
+          slug: "muridun",
+          rendering: "aspirants",
+        },
+      ],
     },
   },
   {
@@ -2052,7 +3539,12 @@ export const hikam = [
     english: {
       text: "You may find more increase in times of need than you find in fasting and prayer.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "faqat",
+          rendering: "times of need",
+        },
+      ],
     },
   },
   {
@@ -2063,7 +3555,20 @@ export const hikam = [
     english: {
       text: "Times of need are the carpets on which gifts are spread.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "faqat",
+          rendering: "times of need",
+        },
+        {
+          slug: "busut",
+          rendering: "carpets",
+        },
+        {
+          slug: "mawahib",
+          rendering: "gifts",
+        },
+      ],
     },
   },
   {
@@ -2074,7 +3579,20 @@ export const hikam = [
     english: {
       text: "If you wish gifts to come to you, make your poverty (faqr) and neediness genuine. 'Alms are only for the poor' (Qurʾān 9:60).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "mawahib",
+          rendering: "gifts",
+        },
+        {
+          slug: "faqr",
+          rendering: "poverty",
+        },
+        {
+          slug: "faqa",
+          rendering: "neediness",
+        },
+      ],
     },
   },
   {
@@ -2088,7 +3606,24 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "ʿizz as a divine attribute is 'might'; elsewhere 'honour' (86) and 'self-glory' (96).",
-      terms: [],
+      terms: [
+        {
+          slug: "tahaqqaq",
+          rendering: "realise",
+        },
+        {
+          slug: "dhull",
+          rendering: "abasement",
+        },
+        {
+          slug: "izz",
+          rendering: "might",
+        },
+        {
+          slug: "hawl-wa-quwwa",
+          rendering: "strength and force",
+        },
+      ],
     },
   },
   {
@@ -2099,7 +3634,16 @@ export const hikam = [
     english: {
       text: "A marvel (karāma) may be granted to one whose uprightness (istiqāma) is not complete.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "karama",
+          rendering: "marvel",
+        },
+        {
+          slug: "istiqama",
+          rendering: "uprightness",
+        },
+      ],
     },
   },
   {
@@ -2110,7 +3654,12 @@ export const hikam = [
     english: {
       text: "Among the signs that the Real has set you in a thing is that He keeps you in it while it bears fruit.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "haqq",
+          rendering: "the Real",
+        },
+      ],
     },
   },
   {
@@ -2124,7 +3673,16 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "iḥsān is the servant's good conduct in the first clause and Allah's benevolence in the second. bisāṭ: lit. 'carpet', the footing one stands on.",
-      terms: [],
+      terms: [
+        {
+          slug: "bisat",
+          rendering: "ground",
+        },
+        {
+          slug: "ihsan",
+          rendering: "good conduct / benevolence",
+        },
+      ],
     },
   },
   {
@@ -2135,7 +3693,16 @@ export const hikam = [
     english: {
       text: "The lights of the wise go before their words, so that wherever illumination has reached, expression arrives.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "hukama",
+          rendering: "the wise",
+        },
+        {
+          slug: "tanwir-tabir",
+          rendering: "illumination / expression",
+        },
+      ],
     },
   },
   {
@@ -2157,7 +3724,16 @@ export const hikam = [
     english: {
       text: "Whoever has been granted leave to give expression, his words are understood in the ears of creatures and his allusion (ishāra) is made clear to them.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ibara",
+          rendering: "words",
+        },
+        {
+          slug: "ishara",
+          rendering: "allusion",
+        },
+      ],
     },
   },
   {
@@ -2168,7 +3744,12 @@ export const hikam = [
     english: {
       text: "Realities may come out with their lights eclipsed when you have not been granted leave to disclose them.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "haqaiq",
+          rendering: "realities",
+        },
+      ],
     },
   },
   {
@@ -2180,7 +3761,24 @@ export const hikam = [
     english: {
       text: "Their words arise either from an overflowing of ecstasy (wajd) or from the aim of guiding an aspirant (murīd). The first is the state of wayfarers; the second is the state of those of firm standing (makina) and realisation (taḥqīq).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "wajd",
+          rendering: "ecstasy",
+        },
+        {
+          slug: "murid",
+          rendering: "aspirant",
+        },
+        {
+          slug: "salikin",
+          rendering: "wayfarers",
+        },
+        {
+          slug: "arbab-al-makina-wa-l-muhaqqiqin",
+          rendering: "those of firm standing and realisation",
+        },
+      ],
     },
   },
   {
@@ -2203,7 +3801,16 @@ export const hikam = [
     english: {
       text: "A station (maqām) may be described by one who has glimpsed it from afar, or by one who has arrived at it; and the two are confused except by one who has inner sight (baṣīra).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "maqam",
+          rendering: "station",
+        },
+        {
+          slug: "basira",
+          rendering: "inner sight",
+        },
+      ],
     },
   },
   {
@@ -2215,7 +3822,20 @@ export const hikam = [
     english: {
       text: "The wayfarer should not speak of his inward arrivals (wāridāt), for that lessens their working in his heart and keeps him from truthfulness with his Lord.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "salik",
+          rendering: "wayfarer",
+        },
+        {
+          slug: "waridat",
+          rendering: "inward arrivals",
+        },
+        {
+          slug: "sidq",
+          rendering: "truthfulness",
+        },
+      ],
     },
   },
   {
@@ -2228,7 +3848,12 @@ export const hikam = [
       text: "Do not stretch out your hand to take from creatures unless you see your Master as the Giver in them. If that is how you are, then take what accords with sacred knowledge (ʿilm).",
       translator: "Dr Yusuf Chaudhary",
       notes: "ʿilm here is knowledge of the Sacred Law.",
-      terms: [],
+      terms: [
+        {
+          slug: "ilm",
+          rendering: "sacred knowledge",
+        },
+      ],
     },
   },
   {
@@ -2240,7 +3865,16 @@ export const hikam = [
     english: {
       text: "The knower of Allah (ʿārif) may be ashamed to raise his need to his Master, content with His will; how then should he not be ashamed to raise it to His creatures?",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "arif",
+          rendering: "knower of Allah",
+        },
+        {
+          slug: "mashia",
+          rendering: "divine will",
+        },
+      ],
     },
   },
   {
@@ -2251,7 +3885,12 @@ export const hikam = [
     english: {
       text: "When two matters are unclear to you, see which is heavier on the ego (nafs) and follow it, for nothing weighs on the ego except what is true.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "nafs",
+          rendering: "the ego",
+        },
+      ],
     },
   },
   {
@@ -2262,7 +3901,20 @@ export const hikam = [
     english: {
       text: "Among the signs of following caprice (hawā) are hastening to supererogatory good works and being lazy in carrying out obligations.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "hawa",
+          rendering: "caprice",
+        },
+        {
+          slug: "nawafil",
+          rendering: "supererogatory works",
+        },
+        {
+          slug: "wajibat",
+          rendering: "obligations",
+        },
+      ],
     },
   },
   {
@@ -2274,7 +3926,20 @@ export const hikam = [
     english: {
       text: "He bound acts of obedience to specific times so that procrastination would not keep you from them, and He made the time broad for you so that you would keep a share of choice.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "tat",
+          rendering: "acts of obedience",
+        },
+        {
+          slug: "taswif",
+          rendering: "procrastination",
+        },
+        {
+          slug: "ikhtiyar",
+          rendering: "choice",
+        },
+      ],
     },
   },
   {
@@ -2287,7 +3952,16 @@ export const hikam = [
       text: "He knew how little servants would rise to deal with Him, so He made obedience to Him obligatory upon them, driving them to Him with obligation as their chains. 'Your Lord marvels at people who are led to Paradise in chains.'",
       translator: "Dr Yusuf Chaudhary",
       notes: "The closing quotation is a ḥadīth (al-Bukhārī has 'Allah marvels at...').",
-      terms: [],
+      terms: [
+        {
+          slug: "muamala",
+          rendering: "dealing",
+        },
+        {
+          slug: "ijab",
+          rendering: "obligation",
+        },
+      ],
     },
   },
   {
@@ -2298,7 +3972,12 @@ export const hikam = [
     english: {
       text: "He made His service obligatory upon you, and in truth He has made nothing obligatory upon you but entering His Paradise.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "khidma",
+          rendering: "service",
+        },
+      ],
     },
   },
   {
@@ -2310,7 +3989,16 @@ export const hikam = [
     english: {
       text: "Whoever thinks it strange that Allah should rescue him from his desire and bring him forth from his heedlessness has deemed the divine power incapable. 'And Allah has power over all things' (Qurʾān 18:45).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "shahwa",
+          rendering: "desire",
+        },
+        {
+          slug: "ghafla",
+          rendering: "heedlessness",
+        },
+      ],
     },
   },
   {
@@ -2332,7 +4020,12 @@ export const hikam = [
     english: {
       text: "Whoever does not know the worth of blessings while he has them learns it when they are lost.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "niam",
+          rendering: "blessings",
+        },
+      ],
     },
   },
   {
@@ -2344,7 +4037,16 @@ export const hikam = [
       text: "Do not let the inflow of blessings dazzle you away from fulfilling the duties of gratitude, for that is something that lowers your worth.",
       translator: "Dr Yusuf Chaudhary",
       notes: "wāridāt here means arriving blessings, not inward arrivals in the technical sense.",
-      terms: [],
+      terms: [
+        {
+          slug: "waridat-al-niam",
+          rendering: "the inflow of blessings",
+        },
+        {
+          slug: "shukr",
+          rendering: "gratitude",
+        },
+      ],
     },
   },
   {
@@ -2355,7 +4057,12 @@ export const hikam = [
     english: {
       text: "When the sweetness of caprice (hawā) takes hold of the heart, that is the incurable disease.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "hawa",
+          rendering: "caprice",
+        },
+      ],
     },
   },
   {
@@ -2366,7 +4073,20 @@ export const hikam = [
     english: {
       text: "Nothing drives desire (shahwa) from the heart except a fear that unsettles or a longing that gives no rest.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "shahwa",
+          rendering: "desire",
+        },
+        {
+          slug: "khawf",
+          rendering: "fear",
+        },
+        {
+          slug: "shawq",
+          rendering: "longing",
+        },
+      ],
     },
   },
   {
@@ -2379,7 +4099,12 @@ export const hikam = [
       text: "Just as He does not love a deed shared with another, He does not love a heart shared with another. The shared deed He does not accept, and to the shared heart He does not turn.",
       translator: "Dr Yusuf Chaudhary",
       notes: "Wordplay yaqbaluhu / yuqbilu ʿalayhi ('accept / turn to') is partly kept.",
-      terms: [],
+      terms: [
+        {
+          slug: "mushtarak",
+          rendering: "shared with another",
+        },
+      ],
     },
   },
   {
@@ -2390,7 +4115,12 @@ export const hikam = [
     english: {
       text: "There are lights permitted to reach, and lights permitted to enter.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "wusul-dukhul",
+          rendering: "reaching / entering",
+        },
+      ],
     },
   },
   {
@@ -2401,7 +4131,12 @@ export const hikam = [
     english: {
       text: "Lights may come upon you and find the heart stuffed with the forms of traces (āthār), and so depart from where they descended.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "athar",
+          rendering: "traces",
+        },
+      ],
     },
   },
   {
@@ -2414,7 +4149,20 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "Arabic reading: the PDF prints تَمْلأْهُ ('you fill it', or a misprint). The standard text has يَمْلَأْهُ ('He fills it'), which the translation follows.",
-      terms: [],
+      terms: [
+        {
+          slug: "aghyar",
+          rendering: "things other than Him",
+        },
+        {
+          slug: "marif",
+          rendering: "knowledge of Allah",
+        },
+        {
+          slug: "asrar",
+          rendering: "divine secrets",
+        },
+      ],
     },
   },
   {
@@ -2425,7 +4173,12 @@ export const hikam = [
     english: {
       text: "Do not think His giving slow in coming; rather, think your own turning to Him slow.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "iqbal",
+          rendering: "turning to Him",
+        },
+      ],
     },
   },
   {
@@ -2439,7 +4192,20 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "Arabic reading: the PDF prints حُقوقٌ في الأوْقاتِ in both clauses. The standard text reads the second as وَحُقوقُ الأوْقاتِ ('the duties of the times themselves'), which the contrast requires; the translation follows it. ghayrihi read as 'another moment'.",
-      terms: [],
+      terms: [
+        {
+          slug: "huquq",
+          rendering: "duties",
+        },
+        {
+          slug: "qada",
+          rendering: "making up",
+        },
+        {
+          slug: "waqt",
+          rendering: "moment",
+        },
+      ],
     },
   },
   {
@@ -2472,7 +4238,12 @@ export const hikam = [
     english: {
       text: "Your obedience brings Him no benefit, and your disobedience no harm. He has commanded you this and forbidden you that only for what returns to you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ta-masiya",
+          rendering: "obedience / disobedience",
+        },
+      ],
     },
   },
   {
@@ -2483,7 +4254,16 @@ export const hikam = [
     english: {
       text: "The turning towards Him of whoever turns does not add to His might, nor does the turning away of whoever turns away diminish it.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "izz",
+          rendering: "might",
+        },
+        {
+          slug: "iqbal-idbar",
+          rendering: "turning towards / turning away",
+        },
+      ],
     },
   },
   {
@@ -2494,7 +4274,16 @@ export const hikam = [
     english: {
       text: "Your arrival at Allah is arrival at knowledge of Him. Beyond that, our Lord is too exalted for anything to be joined to Him or for Him to be joined to anything.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "wusul",
+          rendering: "arrival",
+        },
+        {
+          slug: "ilm-bihi",
+          rendering: "knowledge of Him",
+        },
+      ],
     },
   },
   {
@@ -2505,7 +4294,16 @@ export const hikam = [
     english: {
       text: "Your nearness to Him is that you witness His nearness; otherwise, what have you to do with His nearness?",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "qurb",
+          rendering: "nearness",
+        },
+        {
+          slug: "mushahid",
+          rendering: "witnessing",
+        },
+      ],
     },
   },
   {
@@ -2517,7 +4315,20 @@ export const hikam = [
     english: {
       text: "Realities arrive in the state of self-disclosure (tajallī) in summary form, and after comprehension comes their elucidation. 'So when We recite it, follow its recitation; then upon Us is its explanation' (Qurʾān 75:18-19).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "haqaiq",
+          rendering: "realities",
+        },
+        {
+          slug: "tajalli",
+          rendering: "self-disclosure",
+        },
+        {
+          slug: "bayan",
+          rendering: "elucidation",
+        },
+      ],
     },
   },
   {
@@ -2528,7 +4339,16 @@ export const hikam = [
     english: {
       text: "When divine inward arrivals (wāridāt) come to you, they demolish your habits. 'Kings, when they enter a town, ruin it' (Qurʾān 27:34).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "waridat-al-ilahiyya",
+          rendering: "divine inward arrivals",
+        },
+        {
+          slug: "awaid",
+          rendering: "habits",
+        },
+      ],
     },
   },
   {
@@ -2540,7 +4360,16 @@ export const hikam = [
     english: {
       text: "The inward arrival (wārid) comes from the presence of One who is All-Compelling; hence nothing confronts it without being shattered by it. 'Rather, We hurl the truth against falsehood, and it shatters it, and behold, it vanishes' (Qurʾān 21:18).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "warid",
+          rendering: "inward arrival",
+        },
+        {
+          slug: "qahhar",
+          rendering: "All-Compelling",
+        },
+      ],
     },
   },
   {
@@ -2551,7 +4380,12 @@ export const hikam = [
     english: {
       text: "How can the Real be veiled by anything, when the very thing by which He would be veiled is where He is manifest, existent and present?",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "haqq",
+          rendering: "the Real",
+        },
+      ],
     },
   },
   {
@@ -2562,7 +4396,16 @@ export const hikam = [
     english: {
       text: "Do not despair of a deed being accepted in which you did not find presence (ḥuḍūr). He may accept a deed whose fruit you do not perceive here and now.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "hudur",
+          rendering: "presence",
+        },
+        {
+          slug: "ajilan",
+          rendering: "here and now",
+        },
+      ],
     },
   },
   {
@@ -2574,7 +4417,12 @@ export const hikam = [
     english: {
       text: "Do not commend an inward arrival (wārid) whose fruit you do not know. The purpose of a cloud is not that it rains; its purpose is that it brings forth fruit.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "warid",
+          rendering: "inward arrival",
+        },
+      ],
     },
   },
   {
@@ -2586,7 +4434,16 @@ export const hikam = [
     english: {
       text: "Do not seek the persistence of inward arrivals (wāridāt) after they have spread their lights and deposited their secrets. In Allah you have sufficiency without anything else, and nothing can suffice you without Him.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "waridat",
+          rendering: "inward arrivals",
+        },
+        {
+          slug: "ghina",
+          rendering: "sufficiency",
+        },
+      ],
     },
   },
   {
@@ -2598,7 +4455,12 @@ export const hikam = [
     english: {
       text: "Your looking for the persistence of anything other than Him is proof that you have not found Him; and your feeling desolate at the loss of anything besides Him is proof that you have no union (wuṣla) with Him.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "wusla",
+          rendering: "union",
+        },
+      ],
     },
   },
   {
@@ -2610,7 +4472,24 @@ export const hikam = [
     english: {
       text: "Bliss, however varied its forms, is only through witnessing Him and drawing near to Him; and torment, however varied its forms, is only because of His veil. So the cause of torment is the existence of the veil, and the completion of bliss is in gazing upon the Noble Face of Allah.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "naim",
+          rendering: "bliss",
+        },
+        {
+          slug: "adhab",
+          rendering: "torment",
+        },
+        {
+          slug: "hijab",
+          rendering: "veil",
+        },
+        {
+          slug: "shuhud",
+          rendering: "witnessing",
+        },
+      ],
     },
   },
   {
@@ -2621,7 +4500,12 @@ export const hikam = [
     english: {
       text: "The cares and sorrows that hearts feel come only from their being denied direct vision (ʿiyān).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "iyan",
+          rendering: "direct vision",
+        },
+      ],
     },
   },
   {
@@ -2632,7 +4516,12 @@ export const hikam = [
     english: {
       text: "Part of the completeness of His blessing upon you is that He provides you with what suffices you and withholds from you what would make you transgress.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "nima",
+          rendering: "blessing",
+        },
+      ],
     },
   },
   {
@@ -2656,7 +4545,12 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "wilāya also means sainthood; the aphorism plays on worldly office against the lasting 'office' of nearness to Allah.",
-      terms: [],
+      terms: [
+        {
+          slug: "wilaya",
+          rendering: "office",
+        },
+      ],
     },
   },
   {
@@ -2669,7 +4563,12 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "'This world' is supplied: the Arabic has only the feminine pronoun (-hā), understood by commentators as al-dunyā.",
-      terms: [],
+      terms: [
+        {
+          slug: "raghghabatka-zahhadatka",
+          rendering: "awaken your desire / make you renounce",
+        },
+      ],
     },
   },
   {
@@ -2682,7 +4581,16 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "'This world' is supplied for the pronoun (-hā). aghyār may here carry its other sense of 'vicissitudes, changes'.",
-      terms: [],
+      terms: [
+        {
+          slug: "aghyar",
+          rendering: "things other than Him",
+        },
+        {
+          slug: "akdar",
+          rendering: "troubles",
+        },
+      ],
     },
   },
   {
@@ -2705,7 +4613,12 @@ export const hikam = [
     english: {
       text: "Beneficial knowledge is that whose ray spreads out in the breast and by which the veil is lifted from the heart.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ilm-al-nafi",
+          rendering: "beneficial knowledge",
+        },
+      ],
     },
   },
   {
@@ -2716,7 +4629,12 @@ export const hikam = [
     english: {
       text: "The finest knowledge is knowledge joined with reverent fear (khashya).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "khashya",
+          rendering: "reverent fear",
+        },
+      ],
     },
   },
   {
@@ -2727,7 +4645,12 @@ export const hikam = [
     english: {
       text: "Knowledge, if accompanied by reverent fear (khashya), is in your favour; otherwise it is against you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "khashya",
+          rendering: "reverent fear",
+        },
+      ],
     },
   },
   {
@@ -2739,7 +4662,12 @@ export const hikam = [
     english: {
       text: "When it pains you that people do not turn to you, or that they turn to you with blame, go back to Allah's knowledge of you. If His knowledge does not content you, then your affliction in not being content with His knowledge is greater than your affliction in the harm they do you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "qana",
+          rendering: "contentment",
+        },
+      ],
     },
   },
   {
@@ -2763,7 +4691,12 @@ export const hikam = [
       text: "If you know that Satan is never heedless of you, then do not be heedless of Him who holds your forelock in His hand.",
       translator: "Dr Yusuf Chaudhary",
       notes: "'Your forelock in His hand' echoes Qurʾān 11:56.",
-      terms: [],
+      terms: [
+        {
+          slug: "shaytan",
+          rendering: "Satan",
+        },
+      ],
     },
   },
   {
@@ -2775,7 +4708,12 @@ export const hikam = [
       text: "He made him an enemy to you so as to drive you by him towards Himself, and He stirred up the ego (nafs) against you so that your turning to Him would be constant.",
       translator: "Dr Yusuf Chaudhary",
       notes: "'him' is Satan, from 236.",
-      terms: [],
+      terms: [
+        {
+          slug: "nafs",
+          rendering: "the ego",
+        },
+      ],
     },
   },
   {
@@ -2787,7 +4725,16 @@ export const hikam = [
     english: {
       text: "Whoever ascribes humility to himself is truly arrogant, for humility can only come down from a height. So whenever you ascribe humility to yourself, you are truly arrogant.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "tawadu",
+          rendering: "humility",
+        },
+        {
+          slug: "mutakabbir",
+          rendering: "arrogant",
+        },
+      ],
     },
   },
   {
@@ -2799,7 +4746,12 @@ export const hikam = [
     english: {
       text: "The humble one is not he who, when he humbles himself, sees himself as above what he has done; the humble one is he who, when he humbles himself, sees himself as beneath what he has done.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "mutawadi",
+          rendering: "the humble one",
+        },
+      ],
     },
   },
   {
@@ -2810,7 +4762,16 @@ export const hikam = [
     english: {
       text: "True humility is that which arises from witnessing His majesty and the self-disclosure (tajallī) of His attribute.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "tawadu",
+          rendering: "humility",
+        },
+        {
+          slug: "tajalli",
+          rendering: "self-disclosure",
+        },
+      ],
     },
   },
   {
@@ -2823,7 +4784,12 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "The Arabic has only al-waṣf twice; 'your own' and 'His' are supplied from the commentarial reading.",
-      terms: [],
+      terms: [
+        {
+          slug: "wasf",
+          rendering: "attribute",
+        },
+      ],
     },
   },
   {
@@ -2835,7 +4801,12 @@ export const hikam = [
     english: {
       text: "The believer is so taken up with praising Allah that he does not thank himself, and so taken up with Allah's rights that he does not remember his own interests.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "huzuz",
+          rendering: "his own interests",
+        },
+      ],
     },
   },
   {
@@ -2847,7 +4818,12 @@ export const hikam = [
     english: {
       text: "The lover is not one who hopes for recompense from his beloved or seeks some aim from him. The lover is the one who gives himself to you; the lover is not the one to whom you give.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "muhibb",
+          rendering: "the lover",
+        },
+      ],
     },
   },
   {
@@ -2859,7 +4835,20 @@ export const hikam = [
     english: {
       text: "Were it not for the arenas of the ego (nufūs), the journey of those journeying would not take place. No distance lies between you and Him for your travelling to fold up, and no breach lies between you and Him for your union (wuṣla) to mend.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "mayadin-al-nufus",
+          rendering: "the arenas of the ego",
+        },
+        {
+          slug: "sairin",
+          rendering: "those journeying",
+        },
+        {
+          slug: "wusla",
+          rendering: "union",
+        },
+      ],
     },
   },
   {
@@ -2871,7 +4860,20 @@ export const hikam = [
     english: {
       text: "He placed you in the intermediate world between His visible kingdom (mulk) and His unseen dominion (malakūt) to teach you how lofty your rank is among His creatures, and that you are a pearl enfolded in the shells of His created things.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "mulk",
+          rendering: "visible kingdom",
+        },
+        {
+          slug: "malakut",
+          rendering: "unseen dominion",
+        },
+        {
+          slug: "mukawwanat",
+          rendering: "created things",
+        },
+      ],
     },
   },
   {
@@ -2882,7 +4884,20 @@ export const hikam = [
     english: {
       text: "The created world contains you only in respect of your bodily nature; it does not contain you in respect of the reality of your spiritual nature.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "kawn",
+          rendering: "the created world",
+        },
+        {
+          slug: "juthmaniyya",
+          rendering: "bodily nature",
+        },
+        {
+          slug: "ruhaniyya",
+          rendering: "spiritual nature",
+        },
+      ],
     },
   },
   {
@@ -2893,7 +4908,20 @@ export const hikam = [
     english: {
       text: "Whoever is in the created world without the fields of the unseen being opened to him is imprisoned by what surrounds him and confined in the frame of his own self.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "kawn",
+          rendering: "the created world",
+        },
+        {
+          slug: "ghuyub",
+          rendering: "the unseen",
+        },
+        {
+          slug: "haykal",
+          rendering: "frame",
+        },
+      ],
     },
   },
   {
@@ -2904,7 +4932,16 @@ export const hikam = [
     english: {
       text: "Until you witness their Creator, you are with created things; once you witness Him, they are with you.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "akwan",
+          rendering: "created things",
+        },
+        {
+          slug: "mukawwin",
+          rendering: "their Creator",
+        },
+      ],
     },
   },
   {
@@ -2918,7 +4955,16 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "laysa minka wa-ilayka is compressed; read as 'neither originates in you nor returns to you as its own'.",
-      terms: [],
+      terms: [
+        {
+          slug: "khususiyya",
+          rendering: "special election",
+        },
+        {
+          slug: "bashariya",
+          rendering: "human nature",
+        },
+      ],
     },
   },
   {
@@ -2930,7 +4976,32 @@ export const hikam = [
     english: {
       text: "By the existence of His traces He points to the existence of His names; by the existence of His names, to the reality of His attributes; and by the reality of His attributes, to the existence of His Essence, since an attribute cannot subsist by itself. To those drawn by divine attraction (jadhb) He unveils the perfection of His Essence, then returns them to witnessing His attributes, then brings them back to attachment to His names, then returns them to witnessing His traces. Wayfarers go the opposite way. So the end of the wayfarers is the beginning of those drawn (majdhūbūn), and the beginning of the wayfarers is the end of those drawn, though not in the same sense. They may meet on the path, the one ascending and the other descending.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "athar",
+          rendering: "traces",
+        },
+        {
+          slug: "dhat",
+          rendering: "Essence",
+        },
+        {
+          slug: "jadhb",
+          rendering: "divine attraction",
+        },
+        {
+          slug: "majdhubun",
+          rendering: "those drawn",
+        },
+        {
+          slug: "salikun",
+          rendering: "wayfarers",
+        },
+        {
+          slug: "taraqqi-tadalli",
+          rendering: "ascending / descending",
+        },
+      ],
     },
   },
   {
@@ -2942,7 +5013,20 @@ export const hikam = [
     english: {
       text: "The worth of the lights of hearts and innermost secrets is known only in the unseen dominion (malakūt), just as the lights of the sky appear only in the visible kingdom (mulk).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "asrar",
+          rendering: "innermost secrets",
+        },
+        {
+          slug: "malakut",
+          rendering: "unseen dominion",
+        },
+        {
+          slug: "mulk",
+          rendering: "visible kingdom",
+        },
+      ],
     },
   },
   {
@@ -2953,7 +5037,12 @@ export const hikam = [
     english: {
       text: "Finding the fruits of acts of obedience here and now is glad tidings to those who act that they will be rewarded for them hereafter.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "ajilan-ajilan",
+          rendering: "here and now / hereafter",
+        },
+      ],
     },
   },
   {
@@ -2964,7 +5053,16 @@ export const hikam = [
     english: {
       text: "How can you seek recompense for a deed that He bestows on you as charity? Or how can you seek reward for a truthfulness that He gives to you as a gift?",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "iwad",
+          rendering: "recompense",
+        },
+        {
+          slug: "sidq",
+          rendering: "truthfulness",
+        },
+      ],
     },
   },
   {
@@ -2976,7 +5074,12 @@ export const hikam = [
     english: {
       text: "There are people whose lights precede their remembrance (dhikr), people whose remembrance precedes their lights, people whose remembrance and lights are equal, and people who have neither remembrance nor lights. We seek refuge in Allah from that.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "adhkar",
+          rendering: "remembrance",
+        },
+      ],
     },
   },
   {
@@ -2990,7 +5093,12 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "The final passives (yuhtadā, yuqtadā) are impersonal; read as others being guided and following.",
-      terms: [],
+      terms: [
+        {
+          slug: "dhakir",
+          rendering: "one who remembers",
+        },
+      ],
     },
   },
   {
@@ -3001,7 +5109,20 @@ export const hikam = [
     english: {
       text: "No outward remembrance (dhikr) arises except from inward witnessing and reflection (fikr).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "dhikr",
+          rendering: "remembrance",
+        },
+        {
+          slug: "shuhud",
+          rendering: "witnessing",
+        },
+        {
+          slug: "fikr",
+          rendering: "reflection",
+        },
+      ],
     },
   },
   {
@@ -3013,7 +5134,16 @@ export const hikam = [
       text: "He had you witness before asking you to testify, so outward forms spoke of His divinity, and hearts and innermost beings (sarāʾir) realised His Oneness (aḥadiyya).",
       translator: "Dr Yusuf Chaudhary",
       notes: "Alludes to the primordial covenant, Qurʾān 7:172.",
-      terms: [],
+      terms: [
+        {
+          slug: "sarair",
+          rendering: "innermost beings",
+        },
+        {
+          slug: "ahadiyya",
+          rendering: "Oneness",
+        },
+      ],
     },
   },
   {
@@ -3027,7 +5157,20 @@ export const hikam = [
       translator: "Dr Yusuf Chaudhary",
       notes:
         "madhkūran bihi and ḥaqqaqa nisbatahu ladayka are compressed. Read as: people know and mention you as one of His, because He has confirmed your affiliation to Him. karāmāt here means honours, not marvels.",
-      terms: [],
+      terms: [
+        {
+          slug: "karamat",
+          rendering: "honours",
+        },
+        {
+          slug: "dhakir-madhkur",
+          rendering: "one who remembers / one remembered",
+        },
+        {
+          slug: "nisba",
+          rendering: "belonging",
+        },
+      ],
     },
   },
   {
@@ -3039,7 +5182,12 @@ export const hikam = [
       text: "Many a life has stretched over long years yet had little divine support; and many a life has been short in years yet had abundant support.",
       translator: "Dr Yusuf Chaudhary",
       notes: "The pun āmād / amdād cannot be kept.",
-      terms: [],
+      terms: [
+        {
+          slug: "amad-amdad",
+          rendering: "years / support",
+        },
+      ],
     },
   },
   {
@@ -3051,7 +5199,16 @@ export const hikam = [
     english: {
       text: "Whoever is blessed in his lifetime attains in a short span such favours from Allah, exalted is He, as no expression can encompass and no allusion can reach.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "minan",
+          rendering: "favours",
+        },
+        {
+          slug: "ibara-ishara",
+          rendering: "expression / allusion",
+        },
+      ],
     },
   },
   {
@@ -3062,7 +5219,12 @@ export const hikam = [
     english: {
       text: "Utter forsakenness (khidhlān) is to be free of distractions yet not turn to Him, and to have few hindrances yet not set out towards Him.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "khidhlan",
+          rendering: "forsakenness",
+        },
+      ],
     },
   },
   {
@@ -3074,7 +5236,16 @@ export const hikam = [
       text: "Reflection (fikra) is the heart's journeying through the fields of things other than Him (aghyār).",
       translator: "Dr Yusuf Chaudhary",
       notes: "aghyār here means created things as objects of reflection, not distractions.",
-      terms: [],
+      terms: [
+        {
+          slug: "fikra",
+          rendering: "reflection",
+        },
+        {
+          slug: "aghyar",
+          rendering: "things other than Him",
+        },
+      ],
     },
   },
   {
@@ -3085,7 +5256,12 @@ export const hikam = [
     english: {
       text: "Reflection (fikra) is the heart's lamp; if it goes out, the heart has no light.",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "fikra",
+          rendering: "reflection",
+        },
+      ],
     },
   },
   {
@@ -3097,7 +5273,24 @@ export const hikam = [
     english: {
       text: "Reflection is of two kinds: the reflection of assent and faith, and the reflection of witnessing and direct vision (ʿiyān). The first belongs to people of consideration (iʿtibār); the second to people of witnessing and inner perception (istibṣār).",
       translator: "Dr Yusuf Chaudhary",
-      terms: [],
+      terms: [
+        {
+          slug: "fikra",
+          rendering: "reflection",
+        },
+        {
+          slug: "iyan",
+          rendering: "direct vision",
+        },
+        {
+          slug: "itibar",
+          rendering: "consideration",
+        },
+        {
+          slug: "istibsar",
+          rendering: "inner perception",
+        },
+      ],
     },
   },
 ] satisfies readonly HikmahInput[];
