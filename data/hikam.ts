@@ -9,7 +9,12 @@ export const hikam = [
     number: 1,
     pages: [1],
     arabic: "مِنْ عَلامَةِ الاعْتِمادِ عَلى العَمَلِ نُقْصانُ الرَّجاءِ عِنْدَ وُجودِ الزَّللِ.",
-    english: null,
+    english: {
+      text: "Among the signs of reliance upon one's deeds is that hope grows less when a lapse occurs.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "nuqṣān is a lessening of hope, not its loss.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-002",
@@ -17,28 +22,48 @@ export const hikam = [
     pages: [1],
     arabic:
       "إرادَتُكَ التَّجْريدَ مَعَ إقامَةِ اللهِ إيّاكَ في الأَسْبابِ مِنَ الشَّهْوَةِ الخَفيَّةِ، وإرادَتُكَ الأَسْبابَ مَعَ إقامَةِ اللهِ إيّاكَ فِي التَّجْريدِ انْحِطاطٌ عَنِ الهِمَّةِ العَلِيَّةِ.",
-    english: null,
+    english: {
+      text: "To want detachment (tajrīd) when Allah has placed you among the means (asbāb) is a form of hidden desire; and to want the means when Allah has placed you in detachment is a descent from lofty aspiration (himma).",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "min al-shahwa read partitively ('a form of').",
+      terms: [],
+    },
   },
   {
     id: "hikmah-003",
     number: 3,
     pages: [1],
     arabic: "سَوَابِقُ الهِمَمِ لا تَخْرِقُ أَسْوارَ الأَقْدارِ.",
-    english: null,
+    english: {
+      text: "The onrush of aspirations does not breach the ramparts of divine decree.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "sawābiq read with the commentators as the forceful, outstripping resolves of the spiritually powerful.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-004",
     number: 4,
     pages: [1],
     arabic: "أَرِحْ نَفْسَكَ مِنَ التَّدْبيرِ. فَما قامَ بِهِ غَيرُكَ عَنْكَ لا تَقُمْ بِهِ لِنَفْسِكَ.",
-    english: null,
+    english: {
+      text: "Give yourself rest from planning (tadbīr): what another has taken on for you, do not take on yourself.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "ghayruka means Allah.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-005",
     number: 5,
     pages: [1],
     arabic: "اجْتِهادُكَ فيما ضُمِنَ لَكَ وَتَقصيرُكَ فيما طُلِبَ مِنْكَ دَليلٌ عَلى انْطِماسِ البَصيرَةِ مِنْكَ.",
-    english: null,
+    english: {
+      text: "Your striving for what you have been guaranteed, and your falling short in what has been asked of you, are proof that your inner sight (baṣīra) has been effaced.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-006",
@@ -46,7 +71,12 @@ export const hikam = [
     pages: [2],
     arabic:
       "لا يَكُنْ تأَخُّرُ أَمَدِ العَطاءِ مَعَ الإلْحاحِ في الدُّعاءِ مُوْجِباً لِيأْسِكَ. فَهُوَ ضَمِنَ لَكَ الإِجابةَ فيما يَخْتارُهُ لَكَ لا فيما تَخْتارُهُ لِنَفْسِكَ. وَفي الوَقْتِ الَّذي يُريدُ لا فِي الوَقْتِ الَّذي تُرْيدُ.",
-    english: null,
+    english: {
+      text: "Should the appointed time of the gift be delayed despite your insistent supplication (duʿāʾ), do not let that drive you to despair. He has pledged you an answer, but with what He selects for you rather than what you select for yourself, and when He wills rather than when you wish.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "yurīd / turīd varied as 'wills / wish'.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-007",
@@ -54,7 +84,11 @@ export const hikam = [
     pages: [2],
     arabic:
       "لا يُشَكّكَنَّكَ في الوَعْدِ عَدَمُ وُقوعِ المَوْعودِ، وإنْ تَعَيَّنَ زَمَنُهُ؛ لِئَلّا يَكونَ ذلِكَ قَدْحاً في بَصيرَتِكَ وإخْماداً لِنُوْرِ سَريرَتِكَ.",
-    english: null,
+    english: {
+      text: "Let not the failure of the promised thing to come about make you doubt the promise, even if its time had been fixed, lest that wound your inner sight and put out the light of your innermost being (sarīra).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-008",
@@ -62,35 +96,55 @@ export const hikam = [
     pages: [2],
     arabic:
       "إذا فَتَحَ لَكَ وِجْهَةً مِنَ التَّعَرُّفِ فَلا تُبالِ مَعَها إنْ قَلَّ عَمَلُكَ. فإِنَّهُ ما فَتَحَها لَكَ إلا وَهُوَ يُريدُ أَنْ يَتَعَرَّفَ إِليْكَ؛ أَلَمْ تَعْلَمْ أَنَّ التَّعَرُّفَ هُوَ مُوْرِدُهُ عَلَيْكَ والأَعْمالَ أَنْتَ مُهديها إلَيهِ. وَأَينَ ما تُهْديهَ إلَيهَ مِمَّا هُوَ مُورِدُهُ عَلَيْكَ.",
-    english: null,
+    english: {
+      text: "When He opens to you a way (wijha) of coming to know Him, pay no mind that your deeds are few, for He opened it only because He means to make Himself known to you. Are you not aware that His making Himself known (taʿarruf) is something He brings to you, while deeds are something you carry to Him as a gift? How can what you carry to Him compare with what He brings to you!",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-009",
     number: 9,
     pages: [3],
     arabic: "تَنَوَّعَتْ أَجْناسُ الأَعْمالِ لَتَنَوُّعِ وارِداتِ الأَحْوالِ.",
-    english: null,
+    english: {
+      text: "The kinds of deeds vary because the inward arrivals (wāridāt) of the spiritual states vary.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-010",
     number: 10,
     pages: [3],
     arabic: "الأَعْمالُ صُوَرٌ قَائمَةٌ، وَأَرْواحُها وُجودُ سِرِّ الإِخْلاصِ فِيها.",
-    english: null,
+    english: {
+      text: "Deeds are standing forms, and their spirits are the presence within them of the secret of sincerity (ikhlāṣ).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-011",
     number: 11,
     pages: [3],
     arabic: "ادْفِنْ وُجودَكَ في أَرْضِ الخُمولِ، فَما نَبَتَ مِمّا لَمْ يُدْفَنْ لا يَتِمُّ نِتاجُهُ.",
-    english: null,
+    english: {
+      text: "Bury your existence in the soil of obscurity (khumūl); whatever springs up from seed left unburied never ripens fully.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-012",
     number: 12,
     pages: [3],
     arabic: "ما نَفَعَ القَلْبَ شَىءٌ مِثْلُ عُزْلَةٍ يَدْخُلُ بِها مَيْدانَ فِكْرَةٍ.",
-    english: null,
+    english: {
+      text: "Nothing benefits the heart like a withdrawal (ʿuzla) by which it enters the field of reflection (fikra).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-013",
@@ -98,7 +152,13 @@ export const hikam = [
     pages: [3, 4],
     arabic:
       "كَيْفَ يُشْرِقُ قَلْبٌ صُوَرُ الأَكْوانِ مُنْطَبِعَةٌ في مِرْآتهِ. أَمْ كَيْفَ يَرْحَلُ إلى اللهِ وَهُوَ مُكَبَّلٌ بِشَهْواتِهِ. أَمْ كَيْفَ يَطمَعُ أَنْ يَدْخُلَ حَضْرَةَ اللهِ وَهُوَ لَمْ يَتَطَهَرْ مِنْ جَنْابِةِ غَفْلاتِهِ. أَمْ كَيْفَ يَرْجو أَنْ يَفْهَمَ دَقائِقَ الأَسْرارِ وَهُوَ لَمْ يَتُبْ مِنْ هَفْواتِهِ.",
-    english: null,
+    english: {
+      text: "How can a heart shine while the forms of created things are stamped upon its mirror? How can it set out for Allah while bound in the fetters of its appetites? How can it aspire to enter Allah's presence when it has not cleansed itself of the major impurity (janāba) of its lapses into heedlessness? How can it hope to grasp the finer points of the divine secrets when it has not turned in repentance from its slips?",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "janāba is the legal state of major ritual impurity, used as a metaphor for heedlessness.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-014",
@@ -106,14 +166,24 @@ export const hikam = [
     pages: [4],
     arabic:
       "الكونُ كلُّهُ ظُلْمَةٌ وإِنَّما أَنارَهُ ظُهورُ الحقِّ فيهِ. فَمَنْ رَأى الكَوْنَ وَلَمْ يَشْهَدْهُ فيهِ أَوْ عِنْدَهُ أَوْ قَبْلَهُ أَوْ بَعْدَه فَقَدْ أَعْوَزَهُ وُجودُ الأَنْوارِ وَحُجِبَتْ عَنْهُ شُموسُ المَعارِفِ بِسُحُبِ الآثارِ.",
-    english: null,
+    english: {
+      text: "The created world (kawn) is all darkness; it is lit only by the manifestation of the Real (al-Ḥaqq) within it. Whoever sees the created world without witnessing Him in it, with it, before it or after it has been deprived of lights, and the suns of knowledge of Allah (maʿārif) are hidden from him behind the clouds of traces (āthār).",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "maʿārif: the plural of maʿrifa, the knowings of Allah granted to the heart. āthār: created effects that point to their Maker.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-015",
     number: 15,
     pages: [4],
     arabic: "مِمّا يَدُلُّكَ عَلَى وُجودِ قَهْرِهِ سُبْحانَهُ أَنْ حَجَبَكَ عَنْهُ بِما لَيْسَ بِمَوْجودٍ مَعَهُ.",
-    english: null,
+    english: {
+      text: "One of the things that point you to His overwhelming power (qahr), glorified is He, is that He veils you from Him with things that have no existence beside Him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-016",
@@ -121,28 +191,46 @@ export const hikam = [
     pages: [5, 6],
     arabic:
       "كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ الَّذِي أَظْهَرَ كُلَّ شَيءٍ. كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ الَّذِي ظَهَرَ بِكُلِّ شَيءٍ. كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ الَّذِي ظَهَرَ في كُلِّ شَيءٍ. كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ الَّذِي ظَهَرَ لِكُلِّ شَيءٍ. كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ الظّاهِرُ قَبْلَ وُجودِ كُلِّ شَيءٍ. كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ أَظْهَرُ مِنْ كُلِّ شَيءٍ. كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ الواحِدُ الَّذِي لَيْسَ مَعَهُ شَيءٌ. كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ أَقْرَبُ إليْكَ مِنْ كُلِّ شَيءٍ وكَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَلولاهُ ما كانَ وُجودُ كُلِّ شَيءٍ. يا عَجَباً كَيْفَ يَظْهَرُ الوُجودُ في العَدَمِ أَمْ كَيْفَ يَثْبُتُ الحادِثُ مَعَ مَنْ لَهُ وَصْفُ القِدَمِ.",
-    english: null,
+    english: {
+      text: "How could anything be thought to veil Him, when it is He who has made all things manifest? How could anything be thought to veil Him, when He is manifest through all things? How could anything be thought to veil Him, when He is manifest in all things? How could anything be thought to veil Him, when He is manifest to all things? How could anything be thought to veil Him, when He was the Manifest (al-Ẓāhir) before anything came to be? How could anything be thought to veil Him, when He is more manifest than all things? How could anything be thought to veil Him, when He is the One beside whom there is nothing? How could anything be thought to veil Him, when He is closer to you than all things? How could anything be thought to veil Him, when, were it not for Him, nothing would have existence? What a wonder! How can existence be manifest within non-existence? Or how can the originated (ḥādith) stand firm beside Him whose attribute is eternity (qidam)?",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "The four prepositions (bi, fī, li, and the causative aẓhara) are kept distinct: made manifest, manifest through, in, to.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-017",
     number: 17,
     pages: [6],
     arabic: "ما تَرَكَ مِنَ الجَهْلِ شَيْئاً مَنْ أَرادَ أَنْ يُحْدِثَ في الوَقْتِ غَيْرُ ما أَظْهَرَهُ اللهُ فيهِ.",
-    english: null,
+    english: {
+      text: "Whoever wishes to bring about at a given moment something other than what Allah has made manifest in it has left no part of ignorance untouched.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-018",
     number: 18,
     pages: [6],
     arabic: "إِحالَتُكَ الأَعْمالَ عَلَى وٌجودِ الفَراغِ مِنْ رُعُوناتِ النَفْسِ.",
-    english: null,
+    english: {
+      text: "Your putting off deeds until you have free time is one of the follies of the ego (nafs).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-019",
     number: 19,
     pages: [7],
     arabic: "لا تَطْلُبْ مِنْهُ أَن يُخْرِجَكَ مِنْ حالةٍ لِيَسْتَعْمِلَكَ فيما سِواها فَلَوْ أَرادَ لاسْتَعْمَلَكَ مِنْ غَيْرِ إِخْراجٍ.",
-    english: null,
+    english: {
+      text: "Do not ask Him to take you out of one state so as to employ you in another; had He wished, He would have employed you without taking you out.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-020",
@@ -150,7 +238,12 @@ export const hikam = [
     pages: [7],
     arabic:
       "ما أَرادَتْ هِمَّةُ سالِكٍ أَنْ تَقِفَ عِنْدَ ما كُشِفَ لَها إلا وَنادَتْهُ هَواتِفُ الحَقيقةِ الَّذي تَطْلُبُ أَمامَكَ. وَلا تَبَرَّجَتْ ظَواهِرُ المُكَوَّناتِ إلا وَنادَتْهُ حَقائِقُها: ﴿إِنَّما نَحْنُ فِتْنَةٌ فَلَا تَكْفُرْ﴾.",
-    english: null,
+    english: {
+      text: "Whenever a wayfarer's aspiration (himma) would halt at what has been unveiled to it, the voices of Reality (ḥaqīqa) cry out: 'What you seek is still before you.' And whenever created things show off their outward beauty, their realities cry out: 'We are nothing but a trial, so do not fall into disbelief' (Qurʾān 2:102).",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "tabarrajat: to display one's charms, as in Qurʾān 33:33.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-021",
@@ -158,21 +251,37 @@ export const hikam = [
     pages: [7],
     arabic:
       "طَلَبُكَ مِنهُ اتِّهامٌ لَهُ وَطَلَبُكَ لَهُ غَيْبَةٌ مِنْكَ عَنْهُ وَطَلَبُكَ لِغَيْرِهِ لِقِلَّةِ حَيائِكَ مِنْهُ وَطَلَبُكَ مِنْ غَيْرِهِ لِوُجودِ بُعْدِكَ عَنْهُ.",
-    english: null,
+    english: {
+      text: "Your asking Him is a suspicion of Him. Your seeking Him is an absence from Him on your part. Your seeking something other than Him comes from your lack of shame before Him. And your asking of someone other than Him comes from your distance from Him.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "Four prepositional contrasts: ṭalabuka minhu (asking from Him, as if He would not give unasked), ṭalabuka lahu (seeking Him, as if He were absent), ṭalabuka li-ghayrihi, ṭalabuka min ghayrihi. The English keeps them parallel; the commentarial sense may need a note on the site.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-022",
     number: 22,
     pages: [7],
     arabic: "ما مِنْ نَفَسٍ تُبْدْيهِ إلّا وَلَهُ قَدَرٌ فيكَ يُمْضيهِ.",
-    english: null,
+    english: {
+      text: "Not a breath do you breathe but He has a decree in you that He carries out.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-023",
     number: 23,
     pages: [8],
     arabic: "لا تَتَرقَّبْ فُروغَ الأَغْيارِ، فإنَّ ذلِكَ يَقْطَعُكَ عَنْ وُجودِ المُراقَبَةِ لَهُ فيما هُوَ مُقيمُكَ فيهِ.",
-    english: null,
+    english: {
+      text: "Do not wait for things other than Him (aghyār) to clear away, for that cuts you off from watchful attention (murāqaba) to Him in the state in which He has placed you.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "furūgh al-aghyār: the emptying of the heart, or of one's circumstances, of distractions.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-024",
@@ -180,35 +289,57 @@ export const hikam = [
     pages: [8],
     arabic:
       "لا تَسْتَغْرِبْ وُقوعَ الأَكْدارِ ما دُمْتَ في هذِهِ الدّارِ فإنَّها ما أَبْرَزَتْ إلّا ما هُوَ مُسْتَحِقُّ وَصْفِها وَواجِبُ نَعْتِها.",
-    english: null,
+    english: {
+      text: "Do not be surprised that troubles occur as long as you are in this abode, for it brings forth only what befits its description and what its nature requires.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-025",
     number: 25,
     pages: [8],
     arabic: "ما تَوَقَّفَ مَطْلَبٌ أَنْتَ طالِبُهُ بِرَبِّكَ وَلا تَيَسَّرَ مَطْلَبٌ أَنْتَ طالِبُهُ بِنَفْسِكَ.",
-    english: null,
+    english: {
+      text: "No request that you seek through your Lord is held back, and no request that you seek through yourself is made easy.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-026",
     number: 26,
     pages: [8],
     arabic: "مِنْ عَلاماتِ النُّجْحِ في النِّهاياتِ، الرُّجوعُ إلى اللهِ في البِداياتِ.",
-    english: null,
+    english: {
+      text: "A return to Allah at the outset is among the marks of success at the close.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-027",
     number: 27,
     pages: [8],
     arabic: "مَنْ أَشْرَقَتْ بِدايَتُهُ أَشْرَقَتْ نِهايَتُهُ.",
-    english: null,
+    english: {
+      text: "Whoever has a radiant beginning will have a radiant end.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-028",
     number: 28,
     pages: [8],
     arabic: "ما اسْتُوْدِعَ في غَيْبِ السَّرائِرِ، ظَهَرَ في شَهادَةِ الظَّواهِرِ.",
-    english: null,
+    english: {
+      text: "Whatever is deposited in the unseen depths of innermost beings (sarāʾir) appears in the visible world of outward things.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "ghayb and shahāda are paired as in the Qurʾānic 'knower of the unseen and the visible'.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-029",
@@ -216,14 +347,24 @@ export const hikam = [
     pages: [9],
     arabic:
       "شَتَّانَ بَينَ مَنْ يَسْتَدِلُّ بِهِ أَوْ يَسْتَدِلُّ عَلَيهِ. المُسْتَدِلُّ بِهِ عَرَفَ الحَقَّ لأَهْلِهِ فأَثْبَتَ الأَمْرَ مِنْ وُجودِ أَصْلِهِ وَالاسْتِدْلالُ عَلَيْهِ مِنْ عَدَمِ الوُصولِ إلَيهِ وَإلّا فَمَتى غابَ حَتّى يُسْتَدَلَّ عَلَيْهِ وَمَتى بَعُدَ حَتّى تَكونَ الآثارُ هِيَ الَّتي تُوْصِلُ إلَيْهِ.",
-    english: null,
+    english: {
+      text: "How far apart are the one who takes Him as the proof and the one who seeks proof of Him! The one who takes Him as the proof has recognised the Real where it truly belongs, and so establishes all things from the existence of their source. Seeking proof of Him comes from not having arrived at Him. Otherwise, when was He absent, that proof of Him should be sought? And when was He far away, that traces should be what bring one to Him?",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "ʿarafa al-ḥaqq li-ahlihi is compressed: lit. 'knew the Real (or the truth) for its people', i.e. gave the Real its due. Rendering is interpretive.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-030",
     number: 30,
     pages: [9],
     arabic: "﴿لِيُنفِقْ ذُو سَعَةٍ مِّن سَعَتِهِ﴾، الواصِلونَ إلَيْهِ. ﴿مَنْ قُدِرَ عَلَيْهِ رِزْقُهُ﴾، السّائِرونَ إلَيْهِ.",
-    english: null,
+    english: {
+      text: "'Let the one with abundance spend out of his abundance' (Qurʾān 65:7): these are those who have arrived at Him. 'And the one whose provision is straitened' (Qurʾān 65:7): these are those journeying towards Him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-031",
@@ -231,14 +372,23 @@ export const hikam = [
     pages: [10],
     arabic:
       "اهْتَدى الرّاحِلونَ إلَيْهِ بِأَنْوارِ التَّوَجُّهِ وَالواصِلونَ لَهُمْ أَنْوارُ المُواجَهَةِ. فَالأوَّلونَ لِلأنْوارِ، وَهؤلاءِ الأنْوارُ لَهُمْ، لأَنَّهُمْ للهِ لا لِشَيءٍ دونَهُ ﴿قُلِ اللهُ ثُمَّ ذَرْهُمْ فِي خَوْضِهِمْ يَلْعَبُونَ﴾",
-    english: null,
+    english: {
+      text: "Those travelling to Him find their way by the lights of turning towards Him (tawajjuh); those who have arrived possess the lights of facing Him (muwājaha). The former are owned by the lights; the latter own the lights, because they are Allah's and belong to nothing less than Him. 'Say: Allah! Then let them be, playing in their vain discourse' (Qurʾān 6:91).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-032",
     number: 32,
     pages: [10],
     arabic: "تَشَوُّفُكَ إلى ما بَطَنَ فيكَ مِنَ العُيوبِ خَيْرٌ مِنْ تَشَوُّفِكَ إلى ما حُجِبَ عَنْكَ مِنَ الغُيوبِ.",
-    english: null,
+    english: {
+      text: "To be eager to discover the faults concealed within you is better than to be eager to discover the unseen things concealed from you.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "The rhyme ʿuyūb / ghuyūb cannot be kept in English.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-033",
@@ -246,7 +396,11 @@ export const hikam = [
     pages: [10],
     arabic:
       "الحَقُّ لَيْسَ بِمَحْجوبٍ، وإنَّما المَحْجوبُ أَنْتَ عَنِ النَّظَرِ إلَيْهِ. إذْ لَوْ حَجَبَهُ شَيءٌ لَسَتَرَهُ ما حَجَبَهُ، وَلَوْ كانَ لَهُ ساتِرٌ لَكانَ لِوُجودِهِ حاصِراً، وَكُلُّ حاصِرٍ لِشَيءٍ فَهُوَ لَهُ قاهِرٌ ﴿وَهُوَ الْقَاهِرُ فَوْقَ عِبادِهِ﴾",
-    english: null,
+    english: {
+      text: "The Real is not veiled; rather, you are the one veiled from beholding Him. For were anything to veil Him, whatever veiled Him would cover Him; were He to have a covering, it would enclose His being; and whatever encloses a thing holds sway over it. 'He is the Dominant (al-Qāhir), above His servants' (Qurʾān 6:18).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-034",
@@ -254,7 +408,11 @@ export const hikam = [
     pages: [10],
     arabic:
       "اخْرُجْ مِنْ أوْصافِ بَشَرِيَّتِكَ عَنْ كُلِّ وَصْفٍ مُناقِضٍ لِعُبودِيَّتِك لِتَكونَ لِنِداءِ الحَقِّ مُجيباً، ومِنْ حَضْرَتِهِ قَريباً.",
-    english: null,
+    english: {
+      text: "Step out of the traits of your human nature (basharīya), out of every trait at odds with your servanthood (ʿubūdiyya), that you may answer the call of the Real and be near His presence.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-035",
@@ -262,7 +420,11 @@ export const hikam = [
     pages: [11],
     arabic:
       "أَصْلُ كُلِّ مَعْصِيَةٍ وَغَفْلَةٍ وَشَهْوَةٍ؛ الرِّضا عَنِ النَّفْسِ. وَأَصْلُ كُلِّ طاعَةٍ وَيَقَظَةٍ وَعِفَّةٍ؛ عَدَمُ الرِّضا مِنْكَ عَنْها. وَلَئِنْ تَصْحَبَ جاهِلاً لا يَرْضى عَنْ نَفْسِهِ خَيرٌ لَكَ مِنْ أَنْ تَصْحَبَ عالِماً يَرْضى عَنْ نَفْسِهِ. فأَيُّ عِلْمٍ لِعالِمٍ يَرْضى عَنْ نَفْسِهِ. وَأَيُّ جَهْلٍ لِجاهِلٍ لا يَرْضى عَنْ نَفْسِهِ.",
-    english: null,
+    english: {
+      text: "The root of all disobedience, heedlessness and desire is contentment with the ego (nafs); the root of all obedience, wakefulness and restraint is your discontent with it. Companionship with an ignorant man who is not pleased with himself is better for you than companionship with a scholar who is. For what knowledge does a self-satisfied scholar possess? And what ignorance does an ignorant man possess who is dissatisfied with himself?",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-036",
@@ -270,21 +432,36 @@ export const hikam = [
     pages: [11],
     arabic:
       "شُعاعُ البَصيرَةِ يُشْهِدُكَ قُرْبَهُ مِنْكَ. وَعَيْنُ البَصيرَةِ تُشْهِدُكَ عَدَمَكَ لِوُجودِهِ. وَحَقُّ البَصيرَةِ يُشْهِدُكَ وُجودَهُ، لا عَدَمَكَ وَلا وُجودَكَ.",
-    english: null,
+    english: {
+      text: "The ray of inner sight (baṣīra) lets you behold how near He is to you. The eye of inner sight lets you behold your non-existence before His existence. And the truth of inner sight lets you behold His existence alone: neither your non-existence nor your existence.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "The triad echoes ʿilm, ʿayn and ḥaqq al-yaqīn. li-wujūdihi read as 'before (in the face of) His existence'.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-037",
     number: 37,
     pages: [11],
     arabic: "كانَ اللهُ وَلا شَيْءَ مَعَهُ، وَهُوَ الآنَ عَلَى ما عَلَيْهِ كانَ.",
-    english: null,
+    english: {
+      text: "Allah was, and nothing was with Him; and He is even now as He was then.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "The first clause is a ḥadīth; the second is commonly attributed to al-Junayd.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-038",
     number: 38,
     pages: [11],
     arabic: "لا تَتَعَدَّ نِيَّةُ هِمَّتِكَ إلى غَيْرِهِ؛ فَالْكَريمُ لا تَتَخَطّاهُ الآمالُ.",
-    english: null,
+    english: {
+      text: "Let not your aspiration's (himma) intent pass beyond Him to another, for hopes do not pass by the Generous One (al-Karīm).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-039",
@@ -292,7 +469,13 @@ export const hikam = [
     pages: [12],
     arabic:
       "لا تَرْفَعَنَّ إلى غَيْرِهِ حاجَةً هُوَ مُوْرِدُها عَلَيْكَ. فَكَيْفَ يَرْفَعُ غَيْرُهُ ما كانَ هُوَ لَهُ واضِعاً. مَنْ لا يَسْتَطيعُ أَنْ يَرْفَعَ حاجَةً عَنْ نَفْسِهِ فَكَيْفَ يَسْتَطيعُ أنْ يَكونَ لَها عَنْ غَيْرِهِ رافِعاً.",
-    english: null,
+    english: {
+      text: "Do not raise to anyone but Him a need He Himself has brought down upon you. How can another lift what He has set down? And one who cannot lift a need from himself, how can he lift it from someone else?",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "Wordplay on rafaʿa (to raise a petition; to lift a burden) is kept with 'raise / lift'.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-040",
@@ -300,7 +483,11 @@ export const hikam = [
     pages: [12],
     arabic:
       "إنْ لَمْ تُحْسِنْ ظَنَّكَ بِهِ لأَجْلِ حُسْنِ وَصْفِهِ، فَحَسِّنْ ظَنَّكَ بِهِ لِوُجودِ مُعامَلَتِهِ مَعَكَ. فَهَلْ عَوَّدَكَ إلّا حَسَناً. وَهَلْ أَسْدى إلَيْكَ إلّا مِنَناً.",
-    english: null,
+    english: {
+      text: "If you do not think well of Him because of the beauty of His attributes, then think well of Him because of how He has dealt with you. Has He ever accustomed you to anything but good? Has He ever bestowed on you anything but favours?",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-041",
@@ -308,7 +495,11 @@ export const hikam = [
     pages: [12],
     arabic:
       "العَجَبُ كُلُّ العَجَبِ مِمَّنْ يَهْرُبُ مِمَّنْ لا انْفِكاكَ لَهُ عَنْهُ، وَيَطْلُبُ ما لا بَقاءَ لَهُ مَعَهُ ﴿فَإِنَّهَا لَا تَعْمَى الْأَبْصَارُ وَلَكِنْ تَعْمَى الْقُلُوبُ الَّتِي فِي الصُّدُورِ﴾",
-    english: null,
+    english: {
+      text: "How utterly strange is the one who flees from Him from whom he can never be free, and seeks what will never remain with him! 'For truly, the eyes do not go blind; it is the hearts within the breasts that go blind' (Qurʾān 22:46).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-042",
@@ -316,35 +507,58 @@ export const hikam = [
     pages: [13],
     arabic:
       'لا تَرْحَلْ مِنْ كَوْنٍ إلى كَوْنٍ فَتَكونَ كَحِمارِ الرَّحى؛ يَسيرُ وَالمَكانُ الَّذي ارْتَحَلَ إلَيْهِ هُوَ الَّذي ارْتَحَلَ عَنْهُ. وَلكِنِ ارْحَلْ مِنْ الأَكْوانِ إلى المُكَوِّنِ، وَأَنَّ إِلَى رَبِّكَ الْمُنْتَهَى. وَانْظُرْ إلى قَوْلِهِ - صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ - "فَمَنْ كانَتْ هِجْرَتُهُ إلى اللهِ وَرَسولِهِ فَهِجْرَتُهُ إلى اللهِ وَرَسولِهِ، وَمَنْ كانَتْ هِجْرَتُهُ إلى دُنْيا يُصيبُها أو امْرأةٍ يَتَزَوَّجُها فَهِجْرَتُهُ إلى ما هاجَرَ إلَيْهِ". فافْهَمْ قَوْلَهُ - عَلَيْهِ الصَّلاةُ وَالسَّلامُ - وَتَأَمَّلْ هذا الأمْرَ إنْ كُنْتَ ذا فَهْمٍ. والسَّلامُ.',
-    english: null,
+    english: {
+      text: "Do not travel from one created thing to another, or you will be like the donkey at the mill: it walks, and the place it goes to is the very place it left. Rather, travel from created things to their Creator: 'And to your Lord is the final end' (Qurʾān 53:42). Consider his saying (Allah bless him and give him peace): 'Whoever's emigration (hijra) is to Allah and His Messenger, his emigration is to Allah and His Messenger; and whoever's emigration is to some worldly thing he would gain, or a woman he would marry, his emigration is to that for which he emigrated.' So understand his words (upon him be blessing and peace), and reflect on this matter if you are a person of understanding. And peace.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "Honorifics written out in words.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-043",
     number: 43,
     pages: [13],
     arabic: "لا تَصْحَبْ مَنْ لا يُنْهِضُكَ حالُهُ وَلا يَدُلُّكَ عَلَى اللهِ مَقالُهُ.",
-    english: null,
+    english: {
+      text: "Do not keep company with one whose state does not rouse you and whose words do not guide you to Allah.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-044",
     number: 44,
     pages: [13],
     arabic: "رُبَّما كُنْتَ مُسيئاً فَأَراكَ الإحْسانَ مِنْكَ، صُحْبَتُكَ مَنْ هُوَ أَسوأ حالاً مِنَكَ.",
-    english: null,
+    english: {
+      text: "It may be that you were doing wrong, and what made you see yourself as doing good was your keeping company with someone in a worse state than you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-045",
     number: 45,
     pages: [14],
     arabic: "ما قَلَّ عَمَلٌ بَرَزَ مِنْ قَلْبِ زاهِدٍ، وَلا كَثُرَ عَمَلٌ بَرَزَ مِنْ قَلْبِ راغِبٍ.",
-    english: null,
+    english: {
+      text: "No deed that issues from the heart of a renunciant (zāhid) is small, and no deed that issues from a heart full of worldly desire is great.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-046",
     number: 46,
     pages: [14],
     arabic: "حُسْنُ الأَعْمالِ نَتائِجُ حُسْنِ الأَحْوالِ، وَحُسْنُ الأَحْوالِ مِنَ التَّحَقُّقِ في مَقاماتِ الإِنْزالِ.",
-    english: null,
+    english: {
+      text: "Good deeds are the fruits of good spiritual states, and good states come from being firmly established in the stations where one has been set down (maqāmāt al-inzāl).",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "maqāmāt al-inzāl is obscure. Read with the commentators as the spiritual stations in which Allah places the servant (inzāl, 'causing to alight'). Other readings take it as the stations of revelation, i.e. realising the meanings sent down.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-047",
@@ -352,7 +566,11 @@ export const hikam = [
     pages: [14],
     arabic:
       "لا تَتْرُكِ الذِّكْرَ لِعَدَمِ حُضورِكَ مَعَ اللهِ فيهِ، لِأَنَّ غَفْلَتَكَ عَنْ وُجودِ ذِكْرهِ أَشَدُّ مِنْ غَفْلَتِكَ في وُجودِ ذِكْرِهِ. فَعَسى أَنْ يَرْفَعَكَ مِنْ ذِكْرٍ مَعَ وُجودِ غَفْلَةٍ إلى ذِكْرٍ مَعَ وُجودِ يَقَظَةٍ، وَمِنْ ذِكرٍ مَعَ وُجودِ يَقَظَةٍ إلى ذِكرٍ مَعَ وُجودِ حُضورٍ، وَمِنْ ذِكرٍ مَعَ وُجودِ حُضورٍ إلى ذِكرٍ مَعَ وُجودِ غَيْبَةٍ عَمّا سِوَى المَذْكورِ ﴿وَمَا ذَلِكَ عَلَى اللهِ بِعَزِيزٍ﴾",
-    english: null,
+    english: {
+      text: "Do not abandon remembrance (dhikr) because you are not present with Allah in it, for your heedlessness when you have no remembrance of Him is graver than your heedlessness while remembering Him. Perhaps He will raise you from remembrance with heedlessness to remembrance with wakefulness, and from remembrance with wakefulness to remembrance with presence, and from remembrance with presence to remembrance with absence from all but the One remembered. 'That is no hard thing for Allah' (Qurʾān 14:20).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-048",
@@ -360,7 +578,12 @@ export const hikam = [
     pages: [15],
     arabic:
       "مِنْ عَلاماتِ مَوْتِ القَلْبِ عَدَمُ الحُزْنِ عَلَى ما فاتَكَ مِنَ المُوافَقاتِ. وتَرْكُ النَّدَمِ عَلَى ما فَعَلْتَهُ مِنْ وُجودِ الزلَّاتِ.",
-    english: null,
+    english: {
+      text: "Among the signs of the heart's death are an absence of sorrow over acts of obedience (muwāfaqāt) that have passed you by, and a lack of remorse over the lapses you have committed.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "muwāfaqāt: lit. acts in conformity with the divine command.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-049",
@@ -368,49 +591,80 @@ export const hikam = [
     pages: [15],
     arabic:
       "لا يَعْظُمِ الذَنْبُ عِنْدَكَ عَظَمَةً تَصُدُّكَ عَنْ حُسْنِ الظَّنِّ باللهِ تَعالى، فإنَّ مَنْ عَرَفَ رَبَّهُ اسْتَصْغَرَ في جَنْبِ كَرَمِهِ ذَنْبَهُ.",
-    english: null,
+    english: {
+      text: "Let no sin loom so large for you that it bars you from thinking well of Allah, exalted is He; for whoever knows his Lord deems his sin small beside His generosity.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-050",
     number: 50,
     pages: [15],
     arabic: "لا صَغيرَةَ إِذا قابَلَكَ عَدْلُهُ. وَلا كَبيرَةَ إِذا واجَهَكَ فَضْلُهُ.",
-    english: null,
+    english: {
+      text: "No sin is minor when His justice faces you, and none is major when His bounty meets you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-051",
     number: 51,
     pages: [15],
     arabic: "لا عَمَلَ أَرْجى لِلْقُلوبِ مِنْ عَمَلٍ يَغيبُ عَنْكَ شُهودُهُ ويُحْتَقَرُ عِنْدَك وُجودُهُ.",
-    english: null,
+    english: {
+      text: "No deed holds more hope for hearts than a deed whose witnessing is absent from you and whose existence you hold in low regard.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-052",
     number: 52,
     pages: [15],
     arabic: "إنَّما أَوْرَدَ عَلَيْكَ الوارِدَ لِتَكونَ بِهِ عَلَيْهِ وارِداً.",
-    english: null,
+    english: {
+      text: "He brought the inward arrival (wārid) upon you only so that, through it, you might arrive at Him.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "Wordplay on awrada / wārid / wārid (bring upon / arrival / one who arrives) is kept with 'arrival / arrive'.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-053",
     number: 53,
     pages: [15],
     arabic: "أَوْرَدَ عَلَيْكَ الوارِدَ لِيَتَسَلَّمَكَ مِنْ يَدِ الأَغْيارِ. وَلِيُحَرِّرَكَ مِنْ رِقِّ الآثارِ.",
-    english: null,
+    english: {
+      text: "He brought the inward arrival upon you to take you out of the hands of things other than Him (aghyār) and to free you from bondage to traces (āthār).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-054",
     number: 54,
     pages: [16],
     arabic: "أَوْرَدَ عَلَيْكَ الوارِدَ لِيُخْرِجَكَ مِنْ سِجْنِ وُجودِكَ إلى فَضاءِ شُهودِكَ.",
-    english: null,
+    english: {
+      text: "He brought the inward arrival (wārid) upon you to release you from your existence, which is a prison, into your witnessing (shuhūd), which is an open expanse.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-055",
     number: 55,
     pages: [16],
     arabic: "الأنْوارُ مَطايا القُلوبِ وَالأَسْرارِ.",
-    english: null,
+    english: {
+      text: "Lights are the mounts of hearts and of innermost secrets (asrār).",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "asrār: plural of sirr, the innermost faculty of the soul.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-056",
@@ -418,14 +672,22 @@ export const hikam = [
     pages: [16],
     arabic:
       "النّورُ جُنْدُ القَلْبِ، كَما أَنَّ الظُّلْمَةَ جُنْدُ النَفْسِ. فإذا أرادَ اللهُ أنْ يَنْصُرَ عَبْدَهُ أَمَدَّهُ بِجُنودِ الأَنْوارِ وَقَطَعَ عَنْهُ مَدَدَ الظُّلَمِ وَالأَغْيارِ.",
-    english: null,
+    english: {
+      text: "Light is the heart's army, just as the ego's (nafs) army is darkness. When Allah wishes to grant His servant victory, He reinforces him with legions of lights and severs the supply of darkness and of things other than Him (aghyār).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-057",
     number: 57,
     pages: [16],
     arabic: "النّورُ لَهُ الكَشْفُ. وَالبَصيرَةُ لَها الحُكْمُ. وَالقَلْبُ لَهُ الإقْبالُ وَالإدْبارُ.",
-    english: null,
+    english: {
+      text: "To light belongs unveiling (kashf); to inner sight (baṣīra), judgement; and to the heart, turning towards and turning away.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-058",
@@ -433,7 +695,11 @@ export const hikam = [
     pages: [16],
     arabic:
       "لا تُفْرِحْكَ الطّاعَةُ لأَنَّها بَرَزتْ مِنَكَ، وَافْرَحْ بِها لأَنَّها بَرَزتْ مِنَ اللهِ إلَيْكَ ﴿قُلْ بِفَضْلِ اللهِ وَبِرَحْمَتِهِ فَبِذَلِكَ فَلْيَفْرَحُوا هُوَ خَيْرٌ مِمَّا يَجْمَعُونَ﴾",
-    english: null,
+    english: {
+      text: "Do not let obedience gladden you because it came from you; rather, be glad of it because it came to you from Allah. 'Say: in Allah's bounty and His mercy, let them rejoice in that; it is better than all they amass' (Qurʾān 10:58).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-059",
@@ -441,42 +707,67 @@ export const hikam = [
     pages: [17],
     arabic:
       "قَطَعَ السّائِرينَ لَهُ وَالواصِلينَ إلَيْهِ عَنْ رُؤْيةِ أَعْمالِهِمْ وَشُهودِ أحْوالِهِمْ. أمّا السّائِرونَ فَلِأنَّهُمْ لَمْ يَتَحَقَّقوا الصِّدْقَ مَعَ اللهِ فيها، وَأمّا الواصِلونَ فَلِأنَّهُ غَيَّبَهُمْ بِشُهودِهِ عَنْها.",
-    english: null,
+    english: {
+      text: "He has cut off those journeying to Him and those who have arrived at Him from seeing their deeds and witnessing their states. As for those journeying, it is because they have not yet realised truthfulness (ṣidq) with Allah in them. As for those who have arrived, it is because He has made them absent from them through witnessing Him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-060",
     number: 60,
     pages: [17],
     arabic: "ما بَسَقَتْ أَغْصانُ ذُلٍّ إلّا عَلى بِذْرِ طَمَعٍ.",
-    english: null,
+    english: {
+      text: "The branches of abasement grow tall only from the seed of greed (ṭamaʿ).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-061",
     number: 61,
     pages: [17],
     arabic: "ما قادَكَ شَيْءٌ مِثْلُ الوَهْمِ.",
-    english: null,
+    english: {
+      text: "Nothing leads you on like illusion (wahm).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-062",
     number: 62,
     pages: [17],
     arabic: "أنْتَ حرٌّ مِمّا أنْتَ عَنْهُ آيِسٌ. وَعَبْدٌ لِما أنْتَ لَهُ طامعٌ.",
-    english: null,
+    english: {
+      text: "You are free of whatever you have despaired of, and a slave to whatever you covet.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-063",
     number: 63,
     pages: [17],
     arabic: "مَنْ لَمْ يُقْبِلْ عَلى اللهِ بِمُلاطَفاتِ الإحْسانِ قِيْدَ إلَيْهِ بِسَلاسِلِ الامْتِحانِ.",
-    english: null,
+    english: {
+      text: "Whoever does not turn to Allah through the gentle kindnesses of His benevolence is dragged to Him in the chains of trial.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-064",
     number: 64,
     pages: [17],
     arabic: "مَنْ لَمْ يَشْكُرِ النِّعَمَ فَقَدْ تَعَرَّضَ لِزَوالِها، وَمَنْ شَكَرَها فَقَدْ قَيَّدَها بِعِقالِها.",
-    english: null,
+    english: {
+      text: "Whoever is not grateful for blessings exposes them to loss, and whoever is grateful for them has tied them fast with their own tether.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "ʿiqāl is the cord that hobbles a camel's foreleg.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-065",
@@ -484,7 +775,12 @@ export const hikam = [
     pages: [18],
     arabic:
       "خَفْ مِنْ وُجودِ إحْسانِهِ إلَيْكَ وَدَوامِ إساءَتِكَ مَعَهُ أنْ يَكونَ ذلِكَ اسْتِدْراجاً لَكَ ﴿سَنَسْتَدْرِجُهُمْ مِنْ حَيْثُ لا يَعْلَمُونَ﴾",
-    english: null,
+    english: {
+      text: "When He continues to do you good while you continue to do Him wrong, fear that this may be a drawing on by degrees (istidrāj). 'We shall draw them on by degrees from where they do not know' (Qurʾān 7:182).",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "istidrāj: being led gradually to ruin through continued favours.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-066",
@@ -492,7 +788,12 @@ export const hikam = [
     pages: [18],
     arabic:
       "مِنْ جَهْلِ المُريدِ أنْ يُسيءَ الأَدَبَ فَتُؤَخَّرَ العُقوبةُ عَنْهُ، فَيَقولَ: لَوْ كَانَ هذا سُوءَ أَدَبٍ لَقَطَعَ الإِمْدادَ وَأَوْجَبَ الإِبْعادَ. فَقَدْ يَقْطَعُ المَدَدَ عَنْهُ مِنْ حَيْثُ لا يَشْعُرُ، وَلَوْ لَمْ يَكُنْ إلّا مَنْعُ المَزيدِ. وَقَدْ يُقامُ مَقامَ البُعْدَ وَهُوَ لا يَدْري، وَلَوْ لَمْ يَكُنْ إلّا أنْ يُخَلِّيَكَ وَما تُريدُ.",
-    english: null,
+    english: {
+      text: "It is part of the aspirant's (murīd) ignorance that he behaves without courtesy (adab) and, when his punishment is delayed, says: 'Had this been discourtesy, He would have cut off His support and decreed my banishment.' Yet support may be cut off from him without his perceiving it, even if only by the withholding of increase; and he may be set in the station of distance without knowing it, even if it be only that He leaves you to your own wishes.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "The shift from 'him' to 'you' in the last clause is in the Arabic and is kept.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-067",
@@ -500,7 +801,12 @@ export const hikam = [
     pages: [18],
     arabic:
       "إذا رَأَيْتَ عَبْداً أقامَهُ اللهُ تَعالى بِوجودِ الأوْرادِ، وَأَدامَهُ عَلَيْها مَعَ طولِ الإمْدادِ، فَلا تَسْتَحْقِرَنَّ ما مَنَحَهُ مَوْلاهُ لِأَنَّكَ لَمْ تَرَ عَلَيْهِ سِيما العارِفينَ وَلا بَهْجَةَ المُحِبّينَ؛ فَلَوْلا وارِدٌ ما كانَ وِرْدٌ.",
-    english: null,
+    english: {
+      text: "Should you see a servant whom Allah, exalted is He, has set to the keeping of litanies (awrād) and kept constant in them with long-continued support, do not belittle what his Master has granted him because you do not see on him the marks of the knowers of Allah or the radiance of the lovers. Were there no inward arrival (wārid), there would be no litany (wird).",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "Wordplay wārid / wird cannot be kept in English.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-068",
@@ -508,14 +814,22 @@ export const hikam = [
     pages: [19],
     arabic:
       "قَوْمٌ أَقامَهُمُ الحَقُّ لِخِدْمَتِهِ وَقَوْمٌ اخْتَصَّهُمْ بِمَحَبَّتِهِ ﴿كُلّاً نُمِدُّ هَؤُلاءِ وَهَؤُلاءِ مِنْ عَطَاءِ رَبِّكَ وَمَا كَانَ عَطَاءُ رَبِّكَ مَحْظُوراً﴾",
-    english: null,
+    english: {
+      text: "Some people the Real has set up for His service, and some He has singled out for His love. 'To each, these and those, We extend from the gift of your Lord; and the gift of your Lord is not withheld' (Qurʾān 17:20).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-069",
     number: 69,
     pages: [19],
     arabic: "قَلَّما تَكونُ الوارِداتُ الإلهيَّةُ إلّا بَغْتَةً، صِيانَةً لَها أَنْ يَدَّعِيَها العِبادُ بِوُجودِ الاسْتِعْدادِ.",
-    english: null,
+    english: {
+      text: "Divine inward arrivals (wāridāt) seldom come except suddenly, to guard them from being claimed by servants on account of their own preparedness.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-070",
@@ -523,7 +837,11 @@ export const hikam = [
     pages: [19],
     arabic:
       "مَنْ رَأيْتَهُ مُجيباً عَنْ كُلِّ ما سُئِلَ، وَمُعَبِّراً عَنْ كُلِّ ما شَهِدَ، وَذاكِراً كُلَّ ما عَلِمَ، فاسْتَدِلَّ بِذلِكَ عَلى وُجودِ جَهْلِهِ.",
-    english: null,
+    english: {
+      text: "When you see someone answering everything he is asked, giving expression to everything he witnesses and mentioning everything he knows, take that as proof of his ignorance.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-071",
@@ -531,42 +849,67 @@ export const hikam = [
     pages: [19],
     arabic:
       "إنَّما جَعَلَ الدّارَ الآخِرَةَ مَحَلّاً لِجَزاءِ عِبادِهِ المُؤْمِنينَ؛ لأَنَّ هَذِهِ الدّارَ لا تَسَعُ ما يُريدُ أنْ يُعْطِيَهُمْ. وَلِأَنَّهُ أَجَلَّ أَقْدارَهُمْ عَنْ أنْ يُجازِيَهُمْ في دارٍ لا بَقاءَ لَها.",
-    english: null,
+    english: {
+      text: "He made the abode of the Hereafter the place where His believing servants receive their reward only because this abode is too small for what He wishes to give them, and because He esteems them too highly to repay them in an abode with no permanence.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-072",
     number: 72,
     pages: [20],
     arabic: "مَنْ وَجَدَ ثَمَرَةَ عَمَلِهِ عاجِلاً فَهُوَ دَليلٌ عَلى وُجودِ القَبولِ آجلاً.",
-    english: null,
+    english: {
+      text: "One who finds the fruit of his deed here and now has a sign that it will be accepted hereafter.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-073",
     number: 73,
     pages: [20],
     arabic: "إذا أَرَدْتَ أنْ تَعْرِفَ قَدْرَكَ عِنْدَهُ فانْظُرْ في ماذا يُقيمَكَ.",
-    english: null,
+    english: {
+      text: "If you want to know where you stand with Him, see what He has set you to.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-074",
     number: 74,
     pages: [20],
     arabic: "مَتى رَزَقَكَ الطّاعَةَ وَالغِنى بِهِ عَنْها فَاعْلَمْ أنَّهُ قَدْ أَسْبَغَ عَلَيْكَ نِعَمَهُ ظاهِرَةً وَباطِنَةً.",
-    english: null,
+    english: {
+      text: "When He has granted you obedience and, through Him, freedom from reliance on it, know that He has lavished His blessings upon you, outward and inward.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "Echoes Qurʾān 31:20.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-075",
     number: 75,
     pages: [20],
     arabic: "خيرُ ما تَطْلُبُهُ مِنْهُ ما هُوَ طالِبُهُ مِنْكَ.",
-    english: null,
+    english: {
+      text: "The best of what you can ask of Him is what He asks of you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-076",
     number: 76,
     pages: [20],
     arabic: "الحُزْنُ عَلى فُقْدانِ الطّاعَةِ مَعَ عَدَمِ النُّهوضِ إلَيْها مِنْ عَلاماتِ الاغْتِرارِ.",
-    english: null,
+    english: {
+      text: "Grief over missing an act of obedience, without rising to perform it, is among the signs of delusion (ightirār).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-077",
@@ -574,21 +917,35 @@ export const hikam = [
     pages: [20],
     arabic:
       "ما العارِفُ مَنْ إذا أَشارَ وَجَدَ الحَقَّ أَقرَبَ إلَيْهِ مِنْ إِشارَتِهِ. بَلِ العارِفُ مَنْ لا إِشارَةَ لَهُ، لِفَنائِهِ في وُجودِهِ وَانْطِوائِهِ في شُهودِهِ.",
-    english: null,
+    english: {
+      text: "The knower of Allah (ʿārif) is not one who, when he makes an allusion (ishāra), finds the Real nearer to him than his allusion. Rather, the knower is one who has no allusion, because of his extinction (fanāʾ) in His existence and his being enfolded in witnessing Him.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "ishāra: the Sufi language of hint and pointing, as opposed to plain statement (ʿibāra).",
+      terms: [],
+    },
   },
   {
     id: "hikmah-078",
     number: 78,
     pages: [21],
     arabic: "الرَّجاءُ ما قارَنَهُ عَمَلٌ، وإلّا فَهُوَ أُمْنِيَةٌ.",
-    english: null,
+    english: {
+      text: "Hope (rajāʾ) is what is accompanied by action; otherwise it is mere wishing (umniyya).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-079",
     number: 79,
     pages: [21],
     arabic: "مَطْلَبُ العارِفينَ مِنَ اللهِ تَعالى الصِّدْقُ في العُبودِيَّةِ وَالقِيامُ بِحُقوقِ الرُّبوبِيَّةِ.",
-    english: null,
+    english: {
+      text: "What the knowers of Allah seek from Allah, exalted is He, is truthfulness in servanthood (ʿubūdiyya) and the fulfilment of the rights of Lordship (rubūbiyya).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-080",
@@ -596,35 +953,55 @@ export const hikam = [
     pages: [21],
     arabic:
       "بَسَطَكَ كَيْ لا يُبْقِيَكَ مَعَ القَبْضِ، وَقَبَضَكَ كَيْ لا يَتْرُكَكَ مَعَ البَسْطِ، وَأَخرَجَكَ عَنْهُما كَيْ لا تَكونَ لِشَيْءٍ دونَهُ.",
-    english: null,
+    english: {
+      text: "He expanded you (basṭ) lest He leave you in contraction (qabḍ), and contracted you lest He leave you in expansion; and He drew you out of both, that you might belong to nothing but Him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-081",
     number: 81,
     pages: [21],
     arabic: "العارِفونَ إِذا بُسِطوا أَخْوَفُ مِنْهُمْ إِذا قُبِضوا، وَلا يَقِفُ عَلى حُدودِ الأَدَبِ في البَسْطِ إلا قَليلٌ.",
-    english: null,
+    english: {
+      text: "The knowers of Allah are more fearful when expanded than when contracted, and only a few keep within the bounds of courtesy (adab) in expansion.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-082",
     number: 82,
     pages: [22],
     arabic: "البَسْطُ تأخُذُ النَّفْسُ مِنْهُ حَظَّها بِوجودِ الفَرَحِ، وَالقَبْضُ لا حَظَّ للنَّفْسِ فيهِ.",
-    english: null,
+    english: {
+      text: "In expansion the ego (nafs) takes its share through joy, while in contraction the ego has no share.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-083",
     number: 83,
     pages: [22],
     arabic: "رُبَّما أَعْطاكَ فَمَنَعَكَ وَرُبَّما مَنَعَكَ فَأَعْطاكَ.",
-    english: null,
+    english: {
+      text: "Sometimes He gives to you and thereby withholds from you, and sometimes He withholds from you and thereby gives to you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-084",
     number: 84,
     pages: [22],
     arabic: "مَتى فَتَحَ لَكَ بابَ الفَهْمِ في المَنْعِ عادَ المَنْعُ عَيْنَ العَطاءِ.",
-    english: null,
+    english: {
+      text: "When He opens for you the door of understanding in His withholding, the withholding becomes the very gift.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-085",
@@ -632,42 +1009,70 @@ export const hikam = [
     pages: [22],
     arabic:
       "الأَكْوانُ ظاهِرُها غِرَّةٌ وَباطِنُها عِبْرَةٌ. فَالنَّفْسُ تَنْظُرُ إلى ظاهِرِ غِرَّتِها، وَالقَلْبُ يَنْظُرُ إلى باطِنِ عِبْرَتِها.",
-    english: null,
+    english: {
+      text: "Created things are outwardly a deception and inwardly a lesson. The ego looks at their deceptive outside; the heart looks at the lesson within.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "The rhyme ghirra / ʿibra cannot be kept.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-086",
     number: 86,
     pages: [22],
     arabic: "إِنْ أَرَدْتَ أَنْ يَكونَ لَكَ عِزٌّ لا يَفْنى، فَلا تَسْتَعِزَّنَّ بِعِزٍّ يَفْنى.",
-    english: null,
+    english: {
+      text: "If you wish to have an honour that does not perish, do not seek honour in an honour that perishes.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-087",
     number: 87,
     pages: [22],
     arabic: "الطَّيُّ الحَقيقيُّ أَنْ تَطْويَ مَسافَةَ الدُّنْيا عَنكَ حَتى تَرى الآخِرَةَ أَقْرَبَ إِليْكَ مِنْكَ.",
-    english: null,
+    english: {
+      text: "The true folding up of distance (ṭayy) is that the distance of this world is folded up for you, until you see the Hereafter nearer to you than you are to yourself.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "ṭayy al-arḍ is the saintly marvel of crossing great distances in a moment; the aphorism redefines it.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-088",
     number: 88,
     pages: [23],
     arabic: "العَطاءُ مِنَ الخَلْقِ حِرْمانٌ. والمَنْعُ مِنَ اللهِ إِحسانٌ.",
-    english: null,
+    english: {
+      text: "Giving from creatures is deprivation, and withholding from Allah is benevolence (iḥsān).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-089",
     number: 89,
     pages: [23],
     arabic: "جَلَّ رَبُّنا أَنْ يُعامِلَهُ العَبْدُ نَقْداً فَيُجازِيَهُ نَسْيئَةً.",
-    english: null,
+    english: {
+      text: "Our Lord is too exalted for the servant to deal with Him in cash and be repaid by Him on credit.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "Commercial metaphor: Allah rewards at once, not only later.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-090",
     number: 90,
     pages: [23],
     arabic: "كَفى مِنْ جَزائِهِ إيّاكَ عَلى الطّاعَةِ أَنْ رَضِيَكَ لَها أَهلاً.",
-    english: null,
+    english: {
+      text: "It is reward enough for your obedience that He has approved you as worthy of it.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-091",
@@ -675,14 +1080,22 @@ export const hikam = [
     pages: [23],
     arabic:
       "كَفى العامِلينَ جَزاءً ما هُوَ فَاتِحُهُ عَلى قُلوبِهم في طاعَتِهِ، وَما هُوَ مُوْرِدُهُ عَلَيْهِمْ مِنْ وُجودِ مُؤانَسَتِهِ.",
-    english: null,
+    english: {
+      text: "It is reward enough for those who act that He opens their hearts in obedience to Him and brings upon them the presence of intimacy with Him (muʾānasa).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-092",
     number: 92,
     pages: [23],
     arabic: "مَنْ عَبَدَه لِشَيْءٍ يَرْجوهُ مِنْهُ أَوْ لِيَدْفَعَ بِطاعَتِهِ وُرودَ العُقوبَةِ عَنْهُ، فَما قامَ بِحَقِّ أَوْصافِهِ.",
-    english: null,
+    english: {
+      text: "Whoever worships Him for something he hopes to gain from Him, or to ward off punishment from himself by his obedience, has not fulfilled what His attributes demand.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-093",
@@ -690,14 +1103,23 @@ export const hikam = [
     pages: [24],
     arabic:
       "مَتى أعْطاكَ أَشْهَدَكَ بِرَّهُ، وَمَتى مَنَعَكَ أَشْهَدَكَ قَهْرَهُ. فَهُوَ في كُلِّ ذلِكَ مُتَعَرِّفٌ إلَيْكَ وَمُقْبِلٌ بِوُجودِ لُطْفِهِ عَلَيْكَ.",
-    english: null,
+    english: {
+      text: "When He gives, He lets you see His kindness (birr); when He withholds, He lets you see His overwhelming power (qahr). In all of it He is making Himself known to you and coming towards you with His gentle grace (luṭf).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-094",
     number: 94,
     pages: [24],
     arabic: "إنَّما يُؤلِمُكَ المَنْعُ لِعَدَمِ فَهْمِكَ عَنِ اللهِ فيهِ.",
-    english: null,
+    english: {
+      text: "Withholding pains you only because you do not understand what Allah means by it.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "fahm ʿan Allāh: understanding from Allah, i.e. grasping His intent.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-095",
@@ -705,28 +1127,45 @@ export const hikam = [
     pages: [24],
     arabic:
       "رُبَّما فَتَحَ لَكَ بابَ الطّاعَةِ وَما فَتَحَ لَكَ بابَ القَبولِ. وَرُبَّما قَضى عَلَيْكَ بِالذَّنْبِ فَكانَ سَبَباً في الوُصولِ.",
-    english: null,
+    english: {
+      text: "Sometimes He opens for you the door of obedience yet leaves the door of acceptance closed; and sometimes He decrees a sin for you, and it becomes a means of arrival.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-096",
     number: 96,
     pages: [24],
     arabic: "مَعْصِيَةٌ أَورَثَتْ ذُلاً وافْتِقاراً خَيرٌ مِنْ طاعَةٍ أوْرَثَتْ عِزّاً وَاسْتِكْباراً.",
-    english: null,
+    english: {
+      text: "A sin that bequeaths abasement and neediness is better than an act of obedience that bequeaths self-glory and arrogance.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "ʿizz is 'honour' in 86 and 'self-glory' here, where it is blameworthy.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-097",
     number: 97,
     pages: [24],
     arabic: "نِعْمَتانِ ما خَرَجَ مَوْجودٌ عَنْهُما، وَلا بُدَّ لِكُلِّ مُكَوَّنٍ مِنْهُما: نِعْمَةُ الإيجادِ، وَنِعْمَةُ الإِمْدادِ.",
-    english: null,
+    english: {
+      text: "There are two blessings from which no existing thing is exempt, and which every created thing must have: the blessing of being brought into existence (ījād), and the blessing of continued support (imdād).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-098",
     number: 98,
     pages: [24],
     arabic: "أَنْعَمَ عَلَيْكَ أوَّلاً بالإيجادِ وَثانِياً بِتَوالي الإمْدادِ.",
-    english: null,
+    english: {
+      text: "He blessed you first by bringing you into existence, and second by supporting you without interruption.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-099",
@@ -734,35 +1173,57 @@ export const hikam = [
     pages: [25],
     arabic:
       "فاقَتُكَ لكَ ذاتِيَّةٌ، وَوُرودُ الأسْبابِ مُذَكِّراتٌ لَكَ بِما يَخْفى عَلَيْكَ مِنْها، وَالفاقَةُ الذّاتِيَّةُ لا تَرْفَعُها العَوارِضُ.",
-    english: null,
+    english: {
+      text: "Your neediness (fāqa) belongs to your very essence. The occasions that befall you are reminders of what is hidden from you of it, and essential neediness is not removed by passing accidents.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "asbāb here means the occasions (hardships, needs) that befall a person, not the means of livelihood as in 2.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-100",
     number: 100,
     pages: [25],
     arabic: "خَيْرُ أوْقاتِكَ وَقْتٌ تَشْهَدُ فيهِ وُجودَ فاقَتِكَ. وَتُرَدُّ فيهِ إلى وُجودِ ذِلَّتِكَ.",
-    english: null,
+    english: {
+      text: "The best of your moments is a moment in which you witness your neediness and are brought back to your lowliness.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-101",
     number: 101,
     pages: [25],
     arabic: "مَتى أَوْحَشَكَ مِنْ خَلْقِهِ فَاعْلَمْ أَنَّهُ يُريدُ أَنْ يَفْتَحَ لَكَ بابَ الأُنْسِ بهِ.",
-    english: null,
+    english: {
+      text: "When He makes His creatures strange to you, know that He means to open to you the door to intimacy (uns) with Him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-102",
     number: 102,
     pages: [25],
     arabic: "مَتى أطْلَقَ لِسانَكَ بِالطَّلَبِ فَاعْلَمْ أنَّهُ يُريدُ أنْ يُعْطِيَكَ.",
-    english: null,
+    english: {
+      text: "When He loosens your tongue in asking, know that He wishes to give to you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-103",
     number: 103,
     pages: [25],
     arabic: "العارِفُ لا يَزولُ اضْطِرارُهُ، وَلا يَكونُ مَعَ غَيْرِ اللهِ قَرارُهُ.",
-    english: null,
+    english: {
+      text: "The knower of Allah (ʿārif) never ceases to be in urgent need (iḍṭirār), and finds rest with nothing other than Allah.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-104",
@@ -770,7 +1231,12 @@ export const hikam = [
     pages: [26],
     arabic:
       "أنارَ الظَّواهِرَ بِأنْوارِ آثارِهِ، وَأنارَ السّرائِرَ بِأنْوارِ أوْصافِهِ. لِأَجْلِ ذلِكَ أَفَلَتْ أنْوارُ الظَّواهِرِ، وَلَمْ تَأفلْ أنْوارُ القُلوبِ وَالسَّرائِرِ وَلِذلِكَ قِيلَ إنّ شَمْسَ النَّهارِ تَغْرُبُ بِاللَيلِ وَشَمْسُ القُلوبِ لَيْسَتْ تَغيبُ",
-    english: null,
+    english: {
+      text: "He illumined outward things with the lights of His traces (āthār), and illumined innermost beings (sarāʾir) with the lights of His attributes. For that reason the lights of outward things set, while the lights of hearts and innermost beings do not set. Hence it has been said: 'The day's sun sets at nightfall, but the sun of hearts never goes down.'",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "The closing quotation is a line of verse.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-105",
@@ -778,49 +1244,81 @@ export const hikam = [
     pages: [26],
     arabic:
       "ليُخَفِّفْ أَلمَ البَلاءِ عَلَيْكَ عِلْمُكَ بِأَنَّهُ سُبْحانَهُ هُوَ المُبْلي لَكَ. فَالَّذي واجَهَتْكَ مِنْهُ الأقْدارُ هُوَ الَّذي عَوَّدَكَ حُسْنَ الاخْتِيارِ.",
-    english: null,
+    english: {
+      text: "Let the pain of affliction be lightened for you by your knowing that it is He, glorified is He, who is trying you. The One from whom the divine decrees come to meet you is the One who has habituated you to His good choosing.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-106",
     number: 106,
     pages: [26],
     arabic: "مَنْ ظَنَّ انْفِكاكَ لُطْفِهِ عَنْ قَدَرِهِ فَذلِكَ لِقُصورِ نَظَرِهِ.",
-    english: null,
+    english: {
+      text: "Whoever supposes that His gentle grace (luṭf) can be separated from His decree (qadar) does so from shortness of sight.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-107",
     number: 107,
     pages: [26],
     arabic: "لا يُخافُ عَلَيْكَ أنْ تَلتَبِسَ الطَّريقُ عَلَيْكَ، وَإنَّما يُخافُ عَلَيْكَ مِنْ غَلَبَةِ الهَوى عَلَيْكَ.",
-    english: null,
+    english: {
+      text: "What is feared for you is not that the path will become unclear to you; what is feared for you is that caprice (hawā) will overpower you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-108",
     number: 108,
     pages: [27],
     arabic: "سُبْحانَ مَنْ سَتَرَ سِرَّ الخُصوصِيَّةِ بِظُهورِ البَشَرِيَّةِ، وَظَهَرَ بِعَظَمَةِ الرُّبوبِيَّةِ في إظْهارِ العُبُودِيَّةِ.",
-    english: null,
+    english: {
+      text: "Glory be to Him who has concealed the secret of special election (khuṣūṣiyya) beneath the outward show of human nature (basharīya), and who has appeared in the majesty of Lordship (rubūbiyya) through the display of servanthood (ʿubūdiyya).",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "Commentators apply this to the saints (and the prophets), whose election is hidden by their ordinary humanity. The second clause is dense: Allah's greatness shows itself in making His servants manifest their servanthood.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-109",
     number: 109,
     pages: [27],
     arabic: "لا تُطالِبْ رَبَّكَ بِتَأَخُّرِ مَطْلَبِكَ وَلكِنْ طالِبْ نَفْسَكَ بِتَأَخُّرِ أَدَبِكَ.",
-    english: null,
+    english: {
+      text: "Do not press your Lord over the delay of what you ask for; rather, press yourself over the delay of your courtesy (adab).",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "Wordplay on ṭālaba / maṭlab ('press / request') is partly kept with 'press'.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-110",
     number: 110,
     pages: [27],
     arabic: "مَتى جَعَلَكَ في الظَّاهِرِ مُمْتَثِلاً لِأَمْرِهِ، وَرَزَقَكَ في الباطِنِ الاسْتِسْلامَ لِقَهْرِهِ، فَقَدْ أَعْظَمَ المِنَّةَ عَلَيْكَ.",
-    english: null,
+    english: {
+      text: "When He makes you outwardly compliant with His command and grants you inwardly surrender (istislām) to His overwhelming power, He has done you a great favour.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-111",
     number: 111,
     pages: [27],
     arabic: "لَيْسَ كُلُّ مَنْ ثَبَتَ تَخْصيصُهُ كَمُلَ تَخْليصُهُ.",
-    english: null,
+    english: {
+      text: "Not everyone whose special election (takhṣīṣ) is established has completed his purification (takhlīṣ).",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "Rhyme takhṣīṣ / takhlīṣ cannot be kept.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-112",
@@ -828,21 +1326,35 @@ export const hikam = [
     pages: [27, 28],
     arabic:
       "لا يَسْتَحْقِرُ الوِرْدَ إلا جَهولٌ. الوارِدُ يُوْجَدُ في الدّارِ الآخِرَةِ، وَالوِرْدُ يَنطَوي بانْطِواءِ هذِهِ الدّارِ. وأَوْلى ما يُعْتَنى بِهِ: ما لا يُخْلَفُ وُجودُهُ. الوِرْدُ هُوَ طالِبُهُ مِنْكَ، وَالوارِدُ أنْتَ تَطْلُبُهُ مِنْهُ. وَأيْنَ ما هُوَ طالِبُهُ مِنْكَ مِمّا هُوَ مَطْلَبُكَ مِنْهُ.",
-    english: null,
+    english: {
+      text: "Only an ignorant person belittles the litany (wird). The inward arrival (wārid) will be found in the abode of the Hereafter, but the litany is rolled up when this abode is rolled up; and what most deserves attention is that which, once gone, cannot be made up. The litany is what He asks of you; the inward arrival is what you ask of Him. How can what He asks of you compare with what you ask of Him!",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "mā lā yukhlafu wujūduhu read as 'that whose existence cannot be replaced', i.e. a litany missed in this world cannot be performed in the next.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-113",
     number: 113,
     pages: [28],
     arabic: "وُرودُ الإمْدادِ بِحَسَبِ الاسْتِعْدادِ. وَشُروقُ الأنْوارِ عَلى حَسَبِ صَفاءِ الأسْرارِ.",
-    english: null,
+    english: {
+      text: "Support comes according to preparedness, and lights dawn according to the purity of innermost secrets.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-114",
     number: 114,
     pages: [28],
     arabic: "الغافِلُ إذا أَصْبَحَ يَنْظُرُ ماذا يَفْعَلُ، وَالعاقِلُ يَنْظُرُ ماذا يَفْعَلُ اللهُ بِهِ.",
-    english: null,
+    english: {
+      text: "The heedless man, when morning comes, considers what he will do; the man of intellect considers what Allah will do with him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-115",
@@ -850,21 +1362,33 @@ export const hikam = [
     pages: [28],
     arabic:
       "إنَّما يَسْتَوْحَشُ العُبّادُ وَالزُّهّادُ مِنْ كُلِّ شَيْءٍ لِغَيْبَتِهِمْ عَنِ اللهِ في كُلِّ شَيْءٍ. فَلَوْ شَهِدوهُ في كُلِّ شَيْءٍ لَمْ يَسْتَوْحِشوا مِنْ شَيْءٍ.",
-    english: null,
+    english: {
+      text: "Worshippers and renunciants feel estranged from everything only because they are absent from Allah in everything. Had they witnessed Him in everything, nothing would estrange them.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-116",
     number: 116,
     pages: [28],
     arabic: "أَمَرَكَ في هذِهِ الدّارِ بِالنَّظَرِ في مُكَوَّناتِهِ، وَسَيَكْشِف لَكَ في تِلكَ الدّارِ عَنْ كَمالِ ذاتِهِ.",
-    english: null,
+    english: {
+      text: "In this abode He has commanded you to look upon His created things; in that abode He will lift the veil for you from the perfection of His Essence.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-117",
     number: 117,
     pages: [29],
     arabic: "عَلِمَ مِنْكَ أنَّكَ لا تَصْبِرُ عَنْهُ فأَشهَدَكَ ما بَرَزَ مِنْهُ.",
-    english: null,
+    english: {
+      text: "He knew that you could not bear to be without Him, so He let you witness what has come forth from Him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-118",
@@ -872,14 +1396,23 @@ export const hikam = [
     pages: [29],
     arabic:
       "لمّا عَلِمَ الحَقُّ مِنْكَ وُجودَ المَلَلِ، لَوَّنَ لَكَ الطّاعاتِ. وًعَلِمَ ما فيكَ مِنْ وُجودِ الشَّرَهِ فَحَجَرَها عَلَيْكَ في بَعْضِ الأوْقاتِ، لِيَكونَ هَمُّكَ إقامَةَ الصَّلاةِ لا وُجودَ الصَّلاةِ، فَما كُلُّ مُصَلٍّ مُقيمٌ.",
-    english: null,
+    english: {
+      text: "When the Real knew that you were prone to weariness, He gave you acts of obedience in many forms; and knowing the greed in you, He barred them to you at certain times, so that your concern would be to establish the prayer (iqāmat al-ṣalāt), not merely to have prayed. For not everyone who prays establishes the prayer.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "The barred times are those in which voluntary prayer is disliked.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-119",
     number: 119,
     pages: [29],
     arabic: "الصَّلاةُ طُهْرَةٌ لِلْقُلوبِ مِنْ أَدْناسِ الذُّنوبِ، واسْتِفْتاحٌ لِبابِ الغُيوبِ.",
-    english: null,
+    english: {
+      text: "The prayer is a purification of hearts from the filth of sins, and an opening of the door to the unseen.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-120",
@@ -887,70 +1420,115 @@ export const hikam = [
     pages: [29],
     arabic:
       "الصَّلاةُ مَحَلُّ المُناجاةِ ومَعْدِنُ المُصافاةِ؛ تتَّسعُ فيها مَيادينُ الأسْرارِ، وَتُشْرِقُ فيها شَوارِقُ الأنْوارِ. عَلِمَ وُجودَ الضَّعْفِ مِنْكَ فَقَلَّلَ أعْدادَها. وَعَلِمَ احْتِياجَكَ إلى فَضْلِهِ فكَثَّرَ أَمدادها.",
-    english: null,
+    english: {
+      text: "The prayer is where intimate converse (munājāt) takes place and the mine of pure exchange (muṣāfāt). In it the fields of innermost secrets open wide and the rising lights shine forth. He knew your weakness, so He made the prayers few in number; and He knew your need for His bounty, so He made their blessings many.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "muṣāfāt: mutual sincerity and purity of love between servant and Lord. amdād rendered 'blessings' (lit. supplies, reinforcements).",
+      terms: [],
+    },
   },
   {
     id: "hikmah-121",
     number: 121,
     pages: [30],
     arabic: "مَتى طَلَبْتَ عِوَضاً عَلى عَمَلٍ، طولِبْتَ بِوجودِ الصِّدْقِ فيهِ. وَيَكْفي المُريبَ وِجْدانُ السَّلامَةِ.",
-    english: null,
+    english: {
+      text: "If you seek recompense (ʿiwaḍ) for any deed, you will be asked to show the truthfulness in it. For one who doubts his own sincerity, it is enough to come away safe.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "murīb is ambiguous: 'one in doubt' or 'one who is suspect'. Read as one unsure of his sincerity, who should be content to escape blame.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-122",
     number: 122,
     pages: [30],
     arabic: "لا تَطْلُبْ عِوَضاً عَلى عَمَلٍ لَسْتَ لَهُ فاعِلاً. يَكْفي مِنَ الجَزاءِ لَكَ عَلى العَمَلِ أنْ كانَ لَهُ قابِلاً.",
-    english: null,
+    english: {
+      text: "Seek no recompense (ʿiwaḍ) for a deed you did not do. It is reward enough for your deed that He accepted it.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-123",
     number: 123,
     pages: [30],
     arabic: "إذا أرادَ أن يُظْهِرَ فَضْلَهُ عَلَيْكَ خَلَقَ وَنَسَبَ إلَيْكَ.",
-    english: null,
+    english: {
+      text: "When He wishes to show His bounty to you, He creates and then attributes it to you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-124",
     number: 124,
     pages: [30],
     arabic: "لا نِهايَةَ لِمَذامِّكَ إنْ أَرْجَعَكَ إلَيْكَ، وَلا تَفْرُغُ مَدائِحُكَ إنْ أَظْهَرَ جُودَه عَلَيْكَ.",
-    english: null,
+    english: {
+      text: "Your faults would be endless were He to leave you to yourself, and your merits inexhaustible were He to show His generosity upon you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-125",
     number: 125,
     pages: [30],
     arabic: "كُنْ بِأوْصافِ رُبوبِيَّتِهِ مُتَعَلِّقاً وَبِأوْصافِ عُبودِيَّتِكَ مُتَحَقِّقاً.",
-    english: null,
+    english: {
+      text: "Hold fast to His attributes of Lordship (rubūbiyya), and be fully realised in your attributes of servanthood (ʿubūdiyya).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-126",
     number: 126,
     pages: [30],
     arabic: "مَنَعَكَ أنْ تَدَّعِيَ ما لَيْسَ لَكَ مِمّا لِلْمَخْلوقينَ، أَفَيُبيحُ لَكَ أنْ تَدَّعِيَ وَصْفَهُ، وَهُوَ رَبُّ العالمينَ.",
-    english: null,
+    english: {
+      text: "He has forbidden you to claim what is not yours among the things that belong to creatures; would He then allow you to claim His attribute, when He is the Lord of the worlds?",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-127",
     number: 127,
     pages: [31],
     arabic: "كَيْفَ تُخْرَقُ لَكَ العَوائِدُ وَأنْتَ لَمْ تَخْرِقْ مِنْ نَفْسِكَ العَوائِدَ.",
-    english: null,
+    english: {
+      text: "How can the customary order be broken for you when you have not broken the customs of your own self?",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "kharq al-ʿawāʾid is the standard term for saintly marvels.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-128",
     number: 128,
     pages: [31],
     arabic: "ما الشَّأْنُ وُجودُ الطَّلَبِ، إنَّما الشَّأْنُ أنْ تُرْزَقَ حُسْنَ الأَدَبِ.",
-    english: null,
+    english: {
+      text: "What matters is not that there be asking; what matters is that you be granted good courtesy (adab).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-129",
     number: 129,
     pages: [31],
     arabic: "ما طَلَبَ لكَ شَيْءٌ مِثْلُ الاضْطِرارِ، وَلا أَسْرَعَ بِالمَواهِبِ إلَيْكَ مِثْلُ الذِّلَّةِ والافْتِقارِ.",
-    english: null,
+    english: {
+      text: "Nothing asks on your behalf like urgent need (iḍṭirār), and nothing brings gifts to you faster than lowliness and neediness.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-130",
@@ -958,21 +1536,33 @@ export const hikam = [
     pages: [31],
     arabic:
       "لَوْ أَنَّكَ لا تَصِلُ إليهِ إلّا بَعْدَ فَنَاءِ مَسَاويكَ وَمَحْوِ دَعاويكَ لَمْ تَصِلْ إلَيْهِ أَبَداً. وَلكِنْ إذا أرادَ أَنْ يُوصِلَكَ إلَيْهِ سَتَرَ وَصْفَكَ بِوَصْفِهِ، وَغَطّى نَعْتَكَ بِنَعْتِهِ، فَوَصَلَكَ إلَيْهِ بِما مِنْهُ إلَيْكَ لا بِما مِنْكَ إلَيْهِ.",
-    english: null,
+    english: {
+      text: "Were your reaching Him conditional on your wrongs being extinguished and your pretensions erased, you would never reach Him. But when He wills to bring you to Him, He conceals your attribute beneath His own and your quality beneath His own, and brings you to Him by what comes to you from Him, not by what goes to Him from you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-131",
     number: 131,
     pages: [32],
     arabic: "لولا جَميلُ سَترِهِ لَمْ يَكُنْ عَمَلٌ أهْلاً لِلْقَبولِ.",
-    english: null,
+    english: {
+      text: "But for the beauty of His veiling (satr), not one deed would deserve acceptance.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-132",
     number: 132,
     pages: [32],
     arabic: "أنْتَ إلى حِلْمِهِ إذا أَطَعْتَهُ أَحْوَجُ مِنْكَ إلى حِلْمِهِ إذا عَصَيْتَهُ.",
-    english: null,
+    english: {
+      text: "When you obey Him, you need His forbearance (ḥilm) more than when you disobey Him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-133",
@@ -980,14 +1570,22 @@ export const hikam = [
     pages: [32],
     arabic:
       "السَّتْرُ عَلى قِسْمَيْنِ: سَّترٌ عَنِ المَعْصِيَةِ، وَسَتْرٌ فيها. فَالعامَّةُ يَطْلُبونَ مِنَ اللهِ السَّتْرَ فيها خَشْيَةَ سُقوطِ مَرْتَبَتِهِمْ عِنْدَ الخَلْقِ، وَالخاصَّةُ يَطْلُبونَ مِنَ اللهِ السَّتْرَ عَنْها خَشْيَةَ سُقوطِهِمْ مِنْ نَظَرِ المَلِكِ الحَقِّ.",
-    english: null,
+    english: {
+      text: "Veiling (satr) is of two kinds: being veiled from disobedience, and being veiled in it. The common folk ask Allah to veil them in it, fearing the loss of their standing with creatures; the elect ask Allah to veil them from it, fearing to fall from the regard of the True King.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-134",
     number: 134,
     pages: [32],
     arabic: "مَنْ أَكْرَمَكَ إنَّما أَكْرَمَ فِيْكَ جَميلَ سَتْرِهِ. فَالحَمْدُ لِمَنْ سَتَرَكَ، لَيْسَ الحَمْدُ لِمَنْ أَكْرَمَكَ وَشَكَرَكَ.",
-    english: null,
+    english: {
+      text: "Anyone who honours you is honouring only His beautiful veiling of you. So give praise to the One who veiled you, and not to whoever honoured and thanked you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-135",
@@ -995,7 +1593,11 @@ export const hikam = [
     pages: [33],
     arabic:
       "ما صَحِبَكَ إلا مَنْ صَحِبَكَ وَهُوَ بِعَيْبِكَ عَليمٌ، وَلَيْسَ ذلِكَ إلَّا مَوْلاكَ الكَريم. خَيْرُ مَنْ تَصْحَبُ مَنْ يَطْلُبُكَ لَكَ لا لِشَيْءٍ يَعودُ مِنْكَ إليهِ.",
-    english: null,
+    english: {
+      text: "No one has truly kept you company except one who keeps you company knowing your faults, and that is none but your Generous Master. The best companion is one who seeks you for your own sake, not for anything that comes back to him from you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-136",
@@ -1003,28 +1605,45 @@ export const hikam = [
     pages: [33],
     arabic:
       "لَوْ أَشْرَقَ لَكَ نورُ اليَقينِ لَرَأَيتَ الآخِرَةَ أَقْرَبَ إلَيْكَ مِنْ أنْ تَرْحَلَ إلَيْها، وَلَرَأَيْتَ مَحاسِنَ الدُّنْيا قَدْ ظَهَرَتْ كِسْفَةُ الفَناءِ عَلَيْها.",
-    english: null,
+    english: {
+      text: "Were the light of certainty (yaqīn) to dawn upon you, you would see the Hereafter nearer to you than your journey to it, and you would see the beauties of this world already overcast by the eclipse of extinction.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-137",
     number: 137,
     pages: [33],
     arabic: "ما حَجَبَكَ عَنْ اللهِ وُجودُ مَوجودٍ مَعَهُ، إذْ لا شَيْءَ مَعَهُ، وَلَكِنْ حَجَبَكَ عَنْهُ تَوَهُّمُ مَوجودٍ مَعَهُ.",
-    english: null,
+    english: {
+      text: "What veils you from Allah is not that something exists alongside Him, for nothing exists alongside Him; you are veiled from Him by the illusion that something exists alongside Him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-138",
     number: 138,
     pages: [33],
     arabic: "لَوْلا ظُهورُهُ في المُكَوَّناتِ ما وَقَعَ عَلَيْها وُجودُ إبصارٍ. وَلَوْ ظَهَرَتْ صِفاتُهُ اضْمَحَلَّتْ مُكَوَّناتُهُ.",
-    english: null,
+    english: {
+      text: "Were it not for His manifestation in created things, no sight would fall upon them. And were His attributes to become manifest, His created things would vanish.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-139",
     number: 139,
     pages: [33],
     arabic: "أظْهَرَ كُلَّ شَيْءٍ لِأَنَّهُ الباطِنُ، وَطوى وُجودَ كُلِّ شَيْءٍ لِأَنَّهُ الظّاهِرُ.",
-    english: null,
+    english: {
+      text: "He made all things manifest because He is the Hidden (al-Bāṭin), and He folded away the existence of all things because He is the Manifest (al-Ẓāhir).",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "Divine names from Qurʾān 57:3.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-140",
@@ -1032,42 +1651,68 @@ export const hikam = [
     pages: [34],
     arabic:
       "أباحَ لَكَ أنْ تَنْظُرَ ما في المُكَوَّناتِ، وَما أذِنَ لَكَ أنْ تَقِفَ مَعَ ذَواتِ المُكَوَّناتِ؛ قال انْظُرُوا مَاذَا فِي السَّمَاوَاتِ وَلَمْ يَقُلْ انظروا السَّمواتِ والأَرْض. قال انْظُروا ماذا فيها، فَتَحَ لَكَ بابَ الإفْهامِ. وَلَمْ يَقُلْ انظُروا السَّمواتِ لِئَلّا يَدُلَّكَ عَلى وُجودِ الأجرامِ.",
-    english: null,
+    english: {
+      text: "He permitted you to look at what is in created things, but He did not give you leave to stop at the created things themselves. He said, 'Look at what is in the heavens' (Qurʾān 10:101); He did not say, 'Look at the heavens and the earth.' By saying 'Look at what is in them', He opened for you the door of understanding; and He did not say 'Look at the heavens', lest He direct you merely to the existence of bodies.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-141",
     number: 141,
     pages: [34],
     arabic: "الأكوانُ ثابِتَةٌ بإثباتِهِ وَمَمْحُوَّةٌ بأحَديَّةِ ذاتِهِ.",
-    english: null,
+    english: {
+      text: "Created things are established by His establishing them, and effaced by the Oneness (aḥadiyya) of His Essence.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-142",
     number: 142,
     pages: [34],
     arabic: "النّاسُ يَمْدَحونَكَ لِما يَظُنُّونَهُ فيكَ، فَكُنْ أنْتَ ذاماً لنَفسِكَ لِما تَعْلَمُهُ مِنها.",
-    english: null,
+    english: {
+      text: "You are praised by people for what they imagine you to be; so censure yourself for what you know yourself to be.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-143",
     number: 143,
     pages: [34],
     arabic: "المؤمِنُ إذا مُدِحَ اسْتَحْيا مِنَ اللهِ تَعالى أنْ يُثْنى عَلَيْهِ بِوَصْفٍ لا يَشْهَدُهُ مِنْ نَفْسِهِ.",
-    english: null,
+    english: {
+      text: "The believer, when praised, feels shame before Allah, exalted is He, at being lauded for a quality he cannot find in himself.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-144",
     number: 144,
     pages: [35],
     arabic: "أجْهَلُ النّاسِ مَنْ تَرَكَ يَقينَ ما عِنْدَهُ لِظَنِّ ما عِنْدَ النّاسِ.",
-    english: null,
+    english: {
+      text: "The most ignorant of people is one who abandons the certainty he has for the opinion that people hold.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "Commentators: the certainty he has of his own faults, set aside for people's good opinion of him.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-145",
     number: 145,
     pages: [35],
     arabic: "إذا أطْلَقَ الثَناءَ عَلَيْكَ وَلَسْتَ بأَهْلٍ، فَأثْنِ عَلَيْهِ بِما هُوَ لَهُ أهْلٌ.",
-    english: null,
+    english: {
+      text: "When He looses tongues in your praise though you do not merit it, praise Him with the praise He does merit.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-146",
@@ -1075,7 +1720,11 @@ export const hikam = [
     pages: [35],
     arabic:
       "الزُّهّادُ إذا مُدِحوا انقَبَضوا لِشُهودِهِمُ الثَّناءَ مِنَ الخَلْقِ. وَالعارِفونَ إذا مُدِحوا انْبَسَطوا لِشُهودِهِمْ ذلِكَ مِنَ المَلِكِ الحَقِّ.",
-    english: null,
+    english: {
+      text: "When renunciants are praised, they contract, because they see the praise as coming from creatures; when the knowers of Allah are praised, they expand, because they see it as from the True King.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-147",
@@ -1083,7 +1732,11 @@ export const hikam = [
     pages: [35],
     arabic:
       "مَتى كُنْتَ إذا أُعْطيتَ بَسَطَكَ العَطاءُ، وإذا مُنِعْتَ قَبَضَكَ المَنْعُ، فاسْتَدِلَّ بِذلِكَ عَلى ثُبوتِ طُفوليَّتِكَ وَعَدَمِ صِدْقِكَ في عُبوديَّتِكَ.",
-    english: null,
+    english: {
+      text: "If, when you are given, the giving expands you, and when you are denied, the denial contracts you, then that is proof of your lingering childishness and your lack of truthfulness in servanthood (ʿubūdiyya).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-148",
@@ -1091,7 +1744,11 @@ export const hikam = [
     pages: [35],
     arabic:
       "إذا وَقَعَ مِنْكَ ذَنْبٌ فَلا يَكُنْ سَبَباً لِيأسِكَ مِنْ حُصولِ الاسْتِقامَةِ مَعَ رَبِّكَ، فَقَدْ يَكونُ ذلِكَ آخِرَ ذَنْبٍ قُدِّرَ عَلَيْكَ.",
-    english: null,
+    english: {
+      text: "Should you fall into a sin, let it not make you lose hope of uprightness (istiqāma) with your Lord; it may be the last sin decreed for you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-149",
@@ -1099,42 +1756,66 @@ export const hikam = [
     pages: [36],
     arabic:
       "إذا أَرَدْتَ أنْ يَفْتَحَ لَكَ بابَ الرَّجاءِ فاشْهَدْ ما مِنْهُ إلَيْكَ. وَإذا أَرَدْتَ أنْ يَفْتَحَ لَكَ بابَ الخَوفِ فاشْهَدْ ما مِنْكَ إلَيْهِ.",
-    english: null,
+    english: {
+      text: "If you wish Him to open for you the door of hope, witness what comes to you from Him. If you wish Him to open for you the door of fear, witness what goes to Him from you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-150",
     number: 150,
     pages: [36],
     arabic: "رُبَّما أفادَكَ فِي لَيْلِ القَبْضِ ما لَمْ تَسْتَفِدْهُ فِي إشْراقِ نَهارِ البَسْطِ ﴿لا تَدْرُونَ أَيُّهُمْ أَقْرَبُ لَكُمْ نَفْعاً﴾",
-    english: null,
+    english: {
+      text: "In the night of contraction (qabḍ) He may give you a benefit you did not gain in the bright day of expansion (basṭ). 'You do not know which of them is nearer to you in benefit' (Qurʾān 4:11).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-151",
     number: 151,
     pages: [36],
     arabic: "مَطالِعُ الأَنْوارِ: القُلوبُ وَالأسْرارُ.",
-    english: null,
+    english: {
+      text: "The rising-places of lights are hearts and innermost secrets.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-152",
     number: 152,
     pages: [36],
     arabic: "نُورٌ مُسْتَوْدَعٌ في القُلوبَ، مَدَدُهُ مِنَ النّورِ الوارِدِ مِنْ خَزائِنِ الغُيوبِ.",
-    english: null,
+    english: {
+      text: "A light is deposited in hearts, supplied by the light that comes from the treasuries of the unseen.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-153",
     number: 153,
     pages: [36],
     arabic: "نُورٌ يَكْشِفُ لَكَ بِهِ عَنْ آثارِهِ، وَنُورٌ يَكْشِفُ لَكَ بِهِ عَنْ أوْصافِهِ.",
-    english: null,
+    english: {
+      text: "By one light He unveils His traces (āthār) to you, and by another He unveils His attributes.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-154",
     number: 154,
     pages: [36],
     arabic: "رُبَّما وَقَفَتِ القُلوبُ مَعَ الأنْوارِ، كَما حُجِبَتِ النُّفوسُ بِكَثائِفِ الأَغْيارِ.",
-    english: null,
+    english: {
+      text: "Hearts may stop short at the lights, just as egos (nufūs) are veiled by the dense forms of things other than Him (aghyār).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-155",
@@ -1142,7 +1823,11 @@ export const hikam = [
     pages: [36, 37],
     arabic:
       "سَتَرَ أنْوارَ السَّرائِرِ بِكثائِفِ الظَّواهِرِ إجْلالاً لَها أنْ تُبْتَذَلَ بِوجودِ الإظْهارِ، وَأنْ يُنادى عَلَيْها بِلسانِ الاشْتِهارِ.",
-    english: null,
+    english: {
+      text: "He has covered the lights of innermost beings (sarāʾir) with the dense forms of outward things, honouring them too highly to let them be cheapened by display or proclaimed by the voice of renown.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-156",
@@ -1150,14 +1835,22 @@ export const hikam = [
     pages: [37],
     arabic:
       "سُبْحانَ مَنْ لم يَجْعَلِ الدَليلَ عَلى أوْلِيائِهِ إلّا مِنْ حَيْثُ الدَّليلُ عَلَيْهِ. وَلَمْ يُوْصِلْ إلَيْهِمْ إلّا مَنْ أرادَ أنْ يُوصِلَهُ إلَيْهِ.",
-    english: null,
+    english: {
+      text: "Glory be to Him who has made the sign pointing to His saints (awliyāʾ) none other than the sign pointing to Himself, and who brings to them only those He wishes to bring to Himself.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-157",
     number: 157,
     pages: [37],
     arabic: "رُبَّما أطْلَعَكَ عَلى غَيْبِ مَلَكوتِهِ، وَحَجَبَ عَنْكَ الاسْتِشْرافَ عَلى أسْرارِ العِبادِ.",
-    english: null,
+    english: {
+      text: "Sometimes He lets you look into His unseen dominion (malakūt), yet veils you from looking into the secrets of His servants.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-158",
@@ -1165,56 +1858,88 @@ export const hikam = [
     pages: [37],
     arabic:
       "مَنْ اطَّلَعَ عَلى أسْرارِ العِبادِ وَلَمْ يَتَخَلَّقْ بالرَّحْمَةِ الإلهِيَّةِ كانَ اطِّلاعُهُ فِتْنَةً عَلَيْهِ وَسَبَباً لِجَرِّ الوَبال إليهِ.",
-    english: null,
+    english: {
+      text: "Whoever looks into the secrets of servants without taking on the character of divine mercy finds that his insight becomes a trial (fitna) to him and draws ruin upon him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-159",
     number: 159,
     pages: [37],
     arabic: "حَظُّ النَّفْسِ في المَعْصِيَةِ ظاهِرٌ جَليٌّ، وَحَظُّها في الطّاعَةِ باطِنٌ خَفيٌ، وَمُداواةُ ما يَخْفى صَعْبٌ عِلاجُهُ.",
-    english: null,
+    english: {
+      text: "The ego's (nafs) share in disobedience is outward and plain; its share in obedience is inward and hidden; and what is hidden is hard to cure.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-160",
     number: 160,
     pages: [38],
     arabic: "رُبَّما دَخَلَ الرِّياءُ عَلَيْكَ مِنْ حَيْثُ لا يَنْظُرُ الخَلْقُ إلَيْكَ.",
-    english: null,
+    english: {
+      text: "Ostentation (riyāʾ) may creep in upon you where no creature is looking at you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-161",
     number: 161,
     pages: [38],
     arabic: "اسْتِشْرافُكَ أنْ يَعْلَمَ الخَلْقُ بِخُصوصِيَّتِكَ دَليلٌ عَلى عَدَمِ صِدْقِكَ في عُبودِيَّتكَ.",
-    english: null,
+    english: {
+      text: "Your longing for people to know of your special election (khuṣūṣiyya) is proof that you are not truthful in your servanthood (ʿubūdiyya).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-162",
     number: 162,
     pages: [38],
     arabic: "غَيِّبْ نَظَرَ الخَلْقِ إلَيْكَ بِنَظَرِ اللهِ إلَيْكَ، وَغِبْ عَنْ إقْبالِهِمْ عَلَيْكَ بِشُهودِ إقْبالِهِ إلَيْكَ.",
-    english: null,
+    english: {
+      text: "Let Allah's gaze upon you make you oblivious of the gaze of creatures upon you, and let witnessing His turning towards you make you absent from their turning towards you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-163",
     number: 163,
     pages: [38],
     arabic: "مَنْ عَرَفَ الحَقَّ شَهِدَهُ في كُلِّ شَيْءٍ، وَمَنْ فَنِيَ بِهِ غابَ عَنْ كُلِّ شَيْءٍ. وَمَنْ أحَبَّهُ لَمْ يُؤْثِرْ عَلَيْهِ شَيئاً.",
-    english: null,
+    english: {
+      text: "Whoever knows the Real beholds Him in all things; whoever is extinguished in Him is absent from all things; and whoever loves Him puts nothing before Him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-164",
     number: 164,
     pages: [38],
     arabic: "إنَّما حَجَبَ الحَقَّ عَنْكَ شِدَّةُ قُرْبِهِ مِنْكَ.",
-    english: null,
+    english: {
+      text: "What veils the Real from you is only the intensity of His nearness to you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-165",
     number: 165,
     pages: [39],
     arabic: "إنَّما احْتَجَبَ لِشِدَّةِ ظُهورِهِ، وَخَفِيَ عَنِ الأبْصارِ لِعِظَمِ نُورِهِ.",
-    english: null,
+    english: {
+      text: "He is veiled only by the intensity of His manifestation, and hidden from sight only by the greatness of His light.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-166",
@@ -1222,21 +1947,33 @@ export const hikam = [
     pages: [39],
     arabic:
       "لا يَكُنْ طَلَبُكَ تَسَبُّباً للعَطاءِ مِنْهُ، فَيَقِلَّ فَهْمُكَ عَنْهُ، وَليَكُنْ طَلَبُكَ لإظْهارِ العُبودِيَّةِ وَقِياماً بِحُقوقِ الرُبوبِيَّةِ.",
-    english: null,
+    english: {
+      text: "Do not let your asking be a means of obtaining His gifts, or your understanding of Him will be slight. Let your asking be to show servanthood (ʿubūdiyya) and to discharge the rights of Lordship (rubūbiyya).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-167",
     number: 167,
     pages: [39],
     arabic: "كَيْفَ يَكونُ طَلَبُكَ اللّاحِقُ سَبَباً لِعَطائِهِ السّابِقِ.",
-    english: null,
+    english: {
+      text: "How can your asking, which comes later, be the cause of His giving, which came first?",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-168",
     number: 168,
     pages: [39],
     arabic: "جَلَّ حُكْمُ الأزَلِ أَنْ يَنْضافَ إلى العِلَلِ.",
-    english: null,
+    english: {
+      text: "The decree of pre-eternity (azal) is too exalted to be attached to causes.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-169",
@@ -1244,7 +1981,11 @@ export const hikam = [
     pages: [39],
     arabic:
       "عِنايتُهُ فيكَ لا لِشَيْءٍ مِنْكَ. وَأَيْنَ كُنْتَ حينَ واجَهَتْكَ عِنايتُهُ وَقابَلَتْكَ رِعايتُهُ. لَمْ يَكُنْ في أَزَلِهِ إخلاصُ أعْمالٍ وَلا وُجودُ أحْوالٍ. بَلْ لَمْ يَكُنْ هُناكَ إلّا مَحْضُ الإفْضالِ وَعَظيمُ النَّوالِ.",
-    english: null,
+    english: {
+      text: "His care for you is not because of anything from you. Where were you when His care came to meet you and His protection turned towards you? In His pre-eternity there was neither sincerity of deeds nor any spiritual state; there was nothing there but pure bounty and immense giving.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-170",
@@ -1252,56 +1993,89 @@ export const hikam = [
     pages: [40],
     arabic:
       "عَلِمَ أَنَّ العِبادَ يَتَشَوَّفونَ إلى ظُهورِ سِرِّ العِنايةِ، فَقال ﴿يَخْتَصُّ بِرَحْمَتِهِ مَنْ يَشَاءُ﴾ وَعَلِمَ أَنَّهُ لَوْ خَلّاهُمْ وَذلِكَ لَتَرَكوا العَمَلَ اعْتِماداً عَلى الأَزَلِ. فَقال ﴿إِنَّ رَحْمَةَ اللهِ قَرِيبٌ مِنَ الْمُحْسِنِينَ﴾",
-    english: null,
+    english: {
+      text: "He knew that servants would long for the secret of His care to be made known, so He said: 'He singles out for His mercy whomever He wills' (Qurʾān 3:74). And He knew that if He left them with that alone, they would abandon action, relying on pre-eternity; so He said: 'Truly the mercy of Allah is near to those who do good' (Qurʾān 7:56).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-171",
     number: 171,
     pages: [40],
     arabic: "إلى المَشيئَةِ يَسْتَنِدُ كُلُّ شَيْءٍ، لِأنَّ وُقوعَ ما لَمْ يَشَأ الحَقُّ مُحالٌ، وَلا تَسْتَنِدُ هِيَ إلى شَيْءٍ.",
-    english: null,
+    english: {
+      text: "Everything rests upon the divine will (mashīʾa), because the occurrence of what the Real has not willed is impossible; but the will itself rests upon nothing.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-172",
     number: 172,
     pages: [40],
     arabic: "رُبَّما دَلَّهُمُ الأَدَبُ عَلى تَرْكِ الطَّلَبِ اعْتِماداً عَلى قِسْمَتِهِ وَاشْتِغالاً بِذِكْرِهِ عَنْ مَسْألَتِهِ.",
-    english: null,
+    english: {
+      text: "Courtesy (adab) may lead them to abandon asking, relying on His apportioning and occupied with remembering Him rather than asking of Him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-173",
     number: 173,
     pages: [40],
     arabic: "إنَّما يُذَكَّرُ مَنْ يَجوزُ عَلَيْهَ الإغْفالُ. وَإنَّما يُنَبَّهُ مَنْ يُمْكِنُ مِنْهُ الإهْمالُ.",
-    english: null,
+    english: {
+      text: "Only one who may forget is reminded, and only one who may be negligent is alerted.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "The point is that Allah needs no reminding through supplication.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-174",
     number: 174,
     pages: [40],
     arabic: "وُرودُ الفاقاتِ أعْيادُ المُريدينَ.",
-    english: null,
+    english: {
+      text: "The coming of times of need is a festival for aspirants (murīdūn).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-175",
     number: 175,
     pages: [40],
     arabic: "رُبَّما وَجَدْتَ مِنَ المَزيدِ في الفاقاتِ ما لَمْ تَجِدُهُ في الصَّومِ وَالصَّلاةِ.",
-    english: null,
+    english: {
+      text: "You may find more increase in times of need than you find in fasting and prayer.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-176",
     number: 176,
     pages: [41],
     arabic: "الفاقاتُ بُسُطُ المَواهِبِ.",
-    english: null,
+    english: {
+      text: "Times of need are the carpets on which gifts are spread.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-177",
     number: 177,
     pages: [41],
     arabic: "إنْ أرَدْتَ وُرودَ المَواهِبِ عَلَيْكَ، صَحِّحِ الفَقْرَ وَالفاقَةَ لَدَيْكَ ﴿إِنَّما الصَّدَقَاتُ لِلْفُقَرَاءِ﴾",
-    english: null,
+    english: {
+      text: "If you wish gifts to come to you, make your poverty (faqr) and neediness genuine. 'Alms are only for the poor' (Qurʾān 9:60).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-178",
@@ -1309,21 +2083,35 @@ export const hikam = [
     pages: [41],
     arabic:
       "تَحَقَّقْ بأوْصافِكَ يُمِدَّكَ بأوصافِهِ. تَحَقَّقْ بِذُلِّكَ يُمِدَّكَ بِعِزِّهِ. تَحَقَّقْ بِعَجْزِكَ يُمِدَّكَ بِقُدْرَتِهِ. تَحَقَّقْ بِضَعْفِكَ يُمِدَّكَ بِحَوْلِهِ وَقُوَّتِهِ.",
-    english: null,
+    english: {
+      text: "Realise your own attributes: He will support you with His attributes. Realise your abasement: He will support you with His might. Realise your incapacity: He will support you with His power. Realise your weakness: He will support you with His strength and force.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "ʿizz as a divine attribute is 'might'; elsewhere 'honour' (86) and 'self-glory' (96).",
+      terms: [],
+    },
   },
   {
     id: "hikmah-179",
     number: 179,
     pages: [41],
     arabic: "رُبَّما رُزِقَ الكَرامَةَ مَنْ لَمْ تَكْمُلْ لَهُ الاسْتِقامَةُ.",
-    english: null,
+    english: {
+      text: "A marvel (karāma) may be granted to one whose uprightness (istiqāma) is not complete.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-180",
     number: 180,
     pages: [41],
     arabic: "مِنْ عَلاماتِ إقامَةِ الحَقِّ لَكَ في الشَّيْءِ إدامَتُهُ إيّاكَ فيهِ مَعَ حُصولِ النَتائِجِ.",
-    english: null,
+    english: {
+      text: "Among the signs that the Real has set you in a thing is that He keeps you in it while it bears fruit.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-181",
@@ -1331,35 +2119,57 @@ export const hikam = [
     pages: [42],
     arabic:
       "مَنْ عَبَّرَ مِنْ بِساطِ إحْسانِهِ أَصْمَتَتْهُ الإساءةُ، وَمَنْ عَبَّرَ مِنْ بِساطِ إحْسانِ اللهِ إلَيْهِ لَمْ يَصْمُتْ إذا أساءَ.",
-    english: null,
+    english: {
+      text: "Whoever speaks from the ground of his own good conduct is silenced when he does wrong; whoever speaks from the ground of Allah's benevolence towards him is not silenced when he does wrong.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "iḥsān is the servant's good conduct in the first clause and Allah's benevolence in the second. bisāṭ: lit. 'carpet', the footing one stands on.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-182",
     number: 182,
     pages: [42],
     arabic: "تَسْبِقُ أنْوارُ الحُكَماءِ أقْوالَهُمْ، فَحَيْثُ صارَ التَّنْويرُ وَصَلَ التَّعْبيرُ.",
-    english: null,
+    english: {
+      text: "The lights of the wise go before their words, so that wherever illumination has reached, expression arrives.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-183",
     number: 183,
     pages: [42],
     arabic: "كُلُّ كَلامٍ يَبْرُزُ وَعَلَيْهِ كِسْوَةُ القَلْبِ الَّذي مِنْهُ بَرَزَ.",
-    english: null,
+    english: {
+      text: "Every word that comes forth is clothed in the garment of the heart from which it came.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-184",
     number: 184,
     pages: [42],
     arabic: "مَنْ أُذِنَ لهُ في التَّعْبيرِ فُهِمَتْ في مَسامِعِ الخَلْقِ عِبارَتُهُ، وَجُلِّيَتْ إلَيْهِمْ إشارَتُهُ.",
-    english: null,
+    english: {
+      text: "Whoever has been granted leave to give expression, his words are understood in the ears of creatures and his allusion (ishāra) is made clear to them.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-185",
     number: 185,
     pages: [42],
     arabic: "رُبما بَرَزَتِ الحَقائِقُ مَكسوفَةَ الأنْوارَ إذا لَمْ يُؤْذَنْ لَكَ فيها بِالإظْهارِ.",
-    english: null,
+    english: {
+      text: "Realities may come out with their lights eclipsed when you have not been granted leave to disclose them.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-186",
@@ -1367,14 +2177,22 @@ export const hikam = [
     pages: [43],
     arabic:
       "عِباراتُهُم إمّا لِفَيَضانِ وَجْدٍ، أوْ لِقَصْدِ هِدايَةِ مُريدٍ. فالأوَّلُ حالُ السّالِكينَ، والثّاني حالُ أرْبابِ المَكِنَةَ والمُحقِّقينَ.",
-    english: null,
+    english: {
+      text: "Their words arise either from an overflowing of ecstasy (wajd) or from the aim of guiding an aspirant (murīd). The first is the state of wayfarers; the second is the state of those of firm standing (makina) and realisation (taḥqīq).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-187",
     number: 187,
     pages: [43],
     arabic: "العِباراتُ قُوتٌ لعائِلَةِ المُسْتَمِعينَ، وَلَيْسَ لَكَ إلّا ما أنْتَ لَهُ آكِلٌ.",
-    english: null,
+    english: {
+      text: "Words are food for the household of listeners, and you have only what you yourself eat.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-188",
@@ -1382,7 +2200,11 @@ export const hikam = [
     pages: [43],
     arabic:
       "رُبَّما عَبَّرَ عَنِ المَقامِ مَنْ اسْتَشْرَفَ عَلَيْهِ، وَرُبَّما عَبَّرَ عَنْهُ مَنْ وَصَلَ إلَيْهِ، وَذلِكَ يَلْتَبِسُ إلّا عَلى صاحِبِ البَصيرَةِ.",
-    english: null,
+    english: {
+      text: "A station (maqām) may be described by one who has glimpsed it from afar, or by one who has arrived at it; and the two are confused except by one who has inner sight (baṣīra).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-189",
@@ -1390,7 +2212,11 @@ export const hikam = [
     pages: [43],
     arabic:
       "لا يَنْبَغي لِلسّالِكِ أنْ يُعَبِّرَ عَنْ وارِداتِهِ؛ فإنَّ ذلِكَ يُقِلَّ عَمَلَها في قَلبِهِ وَيَمْنَعْهُ وُجودَ الصِّدْقِ مَعَ رَبِّهِ.",
-    english: null,
+    english: {
+      text: "The wayfarer should not speak of his inward arrivals (wāridāt), for that lessens their working in his heart and keeps him from truthfulness with his Lord.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-190",
@@ -1398,7 +2224,12 @@ export const hikam = [
     pages: [43],
     arabic:
       "لا تَمُدَّنَ يَدَكَ إلى الأخْذِ مِنَ الخَلائِقِ، إلّا أنْ تَرى أنَّ المُعْطِيَ فِيهِمْ مَوْلاكَ. فإنْ كُنْتَ كَذلِكَ فَخُذْ ما وافَقَ العِلْمَ.",
-    english: null,
+    english: {
+      text: "Do not stretch out your hand to take from creatures unless you see your Master as the Giver in them. If that is how you are, then take what accords with sacred knowledge (ʿilm).",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "ʿilm here is knowledge of the Sacred Law.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-191",
@@ -1406,21 +2237,33 @@ export const hikam = [
     pages: [44],
     arabic:
       "رُبَّما اسْتَحْيا العارِفُ أنْ يَرفَعَ حاجَتَهُ إلى مَوْلاهُ اكْتِفاءً بِمَشيئَتِهِ. فَكَيْفَ لا يَسْتَحْيي أنْ يَرْفَعَها إلى خَليقَتِهِ.",
-    english: null,
+    english: {
+      text: "The knower of Allah (ʿārif) may be ashamed to raise his need to his Master, content with His will; how then should he not be ashamed to raise it to His creatures?",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-192",
     number: 192,
     pages: [44],
     arabic: "إذا التَبَسَ عَلَيْكَ أمْرانِ فانْظُرْ أثْقَلَهُما عَلى النَّفْسِ فَاتَّبِعْهُ، فَإنَّهُ لا يَثْقُلُ عَلَيْها إلّا ما كانَ حَقّاً.",
-    english: null,
+    english: {
+      text: "When two matters are unclear to you, see which is heavier on the ego (nafs) and follow it, for nothing weighs on the ego except what is true.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-193",
     number: 193,
     pages: [44],
     arabic: "مِنْ عَلاماتِ اتِّباعِ الهَوى المُسارَعَةُ إلى نَوافِلِ الخَيْراتِ، وَالتَّكاسُلُ عَنِ القِيامِ بِالواجِباتِ.",
-    english: null,
+    english: {
+      text: "Among the signs of following caprice (hawā) are hastening to supererogatory good works and being lazy in carrying out obligations.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-194",
@@ -1428,7 +2271,11 @@ export const hikam = [
     pages: [44],
     arabic:
       "قَيَّدَ الطّاعاتِ بِأعْيانِ الأوْقاتِ كَيْ لا يَمنَعَكَ عَنها وُجودُ التَّسْويفِ. وَوَسَّعَ عَلَيْكَ الوَقْتَ كَيْ تَبْقى لَكَ حِصَّةُ الاخْتِيارِ.",
-    english: null,
+    english: {
+      text: "He bound acts of obedience to specific times so that procrastination would not keep you from them, and He made the time broad for you so that you would keep a share of choice.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-195",
@@ -1436,14 +2283,23 @@ export const hikam = [
     pages: [45],
     arabic:
       'عَلِمَ قِلَّةَ نُهوضِ العِبادِ إلى مُعامَلَتِهِ، فَأوْجَبَ عَلَيْهِمْ وُجودَ طاعَتِهِ، فَساقَهُمْ إلَيْهِ بِسَلاسِلِ الإيْجابِ. "عَجِبَ رَبُّكَ مِنْ قَوْمٍ يُساقونَ إلى الجَنَّةِ بِالسَّلاسِلِ".',
-    english: null,
+    english: {
+      text: "He knew how little servants would rise to deal with Him, so He made obedience to Him obligatory upon them, driving them to Him with obligation as their chains. 'Your Lord marvels at people who are led to Paradise in chains.'",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "The closing quotation is a ḥadīth (al-Bukhārī has 'Allah marvels at...').",
+      terms: [],
+    },
   },
   {
     id: "hikmah-196",
     number: 196,
     pages: [45],
     arabic: "أوْجَبَ عَلَيْكَ وُجودَ خِدْمَتِهِ، وَما أوْجَبَ عَلَيْكَ إلا دُخولَ جَنَّتِهِ.",
-    english: null,
+    english: {
+      text: "He made His service obligatory upon you, and in truth He has made nothing obligatory upon you but entering His Paradise.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-197",
@@ -1451,42 +2307,67 @@ export const hikam = [
     pages: [45],
     arabic:
       "مَنْ اسْتَغْرَبَ أنْ يُنْقِذَهُ اللهُ مِنْ شَهْوَتِهِ، وَأنْ يُخْرِجَهُ مِنْ وُجودِ غَفْلَتِهِ. فَقَدِ اسْتَعْجَزَ القُدْرَةَ الإلهِيَّة ﴿وَكَانَ اللهُ عَلَى كُلِّ شَيْءٍ مُقْتَدِرًا﴾",
-    english: null,
+    english: {
+      text: "Whoever thinks it strange that Allah should rescue him from his desire and bring him forth from his heedlessness has deemed the divine power incapable. 'And Allah has power over all things' (Qurʾān 18:45).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-198",
     number: 198,
     pages: [45],
     arabic: "رُبَّما وَرَدَتِ الظُّلَمُ عَلَيْكَ، لِيُعَرِّفَكَ قَدْرَ ما مَنَّ بِهِ عَلَيْكَ.",
-    english: null,
+    english: {
+      text: "Darknesses may come upon you so that He may make you know the worth of what He has favoured you with.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-199",
     number: 199,
     pages: [45],
     arabic: "مَنْ لَمْ يَعْرِفْ قَدْرَ النِّعَمِ بِوجْدانِها عَرَفَها بِوُجودِ فُقْدانِها.",
-    english: null,
+    english: {
+      text: "Whoever does not know the worth of blessings while he has them learns it when they are lost.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-200",
     number: 200,
     pages: [45, 46],
     arabic: "لا تُدْهِشْكَ وارِداتُ النِّعَمِ عَنِ القِيامِ بِحُقوقِ شُكْرِكَ. فإنَّ ذلِكَ مِمّا يَحُطُّ مِنْ وُجودِ قَدْرِكَ.",
-    english: null,
+    english: {
+      text: "Do not let the inflow of blessings dazzle you away from fulfilling the duties of gratitude, for that is something that lowers your worth.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "wāridāt here means arriving blessings, not inward arrivals in the technical sense.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-201",
     number: 201,
     pages: [46],
     arabic: "تَمَكُّنُ حَلاوَةِ الهَوى مِنَ القَلْبِ هُوَ الدّاءُ العُضالُ.",
-    english: null,
+    english: {
+      text: "When the sweetness of caprice (hawā) takes hold of the heart, that is the incurable disease.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-202",
     number: 202,
     pages: [46],
     arabic: "لا يُخْرِجُ الشَّهْوَةَ مِنَ القَلْبِ إلّا خُوْفٌ مُزْعِجٌ أوْ شَوْقٌ مُقْلِقٌ.",
-    english: null,
+    english: {
+      text: "Nothing drives desire (shahwa) from the heart except a fear that unsettles or a longing that gives no rest.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-203",
@@ -1494,35 +2375,58 @@ export const hikam = [
     pages: [46],
     arabic:
       "كَما لا يُحِبُّ العَمَلَ المُشْتَرَكَ لا يُحِبُ القَلْبَ المُشْتَرَكَ. العَمَلُ المُشْتَرَكُ هُوَ لا يَقْبَلُهُ، والقَلْبُ المُشْتَرَكُ لا يُقْبِلُ عَلَيّهِ.",
-    english: null,
+    english: {
+      text: "Just as He does not love a deed shared with another, He does not love a heart shared with another. The shared deed He does not accept, and to the shared heart He does not turn.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "Wordplay yaqbaluhu / yuqbilu ʿalayhi ('accept / turn to') is partly kept.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-204",
     number: 204,
     pages: [46],
     arabic: "أنْوارٌ أُذِنَ لَها في الوُصولِ وَأْنوارٌ أُذِنَ لَها في الدُّخولِ.",
-    english: null,
+    english: {
+      text: "There are lights permitted to reach, and lights permitted to enter.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-205",
     number: 205,
     pages: [46],
     arabic: "رُبَّما وَرَدَتْ عَلَيْكَ الأنْوارُ فَوَجَدَتِ القَلْبَ مَحْشُوّاً بِصُوَرِ الآثارِ فَارْتَحَلَتْ مِنْ حَيْثُ نَزَلَتْ.",
-    english: null,
+    english: {
+      text: "Lights may come upon you and find the heart stuffed with the forms of traces (āthār), and so depart from where they descended.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-206",
     number: 206,
     pages: [47],
     arabic: "فَرِّغْ قَلْبَكَ مِنَ الأَغْيارِ تَمْلأهُ بِالمَعارِفِ والأسْرارِ.",
-    english: null,
+    english: {
+      text: "Empty your heart of things other than Him (aghyār); He will then fill it with knowledge of Allah (maʿārif) and with divine secrets.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "Arabic reading: the PDF prints تَمْلأْهُ ('you fill it', or a misprint). The standard text has يَمْلَأْهُ ('He fills it'), which the translation follows.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-207",
     number: 207,
     pages: [47],
     arabic: "لا تَسْتَبْطِيءْ مِنْه النَّوالَ، وَلكِنِ اسْتَبْطِيءْ مِنْ نَفْسِكَ وُجودَ الإقْبالِ.",
-    english: null,
+    english: {
+      text: "Do not think His giving slow in coming; rather, think your own turning to Him slow.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-208",
@@ -1530,49 +2434,79 @@ export const hikam = [
     pages: [47],
     arabic:
       "حُقوقٌ في الأوْقاتِ يُمْكِنُ قَضاؤها، وَحُقوقٌ في الأوْقاتِ لا يُمْكِنُ قَضاؤها. إذْ ما مِنْ وَقْتٍ يَرِدُ إلا وللهِ عَلَيْكَ فيهِ حَقٌ جَديدٌ وَأَمْرٌ أكيدٌ. فَكَيْفَ تَقْضي فيهِ حَقَّ غَيْرِهِ وَأنْتَ لَمْ تَقْضِ حَقَّ اللهِ فيهِ.",
-    english: null,
+    english: {
+      text: "There are duties within times that can be made up, and there are duties of the times themselves that cannot be made up. For no moment arrives without Allah having over you in it a new right and a binding command. How then can you discharge in it the right of another moment when you have not discharged Allah's right in this one?",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "Arabic reading: the PDF prints حُقوقٌ في الأوْقاتِ in both clauses. The standard text reads the second as وَحُقوقُ الأوْقاتِ ('the duties of the times themselves'), which the contrast requires; the translation follows it. ghayrihi read as 'another moment'.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-209",
     number: 209,
     pages: [47],
     arabic: "ما فاتَكَ مِنْ عُمُركَ لا عِوَضَ لَهُ، وَما حَصَلَ لَكَ مِنْهُ لا قيمَةَ لَهُ.",
-    english: null,
+    english: {
+      text: "The part of your life that has passed can never be made good, and the part you have gained is beyond any price.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-210",
     number: 210,
     pages: [47],
     arabic: "ما أحْبَبْتَ شَيئاً إلا كُنْتَ لَهُ عَبْداً، وَهُوَ لا يُحِبُّ أنْ تَكونَ لِغَيْرِهِ عَبْداً.",
-    english: null,
+    english: {
+      text: "Whatever you love, you become its slave; and to see you enslaved to any other than Him is not what He loves.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-211",
     number: 211,
     pages: [47, 48],
     arabic: "لا تَنْفَعُهُ طاعَتُكَ وَلا تَضُرُّهُ مَعْصِيَتُكَ. وإنَّما أمَرَكَ بِهذِهِ وَنَهاكَ عَنْ هذِهِ لِما يَعودُ عَلَيْكَ.",
-    english: null,
+    english: {
+      text: "Your obedience brings Him no benefit, and your disobedience no harm. He has commanded you this and forbidden you that only for what returns to you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-212",
     number: 212,
     pages: [48],
     arabic: "لا يَزيدُ في عِزِّهِ إقْبالُ مَنْ أَقْبَلَ، وَلا يَنْقُصُ مِنْ عِزِّهِ إدْبارُ مَنْ أدْبَرَ.",
-    english: null,
+    english: {
+      text: "The turning towards Him of whoever turns does not add to His might, nor does the turning away of whoever turns away diminish it.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-213",
     number: 213,
     pages: [48],
     arabic: "وُصولُكَ إلى اللهِ وُصولُكَ إلى العِلْمِ بِهِ، وَإلّا فَجَلَّ رَبُّنا أنْ يَتَّصِلَ بِهِ شَيْءٌ أوْ يَتَّصِلَ هُوَ بِشَيْءٍ.",
-    english: null,
+    english: {
+      text: "Your arrival at Allah is arrival at knowledge of Him. Beyond that, our Lord is too exalted for anything to be joined to Him or for Him to be joined to anything.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-214",
     number: 214,
     pages: [48],
     arabic: "قُرْبُكَ مِنْهُ أنْ تَكونَ مُشاهِداً لِقُرْبِهِ، وَإلّا فَمِنْ أيْنَ أنْتَ وَوجودُ قُرْبِهِ.",
-    english: null,
+    english: {
+      text: "Your nearness to Him is that you witness His nearness; otherwise, what have you to do with His nearness?",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-215",
@@ -1580,14 +2514,22 @@ export const hikam = [
     pages: [48],
     arabic:
       "الحَقائِقُ تَرِدُ في حالِ التَّجَلّي مُجْمَلَةً، وَبَعْدَ الوَعيِ يَكونُ البَيانُ ﴿فَإِذَا قَرأْنَاهُ فَاتَّبِعْ قُرْآنَهُ. ثُمَّ أن عَلَيْنا بَيَانَهُ﴾",
-    english: null,
+    english: {
+      text: "Realities arrive in the state of self-disclosure (tajallī) in summary form, and after comprehension comes their elucidation. 'So when We recite it, follow its recitation; then upon Us is its explanation' (Qurʾān 75:18-19).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-216",
     number: 216,
     pages: [48],
     arabic: "مَتى وَرَدَتِ الوارِداتُ الإلهيَّةُ إلَيْكَ هَدَمَتِ العَوائِدَ عَلَيْكَ ﴿إِنَّ الْمُلُوكَ إِذَا دَخَلُوا قَرْيَةً أَفْسَدُوهَا﴾",
-    english: null,
+    english: {
+      text: "When divine inward arrivals (wāridāt) come to you, they demolish your habits. 'Kings, when they enter a town, ruin it' (Qurʾān 27:34).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-217",
@@ -1595,21 +2537,33 @@ export const hikam = [
     pages: [49],
     arabic:
       "الوارِدُ يَأَتي مِنْ حَضْرَةِ قَهّارٍ، لِأجْلِ ذلِكَ لا يُصادِمُهُ شَيْءٌ إلّا دَمَغَهُ ﴿بَلْ نَقْذِفُ بِالْحَقِّ عَلَى الْبَاطِلِ فَيَدْمَغُهُ فَإِذَا هُوَ زَاهِقٌ﴾",
-    english: null,
+    english: {
+      text: "The inward arrival (wārid) comes from the presence of One who is All-Compelling; hence nothing confronts it without being shattered by it. 'Rather, We hurl the truth against falsehood, and it shatters it, and behold, it vanishes' (Qurʾān 21:18).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-218",
     number: 218,
     pages: [49],
     arabic: "كَيْفَ يَحْتَجِبُ الحَقُّ بِشَيْءٍ وَالَّذي يَحْتَجِبُ بِهِ هُوَ فيهِ ظاهِرٌ، وَمَوجودٌ حاضِرٌ.",
-    english: null,
+    english: {
+      text: "How can the Real be veiled by anything, when the very thing by which He would be veiled is where He is manifest, existent and present?",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-219",
     number: 219,
     pages: [49],
     arabic: "لا تَيأسْ مِنْ قَبولِ عَمَلٍ لَمْ تَجِدْ فيهِ وُجودَ الحُضورِ. فَرُبَّما قَبِلَ مِنَ العَمَلِ ما لَمْ تُدْرِكْ ثَمَرَتَهُ عاجِلاً.",
-    english: null,
+    english: {
+      text: "Do not despair of a deed being accepted in which you did not find presence (ḥuḍūr). He may accept a deed whose fruit you do not perceive here and now.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-220",
@@ -1617,7 +2571,11 @@ export const hikam = [
     pages: [49],
     arabic:
       "لا تُزَكِّيَنَّ وارِداً لا تَعْلَمُ ثَمَرَتَهُ، فَلَيْسَ المُرادُ مِنَ السَّحابَةِ الإمْطارَ، وإنَّما المُرادُ مِنْها وُجودُ الإثْمارِ.",
-    english: null,
+    english: {
+      text: "Do not commend an inward arrival (wārid) whose fruit you do not know. The purpose of a cloud is not that it rains; its purpose is that it brings forth fruit.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-221",
@@ -1625,7 +2583,11 @@ export const hikam = [
     pages: [50],
     arabic:
       "لا تَطْلُبَنَّ بَقاءَ الوارِداتِ بَعْدَ أنْ بَسَطَتْ أنْوارَها وَأُوْدَعَتْ أسْرارَها، فَلَكَ في اللهِ غِنىً عَنْ كُلِّ شَيْءٍ، وَلَيْسَ يُغْنيكَ عَنْهُ شَيْءٌ.",
-    english: null,
+    english: {
+      text: "Do not seek the persistence of inward arrivals (wāridāt) after they have spread their lights and deposited their secrets. In Allah you have sufficiency without anything else, and nothing can suffice you without Him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-222",
@@ -1633,7 +2595,11 @@ export const hikam = [
     pages: [50],
     arabic:
       "تَطَلُّعُكَ إلى بَقاءِ غَيْرِهِ دَليلٌ عَلى عَدَمِ وِجْدانِكَ لَهُ. وَاسْتيحاشُكَ لِفُقْدانِ ما سواهُ دَليلٌ عَلى عَدَمِ وُصْلَتِكَ بِهِ.",
-    english: null,
+    english: {
+      text: "Your looking for the persistence of anything other than Him is proof that you have not found Him; and your feeling desolate at the loss of anything besides Him is proof that you have no union (wuṣla) with Him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-223",
@@ -1641,77 +2607,128 @@ export const hikam = [
     pages: [50],
     arabic:
       "النَّعيمُ وإنْ تَنَوَّعَتْ مَظاهِرُهُ إنَّما هُوَ بِشُهودِهِ وَاقْتِرابِهِ. وَالعَذابُ وَإنْ تَنَوَّعَتْ مَظاهِرُهُ إنَّما هُوَ لِوجودِ حِجابِهِ. فَسَبَبُ العَذابِ وُجودُ الْحِجابِ، وإتْمامُ النَّعيمِ بِالنَّظَرِ إلى وَجْهِ اللهِ الكَريمِ.",
-    english: null,
+    english: {
+      text: "Bliss, however varied its forms, is only through witnessing Him and drawing near to Him; and torment, however varied its forms, is only because of His veil. So the cause of torment is the existence of the veil, and the completion of bliss is in gazing upon the Noble Face of Allah.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-224",
     number: 224,
     pages: [50],
     arabic: "ما تَجِدُهُ القُلوبُ مِنَ الهُمومِ وَالأحْزانِ فلِأَجْلِ ما مُنِعَتْهُ مِنْ وُجودِ العَيانِ.",
-    english: null,
+    english: {
+      text: "The cares and sorrows that hearts feel come only from their being denied direct vision (ʿiyān).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-225",
     number: 225,
     pages: [50],
     arabic: "مِنْ تَمامِ النِّعْمَةِ عَلَيْكَ أنْ يَرْزُقَكَ ما يَكْفيكَ وَيَمْنَعَكَ ما يُطْغيكَ.",
-    english: null,
+    english: {
+      text: "Part of the completeness of His blessing upon you is that He provides you with what suffices you and withholds from you what would make you transgress.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-226",
     number: 226,
     pages: [51],
     arabic: "لِيَقِلَّ ما تَفْرَحُ بِهِ، يَقِلَّ ما تَحْزَنُ عَلَيْهِ.",
-    english: null,
+    english: {
+      text: "Let what you rejoice in be little, and what you grieve over will be little.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-227",
     number: 227,
     pages: [51],
     arabic: "إنْ أرَدْتَ أنْ لا تُعْزَلَ فَلا تَتَولَّ وِلايَةً لا تَدومُ لَكَ.",
-    english: null,
+    english: {
+      text: "If you would not be dismissed, do not take up an office that will not last for you.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "wilāya also means sainthood; the aphorism plays on worldly office against the lasting 'office' of nearness to Allah.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-228",
     number: 228,
     pages: [51],
     arabic: "إنْ رَغَّبَتْكَ البِداياتُ زَهَّدَتْكَ النِهاياتُ. إنْ دَعاكَ إلَيْها ظاهِرٌ نَهاكَ عَنْها باطِنٌ.",
-    english: null,
+    english: {
+      text: "If the beginnings of this world awaken your desire, its endings will make you renounce it; if its outward invites you to it, its inward forbids you from it.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "'This world' is supplied: the Arabic has only the feminine pronoun (-hā), understood by commentators as al-dunyā.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-229",
     number: 229,
     pages: [51],
     arabic: "إنَّما جَعَلَها مَحَلَّا للأَغْيارِ وَمَعْدِناً لِوُجودِ الأكْدارِ تَزهيداً لَكَ فيها.",
-    english: null,
+    english: {
+      text: "He made this world a place of things other than Him (aghyār) and a mine of troubles only to make you renounce it.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "'This world' is supplied for the pronoun (-hā). aghyār may here carry its other sense of 'vicissitudes, changes'.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-230",
     number: 230,
     pages: [51],
     arabic: "عَلِمَ أنَّكَ لا تَقْبَلُ النُّصْحَ المُجَرَّدَ، فَذَوَّقَكَ مِنْ ذَواقِها ما يُسَهِّلُ عَلَيْكَ وُجودَ فِراقِها.",
-    english: null,
+    english: {
+      text: "Knowing that you would not accept bare counsel, He gave you a taste of it that makes parting from it easy.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "'it' is this world, as in 228 and 229.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-231",
     number: 231,
     pages: [51],
     arabic: "العِلْمُ النّافِعُ هُوَ الَّذِي يَنَبِسِطُ في الصَّدْرِ شُعاعُهُ ويُكَشَفُ بِهِ عَنِ القَلْبِ قِناعُهُ.",
-    english: null,
+    english: {
+      text: "Beneficial knowledge is that whose ray spreads out in the breast and by which the veil is lifted from the heart.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-232",
     number: 232,
     pages: [52],
     arabic: "خَيرُ عِلْمٍ ما كانَتِ الخَشيَةُ مَعَهُ.",
-    english: null,
+    english: {
+      text: "The finest knowledge is knowledge joined with reverent fear (khashya).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-233",
     number: 233,
     pages: [52],
     arabic: "العِلْمُ إنْ قارَنَتْهُ الخَشْيَةُ فَلَكَ، وَإلّا فَعَلَيْكَ.",
-    english: null,
+    english: {
+      text: "Knowledge, if accompanied by reverent fear (khashya), is in your favour; otherwise it is against you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-234",
@@ -1719,7 +2736,11 @@ export const hikam = [
     pages: [52],
     arabic:
       "مَتى آلَمَكَ عَدَمُ إقْبالِ النّاسِ عَلَيْكَ أوْ تَوَجُهُهُمْ بِالذَّمِّ إلَيْكَ، فَارْجعْ إلى عِلْمِ اللهِ فيكَ، فَإنْ كانَ لا يُقْنِعُكَ عِلْمُهُ فَمُصيبَتُكَ بِعَدَمِ قَناعَتِكَ بِعِلْمِهِ أشَدُّ مِنْ مُصيبَتِكَ بِوُجودِ الأذى مِنْهُمْ.",
-    english: null,
+    english: {
+      text: "When it pains you that people do not turn to you, or that they turn to you with blame, go back to Allah's knowledge of you. If His knowledge does not content you, then your affliction in not being content with His knowledge is greater than your affliction in the harm they do you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-235",
@@ -1727,21 +2748,35 @@ export const hikam = [
     pages: [52],
     arabic:
       "إنَّما أجْرى الأذى عَلى أيْديهِمْ كَيْ لا تَكونَ ساكِناً إلَيْهِمْ. أرادَ أنْ يُزْعِجَكَ عَنْ كُلِّ شَيْءٍ حَتى لا يَشْغَلَكَ عَنْهُ شَيْءٌ.",
-    english: null,
+    english: {
+      text: "He made harm come to you at their hands only so that you would find no repose in them. He wished to unsettle you from everything so that nothing would distract you from Him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-236",
     number: 236,
     pages: [52],
     arabic: "إذا عَلِمْتَ أنَّ الشَّيْطانَ لا يَغْفُلُ عَنْكَ فَلا تَغْفُلْ أنْتَ عَمَّنْ ناصِيَتُكَ بِيَدِهِ.",
-    english: null,
+    english: {
+      text: "If you know that Satan is never heedless of you, then do not be heedless of Him who holds your forelock in His hand.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "'Your forelock in His hand' echoes Qurʾān 11:56.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-237",
     number: 237,
     pages: [53],
     arabic: "جَعَلَهُ لَكَ عَدّواً لِيَحُوشَكَ بِهِ إلَيْهِ، وَحَرَّكَ عَلَيْكَ النَّفْسَ لِيَدومَ إقْبالُكَ عَلَيْهِ.",
-    english: null,
+    english: {
+      text: "He made him an enemy to you so as to drive you by him towards Himself, and He stirred up the ego (nafs) against you so that your turning to Him would be constant.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "'him' is Satan, from 236.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-238",
@@ -1749,7 +2784,11 @@ export const hikam = [
     pages: [53],
     arabic:
       "مَنْ أثْبَتَ لِنَفْسِهِ تَواضُعاً فَهُوَ المُتَكَبِّرُ حَقّاً. إذْ لَيْسَ التَّواضُعُ إلّا عَنْ رِفْعَهٍ. فَمَتى أثْبَتَّ لِنَفْسِكَ تَواضُعاً فَأنْتَ المُتَكَبِّرُ حَقّاً.",
-    english: null,
+    english: {
+      text: "Whoever ascribes humility to himself is truly arrogant, for humility can only come down from a height. So whenever you ascribe humility to yourself, you are truly arrogant.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-239",
@@ -1757,21 +2796,35 @@ export const hikam = [
     pages: [53],
     arabic:
       "لَيْسَ المُتَواضعُ الَّذي إذا تَواضَعَ رَأى أنَّهُ فَوْقَ ما صَنَعَ. وَلكِنَّ المُتَواضعَ الَّذي إذا تَواضَعَ رَأى أنَّهُ دُونَ ما صَنَعَ.",
-    english: null,
+    english: {
+      text: "The humble one is not he who, when he humbles himself, sees himself as above what he has done; the humble one is he who, when he humbles himself, sees himself as beneath what he has done.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-240",
     number: 240,
     pages: [53],
     arabic: "التَّواضُعُ الحَقيقيُّ هُوَ ما كانَ ناشِئاً عَنْ شُهودِ عَظَمَتِهِ وَتَجَلّي صِفَتِهِ.",
-    english: null,
+    english: {
+      text: "True humility is that which arises from witnessing His majesty and the self-disclosure (tajallī) of His attribute.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-241",
     number: 241,
     pages: [53],
     arabic: "لا يُخْرِجُكَ عَنِ الوَصْفِ إلا شُهودُ الوَصْفِ.",
-    english: null,
+    english: {
+      text: "Nothing takes you out of your own attribute but witnessing His attribute.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "The Arabic has only al-waṣf twice; 'your own' and 'His' are supplied from the commentarial reading.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-242",
@@ -1779,7 +2832,11 @@ export const hikam = [
     pages: [53],
     arabic:
       "المُؤْمِنُ يَشْغَلُهُ الثَّناءُ عَلى اللهِ عَنْ أنْ يَكونَ لِنَفْسِهِ شاكِراً. وَتَشْغَلُهُ حُقوقُ اللهِ عَنْ أنْ يَكونَ لِحُظوظِهِ ذاكِراً.",
-    english: null,
+    english: {
+      text: "The believer is so taken up with praising Allah that he does not thank himself, and so taken up with Allah's rights that he does not remember his own interests.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-243",
@@ -1787,7 +2844,11 @@ export const hikam = [
     pages: [54],
     arabic:
       "لَيْسَ المُحِبُّ الَّذي يَرْجو مِنْ مَحْبوبِهِ عِوَضاً أوْ يَطْلُبُ مِنهُ غَرَضاً، فَإنَّ المُحِبَّ مَنْ يَبْذُلُ لَكَ، لَيْسَ المُحِبُّ مَنْ تَبْذُلُ لَهُ.",
-    english: null,
+    english: {
+      text: "The lover is not one who hopes for recompense from his beloved or seeks some aim from him. The lover is the one who gives himself to you; the lover is not the one to whom you give.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-244",
@@ -1795,7 +2856,11 @@ export const hikam = [
     pages: [54],
     arabic:
       "لَوْلا مَيادينُ النُّفوسِ ما تَحَقَّقَ سَيْرُ السّائِرينَ. إذْ لا مَسافَةَ بَيْنَكَ وَبَيْنَهُ حَتى تَطْوِيَها رِحْلَتُكَ. وَلا قَطيعَةَ بَيْنَكَ وَبَيْنَهُ تَمْحُوهَا وُصْلَتُكَ.",
-    english: null,
+    english: {
+      text: "Were it not for the arenas of the ego (nufūs), the journey of those journeying would not take place. No distance lies between you and Him for your travelling to fold up, and no breach lies between you and Him for your union (wuṣla) to mend.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-245",
@@ -1803,28 +2868,44 @@ export const hikam = [
     pages: [54],
     arabic:
       "جَعَلَكَ في العالَمِ المُتَوَسِّطِ بَينَ مُلْكِهِ وَمَلَكوتِهِ لِيُعَلِّمَكَ جَلالَةَ قَدْرِكَ بَيْنَ مَخْلوقاتِهِ، وَأنَّكَ جَوْهَرَةٌ تَنْطَوي عَلَيْكَ أصْدافُ مُكَوَّناتِهِ.",
-    english: null,
+    english: {
+      text: "He placed you in the intermediate world between His visible kingdom (mulk) and His unseen dominion (malakūt) to teach you how lofty your rank is among His creatures, and that you are a pearl enfolded in the shells of His created things.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-246",
     number: 246,
     pages: [54],
     arabic: "إنَّما وَسِعَكَ الكَونُ مِنْ حَيْثُ جُثْمانِيَّتُكَ وَلَمْ يَسَعْكَ مِنْ حَيْثُ ثُبوتِ رُوحانيَّتِكَ.",
-    english: null,
+    english: {
+      text: "The created world contains you only in respect of your bodily nature; it does not contain you in respect of the reality of your spiritual nature.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-247",
     number: 247,
     pages: [54],
     arabic: "الكائِنُ في الكَونِ، وَلَمْ تُفْتَحْ لَهُ مَيادينُ الغُيوبِ، مَسْجونٌ بِمُحيطاتِهِ، وَمَحْصورٌ في هَيْكَلِ ذاتِهِ.",
-    english: null,
+    english: {
+      text: "Whoever is in the created world without the fields of the unseen being opened to him is imprisoned by what surrounds him and confined in the frame of his own self.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-248",
     number: 248,
     pages: [55],
     arabic: "أنْتَ مَعَ الأكْوانِ ما لَمْ تَشْهَدِ المُكَوِّنَ، فَإذا شَهِدْتَهُ كانَتِ الأكْوانُ مَعَكَ.",
-    english: null,
+    english: {
+      text: "Until you witness their Creator, you are with created things; once you witness Him, they are with you.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-249",
@@ -1832,7 +2913,13 @@ export const hikam = [
     pages: [55],
     arabic:
       "لا يَلْزَمُ مِنْ ثُبوتِ الخُصوصِيَّةِ عَدَمُ وَصْفِ البَشَرِيَّةِ، إنَّما مَثَلُ الخُصوصِيَّةِ كَإشْراقِ شَمْسِ النَّهارِ ظَهَرَتْ في الأُفُقِ وَلَيْسَتْ مِنْهُ. تارَةً تُشْرِقُ شُموسُ أوْصافِهِ عَلى لَيْلِ وُجودِكَ. وَتارَةً يَقْبِضُ ذلِكَ عَنْكَ فَيَرُدُّكَ إلى حُدودِكَ، فَالنَّهارُ لَيْسَ مِنْكَ وَإلَيْكَ، وَلكِنَّهُ وارِدٌ عَلَيْكَ.",
-    english: null,
+    english: {
+      text: "The establishment of special election (khuṣūṣiyya) does not require the absence of the attributes of human nature (basharīya). Special election is like the shining of the daytime sun: it appears on the horizon but is not of it. At times the suns of His attributes shine upon the night of your existence, and at times He withdraws that from you and returns you to your limits. So the daylight does not come from you or belong to you; it arrives upon you.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "laysa minka wa-ilayka is compressed; read as 'neither originates in you nor returns to you as its own'.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-250",
@@ -1840,7 +2927,11 @@ export const hikam = [
     pages: [56, 57],
     arabic:
       "دَلَّ بِوُجودِ آثارِهِ عَلى وُجودِ أسْمائِهِ، وبِوجودِ أسْمائِهِ عَلى ثُبوتِ أوْصافِهِ، وَبِثُبوتِ أوْصافِهِ عَلى وُجودِ ذاتِهِ إذْ مُحالٌ أنْ يَقومَ الوَصْفُ بِنَفْسِهِ. فأرْبابُ الجَذْبِ يَكْشِفُ لَهُمْ عَنْ كَمالِ ذاتِهِ، ثُمَّ يَرُدُّهُمْ إلى شُهودِ صِفاتِهِ، ثُمَّ يُرْجِعُهُمْ إلى التَّعَلُّقِ بأسْمائِهِ، ثُمَّ يَرُدُّهُمْ إلى شُهودِ آثارِهِ. وَالسّالِكونَ عَلى عَكْسِ هذا. فَنِهايَةُ السّالِكينَ بِدايَةُ المَجْذوبينَ وَبِدايَةُ السّالِكينَ نِهايَةُ المَجْذوبينَ لكِنْ لا بِمَعْنىً واحِدٍ فَرُبَّما التَقَيا في الطَّريقِ، هذا في تَرَقّيهِ وهذا في تَدَلّيهِ.",
-    english: null,
+    english: {
+      text: "By the existence of His traces He points to the existence of His names; by the existence of His names, to the reality of His attributes; and by the reality of His attributes, to the existence of His Essence, since an attribute cannot subsist by itself. To those drawn by divine attraction (jadhb) He unveils the perfection of His Essence, then returns them to witnessing His attributes, then brings them back to attachment to His names, then returns them to witnessing His traces. Wayfarers go the opposite way. So the end of the wayfarers is the beginning of those drawn (majdhūbūn), and the beginning of the wayfarers is the end of those drawn, though not in the same sense. They may meet on the path, the one ascending and the other descending.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-251",
@@ -1848,21 +2939,33 @@ export const hikam = [
     pages: [57],
     arabic:
       "لا يُعْلَمُ قَدْرُ أنْوارِ القُلوبَ والأسْرارَ إلّا في غَيْبِ المَلَكوتِ. كَما لا تَظْهَرُ أنْوارُ السَّماءِ إلّا في شَهادَةِ المُلْكِ.",
-    english: null,
+    english: {
+      text: "The worth of the lights of hearts and innermost secrets is known only in the unseen dominion (malakūt), just as the lights of the sky appear only in the visible kingdom (mulk).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-252",
     number: 252,
     pages: [57],
     arabic: "وِجْدانُ ثَمَراتِ الطّاعاتِ عاجِلاً بَشائِرُ العامِلينَ بِوُجودِ الجَزاءِ عَلَيْها آجِلاً.",
-    english: null,
+    english: {
+      text: "Finding the fruits of acts of obedience here and now is glad tidings to those who act that they will be rewarded for them hereafter.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-253",
     number: 253,
     pages: [57],
     arabic: "كَيْفَ تَطْلُبُ العِوَضَ عَلى عَمَلٍ هُوَ مُتَصَدِّقٌ بِهِ عَليكَ، أمْ كَيْفَ تَطْلُبُ الجَزاءَ عَلى صِدْقٍ هُوَ مُهْديهِ إلَيْكَ.",
-    english: null,
+    english: {
+      text: "How can you seek recompense for a deed that He bestows on you as charity? Or how can you seek reward for a truthfulness that He gives to you as a gift?",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-254",
@@ -1870,7 +2973,11 @@ export const hikam = [
     pages: [58],
     arabic:
       "قَوْمٌ تَسْبِقُ أنْوارُهُمْ أذْكارَهُمْ، وَقَوْمٌ تَسْبِقُ أذْكارُهُمْ أنْوارَهُمْ، وَقَوْمٌ تَتَساوى أذْكارُهُمْ وَأنْوارُهُمْ، وَقَوْمٌ لا أذْكارَ وَلا أنْوارَ. نَعوذُ بِاللهِ مِنْ ذلِكَ.",
-    english: null,
+    english: {
+      text: "There are people whose lights precede their remembrance (dhikr), people whose remembrance precedes their lights, people whose remembrance and lights are equal, and people who have neither remembrance nor lights. We seek refuge in Allah from that.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-255",
@@ -1878,21 +2985,36 @@ export const hikam = [
     pages: [58],
     arabic:
       "ذاكِرٌ ذَكَرَ لِيَسْتَنيرَ قَلْبُهُ فَكانَ ذاكِراً، وَذاكِرٌ اسْتَنارَ قَلْبُهُ فَكانَ ذاكِراً، وَالَّذي اسْتَوَتْ أذْكارُهُ وَأنْوارُهُ فَبِذِكْرِهِ يُهْتَدى وَبِنورِهِ يُقْتَدى.",
-    english: null,
+    english: {
+      text: "One remembers so that his heart may be illumined, and so he is one who remembers; another's heart has been illumined, and so he is one who remembers. As for the one whose remembrance and lights are equal, by his remembrance others are guided and by his light others follow.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "The final passives (yuhtadā, yuqtadā) are impersonal; read as others being guided and following.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-256",
     number: 256,
     pages: [58],
     arabic: "ما كانَ ظَاهِرُ ذِكرٍ إلا عَنْ باطِنِ شُهودٍ وَفِكْرٍ.",
-    english: null,
+    english: {
+      text: "No outward remembrance (dhikr) arises except from inward witnessing and reflection (fikr).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-257",
     number: 257,
     pages: [58],
     arabic: "أشْهَدَكَ مِنْ قَبْلِ أنْ يَسْتَشْهِدَكَ فَنَطَقَتْ بِإلهيَّتِهِ الظَّواهِرُ، وَتَحَقَّقَتْ بأَحَدِيَّتِهِ القُلْوبُ والسَّرائِرُ.",
-    english: null,
+    english: {
+      text: "He had you witness before asking you to testify, so outward forms spoke of His divinity, and hearts and innermost beings (sarāʾir) realised His Oneness (aḥadiyya).",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "Alludes to the primordial covenant, Qurʾān 7:172.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-258",
@@ -1900,14 +3022,25 @@ export const hikam = [
     pages: [59],
     arabic:
       "أكْرَمَكَ اللهُ بِكراماتٍ ثَلاثٍ: جَعَلَكَ ذاكِراً لَهُ، وَلَوْلا فَضْلُهُ لَمْ تَكُنْ أهْلاً لِجَرَيانِ ذِكْرِهِ عَلَيْكَ، وَجَعَلَكَ مَذْكوراً بِهِ، إذْ حَقَّقَ نِسْبَتَهُ لَدَيْكَ، وَجَعَلَكَ مَذْكوراً عِنْدَهُ فَتَمَّمَ نِعْمَتَهُ عَلَيْكَ.",
-    english: null,
+    english: {
+      text: "Allah has honoured you with three honours (karāmāt). He made you one who remembers Him; had it not been for His bounty, you would have had no claim to His remembrance flowing from you. He made you known by that remembrance, since He confirmed your belonging to Him. Lastly, He made you remembered in His presence, completing His blessing upon you.",
+      translator: "Dr Yusuf Chaudhary",
+      notes:
+        "madhkūran bihi and ḥaqqaqa nisbatahu ladayka are compressed. Read as: people know and mention you as one of His, because He has confirmed your affiliation to Him. karāmāt here means honours, not marvels.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-259",
     number: 259,
     pages: [59],
     arabic: "رُبَّ عُمُرٍ اتَّسَعَتْ آمادُهُ وَقَلَّتْ أمْدادُهُ، وَرُبَّ عُمُرٍ قَليلَةٌ آمادُهُ كَثيرَةٌ أمْدادُهُ.",
-    english: null,
+    english: {
+      text: "Many a life has stretched over long years yet had little divine support; and many a life has been short in years yet had abundant support.",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "The pun āmād / amdād cannot be kept.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-260",
@@ -1915,28 +3048,45 @@ export const hikam = [
     pages: [59],
     arabic:
       "مَنْ بُورِكَ لَهُ في عُمُرِهِ أدْرَكَ في يَسيرٍ مِنَ الزَّمَنِ مِنْ مِنَنِ اللهِ تَعالى ما لا يَدْخُلُ تَحْتَ دَوائِرِ العِبارَةِ وَلا تَلْحَقُهُ الإشارَةِ.",
-    english: null,
+    english: {
+      text: "Whoever is blessed in his lifetime attains in a short span such favours from Allah, exalted is He, as no expression can encompass and no allusion can reach.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-261",
     number: 261,
     pages: [59],
     arabic: "الخِذْلانُ كُلُّ الخِذْلانِ أَنْ تَتَفَرَّغَ مِنْ الشَّواغِلِ ثُمَّ لا تَتَوَجَّهَ إلَيْهِ، وَتَقِلَّ عَوائِقُكَ ثُمَّ لا تَرْحَلَ إلَيْهِ.",
-    english: null,
+    english: {
+      text: "Utter forsakenness (khidhlān) is to be free of distractions yet not turn to Him, and to have few hindrances yet not set out towards Him.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-262",
     number: 262,
     pages: [59],
     arabic: "الفِكْرَةُ سَيْرُ القَلْبِ في مَيادينِ الأَغْيارِ.",
-    english: null,
+    english: {
+      text: "Reflection (fikra) is the heart's journeying through the fields of things other than Him (aghyār).",
+      translator: "Dr Yusuf Chaudhary",
+      notes: "aghyār here means created things as objects of reflection, not distractions.",
+      terms: [],
+    },
   },
   {
     id: "hikmah-263",
     number: 263,
     pages: [60],
     arabic: "الفِكْرَةُ سِراجُ القَلْبِ، فَإذا ذَهَبَتْ فَلا إضاءَةَ لَهُ.",
-    english: null,
+    english: {
+      text: "Reflection (fikra) is the heart's lamp; if it goes out, the heart has no light.",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
   {
     id: "hikmah-264",
@@ -1944,6 +3094,10 @@ export const hikam = [
     pages: [60],
     arabic:
       "الفِكْرَةُ فِكْرَتانِ: فِكْرَةُ تَصْديقٍ وَإيمانٍ، وَفِكْرَةُ شُهودٍ وَعِيانٍ. فَالأُولى لِأَرْبابِ الاعْتِبارِ، وَالثّانِيَةُ لِأَرْبابِ الشُّهودِ وَالاسْتِبْصارِ.",
-    english: null,
+    english: {
+      text: "Reflection is of two kinds: the reflection of assent and faith, and the reflection of witnessing and direct vision (ʿiyān). The first belongs to people of consideration (iʿtibār); the second to people of witnessing and inner perception (istibṣār).",
+      translator: "Dr Yusuf Chaudhary",
+      terms: [],
+    },
   },
 ] satisfies readonly HikmahInput[];
