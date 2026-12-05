@@ -100,3 +100,13 @@ CREATE TABLE review_questions (
   updated_at INTEGER NOT NULL
 );
 CREATE INDEX review_questions_hikmah_id ON review_questions (hikmah_id, position);
+
+-- Translator's notes edited on the site. The newest row per aphorism replaces
+-- the repository note; a null note removes it.
+CREATE TABLE translator_note_revisions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  hikmah_id TEXT NOT NULL,
+  note TEXT CHECK (note IS NULL OR length(note) > 0),
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX translator_note_revisions_latest ON translator_note_revisions (hikmah_id, id);

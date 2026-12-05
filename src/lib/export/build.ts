@@ -22,6 +22,8 @@ export type D1Rows = {
     updated_at: number;
   }>;
   resolutions: Array<{ id: string; resolution: string | null; resolved_at: number }>;
+  /** The newest translator's note per aphorism; null where it was removed. */
+  notes: Array<{ hikmah_id: string; note: string | null }>;
 };
 
 export type RepoData = {
@@ -37,7 +39,7 @@ export type RepoData = {
  * Every module is validated with its zod schema before it is returned.
  */
 export function buildExport(rows: D1Rows, repo: RepoData): Record<string, string> {
-  const hikam = applyRevisions(repo.hikam, rows.revisions);
+  const hikam = applyNotes(applyRevisions(repo.hikam, rows.revisions), rows.notes);
   HikamFileSchema.parse({ arabicSource: repo.arabicSource, hikam });
 
   const glossaryTerms = mergeGlossary(repo.glossaryTerms, rows.glossary);
@@ -117,6 +119,31 @@ function applyRevisions(
         : { text: en.text, translator, terms: [] };
     }
     return next;
+  });
+}
+
+/** The newest site note replaces the repository's; a null note removes it. */
+function applyNotes(hikam: HikmahInput[], notes: D1Rows["notes"]): HikmahInput[] {
+  const latest = new Map(notes.map((n) => [n.hikmah_id, n.note]));
+  return hikam.map((entry) => {
+    if (!latest.has(entry.id)) return entry;
+    const note = latest.get(entry.id) ?? null;
+    if (entry.english === null) {
+      if (note === null) return entry;
+      throw new Error(`${entry.id}: a translator's note needs an English translation`);
+    }
+    // Rebuilt in schema key order so the module stays in its fixed shape.
+    const { text, translator, terms, source } = entry.english;
+    return {
+      ...entry,
+      english: {
+        text,
+        translator,
+        ...(note === null ? {} : { notes: note }),
+        terms,
+        ...(source === undefined ? {} : { source }),
+      },
+    };
   });
 }
 

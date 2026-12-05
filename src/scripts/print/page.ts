@@ -151,14 +151,19 @@ async function loadItems(
         : Promise.resolve({ commentaries: [] as Commentary[] }),
     ]);
     if (texts.status === "rejected" || commentaries.status === "rejected") apiOk = false;
-    const revised = texts.status === "fulfilled" ? texts.value : { ar: null, en: null };
-    const english = revised.en
-      ? {
-          text: revised.en.text,
-          translator: revised.en.translator ?? entry.english?.translator ?? "",
-          notes: entry.english?.notes ?? null,
-        }
-      : entry.english;
+    const revised =
+      texts.status === "fulfilled" ? texts.value : { ar: null, en: null, translatorNote: null };
+    const notes = revised.translatorNote
+      ? revised.translatorNote.note
+      : (entry.english?.notes ?? null);
+    const english =
+      revised.en || entry.english
+        ? {
+            text: revised.en?.text ?? entry.english?.text ?? "",
+            translator: revised.en?.translator ?? entry.english?.translator ?? "",
+            notes,
+          }
+        : null;
     return {
       number: entry.number,
       arabic: revised.ar?.text ?? entry.arabic,

@@ -20,6 +20,7 @@ import {
   HikmahIdSchema,
   LoginSchema,
   ReviewResolutionSchema,
+  TranslatorNoteInputSchema,
 } from "./schemas.ts";
 import {
   SESSION_COOKIE,
@@ -234,7 +235,42 @@ export function createApp(options: AppOptions = {}): Hono<Env> {
       const row = results.find((r) => r.lang === lang);
       return row === undefined ? null : toRevision(row);
     };
-    return c.json({ ar: latest("ar"), en: latest("en") });
+    const note = await c.env.DB.prepare(
+      `SELECT note, created_at FROM translator_note_revisions
+       WHERE hikmah_id = ? ORDER BY id DESC LIMIT 1`,
+    )
+      .bind(hikmahId.data)
+      .first<{ note: string | null; created_at: number }>();
+    return c.json({
+      ar: latest("ar"),
+      en: latest("en"),
+      translatorNote: note === null ? null : { note: note.note, createdAt: note.created_at },
+    });
+  });
+
+  app.put("/hikam/:hikmahId/translator-note", requireAdmin, async (c) => {
+    const hikmahId = HikmahIdSchema.safeParse(c.req.param("hikmahId"));
+    if (!hikmahId.success) return c.json({ error: "not found" }, 404);
+    const input = await parseJson(c, TranslatorNoteInputSchema);
+    if (!input.success) return invalid(c, "invalid note", input.error);
+    const db = c.env.DB;
+    const current = await db
+      .prepare(
+        `SELECT note FROM translator_note_revisions
+         WHERE hikmah_id = ? ORDER BY id DESC LIMIT 1`,
+      )
+      .bind(hikmahId.data)
+      .first<{ note: string | null }>();
+    if (current !== null && current.note === input.data.note) {
+      return c.json({ note: current.note, changed: false });
+    }
+    await db
+      .prepare(
+        "INSERT INTO translator_note_revisions (hikmah_id, note, created_at) VALUES (?, ?, ?)",
+      )
+      .bind(hikmahId.data, input.data.note, now())
+      .run();
+    return c.json({ note: input.data.note, changed: true }, 201);
   });
 
   app.get("/hikam/:hikmahId/text/:lang/history", requireAdmin, async (c) => {

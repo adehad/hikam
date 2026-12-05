@@ -361,7 +361,7 @@ describe("base text revisions", () => {
   test("the newest revision per language is public and history is kept", async () => {
     const cookie = await sessionCookie("10.0.3.1");
     const empty = await request("/hikam/hikmah-010/text");
-    expect(await empty.json()).toEqual({ ar: null, en: null });
+    expect(await empty.json()).toEqual({ ar: null, en: null, translatorNote: null });
 
     const save = (text: string, note: string | null = null) =>
       request("/hikam/hikmah-010/text/en", {
@@ -450,6 +450,56 @@ describe("base text revisions", () => {
       json: { text: "x" },
     });
     expect(french.status).toBe(404);
+  });
+});
+
+function putNote(hikmahId: string, note: string | null, cookie?: string) {
+  return request(`/hikam/${hikmahId}/translator-note`, {
+    method: "PUT",
+    ...(cookie === undefined ? {} : { cookie }),
+    json: { note },
+  });
+}
+
+async function latestNote(hikmahId: string) {
+  const res = await request(`/hikam/${hikmahId}/text`);
+  return ((await res.json()) as { translatorNote: unknown }).translatorNote;
+}
+
+describe("translator's notes", () => {
+  test("the newest note is public, and a blank note removes it", async () => {
+    const cookie = await sessionCookie("10.0.4.1");
+    expect(await latestNote("hikmah-020")).toBeNull();
+
+    expect((await putNote("hikmah-020", "  nuqṣān is a lessening.\n", cookie)).status).toBe(201);
+    expect(await latestNote("hikmah-020")).toEqual({
+      note: "nuqṣān is a lessening.",
+      createdAt: clock,
+    });
+
+    clock += 60;
+    expect((await putNote("hikmah-020", "   ", cookie)).status).toBe(201);
+    expect(await latestNote("hikmah-020")).toEqual({ note: null, createdAt: clock });
+  });
+
+  test("saving the same note adds no revision", async () => {
+    const cookie = await sessionCookie("10.0.4.2");
+    expect((await putNote("hikmah-021", "Same.", cookie)).status).toBe(201);
+    const again = await putNote("hikmah-021", "Same.", cookie);
+    expect(again.status).toBe(200);
+    expect(await again.json()).toEqual({ note: "Same.", changed: false });
+  });
+
+  test("writing needs a session and a known aphorism id", async () => {
+    expect((await putNote("hikmah-022", "x")).status).toBe(401);
+    const cookie = await sessionCookie("10.0.4.3");
+    expect((await putNote("hikmah-22", "x", cookie)).status).toBe(404);
+    const wrongType = await request("/hikam/hikmah-022/translator-note", {
+      method: "PUT",
+      cookie,
+      json: { note: 5 },
+    });
+    expect(wrongType.status).toBe(400);
   });
 });
 

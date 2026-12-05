@@ -26,6 +26,15 @@ export const BaseTextInputSchema = z.object({
   note: z.string().trim().min(1).max(2000).nullable().default(null),
 });
 
+/** A blank note removes the translator's note. */
+export const TranslatorNoteInputSchema = z.object({
+  note: z
+    .string()
+    .max(5000)
+    .transform((s) => s.normalize("NFC").trim() || null)
+    .nullable(),
+});
+
 export const ReviewResolutionSchema = z.object({
   resolved: z.boolean(),
   resolution: z.string().trim().min(1).max(5000).nullable(),

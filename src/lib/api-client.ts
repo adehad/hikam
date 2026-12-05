@@ -36,9 +36,16 @@ export const RevisionSchema = z.object({
 });
 export type Revision = z.infer<typeof RevisionSchema>;
 
+/** A null note is one removed on the site. */
+export const TranslatorNoteSchema = z.object({
+  note: z.string().nullable(),
+  createdAt: z.number(),
+});
+
 export const BaseTextResponseSchema = z.object({
   ar: RevisionSchema.nullable(),
   en: RevisionSchema.nullable(),
+  translatorNote: TranslatorNoteSchema.nullable(),
 });
 
 export const RevisionHistorySchema = z.object({ revisions: z.array(RevisionSchema) });

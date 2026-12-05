@@ -9,7 +9,13 @@ import { buildExport, type D1Rows } from "./build.ts";
 
 const root = resolve(import.meta.dir, "../../..");
 const repo = { arabicSource, hikam, glossaryTerms };
-const none: D1Rows = { revisions: [], glossary: [], commentaries: [], resolutions: [] };
+const none: D1Rows = {
+  revisions: [],
+  glossary: [],
+  commentaries: [],
+  resolutions: [],
+  notes: [],
+};
 
 const anchors = JSON.stringify([
   {
@@ -41,6 +47,10 @@ const rows: D1Rows = {
     { id: "4-ghayruka", resolution: "Keep lower case.", resolved_at: 5 },
     { id: "3-sawabiq", resolution: null, resolved_at: 6 },
   ],
+  notes: [
+    { hikmah_id: "hikmah-004", note: "rest: a respite, not idleness." },
+    { hikmah_id: "hikmah-001", note: null },
+  ],
 };
 
 function reversed(r: D1Rows): D1Rows {
@@ -49,6 +59,7 @@ function reversed(r: D1Rows): D1Rows {
     glossary: r.glossary.toReversed(),
     commentaries: r.commentaries.toReversed(),
     resolutions: r.resolutions.toReversed(),
+    notes: r.notes.toReversed(),
   };
 }
 
@@ -97,6 +108,28 @@ describe("export from D1", () => {
     expect(files["data/hikam.ts"]).toContain(
       '"translator": "Dr Yusuf Chaudhary",\n      "terms": []',
     );
+  });
+
+  test("site notes replace or remove the repository's, in the schema's key order", () => {
+    const files = buildExport(rows, repo);
+    const hikamTs = files["data/hikam.ts"] ?? "";
+    expect(hikamTs).toMatch(
+      /"translator": "[^"]+",\n\s*"notes": "rest: a respite, not idleness\.",\n\s*"terms"/,
+    );
+    const first = hikam.find((h) => h.id === "hikmah-001");
+    expect(first?.english?.notes).toBeDefined();
+    expect(hikamTs).not.toContain(`"notes": ${JSON.stringify(first?.english?.notes)}`);
+  });
+
+  test("a note on an aphorism with no English is refused", () => {
+    const first = hikam[0] as HikmahInput;
+    const bare = [{ ...first, english: null }];
+    expect(() =>
+      buildExport(
+        { ...none, notes: [{ hikmah_id: first.id, note: "x" }] },
+        { ...repo, hikam: bare },
+      ),
+    ).toThrow(/needs an English translation/);
   });
 
   test("site glossary terms join the repository's in slug order", () => {
