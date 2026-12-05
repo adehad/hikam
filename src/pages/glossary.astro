@@ -42,6 +42,11 @@ const usage = termUsage();
   </article>
 </BaseLayout>
 
+<script>
+  import { addCommentaryBacklinks } from "../scripts/glossary-commentaries.ts";
+  void addCommentaryBacklinks();
+</script>
+
 <style>
   .glossary {
     max-width: var(--content-width);

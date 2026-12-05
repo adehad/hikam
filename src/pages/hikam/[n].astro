@@ -3,7 +3,9 @@ import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Headpiece from "../../components/Headpiece.astro";
 import HikmahText from "../../components/HikmahText.astro";
+import "../../styles/annotations.css";
 import { hikam, preview } from "../../lib/hikam/data.ts";
+import { scriptJson } from "../../lib/script-json.ts";
 
 export const getStaticPaths = (() =>
   hikam.map((hikmah, i) => ({
@@ -12,6 +14,16 @@ export const getStaticPaths = (() =>
   }))) satisfies GetStaticPaths;
 
 const { hikmah, prev, next } = Astro.props;
+const translatorNote = hikmah.english?.notes;
+const pageData = {
+  id: hikmah.id,
+  number: hikmah.number,
+  arabic: hikmah.arabic,
+  english: hikmah.english && {
+    text: hikmah.english.text,
+    translator: hikmah.english.translator,
+  },
+};
 ---
 
 <BaseLayout
@@ -30,7 +42,43 @@ const { hikmah, prev, next } = Astro.props;
       </div>
       <Headpiece number={hikmah.number} />
       <HikmahText hikmah={hikmah} />
+      <div class="legend" data-legend hidden aria-label="Annotation key">
+        <span>
+          <i class="lg lg-ar"></i>Arabic note
+        </span>
+        <span>
+          <i class="lg lg-en"></i>English note
+        </span>
+        <span>
+          <i class="lg lg-pair"></i>Note on both
+        </span>
+      </div>
     </div>
+    <aside class="margin" aria-label="Commentary">
+      <section class="hashiya" id="hashiya" tabindex="-1" hidden></section>
+      {translatorNote && (
+        <>
+          <section class="translator-note" aria-labelledby="translator-note-title">
+            <h2 id="translator-note-title">Translator's note</h2>
+            <p data-translator-note-text>{translatorNote}</p>
+          </section>
+          <button
+            type="button"
+            class="translator-note-open"
+            data-translator-note-open
+            aria-controls="hashiya"
+            aria-expanded="false"
+          >
+            Translator's note
+          </button>
+        </>
+      )}
+      <nav class="note-index" data-note-index aria-label="Notes on this aphorism" hidden>
+        <h2>Ḥawāshī</h2>
+        <ol></ol>
+      </nav>
+    </aside>
+    <svg class="leader" data-leader aria-hidden="true"></svg>
   </article>
   <nav class="pager" aria-label="Aphorisms">
     {prev !== undefined && (
@@ -44,13 +92,19 @@ const { hikmah, prev, next } = Astro.props;
       </a>
     )}
   </nav>
+  <script type="application/json" id="hikmah-data" set:html={scriptJson(pageData)} />
 </BaseLayout>
+
+<script>
+  import { initAphorismPage } from "../../scripts/annotations/page.ts";
+  void initAphorismPage();
+</script>
 
 <style>
   .folio {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 20.5rem;
     max-width: 68rem;
     margin: 0 auto;
     background: var(--paper);
@@ -60,7 +114,7 @@ const { hikmah, prev, next } = Astro.props;
 
   .text-block {
     position: relative;
-    margin: 2.1rem;
+    margin: 2.1rem 0 2.1rem 2.1rem;
     padding: 1.6rem 2.5rem 2.1rem;
     border: 1px solid var(--ink-faint);
     outline: 3px solid var(--gold-leaf);
@@ -85,6 +139,51 @@ const { hikmah, prev, next } = Astro.props;
 
   .crumbs a:hover {
     color: var(--rubric);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    justify-content: center;
+    margin-top: 1.6rem;
+    color: var(--ink-faint);
+    font-size: 0.85rem;
+  }
+
+  .lg {
+    display: inline-block;
+    width: 1.4rem;
+    height: 0.75rem;
+    margin-inline-end: 0.4rem;
+    vertical-align: -1px;
+  }
+
+  .lg-ar {
+    border-top: 2px solid var(--rubric);
+  }
+
+  .lg-en {
+    border-bottom: 2px dotted var(--rubric);
+  }
+
+  .lg-pair {
+    background: var(--gold-wash-strong);
+    border-bottom: 1px solid var(--gold);
+  }
+
+  .margin {
+    position: relative;
+    padding: 2.1rem 1.75rem 2.1rem 1.6rem;
+  }
+
+  .leader {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
   }
 
   .pager {
@@ -114,6 +213,10 @@ const { hikmah, prev, next } = Astro.props;
       box-shadow:
         0 0 0 6px var(--paper),
         0 0 0 7px var(--frame-outer);
+    }
+
+    .margin {
+      padding: 0 0.9rem 1.4rem;
     }
   }
 </style>
