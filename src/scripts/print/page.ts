@@ -4,7 +4,7 @@ import {
   api,
   type Commentary,
 } from "../../lib/api-client.ts";
-import { romanNumeral, roundel, type Roundel } from "../../lib/hikam/numerals.ts";
+import { roundel } from "../../lib/hikam/numerals.ts";
 import { arabicIndicDigits } from "../../lib/text/arabic.ts";
 import { SHEET_SIZES, fromSearchParams, toSearchParams } from "../../lib/print/options.ts";
 import { describeSelection, parseSelection } from "../../lib/print/selection.ts";
@@ -96,7 +96,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 /**
  * Copies of the page's one rendered Headpiece, renumbered. The numbering
  * follows the markup of components/Headpiece.astro: the `.title` text and the
- * `.num-roman` and `.num-arabic` roundels sized by `roundel`. Its pattern and
+ * `.roundel` sized by `roundel`. Its pattern and
  * gradient go into the document once, where every copy finds them by id.
  */
 function headpieceMaker(): (number: number) => Node {
@@ -116,26 +116,19 @@ function headpieceMaker(): (number: number) => Node {
     if (label) label.textContent = `Aphorism ${number}`;
     const title = copy.querySelector(".title");
     if (title) title.textContent = `الحِكْمَةُ\u2002${arabicIndicDigits(number)}`;
-    setRoundel(copy.querySelector(".num-roman"), roundel(romanNumeral(number)));
-    setRoundel(copy.querySelector(".num-arabic"), roundel(arabicIndicDigits(number)));
+    setRoundel(copy.querySelector(".roundel"), number);
     return copy;
   };
 }
 
-function setRoundel(text: Element | null, numeral: Roundel): void {
-  const rect = text?.parentElement?.querySelector("rect");
+function setRoundel(group: Element | null, number: number): void {
+  const text = group?.querySelector("text");
+  const rect = group?.querySelector("rect");
   if (!text || !rect) return;
-  text.textContent = numeral.text;
-  text.setAttribute("font-size", String(numeral.fontSize));
-  if (numeral.fit === undefined) {
-    text.removeAttribute("textLength");
-    text.removeAttribute("lengthAdjust");
-  } else {
-    text.setAttribute("textLength", String(numeral.fit));
-    text.setAttribute("lengthAdjust", "spacingAndGlyphs");
-  }
-  rect.setAttribute("x", String(-numeral.width / 2));
-  rect.setAttribute("width", String(numeral.width));
+  const { text: numeral, width } = roundel(number);
+  text.textContent = numeral;
+  rect.setAttribute("x", String(-width / 2));
+  rect.setAttribute("width", String(width));
 }
 
 async function loadItems(

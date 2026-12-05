@@ -1,5 +1,5 @@
 ---
-import { romanNumeral, roundel } from "../lib/hikam/numerals.ts";
+import { ROUNDEL_FONT_SIZE, roundel } from "../lib/hikam/numerals.ts";
 import { arabicIndicDigits } from "../lib/text/arabic.ts";
 
 interface Props {
@@ -8,8 +8,7 @@ interface Props {
 
 const { number } = Astro.props;
 
-const roman = roundel(romanNumeral(number));
-const arabic = roundel(arabicIndicDigits(number));
+const numeral = roundel(number);
 const cartouche =
   "M190 49 C190 30 212 24 228 26 C250 18 350 18 372 26 C388 24 410 30 410 49 C410 68 388 74 372 72 C350 80 250 80 228 72 C212 74 190 68 190 49 Z";
 ---
@@ -40,35 +39,23 @@ const cartouche =
       <path class="cart" d={cartouche} stroke="url(#sarlawh-gold)" stroke-width="4"></path>
       <path class="line" d={cartouche} stroke-width=".7"></path>
       <text class="title" x="300" y="61" text-anchor="middle" font-size="34" direction="rtl">
-        {`الحِكْمَةُ\u2002${arabic.text}`}
+        {`الحِكْمَةُ\u2002${arabicIndicDigits(number)}`}
       </text>
-      {[
-        { x: 118, numeral: roman, className: "num num-roman", side: "roundel roundel-start" },
-        { x: 482, numeral: arabic, className: "num num-arabic", side: "roundel roundel-end" },
-      ].map(({ x, numeral, className, side }) => (
-        <g class={side} transform={`translate(${x} 49)`}>
-          <rect
-            class="cart"
-            x={-numeral.width / 2}
-            y="-16"
-            width={numeral.width}
-            height="32"
-            rx="16"
-            stroke="url(#sarlawh-gold)"
-            stroke-width="3"
-          />
-          <text
-            class={className}
-            y="7"
-            text-anchor="middle"
-            font-size={numeral.fontSize}
-            textLength={numeral.fit}
-            lengthAdjust={numeral.fit === undefined ? undefined : "spacingAndGlyphs"}
-          >
-            {numeral.text}
-          </text>
-        </g>
-      ))}
+      <g class="roundel" transform="translate(118 49)">
+        <rect
+          class="cart"
+          x={-numeral.width / 2}
+          y="-16"
+          width={numeral.width}
+          height="32"
+          rx="16"
+          stroke="url(#sarlawh-gold)"
+          stroke-width="3"
+        ></rect>
+        <text class="num" y="7" text-anchor="middle" font-size={ROUNDEL_FONT_SIZE}>
+          {numeral.text}
+        </text>
+      </g>
       <path class="line" d="M40 84 h520" stroke-width=".8"></path>
     </svg>
   </span>
@@ -138,14 +125,8 @@ const cartouche =
 
   .num {
     fill: var(--s-num);
-  }
-
-  .num-roman {
     font-family: var(--font-display);
     font-weight: 600;
-  }
-
-  .num-arabic {
-    font-family: var(--font-arabic);
+    font-variant-numeric: lining-nums;
   }
 </style>

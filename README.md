@@ -167,7 +167,7 @@ Each aphorism opens under a sarlawh, an illuminated headpiece (`src/components/H
 
 - a lapis panel of eight-point stars;
 - a lobed cartouche reading «الحِكْمَةُ» and the number in Arabic-Indic digits, set in Aref Ruqaa (SIL Open Font License, `public/fonts/aref-ruqaa-arabic-400.woff2`);
-- the number in Roman and Arabic-Indic numerals in roundels either side.
+- the number in Western digits in a roundel on the left.
 
 Its colours are the `--s-*` tokens in `src/styles/tokens.css`, so it follows the theme.
 

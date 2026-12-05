@@ -105,17 +105,16 @@
     width: 2.25rem;
   }
 
-  /* Crop to the cartouche with the roundels drawn in beside it, so the title stays legible. */
+  /*
+   * Crop to the cartouche, centred between the links, with the roundel drawn
+   * in beside it, so the title stays legible.
+   */
   .headpiece-bar .sarlawh-frame {
-    --crop-x: 100;
-    --crop-w: 400;
+    --crop-x: 128;
+    --crop-w: 344;
   }
 
-  .headpiece-bar .roundel-start {
-    transform: translate(150px, 49px);
-  }
-
-  .headpiece-bar .roundel-end {
-    transform: translate(450px, 49px);
+  .headpiece-bar .roundel {
+    transform: translate(160px, 49px);
   }
 }
