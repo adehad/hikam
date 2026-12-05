@@ -34,6 +34,13 @@ jobs:
         with:
           node-version-file: .node-version
       - run: bun install --frozen-lockfile
+      # The build renders the link-preview cards in Chromium.
+      - run: bunx playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        with:
+          path: .cache/og
+          key: og-${{ hashFiles('scripts/og/**', 'scripts/build-og.ts', 'src/components/Headpiece.astro', 'src/lib/hikam/numerals.ts', 'src/lib/text/arabic.ts', 'src/styles/tokens.css', 'public/fonts/*', 'data/hikam.ts') }}
+          restore-keys: og-
       - run: bun run build
       - name: Apply D1 migrations
         run: bun run migrate --remote
@@ -63,6 +70,13 @@ jobs:
         with:
           node-version-file: .node-version
       - run: bun install --frozen-lockfile
+      # The build renders the link-preview cards in Chromium.
+      - run: bunx playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        with:
+          path: .cache/og
+          key: og-${{ hashFiles('scripts/og/**', 'scripts/build-og.ts', 'src/components/Headpiece.astro', 'src/lib/hikam/numerals.ts', 'src/lib/text/arabic.ts', 'src/styles/tokens.css', 'public/fonts/*', 'data/hikam.ts') }}
+          restore-keys: og-
       # GITHUB_REF_NAME names the branch, so every page carries the preview banner.
       - run: bun run build
       - name: Apply D1 migrations to the preview database

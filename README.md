@@ -217,6 +217,18 @@ uv run scripts/pdf_text.py exports/hikam-1_12-4x3-dark.pdf
 
 The API is never cached, so commentaries need a connection.
 
+## Link previews
+
+Every page carries Open Graph and Twitter card tags, written by `src/components/SeoMeta.astro` from `src/lib/seo/meta.ts`. Aphorism pages use their own 1200×630 card, `/og/<n>.jpg`; every other page uses `/og/site.jpg`.
+
+- `bun run build:og` (part of `bun run build`, after `astro build`) renders the cards into `dist/og/`. `scripts/og/card.ts` lays each one out inside a page of the built site, so the Arabic is shaped by Chromium and the headpiece, tokens and fonts are the site's own. It needs Chromium (`bunx playwright install chromium`).
+- Text is auto-sized to fit; the English ends in an ellipsis when it cannot fit, the Arabic is never cut.
+- Rendered cards are cached in `.cache/og/` by a hash of the card's text and of the template, headpiece, tokens and fonts, so only changed aphorisms re-render. CI caches that directory.
+- The cards are JPEG: smaller than PNG (about 100 KB, inside WhatsApp's limit) and accepted by every platform, unlike WebP.
+- A card keeps its URL when its aphorism's text changes, so `public/_headers` caches `/og/*` for a day rather than for good.
+- Absolute URLs use the build's origin, `siteOrigin` in `src/lib/seo/origin.ts`: `HIKAM_SITE_URL` if set, else the Workers Preview origin of the branch, else production. Astro's `site` takes the same value.
+- `tests/og-build.test.ts` checks the built pages' tags and that each card exists; it skips without a build, and CI runs it after one.
+
 ## Deployment
 
 `.github/workflows/deploy.yml` runs on every push. Both paths run the CI gates, build, apply the D1 migrations, store the master password hash, and seed the glossary and review questions.

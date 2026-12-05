@@ -26,4 +26,6 @@ jobs:
       - run: bun run check
       - run: bun test
       - run: bun run build
+      # Skipped by `bun test` above, which runs before there is a build.
+      - run: bun test tests/og-build.test.ts
       - run: bun run deploy:check

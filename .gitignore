@@ -11,3 +11,4 @@ test-results/
 playwright-report/
 exports/
 public/search-notes.json
+.cache/
