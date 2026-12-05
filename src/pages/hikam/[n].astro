@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Headpiece from "../../components/Headpiece.astro";
+import Colophon from "../../components/Colophon.astro";
 import Icon from "../../components/Icon.astro";
 import HikmahText from "../../components/HikmahText.astro";
 import "../../styles/annotations.css";
@@ -130,6 +131,7 @@ const pageData = {
     </aside>
     <svg class="leader" data-leader aria-hidden="true"></svg>
   </article>
+  {next === undefined && <Colophon />}
   <script type="application/json" id="hikmah-data" set:html={scriptJson(pageData)} />
 </BaseLayout>
 

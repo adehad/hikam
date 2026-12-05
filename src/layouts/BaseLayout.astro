@@ -34,7 +34,7 @@ const fullTitle = title === "al-Ḥikam" ? title : `${title} · al-Ḥikam`;
 const branch = previewBranch(process.env);
 // With build.format "file" the static build sees paths such as /glossary.html.
 const path = Astro.url.pathname.replace(/(\.html|\/)$/, "");
-const section = path === "/glossary" ? "glossary" : path === "/export" ? "export" : null;
+const section = ["/glossary", "/export", "/about"].includes(path) ? path.slice(1) : null;
 const exportHref = currentNumber === undefined ? "/export" : `/export?set=${currentNumber}`;
 /** Prerender a page when the pointer rests on its link, so it opens fully drawn. */
 const speculationRules = {
@@ -164,6 +164,15 @@ const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${
           >
             <Icon name="export" />
           </a>
+          <a
+            class="icon-button"
+            href="/about"
+            aria-label="About"
+            data-tip="About"
+            aria-current={section === "about" ? "page" : undefined}
+          >
+            <Icon name="about" />
+          </a>
         </nav>
         <ThemeToggle />
         <button
@@ -224,6 +233,14 @@ const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${
           >
             <Icon name="export" />
             {exportLabel}
+          </a>
+          <a
+            class="menu-item"
+            href="/about"
+            aria-current={section === "about" ? "page" : undefined}
+          >
+            <Icon name="about" />
+            About
           </a>
         </nav>
         <section

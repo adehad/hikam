@@ -13,7 +13,7 @@ const OFFLINE_PAGE = "/offline";
 self.addEventListener("install", () => void self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
-// The shell: home, glossary, offline page, scripts, styles, fonts and icons.
+// The shell: home, glossary, about, offline page, scripts, styles, fonts and icons.
 precacheAndRoute(self.__WB_MANIFEST);
 
 const ok = new CacheableResponsePlugin({ statuses: [200] });

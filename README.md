@@ -8,7 +8,7 @@ The Hikam (aphorisms) of Ibn ʿAṭāʾillāh al-Iskandarī, with Arabic and Eng
 | Glossary         | `data/glossary.ts`         | Terms with Arabic, transliteration, rendering and note                                 |
 | Review questions | `data/review-questions.ts` | Open questions for the translator, keyed by aphorism number                            |
 | Qur'an text      | `data/quran/`              | KFGQPC Hafs data, split per surah into `public/quran/` at build                        |
-| Site             | `src/`                     | Static Astro site: index, `/hikam/[n]`, `/glossary`, `/export`, `/edit`                |
+| Site             | `src/`                     | Static Astro site: index, `/hikam/[n]`, `/glossary`, `/about`, `/export`, `/edit`      |
 | API              | `worker/`                  | Cloudflare Worker (Hono) over D1: commentaries, base-text revisions, glossary, sign-in |
 
 One Worker serves both: static files from `dist/`, and everything under `/api/*`. The site installs as an app and keeps the aphorisms a reader has opened available offline.
@@ -214,12 +214,12 @@ uv run scripts/pdf_text.py exports/hikam-1_12-4x3-dark.pdf
 
 `sw/sw.ts` is the service worker. `scripts/build-sw.ts` bundles it into `dist/sw.js` at the end of `bun run build` and injects the precache list with Workbox:
 
-| What                                                        | How it is cached                                            |
-| ----------------------------------------------------------- | ----------------------------------------------------------- |
-| Home, glossary, offline page, scripts, styles, fonts, icons | Precached at install                                        |
-| Aphorism pages                                              | On first read; network first, the cached copy offline       |
-| Search index, Qur'an files                                  | On first use; served from the cache and refreshed behind it |
-| Any other page, offline                                     | The offline page                                            |
+| What                                                               | How it is cached                                            |
+| ------------------------------------------------------------------ | ----------------------------------------------------------- |
+| Home, glossary, about, offline page, scripts, styles, fonts, icons | Precached at install                                        |
+| Aphorism pages                                                     | On first read; network first, the cached copy offline       |
+| Search index, Qur'an files                                         | On first use; served from the cache and refreshed behind it |
+| Any other page, offline                                            | The offline page                                            |
 
 The API is never cached, so commentaries need a connection.
 

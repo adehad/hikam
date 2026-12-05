@@ -42,7 +42,7 @@ describe.skipIf(!built)("link previews in the build", () => {
     expect(jpegSize(resolve(dist, "og", `${number}.jpg`))).toBe("1200x630");
   });
 
-  test.each(["index", "glossary", "export"])("%s uses the site card", (page) => {
+  test.each(["index", "glossary", "about", "export"])("%s uses the site card", (page) => {
     const tags = metaTags(readFileSync(resolve(dist, `${page}.html`), "utf8"));
     expect(tags.get("og:image")).toBe(`${origin}/og/site.jpg`);
     expect(tags.get("twitter:card")).toBe("summary_large_image");
