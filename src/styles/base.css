@@ -48,6 +48,29 @@ body {
   font-family: var(--font-arabic);
 }
 
+/*
+ * A sentence stop drawn as a fāṣila, a gilt roundel. The stop character stays
+ * in the text, invisible, so copying, search and anchor offsets are unchanged.
+ */
+.fasila {
+  position: relative;
+  color: transparent;
+}
+
+/* Not ::after: its placeholder would fall past a line break and stretch the span over two lines. */
+.fasila::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--lapis) 0 30%, var(--gold-leaf) 36%);
+  translate: -50% -50%;
+  print-color-adjust: exact;
+}
+
 a {
   color: var(--lapis);
 }

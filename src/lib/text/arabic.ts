@@ -46,3 +46,22 @@ export const MARKED_NAME_OF_GOD = new RegExp(
 export function arabicIndicDigits(n: number): string {
   return String(n).replace(/\d/g, (d) => String.fromCharCode(0x0660 + Number(d)));
 }
+
+/** Sentence stops: the Latin full stop the transcription uses, and the Arabic full stop. */
+const STOP = /[.۔]/g;
+
+/**
+ * Cut the text around each sentence stop so a renderer can draw the stop as a
+ * fāṣila. The pieces join back to the text unchanged.
+ */
+export function splitAtStops(text: string): Array<{ text: string; stop: boolean }> {
+  const pieces: Array<{ text: string; stop: boolean }> = [];
+  let from = 0;
+  for (const match of text.matchAll(STOP)) {
+    if (match.index > from) pieces.push({ text: text.slice(from, match.index), stop: false });
+    pieces.push({ text: match[0], stop: true });
+    from = match.index + 1;
+  }
+  if (from < text.length) pieces.push({ text: text.slice(from), stop: false });
+  return pieces;
+}

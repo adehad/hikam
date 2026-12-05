@@ -218,6 +218,18 @@ test("Enter breaks the English into sense lines, which save and render as lines"
   await page.close();
 });
 
+test("the Arabic draws its stops as fāṣilas but keeps and edits the plain text", async () => {
+  const page = await open();
+  const arabic = page.locator('[data-anchor-lang="ar"]');
+  await page.locator('[data-anchor-lang="ar"] .fasila').waitFor({ state: "attached" });
+  expect(await arabic.textContent()).toBe(ARABIC);
+  await clickWord(page, "ar", "نَفْسَكَ");
+  const field = page.locator(".inline-editor-field");
+  await field.waitFor();
+  expect(await field.inputValue()).toBe(ARABIC);
+  await page.close();
+});
+
 test("Escape discards edits only when pressed twice", async () => {
   const page = await open();
   await clickWord(page, "ar", "نَفْسَكَ");

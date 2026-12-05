@@ -8,7 +8,7 @@ import {
 import { renderDoc } from "../../lib/commentary/render.ts";
 import { translatorCaption } from "../../lib/hikam/caption.ts";
 import { isSenseLined } from "../../lib/hikam/sense-lines.ts";
-import { arabicIndicDigits } from "../../lib/text/arabic.ts";
+import { arabicIndicDigits, splitAtStops } from "../../lib/text/arabic.ts";
 import { EDITOR_HINT_KEY, readStored } from "../../lib/ui-state.ts";
 import type { Anchor, Language } from "../../schema/anchor.ts";
 import { clearLayer, setLayer, type Layer } from "./highlights.ts";
@@ -144,7 +144,11 @@ export class AphorismPage {
   }
 
   private renderBaseText(): void {
-    this.containers.ar.textContent = this.texts.ar;
+    this.containers.ar.replaceChildren(
+      ...splitAtStops(this.texts.ar).map((piece) =>
+        piece.stop ? el("span", "fasila", piece.text) : document.createTextNode(piece.text),
+      ),
+    );
     const english = this.containers.en.closest<HTMLElement>("[data-base]");
     const pending = document.querySelector<HTMLElement>("[data-english-pending]");
     this.containers.en.textContent = this.texts.en ?? "";

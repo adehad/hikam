@@ -9,7 +9,7 @@ import {
   type Segment,
 } from "../../lib/print/segments.ts";
 import { isSenseLined } from "../../lib/hikam/sense-lines.ts";
-import { arabicIndicDigits } from "../../lib/text/arabic.ts";
+import { arabicIndicDigits, splitAtStops } from "../../lib/text/arabic.ts";
 
 export type PrintItem = {
   number: number;
@@ -42,7 +42,7 @@ const KIND_LABEL: Record<NoteKind, string> = {
 
 const SOURCE_LINE = "Ibn ʿAṭāʾillāh al-Iskandarī, al-Ḥikam";
 
-/** Highlight runs of each annotated Arabic paragraph, drawn once the layout is final. */
+/** Highlight runs of each Arabic paragraph, drawn with its fāṣilas once the layout is final. */
 const arabicMarks = new WeakMap<HTMLElement, Segment[]>();
 
 /**
@@ -58,10 +58,12 @@ export function buildSheets(
 ): number {
   root.replaceChildren();
   for (const item of items) layoutItem(root, item, options, deps);
+  const stops: Range[] = [];
   for (const paragraph of root.querySelectorAll<HTMLElement>(".b-arabic")) {
     const segments = arabicMarks.get(paragraph);
-    if (segments) drawArabicMarks(paragraph, segments);
+    if (segments) stops.push(...drawArabicMarks(paragraph, segments));
   }
+  if ("highlights" in CSS) CSS.highlights.set("fasila-stop", new Highlight(...stops));
   return root.childElementCount;
 }
 
@@ -270,9 +272,10 @@ function textBlocks(item: PrintItem, placed: PlacedNote<Commentary>[]): HTMLElem
   arabic.lang = "ar";
   arabic.dir = "rtl";
   arabic.textContent = item.arabic;
-  if (placed.some((note) => note.spans.ar)) {
-    arabicMarks.set(arabic, segmentText(item.arabic, "ar", placed));
-  }
+  arabicMarks.set(
+    arabic,
+    placed.some((note) => note.spans.ar) ? segmentText(item.arabic, "ar", placed) : [],
+  );
   if (!item.english) return [arabic];
 
   const english = el("div", "b-english");
@@ -306,11 +309,13 @@ function markedEnglish(text: string, placed: PlacedNote<Commentary>[]): Node[] {
  * elements around the text. Chromium writes each differently styled run of a
  * right-to-left line to the PDF separately and in visual order, so wrapping
  * words in spans would scramble the order of the text layer; one text node
- * keeps each line a single, correctly ordered run.
+ * keeps each line a single, correctly ordered run. For the same reason each
+ * sentence stop gets a fāṣila drawn over it, and its glyph is hidden by a
+ * highlight rather than a span. Returns the ranges of the stops.
  */
-function drawArabicMarks(paragraph: HTMLElement, segments: Segment[]): void {
+function drawArabicMarks(paragraph: HTMLElement, segments: Segment[]): Range[] {
   const text = paragraph.firstChild;
-  if (!(text instanceof Text)) return;
+  if (!(text instanceof Text)) return [];
   const origin = paragraph.getBoundingClientRect();
   const layer = el("span", "hl-layer");
   layer.setAttribute("aria-hidden", "true");
@@ -344,7 +349,24 @@ function drawArabicMarks(paragraph: HTMLElement, segments: Segment[]): void {
       if (rect) place(el("span", "mk mk-ar", digits), rect, false);
     }
   }
+  const stops: Range[] = [];
+  let at = 0;
+  for (const piece of splitAtStops(text.data)) {
+    if (piece.stop) {
+      const stop = document.createRange();
+      stop.setStart(text, at);
+      stop.setEnd(text, at + piece.text.length);
+      const rect = [...stop.getClientRects()].at(-1);
+      if (rect) {
+        const centre = new DOMRect(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        place(el("span", "fasila-disc"), centre, false);
+      }
+      stops.push(stop);
+    }
+    at += piece.text.length;
+  }
   paragraph.append(layer);
+  return stops;
 }
 
 function translatorNote(text: string): HTMLElement {

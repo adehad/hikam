@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { MARKED_NAME_OF_GOD, normalizeArabic } from "./arabic.ts";
+import { MARKED_NAME_OF_GOD, normalizeArabic, splitAtStops } from "./arabic.ts";
 
 describe("normalizeArabic", () => {
   test("drops harakat, shadda, sukun and tanwin", () => {
@@ -52,5 +52,24 @@ describe("MARKED_NAME_OF_GOD", () => {
 
   test("search folds the marked and plain name together", () => {
     expect(normalizeArabic("اللّٰهِ")).toBe(normalizeArabic("اللهِ"));
+  });
+});
+
+describe("splitAtStops", () => {
+  test("isolates each stop and keeps the text whole", () => {
+    const text = "لا تَتَعَدَّ نِيَّةُ هِمَّتِكَ. فَالكَريمُ لا تَتَخَطّاهُ الآمالُ.";
+    const pieces = splitAtStops(text);
+    expect(pieces.map((p) => p.text).join("")).toBe(text);
+    expect(pieces.filter((p) => p.stop).map((p) => p.text)).toEqual([".", "."]);
+    expect(pieces.at(-1)).toEqual({ text: ".", stop: true });
+  });
+
+  test("handles the Arabic full stop and text with no stop", () => {
+    expect(splitAtStops("قالَ۔ ثُمَّ")).toEqual([
+      { text: "قالَ", stop: false },
+      { text: "۔", stop: true },
+      { text: " ثُمَّ", stop: false },
+    ]);
+    expect(splitAtStops("قالَ")).toEqual([{ text: "قالَ", stop: false }]);
   });
 });

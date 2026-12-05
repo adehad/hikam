@@ -229,6 +229,20 @@ body.print-view {
   border-bottom: 1px solid var(--gold);
 }
 
+/* The stop character stays in the PDF text layer; ::highlight(fasila-stop) hides its glyph. */
+::highlight(fasila-stop) {
+  color: transparent;
+}
+
+.fasila-disc {
+  position: absolute;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--lapis) 0 30%, var(--gold-leaf) 36%);
+  transform: translate(-50%, -50%);
+}
+
 /* Sits in the leading above the end of the word, which line-height 2 leaves free. */
 .mk-ar {
   position: absolute;
