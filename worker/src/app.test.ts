@@ -1,0 +1,534 @@
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { readdirSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { bindings } from "cf/config";
+import { Miniflare } from "miniflare";
+import { adminCredentialSql } from "../scripts/admin-credential-sql.ts";
+import { glossarySql, reviewQuestionsSql } from "../scripts/seed-sql.ts";
+import { reviewQuestions } from "../test/review-questions.fixture.ts";
+import { createApp, type Bindings } from "./app.ts";
+import { MAX_FAILED_LOGINS, LOGIN_WINDOW_SECONDS } from "./rate-limit.ts";
+import { SESSION_TTL_SECONDS } from "./session.ts";
+
+const PASSWORD = "correct horse battery staple";
+const ORIGIN = "http://localhost";
+
+let miniflare: Miniflare;
+let env: Bindings;
+let clock = 1_800_000_000;
+let ids = 0;
+const app = createApp({ now: () => clock, newId: () => `id-${++ids}` });
+
+async function runSql(db: D1Database, statements: readonly string[]): Promise<void> {
+  await db.batch(statements.map((s) => db.prepare(s)));
+}
+
+/** Splits a migration file into statements; D1 prepares one statement at a time. */
+function splitStatements(sql: string): string[] {
+  return sql
+    .replace(/^\s*--.*$/gm, "")
+    .split(/;\s*$/m)
+    .map((s) => s.trim())
+    .filter((s) => s !== "");
+}
+
+beforeAll(async () => {
+  // The same local D1 that cf runs, in memory: cf has no API for using it from a test.
+  miniflare = new Miniflare({
+    workers: [
+      {
+        config: {
+          name: "hikam",
+          compatibilityDate: "2026-11-20",
+          env: { DB: bindings.d1() },
+          manifest: {
+            mainModule: "index.js",
+            modules: { "index.js": { type: "esm", contents: "export default {};" } },
+          },
+        },
+      },
+    ],
+  });
+  env = { DB: (await miniflare.getD1Database("DB")) as D1Database };
+  const migrations = resolve(import.meta.dir, "../migrations");
+  const schema = readdirSync(migrations)
+    .toSorted()
+    .map((file) => readFileSync(resolve(migrations, file), "utf8"))
+    .join("\n");
+  await runSql(env.DB, splitStatements(schema));
+  await runSql(env.DB, [await adminCredentialSql(PASSWORD, clock)]);
+});
+
+afterAll(async () => {
+  await miniflare.dispose();
+});
+
+function request(path: string, init: RequestInit & { json?: unknown; cookie?: string } = {}) {
+  const headers = new Headers(init.headers);
+  if (init.json !== undefined) headers.set("Content-Type", "application/json");
+  if (init.cookie !== undefined) headers.set("Cookie", init.cookie);
+  const { json, cookie: _cookie, ...rest } = init;
+  return app.request(
+    `/api${path}`,
+    { ...rest, headers, ...(json === undefined ? {} : { body: JSON.stringify(json) }) },
+    env,
+  );
+}
+
+async function login(client: string, password = PASSWORD) {
+  return request("/auth/login", {
+    method: "POST",
+    json: { password },
+    headers: { "CF-Connecting-IP": client },
+  });
+}
+
+async function sessionCookie(client: string): Promise<string> {
+  const res = await login(client);
+  expect(res.status).toBe(200);
+  const setCookie = res.headers.get("Set-Cookie") ?? "";
+  return setCookie.split(";")[0] ?? "";
+}
+
+const anchor = {
+  lang: "ar",
+  quote: { exact: "نُقْصانُ الرَّجاءِ", prefix: "عَلَى العَمَلِ ", suffix: " عِنْدَ" },
+  position: { start: 39, end: 56 },
+};
+const doc = { type: "doc", content: [{ type: "paragraph" }] };
+
+describe("auth", () => {
+  test("a wrong password is refused without a cookie", async () => {
+    const res = await login("10.0.0.1", "not the password");
+    expect(res.status).toBe(401);
+    expect(res.headers.get("Set-Cookie")).toBeNull();
+  });
+
+  test("the right password sets a host-only, HttpOnly, Secure, SameSite=Strict cookie", async () => {
+    const res = await login("10.0.0.2");
+    expect(res.status).toBe(200);
+    const cookie = res.headers.get("Set-Cookie") ?? "";
+    expect(cookie).toStartWith("__Host-hikam_session=");
+    expect(cookie).toContain("HttpOnly");
+    expect(cookie).toContain("Secure");
+    expect(cookie).toContain("SameSite=Strict");
+    expect(cookie).toContain("Path=/");
+  });
+
+  test("the session endpoint reflects the cookie", async () => {
+    const cookie = await sessionCookie("10.0.0.3");
+    const res = await request("/auth/session", { cookie });
+    expect(await res.json()).toEqual({ authenticated: true });
+    const anonymous = await request("/auth/session");
+    expect(await anonymous.json()).toEqual({ authenticated: false });
+  });
+
+  test("logging out ends the session", async () => {
+    const cookie = await sessionCookie("10.0.0.4");
+    await request("/auth/logout", { method: "POST", cookie });
+    const res = await request("/auth/session", { cookie });
+    expect(await res.json()).toEqual({ authenticated: false });
+  });
+
+  test("a session expires after its lifetime", async () => {
+    const cookie = await sessionCookie("10.0.0.5");
+    const started = clock;
+    clock += SESSION_TTL_SECONDS + 1;
+    try {
+      const res = await request("/glossary/tajrid", {
+        method: "PUT",
+        cookie,
+        json: { term: "tajrīd", arabic: "تَجْريد", definition: doc },
+      });
+      expect(res.status).toBe(401);
+    } finally {
+      clock = started;
+    }
+  });
+
+  test("repeated failures lock the client out until the window passes", async () => {
+    const client = "10.0.0.6";
+    const failures = await Promise.all(
+      Array.from({ length: MAX_FAILED_LOGINS }, () => login(client, "guess")),
+    );
+    expect(failures.map((res) => res.status)).toEqual(Array(MAX_FAILED_LOGINS).fill(401));
+    expect((await login(client)).status).toBe(429);
+    expect((await login("10.0.0.7")).status).toBe(200);
+
+    const started = clock;
+    clock += LOGIN_WINDOW_SECONDS + 1;
+    try {
+      expect((await login(client)).status).toBe(200);
+    } finally {
+      clock = started;
+    }
+  });
+});
+
+describe("write routes", () => {
+  test("refuse requests without a session", async () => {
+    const res = await request("/commentaries", {
+      method: "POST",
+      json: { hikmahId: "hikmah-001", anchors: [anchor], body: doc },
+    });
+    expect(res.status).toBe(401);
+  });
+
+  test("refuse cross-origin requests even with a session", async () => {
+    const cookie = await sessionCookie("10.0.1.1");
+    const res = await request("/glossary/tajrid", {
+      method: "PUT",
+      cookie,
+      headers: { Origin: "https://evil.example" },
+      json: { term: "tajrīd", arabic: null, definition: doc },
+    });
+    expect(res.status).toBe(403);
+  });
+
+  test("refuse non-JSON bodies", async () => {
+    const cookie = await sessionCookie("10.0.1.2");
+    const res = await request("/glossary/tajrid", {
+      method: "PUT",
+      cookie,
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Origin: ORIGIN },
+      body: "term=x",
+    });
+    expect(res.status).toBe(400);
+  });
+});
+
+const GHAFIR_60 = {
+  surah: 40,
+  ayahStart: 60,
+  ayahEnd: 60,
+  verses: ["وَقَالَ رَبُّكُمُ ٱدۡعُونِيٓ أَسۡتَجِبۡ لَكُمۡۚ"],
+  translation: "Your Lord has said: Call upon Me, I will respond to you.",
+};
+
+function termText(text: string, slug: string) {
+  return { type: "text", text, marks: [{ type: "term", attrs: { slug } }] };
+}
+
+function bodyWith(...blocks: unknown[]) {
+  return { type: "doc", content: blocks };
+}
+
+async function putTerm(cookie: string, slug: string, transliteration: string, rendering = "x") {
+  const res = await request(`/glossary/${slug}`, {
+    method: "PUT",
+    cookie,
+    json: { arabic: "عربي", transliteration, rendering },
+  });
+  expect(res.status).toBe(200);
+}
+
+async function glossary() {
+  const res = await request("/glossary");
+  return ((await res.json()) as { terms: Array<Record<string, unknown>> }).terms;
+}
+
+async function listCommentaries(hikmahId: string) {
+  const res = await request(`/hikam/${hikmahId}/commentaries`);
+  return ((await res.json()) as { commentaries: Array<Record<string, unknown>> }).commentaries;
+}
+
+describe("commentaries and the glossary", () => {
+  test("term and verse links are derived from the body and read publicly", async () => {
+    const cookie = await sessionCookie("10.0.2.1");
+    await putTerm(cookie, "raja", "rajāʾ", "hope");
+
+    const body = bodyWith(
+      { type: "paragraph", content: [{ type: "text", text: "On " }, termText("hope", "raja")] },
+      { type: "quranVerse", attrs: GHAFIR_60 },
+    );
+    const created = await request("/commentaries", {
+      method: "POST",
+      cookie,
+      json: { hikmahId: "hikmah-001", anchors: [anchor], body },
+    });
+    expect(created.status).toBe(201);
+    const { id } = (await created.json()) as { id: string };
+    expect(id).toMatch(/^id-\d+$/);
+
+    const [listed] = await listCommentaries("hikmah-001");
+    expect(listed).toMatchObject({
+      id,
+      anchors: [anchor],
+      body,
+      bodyText: `On hope\n${GHAFIR_60.verses[0]}\n${GHAFIR_60.translation}`,
+      termSlugs: ["raja"],
+      quranReferenceIds: ["40:60"],
+    });
+
+    expect((await glossary()).find((t) => t.slug === "raja")).toEqual({
+      slug: "raja",
+      arabic: "عربي",
+      transliteration: "rajāʾ",
+      rendering: "hope",
+      note: null,
+      backlinks: [{ commentaryId: id, hikmahId: "hikmah-001" }],
+    });
+
+    const removed = await request(`/commentaries/${id}`, { method: "DELETE", cookie });
+    expect(removed.status).toBe(204);
+    expect(await listCommentaries("hikmah-001")).toEqual([]);
+  });
+
+  test("editing a commentary replaces its term links", async () => {
+    const cookie = await sessionCookie("10.0.2.6");
+    await putTerm(cookie, "khawf", "khawf");
+    await putTerm(cookie, "tawakkul", "tawakkul");
+    const first = bodyWith({ type: "paragraph", content: [termText("fear", "khawf")] });
+    const created = await request("/commentaries", {
+      method: "POST",
+      cookie,
+      json: { hikmahId: "hikmah-004", anchors: [anchor], body: first },
+    });
+    const { id } = (await created.json()) as { id: string };
+    const second = bodyWith({ type: "paragraph", content: [termText("trust", "tawakkul")] });
+    const updated = await request(`/commentaries/${id}`, {
+      method: "PUT",
+      cookie,
+      json: { hikmahId: "hikmah-004", anchors: [anchor], body: second },
+    });
+    expect(updated.status).toBe(200);
+    const [listed] = await listCommentaries("hikmah-004");
+    expect(listed).toMatchObject({ termSlugs: ["tawakkul"], bodyText: "trust" });
+  });
+
+  test("deleting a glossary term unlinks it from commentaries", async () => {
+    const cookie = await sessionCookie("10.0.2.5");
+    await putTerm(cookie, "sabr", "ṣabr");
+    await request("/commentaries", {
+      method: "POST",
+      cookie,
+      json: {
+        hikmahId: "hikmah-003",
+        anchors: [anchor],
+        body: bodyWith({ type: "paragraph", content: [termText("patience", "sabr")] }),
+      },
+    });
+    expect((await request("/glossary/sabr", { method: "DELETE", cookie })).status).toBe(204);
+    const listed = await listCommentaries("hikmah-003");
+    expect(listed.map((c) => c.termSlugs)).toEqual([[]]);
+  });
+
+  test("an anchor pair must be one Arabic and one English anchor", async () => {
+    const cookie = await sessionCookie("10.0.2.2");
+    const res = await request("/commentaries", {
+      method: "POST",
+      cookie,
+      json: { hikmahId: "hikmah-001", anchors: [anchor, anchor], body: doc },
+    });
+    expect(res.status).toBe(400);
+  });
+
+  test("a link to an unknown glossary term is rejected and nothing is saved", async () => {
+    const cookie = await sessionCookie("10.0.2.3");
+    const res = await request("/commentaries", {
+      method: "POST",
+      cookie,
+      json: {
+        hikmahId: "hikmah-002",
+        anchors: [anchor],
+        body: bodyWith({ type: "paragraph", content: [termText("x", "no-such-term")] }),
+      },
+    });
+    expect(res.status).toBe(400);
+    expect(await listCommentaries("hikmah-002")).toEqual([]);
+  });
+
+  test("bodies with unknown nodes or a verse carrying U+06DD are rejected", async () => {
+    const cookie = await sessionCookie("10.0.2.4");
+    const bodies = [
+      bodyWith({ type: "rawHtml", html: "<script>alert(1)</script>" }),
+      bodyWith({ type: "quranVerse", attrs: { ...GHAFIR_60, verses: ["لَكُمۡ ۝٦٠"] } }),
+    ];
+    const responses = await Promise.all(
+      bodies.map((body) =>
+        request("/commentaries", {
+          method: "POST",
+          cookie,
+          json: { hikmahId: "hikmah-005", anchors: [anchor], body },
+        }),
+      ),
+    );
+    expect(responses.map((res) => res.status)).toEqual([400, 400]);
+  });
+});
+
+describe("base text revisions", () => {
+  test("the newest revision per language is public and history is kept", async () => {
+    const cookie = await sessionCookie("10.0.3.1");
+    const empty = await request("/hikam/hikmah-010/text");
+    expect(await empty.json()).toEqual({ ar: null, en: null });
+
+    const save = (text: string, note: string | null = null) =>
+      request("/hikam/hikmah-010/text/en", {
+        method: "POST",
+        cookie,
+        json: { text, translator: "Dr Yusuf Chaudhary", note },
+      });
+    expect((await save("Actions are standing forms.")).status).toBe(201);
+    clock += 60;
+    expect((await save("  Deeds are standing forms.\n", "deeds, not actions")).status).toBe(201);
+
+    const latest = (await (await request("/hikam/hikmah-010/text")).json()) as {
+      ar: unknown;
+      en: Record<string, unknown>;
+    };
+    expect(latest.ar).toBeNull();
+    expect(latest.en).toMatchObject({
+      text: "Deeds are standing forms.",
+      translator: "Dr Yusuf Chaudhary",
+      note: "deeds, not actions",
+      createdAt: clock,
+    });
+
+    const history = await request("/hikam/hikmah-010/text/en/history", { cookie });
+    const { revisions } = (await history.json()) as { revisions: Array<{ text: string }> };
+    expect(revisions.map((r) => r.text)).toEqual([
+      "Deeds are standing forms.",
+      "Actions are standing forms.",
+    ]);
+  });
+
+  test("saving unchanged text adds no revision", async () => {
+    const cookie = await sessionCookie("10.0.3.2");
+    const save = () =>
+      request("/hikam/hikmah-011/text/en", {
+        method: "POST",
+        cookie,
+        json: { text: "Bury your existence.", translator: null },
+      });
+    expect((await save()).status).toBe(201);
+    const again = await save();
+    expect(again.status).toBe(200);
+    expect(await again.json()).toMatchObject({ changed: false });
+  });
+
+  test("Arabic is stored NFC with no translator", async () => {
+    const cookie = await sessionCookie("10.0.3.3");
+    const decomposed = "سَوَابِقُ".normalize("NFD");
+    const res = await request("/hikam/hikmah-012/text/ar", {
+      method: "POST",
+      cookie,
+      json: { text: decomposed, translator: "ignored" },
+    });
+    expect(res.status).toBe(201);
+    const { ar } = (await (await request("/hikam/hikmah-012/text")).json()) as {
+      ar: { text: string; translator: string | null };
+    };
+    expect(ar.text).toBe(decomposed.normalize("NFC"));
+    expect(ar.translator).toBeNull();
+  });
+
+  test("writing and reading history need a session; blank text and bad languages are refused", async () => {
+    const anonymous = await request("/hikam/hikmah-013/text/en", {
+      method: "POST",
+      json: { text: "x" },
+    });
+    expect(anonymous.status).toBe(401);
+    expect((await request("/hikam/hikmah-013/text/en/history")).status).toBe(401);
+
+    const cookie = await sessionCookie("10.0.3.4");
+    const blank = await request("/hikam/hikmah-013/text/en", {
+      method: "POST",
+      cookie,
+      json: { text: "   " },
+    });
+    expect(blank.status).toBe(400);
+    const marked = await request("/hikam/hikmah-013/text/ar", {
+      method: "POST",
+      cookie,
+      json: { text: "اللّٰه" },
+    });
+    expect(marked.status).toBe(400);
+    const french = await request("/hikam/hikmah-013/text/fr", {
+      method: "POST",
+      cookie,
+      json: { text: "x" },
+    });
+    expect(french.status).toBe(404);
+  });
+});
+
+function seedTerm(slug: string, rendering: string) {
+  return { slug, arabic: "صبر", transliteration: slug, rendering };
+}
+
+describe("seeding from the repository", () => {
+  test("review questions are private to the master, who can resolve and reopen them", async () => {
+    await runSql(env.DB, reviewQuestionsSql(reviewQuestions, clock));
+    expect((await request("/hikam/hikmah-006/review-questions")).status).toBe(401);
+
+    const cookie = await sessionCookie("10.0.4.1");
+    const list = async () => {
+      const res = await request("/hikam/hikmah-006/review-questions", { cookie });
+      return ((await res.json()) as { questions: Array<Record<string, unknown>> }).questions;
+    };
+    const questions = await list();
+    expect(questions.map((q) => q.id)).toEqual(["fixture-6-ijaba", "fixture-6-ilhah"]);
+    expect(questions[0]).toEqual({
+      id: "fixture-6-ijaba",
+      topic: "rendering",
+      question: "Should ijāba be 'a response' or 'an answer'?",
+      options: ["a response", "an answer"],
+      resolvedAt: null,
+      resolution: null,
+    });
+
+    const decide = (resolved: boolean, resolution: string | null) =>
+      request("/review-questions/fixture-6-ijaba", {
+        method: "PUT",
+        cookie,
+        json: { resolved, resolution },
+      });
+    expect((await decide(true, "Keep 'a response'.")).status).toBe(200);
+    expect((await list())[0]).toMatchObject({
+      resolvedAt: clock,
+      resolution: "Keep 'a response'.",
+    });
+
+    await runSql(env.DB, reviewQuestionsSql(reviewQuestions, clock + 10));
+    expect((await list())[0]).toMatchObject({ resolution: "Keep 'a response'." });
+
+    expect((await decide(false, null)).status).toBe(200);
+    expect((await list())[0]).toMatchObject({ resolvedAt: null, resolution: null });
+
+    const missing = await request("/review-questions/nope", {
+      method: "PUT",
+      cookie,
+      json: { resolved: true, resolution: null },
+    });
+    expect(missing.status).toBe(404);
+  });
+
+  test("a reseed updates repository terms but keeps terms edited on the site", async () => {
+    const cookie = await sessionCookie("10.0.4.2");
+    await runSql(
+      env.DB,
+      glossarySql([seedTerm("seeded", "first"), seedTerm("edited", "first")], clock),
+    );
+    await putTerm(cookie, "edited", "edited", "changed on the site");
+    await runSql(
+      env.DB,
+      glossarySql([seedTerm("seeded", "second"), seedTerm("edited", "second")], clock),
+    );
+    const terms = await glossary();
+    expect(terms.find((t) => t.slug === "seeded")).toMatchObject({ rendering: "second" });
+    expect(terms.find((t) => t.slug === "edited")).toMatchObject({
+      rendering: "changed on the site",
+    });
+  });
+
+  test("the repository data seeds cleanly", async () => {
+    const { glossaryTerms } = await import("../../data/glossary.ts");
+    const repoQuestions = (await import("../../data/review-questions.ts")).reviewQuestions;
+    await runSql(env.DB, [
+      ...glossarySql(glossaryTerms, clock),
+      ...reviewQuestionsSql(repoQuestions, clock),
+    ]);
+    expect((await glossary()).length).toBeGreaterThanOrEqual(glossaryTerms.length);
+  });
+});

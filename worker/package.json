@@ -1,0 +1,19 @@
+{
+  "name": "hikam-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy:check": "cf deploy --dry-run"
+  },
+  "dependencies": {
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.0-rc.9",
+    "cf": "1.0.0-rc.7",
+    "miniflare": "5.20261201.0-beta",
+    "vite": "8.4.1"
+  }
+}
