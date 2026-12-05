@@ -225,6 +225,17 @@
   visibility: hidden;
 }
 
+/* Search lives in the sidebar; this reaches it while the sidebar is collapsed. */
+.search-open {
+  display: none;
+}
+
+@media (min-width: 761px) {
+  :root[data-sidebar="collapsed"] .search-open {
+    display: inline-grid;
+  }
+}
+
 .sidebar-head {
   padding: 0.75rem 1rem 0.25rem;
   border-bottom: 1px solid var(--rule);

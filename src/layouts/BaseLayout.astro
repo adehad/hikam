@@ -18,9 +18,18 @@ interface Props {
   noindex?: boolean;
   /** Link-preview card; defaults to the site card. */
   image?: { path: string; alt: string };
+  /** The sidebar's state until the reader picks one. */
+  sidebar?: "expanded" | "collapsed";
 }
 
-const { title, description, currentNumber, noindex = false, image } = Astro.props;
+const {
+  title,
+  description,
+  currentNumber,
+  noindex = false,
+  image,
+  sidebar = "expanded",
+} = Astro.props;
 const fullTitle = title === "al-Ḥikam" ? title : `${title} · al-Ḥikam`;
 const branch = previewBranch(process.env);
 // With build.format "file" the static build sees paths such as /glossary.html.
@@ -45,7 +54,7 @@ const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-sidebar-default={sidebar}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -72,7 +81,8 @@ const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${
       if (theme === "light" || theme === "dark") root.dataset.theme = theme;
       else theme = "auto";
       root.dataset.themeChoice = theme;
-      if (sidebar === "collapsed") root.dataset.sidebar = "collapsed";
+      if ((sidebar || root.dataset.sidebarDefault) === "collapsed")
+        root.dataset.sidebar = "collapsed";
     </script>
   </head>
   <body>
@@ -92,6 +102,17 @@ const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${
           data-tip-align="start"
         >
           <Icon name="aphorisms" />
+        </button>
+        <button
+          type="button"
+          class="icon-button search-open"
+          data-search-open
+          aria-controls="sidebar"
+          aria-label="Search"
+          data-tip="Search"
+          data-tip-align="start"
+        >
+          <Icon name="search" />
         </button>
         <a class="brand" href="/">
           <span class="brand-en">al-Ḥikam</span>

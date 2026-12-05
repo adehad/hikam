@@ -71,6 +71,7 @@ for (const scheme of ["light", "dark"] as const) {
 
       test("search results", async ({ page }) => {
         await page.goto("/");
+        await page.locator("[data-search-open]").click();
         await page.locator("#search-input").fill("despair");
         await expect(page.locator("#search-status")).toHaveText(/\d+ aphorisms?/);
         await page.locator("#search-input").blur();

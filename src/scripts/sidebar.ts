@@ -6,7 +6,9 @@ const DRAWER_QUERY = "(max-width: 760px)";
 /**
  * One sidebar, two behaviours: on wide screens it is an in-flow column that
  * collapses (remembered across visits); on narrow screens it is a modal drawer
- * that opens over the page and is never remembered open.
+ * that opens over the page and is never remembered open. Until the reader
+ * picks a state, the page's default from the layout applies. The search button
+ * opens the sidebar at its field without changing the remembered state.
  */
 export function initSidebar(): void {
   const root = document.documentElement;
@@ -63,8 +65,18 @@ export function initSidebar(): void {
     const collapse = root.dataset.sidebar !== "collapsed";
     if (collapse) root.dataset.sidebar = "collapsed";
     else delete root.dataset.sidebar;
-    writeStored(SIDEBAR_KEY, collapse ? "collapsed" : null);
+    writeStored(SIDEBAR_KEY, collapse ? "collapsed" : "expanded");
     sync();
+  });
+
+  document.querySelector("[data-search-open]")?.addEventListener("click", () => {
+    if (isDrawer()) {
+      openDrawer();
+      return;
+    }
+    delete root.dataset.sidebar;
+    sync();
+    sidebar.querySelector<HTMLElement>("#search-input")?.focus();
   });
 
   backdrop.addEventListener("click", closeDrawer);

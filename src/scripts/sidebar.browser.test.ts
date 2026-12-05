@@ -3,6 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { chromium, type Browser } from "@playwright/test";
+import { SIDEBAR_KEY } from "../lib/ui-state.ts";
 
 /*
  * Loads the sidebar script into a page with the site's layout CSS at desktop
@@ -36,10 +37,11 @@ beforeAll(async () => {
         `<li><a href="/hikam/${i + 1}"${i + 1 === current ? ' aria-current="page"' : ""}>` +
         `<span class="toc-number">${i + 1}</span><span class="toc-en">Aphorism ${i + 1}</span></a></li>`,
     ).join("");
-    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css}</style></head>
+    return `<!doctype html><html lang="en"${current === 0 ? ' data-sidebar="collapsed"' : ""}><head><meta charset="utf-8"><style>${css}</style></head>
 <body><p class="preview-banner">Preview</p><div class="app">
-<header class="topbar"><button id="sidebar-toggle" type="button">Aphorisms</button></header>
-<aside class="sidebar" id="sidebar"><div class="sidebar-head">Search</div><ol class="toc" data-toc>${items}</ol></aside>
+<header class="topbar"><button id="sidebar-toggle" type="button">Aphorisms</button>
+<button class="icon-button search-open" data-search-open type="button">Search</button></header>
+<aside class="sidebar" id="sidebar"><div class="sidebar-head"><input id="search-input" type="search"></div><ol class="toc" data-toc>${items}</ol></aside>
 <div data-drawer-backdrop hidden></div>
 <main id="main" style="min-height: 300vh">Text</main></div>
 <script>${script}</script></body></html>`;
@@ -90,3 +92,30 @@ for (const current of [6, 200]) {
     if (current === 200) expect(state.listTop).toBeGreaterThan(0);
   });
 }
+
+test("search opens a collapsed sidebar at its field without remembering it open", async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(`${server.url}?current=0`);
+  await page.click("[data-search-open]");
+  const state = await page.evaluate(
+    (key) => ({
+      collapsed: document.documentElement.dataset["sidebar"] === "collapsed",
+      focused: document.activeElement?.id,
+      stored: localStorage.getItem(key),
+      searchShown:
+        getComputedStyle(document.querySelector("[data-search-open]")!).display !== "none",
+    }),
+    SIDEBAR_KEY,
+  );
+  await page.click("#sidebar-toggle");
+  const afterToggle = await page.evaluate((key) => localStorage.getItem(key), SIDEBAR_KEY);
+  await page.close();
+
+  expect(state).toEqual({
+    collapsed: false,
+    focused: "search-input",
+    stored: null,
+    searchShown: false,
+  });
+  expect(afterToggle).toBe("collapsed");
+});
