@@ -45,7 +45,12 @@ Confidence in the current English: medium.
 
 <p dir="rtl" lang="ar">طَلَبُكَ مِنهُ اتِّهامٌ لَهُ وَطَلَبُكَ لَهُ غَيْبَةٌ مِنْكَ عَنْهُ وَطَلَبُكَ لِغَيْرِهِ لِقِلَّةِ حَيائِكَ مِنْهُ وَطَلَبُكَ مِنْ غَيْرِهِ لِوُجودِ بُعْدِكَ عَنْهُ.</p>
 
-> Your asking Him is a suspicion of Him. Your seeking Him is an absence from Him on your part. Your seeking something other than Him comes from your lack of shame before Him. And your asking of someone other than Him comes from your distance from Him.
+> Your asking Him is a suspicion of Him.
+> Your seeking Him is an absence from Him on your part.
+> Your seeking something other than Him
+> comes from your lack of shame before Him.
+> And your asking of someone other than Him
+> comes from your distance from Him.
 
 **Question (rendering):** The four clauses turn on prepositions: ṭalabuka minhu, lahu, li-ghayrihi, min ghayrihi. The draft keeps them bare and parallel. Is the commentarial sense clear enough, or should it be glossed?
 
@@ -73,7 +78,17 @@ Confidence in the current English: medium.
 
 <p dir="rtl" lang="ar">شَتَّانَ بَينَ مَنْ يَسْتَدِلُّ بِهِ أَوْ يَسْتَدِلُّ عَلَيهِ. المُسْتَدِلُّ بِهِ عَرَفَ الحَقَّ لأَهْلِهِ فأَثْبَتَ الأَمْرَ مِنْ وُجودِ أَصْلِهِ وَالاسْتِدْلالُ عَلَيْهِ مِنْ عَدَمِ الوُصولِ إلَيهِ وَإلّا فَمَتى غابَ حَتّى يُسْتَدَلَّ عَلَيْهِ وَمَتى بَعُدَ حَتّى تَكونَ الآثارُ هِيَ الَّتي تُوْصِلُ إلَيْهِ.</p>
 
-> How far apart are the one who takes Him as the proof and the one who seeks proof of Him! The one who takes Him as the proof has recognised the Real where it truly belongs, and so establishes all things from the existence of their source. Seeking proof of Him comes from not having arrived at Him. Otherwise, when was He absent, that proof of Him should be sought? And when was He far away, that traces should be what bring one to Him?
+> How far apart are the one who takes Him as the proof
+> and the one who seeks proof of Him!
+> The one who takes Him as the proof
+> has recognised the Real where it truly belongs,
+> and so establishes all things
+> from the existence of their source.
+> Seeking proof of Him comes from not having arrived at Him.
+> Otherwise, when was He absent,
+> that proof of Him should be sought?
+> And when was He far away,
+> that traces should be what bring one to Him?
 
 **Question (rendering):** ʿarafa al-ḥaqq li-ahlihi is compressed (literally "knew the Real, or the truth, for its people"). The draft renders it interpretively.
 
@@ -87,7 +102,13 @@ Confidence in the current English: medium.
 
 <p dir="rtl" lang="ar">شُعاعُ البَصيرَةِ يُشْهِدُكَ قُرْبَهُ مِنْكَ. وَعَيْنُ البَصيرَةِ تُشْهِدُكَ عَدَمَكَ لِوُجودِهِ. وَحَقُّ البَصيرَةِ يُشْهِدُكَ وُجودَهُ، لا عَدَمَكَ وَلا وُجودَكَ.</p>
 
-> The ray of inner sight (baṣīra) lets you behold how near He is to you. The eye of inner sight lets you behold your non-existence before His existence. And the truth of inner sight lets you behold His existence alone: neither your non-existence nor your existence.
+> The ray of inner sight (baṣīra)
+> lets you behold how near He is to you.
+> The eye of inner sight
+> lets you behold your non-existence before His existence.
+> And the truth of inner sight
+> lets you behold His existence alone:
+> neither your non-existence nor your existence.
 
 **Question (rendering):** How should li-wujūdihi be read in the second clause? The triad also echoes ʿilm, ʿayn and ḥaqq al-yaqīn: should the site say so?
 
@@ -129,7 +150,12 @@ Confidence in the current English: medium.
 
 <p dir="rtl" lang="ar">ما العارِفُ مَنْ إذا أَشارَ وَجَدَ الحَقَّ أَقرَبَ إلَيْهِ مِنْ إِشارَتِهِ. بَلِ العارِفُ مَنْ لا إِشارَةَ لَهُ، لِفَنائِهِ في وُجودِهِ وَانْطِوائِهِ في شُهودِهِ.</p>
 
-> The knower of Allah (ʿārif) is not one who, when they make an allusion (ishāra), finds the Real nearer to them than their allusion. Rather, the knower is one who has no allusion, because of their extinction (fanāʾ) in His existence and their being enfolded in witnessing Him.
+> The knower of Allah (ʿārif) is not one who,
+> when they make an allusion (ishāra),
+> finds the Real nearer to them than their allusion.
+> Rather, the knower is one who has no allusion,
+> because of their extinction (fanāʾ) in His existence
+> and their being enfolded in witnessing Him.
 
 **Question (rendering):** ishāra is the Sufi language of hint and pointing, as against plain statement (ʿibāra). Which English word?
 
@@ -157,7 +183,11 @@ Confidence in the current English: medium.
 
 <p dir="rtl" lang="ar">سُبْحانَ مَنْ سَتَرَ سِرَّ الخُصوصِيَّةِ بِظُهورِ البَشَرِيَّةِ، وَظَهَرَ بِعَظَمَةِ الرُّبوبِيَّةِ في إظْهارِ العُبُودِيَّةِ.</p>
 
-> Glory be to Him who has concealed the secret of special election (khuṣūṣiyya) beneath the outward show of human nature (basharīya), and who has appeared in the majesty of Lordship (rubūbiyya) through the display of servanthood (ʿubūdiyya).
+> Glory be to Him
+> who has concealed the secret of special election (khuṣūṣiyya)
+> beneath the outward show of human nature (basharīya),
+> and who has appeared in the majesty of Lordship (rubūbiyya)
+> through the display of servanthood (ʿubūdiyya).
 
 **Question (rendering):** Is "special election" right for khuṣūṣiyya, and does the second clause read clearly? Commentators apply it to the saints and prophets, whose election is hidden by their ordinary humanity.
 
@@ -171,7 +201,16 @@ Confidence in the current English: medium.
 
 <p dir="rtl" lang="ar">لا يَسْتَحْقِرُ الوِرْدَ إلا جَهولٌ. الوارِدُ يُوْجَدُ في الدّارِ الآخِرَةِ، وَالوِرْدُ يَنطَوي بانْطِواءِ هذِهِ الدّارِ. وأَوْلى ما يُعْتَنى بِهِ: ما لا يُخْلَفُ وُجودُهُ. الوِرْدُ هُوَ طالِبُهُ مِنْكَ، وَالوارِدُ أنْتَ تَطْلُبُهُ مِنْهُ. وَأيْنَ ما هُوَ طالِبُهُ مِنْكَ مِمّا هُوَ مَطْلَبُكَ مِنْهُ.</p>
 
-> Only an ignorant person belittles the litany (wird). The inward arrival (wārid) will be found in the abode of the Hereafter, but the litany is rolled up when this abode is rolled up; and what most deserves attention is that which, once gone, cannot be made up. The litany is what He asks of you; the inward arrival is what you ask of Him. How can what He asks of you compare with what you ask of Him!
+> Only an ignorant person belittles the litany (wird).
+> The inward arrival (wārid)
+> will be found in the abode of the Hereafter,
+> but the litany is rolled up when this abode is rolled up;
+> and what most deserves attention
+> is that which, once gone, cannot be made up.
+> The litany is what He asks of you;
+> the inward arrival is what you ask of Him.
+> How can what He asks of you
+> compare with what you ask of Him!
 
 **Question (rendering):** mā lā yukhlafu wujūduhu: the draft reads it as what cannot be replaced, since a litany missed in this world cannot be performed in the next.
 
@@ -185,7 +224,14 @@ Confidence in the current English: medium.
 
 <p dir="rtl" lang="ar">الصَّلاةُ مَحَلُّ المُناجاةِ ومَعْدِنُ المُصافاةِ؛ تتَّسعُ فيها مَيادينُ الأسْرارِ، وَتُشْرِقُ فيها شَوارِقُ الأنْوارِ. عَلِمَ وُجودَ الضَّعْفِ مِنْكَ فَقَلَّلَ أعْدادَها. وَعَلِمَ احْتِياجَكَ إلى فَضْلِهِ فكَثَّرَ أَمدادها.</p>
 
-> The prayer is where intimate converse (munājāt) takes place and the mine of pure exchange (muṣāfāt). In it the fields of innermost secrets open wide and the rising lights shine forth. He knew your weakness, so He made the prayers few in number; and He knew your need for His bounty, so He made their blessings many.
+> The prayer is where intimate converse (munājāt) takes place
+> and the mine of pure exchange (muṣāfāt).
+> In it the fields of innermost secrets open wide
+> and the rising lights shine forth.
+> He knew your weakness,
+> so He made the prayers few in number;
+> and He knew your need for His bounty,
+> so He made their blessings many.
 
 **Question (rendering):** muṣāfāt is mutual sincerity and purity of love between servant and Lord; amdād are literally supplies or reinforcements. Which renderings?
 
@@ -241,7 +287,14 @@ Confidence in the current English: medium.
 
 <p dir="rtl" lang="ar">حُقوقٌ في الأوْقاتِ يُمْكِنُ قَضاؤها، وَحُقوقٌ في الأوْقاتِ لا يُمْكِنُ قَضاؤها. إذْ ما مِنْ وَقْتٍ يَرِدُ إلا وللهِ عَلَيْكَ فيهِ حَقٌ جَديدٌ وَأَمْرٌ أكيدٌ. فَكَيْفَ تَقْضي فيهِ حَقَّ غَيْرِهِ وَأنْتَ لَمْ تَقْضِ حَقَّ اللهِ فيهِ.</p>
 
-> There are duties within times that can be made up, and there are duties of the times themselves that cannot be made up. For no moment arrives without Allah having over you in it a new right and a binding command. How then can you discharge in it the right of another moment when you have not discharged Allah's right in this one?
+> There are duties within times that can be made up,
+> and there are duties of the times themselves
+> that cannot be made up.
+> For no moment arrives
+> without Allah having over you in it
+> a new right and a binding command.
+> How then can you discharge in it the right of another moment
+> when you have not discharged Allah's right in this one?
 
 **Question (arabic-reading):** The print reads حُقوقٌ في الأوْقاتِ in both clauses; this was checked against the page. The standard text reads the second as وَحُقوقُ الأوْقاتِ ("the duties of the times themselves"), which the contrast needs. The Arabic on the site keeps the print; the English follows the standard text. ghayrihi is read as "another moment".
 
@@ -297,7 +350,17 @@ Confidence in the current English: medium.
 
 <p dir="rtl" lang="ar">لا يَلْزَمُ مِنْ ثُبوتِ الخُصوصِيَّةِ عَدَمُ وَصْفِ البَشَرِيَّةِ، إنَّما مَثَلُ الخُصوصِيَّةِ كَإشْراقِ شَمْسِ النَّهارِ ظَهَرَتْ في الأُفُقِ وَلَيْسَتْ مِنْهُ. تارَةً تُشْرِقُ شُموسُ أوْصافِهِ عَلى لَيْلِ وُجودِكَ. وَتارَةً يَقْبِضُ ذلِكَ عَنْكَ فَيَرُدُّكَ إلى حُدودِكَ، فَالنَّهارُ لَيْسَ مِنْكَ وَإلَيْكَ، وَلكِنَّهُ وارِدٌ عَلَيْكَ.</p>
 
-> The establishment of special election (khuṣūṣiyya) does not require the absence of the attributes of human nature (basharīya). Special election is like the shining of the daytime sun: it appears on the horizon but is not of it. At times the suns of His attributes shine upon the night of your existence, and at times He withdraws that from you and returns you to your limits. So the daylight does not come from you or belong to you; it arrives upon you.
+> The establishment of special election (khuṣūṣiyya)
+> does not require the absence
+> of the attributes of human nature (basharīya).
+> Special election is like the shining of the daytime sun:
+> it appears on the horizon but is not of it.
+> At times the suns of His attributes
+> shine upon the night of your existence,
+> and at times He withdraws that from you
+> and returns you to your limits.
+> So the daylight does not come from you or belong to you;
+> it arrives upon you.
 
 **Question (rendering):** laysa minka wa-ilayka is compressed. The draft reads it as "neither originates in you nor returns to you as its own".
 
@@ -311,7 +374,13 @@ Confidence in the current English: medium.
 
 <p dir="rtl" lang="ar">ذاكِرٌ ذَكَرَ لِيَسْتَنيرَ قَلْبُهُ فَكانَ ذاكِراً، وَذاكِرٌ اسْتَنارَ قَلْبُهُ فَكانَ ذاكِراً، وَالَّذي اسْتَوَتْ أذْكارُهُ وَأنْوارُهُ فَبِذِكْرِهِ يُهْتَدى وَبِنورِهِ يُقْتَدى.</p>
 
-> One remembers so that their heart may be illumined, and so is one who remembers; another, whose heart has been illumined, is thereby one who remembers. As for the one whose remembrance and lights are equal, by their remembrance others are guided and by their light others follow.
+> One remembers so that their heart may be illumined,
+> and so is one who remembers;
+> another, whose heart has been illumined,
+> is thereby one who remembers.
+> As for the one whose remembrance and lights are equal,
+> by their remembrance others are guided
+> and by their light others follow.
 
 **Question (rendering):** The closing passives yuhtadā and yuqtadā are impersonal. The draft names "others" as the subject.
 
@@ -339,7 +408,15 @@ Confidence in the current English: medium.
 
 <p dir="rtl" lang="ar">أكْرَمَكَ اللهُ بِكراماتٍ ثَلاثٍ: جَعَلَكَ ذاكِراً لَهُ، وَلَوْلا فَضْلُهُ لَمْ تَكُنْ أهْلاً لِجَرَيانِ ذِكْرِهِ عَلَيْكَ، وَجَعَلَكَ مَذْكوراً بِهِ، إذْ حَقَّقَ نِسْبَتَهُ لَدَيْكَ، وَجَعَلَكَ مَذْكوراً عِنْدَهُ فَتَمَّمَ نِعْمَتَهُ عَلَيْكَ.</p>
 
-> Allah has honoured you with three honours (karāmāt). He made you one who remembers Him; had it not been for His bounty, you would have had no claim to His remembrance flowing from you. He made you known by that remembrance, since He confirmed your belonging to Him. Lastly, He made you remembered in His presence, completing His blessing upon you.
+> Allah has honoured you with three honours (karāmāt).
+> He made you one who remembers Him;
+> had it not been for His bounty,
+> you would have had no claim
+> to His remembrance flowing from you.
+> He made you known by that remembrance,
+> since He confirmed your belonging to Him.
+> Lastly, He made you remembered in His presence,
+> completing His blessing upon you.
 
 **Question (rendering):** madhkūran bihi and ḥaqqaqa nisbatahu ladayka are compressed. The draft reads them as people knowing and mentioning you as one of His, because He has confirmed your affiliation to Him. karāmāt here means honours, not marvels.
 

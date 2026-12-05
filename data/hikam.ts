@@ -129,7 +129,7 @@ export const hikam = [
     arabic:
       "لا يَكُنْ تأَخُّرُ أَمَدِ العَطاءِ مَعَ الإلْحاحِ في الدُّعاءِ مُوْجِباً لِيأْسِكَ. فَهُوَ ضَمِنَ لَكَ الإِجابةَ فيما يَخْتارُهُ لَكَ لا فيما تَخْتارُهُ لِنَفْسِكَ. وَفي الوَقْتِ الَّذي يُريدُ لا فِي الوَقْتِ الَّذي تُرْيدُ.",
     english: {
-      text: "Should the appointed time of the gift be delayed despite your insistent supplication (duʿāʾ), do not let that drive you to despair. He has pledged you an answer, but with what He selects for you rather than what you select for yourself, and when He wills rather than when you wish.",
+      text: "Should the appointed time of the gift be delayed\ndespite your insistent supplication (duʿāʾ),\ndo not let that drive you to despair.\nHe has pledged you an answer,\nbut with what He selects for you\nrather than what you select for yourself,\nand when He wills\nrather than when you wish.",
       translator: "Dr Yusuf Chaudhary",
       notes: "yurīd / turīd varied as 'wills / wish'.",
       terms: [
@@ -176,7 +176,7 @@ export const hikam = [
     arabic:
       "إذا فَتَحَ لَكَ وِجْهَةً مِنَ التَّعَرُّفِ فَلا تُبالِ مَعَها إنْ قَلَّ عَمَلُكَ. فإِنَّهُ ما فَتَحَها لَكَ إلا وَهُوَ يُريدُ أَنْ يَتَعَرَّفَ إِليْكَ؛ أَلَمْ تَعْلَمْ أَنَّ التَّعَرُّفَ هُوَ مُوْرِدُهُ عَلَيْكَ والأَعْمالَ أَنْتَ مُهديها إلَيهِ. وَأَينَ ما تُهْديهَ إلَيهَ مِمَّا هُوَ مُورِدُهُ عَلَيْكَ.",
     english: {
-      text: "When He opens to you a way (wijha) of coming to know Him, pay no mind that your deeds are few, for He opened it only because He means to make Himself known to you. Are you not aware that His making Himself known (taʿarruf) is something He brings to you, while deeds are something you carry to Him as a gift? How can what you carry to Him compare with what He brings to you!",
+      text: "When He opens to you a way (wijha)\nof coming to know Him,\npay no mind that your deeds are few,\nfor He opened it only\nbecause He means to make Himself known to you.\nAre you not aware\nthat His making Himself known (taʿarruf)\nis something He brings to you,\nwhile deeds are something you carry to Him as a gift?\nHow can what you carry to Him\ncompare with what He brings to you!",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -273,7 +273,7 @@ export const hikam = [
     arabic:
       "كَيْفَ يُشْرِقُ قَلْبٌ صُوَرُ الأَكْوانِ مُنْطَبِعَةٌ في مِرْآتهِ. أَمْ كَيْفَ يَرْحَلُ إلى اللهِ وَهُوَ مُكَبَّلٌ بِشَهْواتِهِ. أَمْ كَيْفَ يَطمَعُ أَنْ يَدْخُلَ حَضْرَةَ اللهِ وَهُوَ لَمْ يَتَطَهَرْ مِنْ جَنْابِةِ غَفْلاتِهِ. أَمْ كَيْفَ يَرْجو أَنْ يَفْهَمَ دَقائِقَ الأَسْرارِ وَهُوَ لَمْ يَتُبْ مِنْ هَفْواتِهِ.",
     english: {
-      text: "How can a heart shine while the forms of created things are stamped upon its mirror? How can it set out for Allah while bound in the fetters of its appetites? How can it aspire to enter Allah's presence when it has not cleansed itself of the major impurity (janāba) of its lapses into heedlessness? How can it hope to grasp the finer points of the divine secrets when it has not turned in repentance from its slips?",
+      text: "How can a heart shine\nwhile the forms of created things\nare stamped upon its mirror?\nHow can it set out for Allah\nwhile bound in the fetters of its appetites?\nHow can it aspire to enter Allah's presence\nwhen it has not cleansed itself of the major impurity (janāba)\nof its lapses into heedlessness?\nHow can it hope\nto grasp the finer points of the divine secrets\nwhen it has not turned in repentance from its slips?",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "janāba is the legal state of major ritual impurity, used as a metaphor for heedlessness.",
@@ -312,7 +312,7 @@ export const hikam = [
     arabic:
       "الكونُ كلُّهُ ظُلْمَةٌ وإِنَّما أَنارَهُ ظُهورُ الحقِّ فيهِ. فَمَنْ رَأى الكَوْنَ وَلَمْ يَشْهَدْهُ فيهِ أَوْ عِنْدَهُ أَوْ قَبْلَهُ أَوْ بَعْدَه فَقَدْ أَعْوَزَهُ وُجودُ الأَنْوارِ وَحُجِبَتْ عَنْهُ شُموسُ المَعارِفِ بِسُحُبِ الآثارِ.",
     english: {
-      text: "The created world (kawn) is all darkness; it is lit only by the manifestation of the Real (al-Ḥaqq) within it. Whoever sees the created world without witnessing Him in it, with it, before it or after it has been deprived of lights, and the suns of knowledge of Allah (maʿārif) are hidden from them behind the clouds of traces (āthār).",
+      text: "The created world (kawn) is all darkness;\nit is lit only\nby the manifestation of the Real (al-Ḥaqq) within it.\nWhoever sees the created world\nwithout witnessing Him in it, with it, before it or after it\nhas been deprived of lights,\nand the suns of knowledge of Allah (maʿārif)\nare hidden from them\nbehind the clouds of traces (āthār).",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "maʿārif: the plural of maʿrifa, the knowings of Allah granted to the heart. āthār: created effects that point to their Maker.",
@@ -359,7 +359,7 @@ export const hikam = [
     arabic:
       "كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ الَّذِي أَظْهَرَ كُلَّ شَيءٍ. كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ الَّذِي ظَهَرَ بِكُلِّ شَيءٍ. كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ الَّذِي ظَهَرَ في كُلِّ شَيءٍ. كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ الَّذِي ظَهَرَ لِكُلِّ شَيءٍ. كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ الظّاهِرُ قَبْلَ وُجودِ كُلِّ شَيءٍ. كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ أَظْهَرُ مِنْ كُلِّ شَيءٍ. كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ الواحِدُ الَّذِي لَيْسَ مَعَهُ شَيءٌ. كَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَهُوَ أَقْرَبُ إليْكَ مِنْ كُلِّ شَيءٍ وكَيْفَ يُتَصَوَّرُ أَنْ يَحْجُبَهُ شَيءٌ وَلولاهُ ما كانَ وُجودُ كُلِّ شَيءٍ. يا عَجَباً كَيْفَ يَظْهَرُ الوُجودُ في العَدَمِ أَمْ كَيْفَ يَثْبُتُ الحادِثُ مَعَ مَنْ لَهُ وَصْفُ القِدَمِ.",
     english: {
-      text: "How could anything be thought to veil Him, when it is He who has made all things manifest? How could anything be thought to veil Him, when He is manifest through all things? How could anything be thought to veil Him, when He is manifest in all things? How could anything be thought to veil Him, when He is manifest to all things? How could anything be thought to veil Him, when He was the Manifest (al-Ẓāhir) before anything came to be? How could anything be thought to veil Him, when He is more manifest than all things? How could anything be thought to veil Him, when He is the One beside whom there is nothing? How could anything be thought to veil Him, when He is closer to you than all things? How could anything be thought to veil Him, when, were it not for Him, nothing would have existence? What a wonder! How can existence be manifest within non-existence? Or how can the originated (ḥādith) stand firm beside Him whose attribute is eternity (qidam)?",
+      text: "How could anything be thought to veil Him,\nwhen it is He who has made all things manifest?\nHow could anything be thought to veil Him,\nwhen He is manifest through all things?\nHow could anything be thought to veil Him,\nwhen He is manifest in all things?\nHow could anything be thought to veil Him,\nwhen He is manifest to all things?\nHow could anything be thought to veil Him,\nwhen He was the Manifest (al-Ẓāhir)\nbefore anything came to be?\nHow could anything be thought to veil Him,\nwhen He is more manifest than all things?\nHow could anything be thought to veil Him,\nwhen He is the One beside whom there is nothing?\nHow could anything be thought to veil Him,\nwhen He is closer to you than all things?\nHow could anything be thought to veil Him,\nwhen, were it not for Him, nothing would have existence?\nWhat a wonder!\nHow can existence be manifest within non-existence?\nOr how can the originated (ḥādith) stand firm\nbeside Him whose attribute is eternity (qidam)?",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "The four prepositions (bi, fī, li, and the causative aẓhara) are kept distinct: made manifest, manifest through, in, to.",
@@ -442,7 +442,7 @@ export const hikam = [
     arabic:
       "ما أَرادَتْ هِمَّةُ سالِكٍ أَنْ تَقِفَ عِنْدَ ما كُشِفَ لَها إلا وَنادَتْهُ هَواتِفُ الحَقيقةِ الَّذي تَطْلُبُ أَمامَكَ. وَلا تَبَرَّجَتْ ظَواهِرُ المُكَوَّناتِ إلا وَنادَتْهُ حَقائِقُها: ﴿إِنَّما نَحْنُ فِتْنَةٌ فَلَا تَكْفُرْ﴾.",
     english: {
-      text: "Whenever a wayfarer's aspiration (himma) would halt at what has been unveiled to it, the voices of Reality (ḥaqīqa) cry out: 'What you seek is still before you.' And whenever created things show off their outward beauty, their realities cry out: 'We are nothing but a trial, so do not fall into disbelief' (Qurʾān 2:102).",
+      text: "Whenever a wayfarer's aspiration (himma)\nwould halt at what has been unveiled to it,\nthe voices of Reality (ḥaqīqa) cry out:\n'What you seek is still before you.'\nAnd whenever created things show off their outward beauty,\ntheir realities cry out:\n'We are nothing but a trial,\nso do not fall into disbelief' (Qurʾān 2:102).",
       translator: "Dr Yusuf Chaudhary",
       notes: "tabarrajat: to display one's charms, as in Qurʾān 33:33.",
       terms: [
@@ -476,7 +476,7 @@ export const hikam = [
     arabic:
       "طَلَبُكَ مِنهُ اتِّهامٌ لَهُ وَطَلَبُكَ لَهُ غَيْبَةٌ مِنْكَ عَنْهُ وَطَلَبُكَ لِغَيْرِهِ لِقِلَّةِ حَيائِكَ مِنْهُ وَطَلَبُكَ مِنْ غَيْرِهِ لِوُجودِ بُعْدِكَ عَنْهُ.",
     english: {
-      text: "Your asking Him is a suspicion of Him. Your seeking Him is an absence from Him on your part. Your seeking something other than Him comes from your lack of shame before Him. And your asking of someone other than Him comes from your distance from Him.",
+      text: "Your asking Him is a suspicion of Him.\nYour seeking Him is an absence from Him on your part.\nYour seeking something other than Him\ncomes from your lack of shame before Him.\nAnd your asking of someone other than Him\ncomes from your distance from Him.",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "Four prepositional contrasts: ṭalabuka minhu (asking from Him, as if He would not give unasked), ṭalabuka lahu (seeking Him, as if He were absent), ṭalabuka li-ghayrihi, ṭalabuka min ghayrihi. The English keeps them parallel; the commentarial sense may need a note on the site.",
@@ -635,7 +635,7 @@ export const hikam = [
     arabic:
       "شَتَّانَ بَينَ مَنْ يَسْتَدِلُّ بِهِ أَوْ يَسْتَدِلُّ عَلَيهِ. المُسْتَدِلُّ بِهِ عَرَفَ الحَقَّ لأَهْلِهِ فأَثْبَتَ الأَمْرَ مِنْ وُجودِ أَصْلِهِ وَالاسْتِدْلالُ عَلَيْهِ مِنْ عَدَمِ الوُصولِ إلَيهِ وَإلّا فَمَتى غابَ حَتّى يُسْتَدَلَّ عَلَيْهِ وَمَتى بَعُدَ حَتّى تَكونَ الآثارُ هِيَ الَّتي تُوْصِلُ إلَيْهِ.",
     english: {
-      text: "How far apart are the one who takes Him as the proof and the one who seeks proof of Him! The one who takes Him as the proof has recognised the Real where it truly belongs, and so establishes all things from the existence of their source. Seeking proof of Him comes from not having arrived at Him. Otherwise, when was He absent, that proof of Him should be sought? And when was He far away, that traces should be what bring one to Him?",
+      text: "How far apart are the one who takes Him as the proof\nand the one who seeks proof of Him!\nThe one who takes Him as the proof\nhas recognised the Real where it truly belongs,\nand so establishes all things\nfrom the existence of their source.\nSeeking proof of Him comes from not having arrived at Him.\nOtherwise, when was He absent,\nthat proof of Him should be sought?\nAnd when was He far away,\nthat traces should be what bring one to Him?",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "ʿarafa al-ḥaqq li-ahlihi is compressed: lit. 'knew the Real (or the truth) for its people', i.e. gave the Real its due. Rendering is interpretive.",
@@ -686,7 +686,7 @@ export const hikam = [
     arabic:
       "اهْتَدى الرّاحِلونَ إلَيْهِ بِأَنْوارِ التَّوَجُّهِ وَالواصِلونَ لَهُمْ أَنْوارُ المُواجَهَةِ. فَالأوَّلونَ لِلأنْوارِ، وَهؤلاءِ الأنْوارُ لَهُمْ، لأَنَّهُمْ للهِ لا لِشَيءٍ دونَهُ ﴿قُلِ اللهُ ثُمَّ ذَرْهُمْ فِي خَوْضِهِمْ يَلْعَبُونَ﴾",
     english: {
-      text: "Those travelling to Him find their way by the lights of turning towards Him (tawajjuh); those who have arrived possess the lights of facing Him (muwājaha). The former are owned by the lights; the latter own the lights, because they are Allah's and belong to nothing less than Him. 'Say: Allah! Then let them be, playing in their vain discourse' (Qurʾān 6:91).",
+      text: "Those travelling to Him find their way\nby the lights of turning towards Him (tawajjuh);\nthose who have arrived\npossess the lights of facing Him (muwājaha).\nThe former are owned by the lights;\nthe latter own the lights,\nbecause they are Allah's and belong to nothing less than Him.\n'Say: Allah! Then let them be,\nplaying in their vain discourse' (Qurʾān 6:91).",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -736,7 +736,7 @@ export const hikam = [
     arabic:
       "الحَقُّ لَيْسَ بِمَحْجوبٍ، وإنَّما المَحْجوبُ أَنْتَ عَنِ النَّظَرِ إلَيْهِ. إذْ لَوْ حَجَبَهُ شَيءٌ لَسَتَرَهُ ما حَجَبَهُ، وَلَوْ كانَ لَهُ ساتِرٌ لَكانَ لِوُجودِهِ حاصِراً، وَكُلُّ حاصِرٍ لِشَيءٍ فَهُوَ لَهُ قاهِرٌ ﴿وَهُوَ الْقَاهِرُ فَوْقَ عِبادِهِ﴾",
     english: {
-      text: "The Real is not veiled; rather, you are the one veiled from beholding Him. For were anything to veil Him, whatever veiled Him would cover Him; were He to have a covering, it would enclose His being; and whatever encloses a thing holds sway over it. 'He is the Dominant (al-Qāhir), above His servants' (Qurʾān 6:18).",
+      text: "The Real is not veiled;\nrather, you are the one veiled from beholding Him.\nFor were anything to veil Him,\nwhatever veiled Him would cover Him;\nwere He to have a covering,\nit would enclose His being;\nand whatever encloses a thing holds sway over it.\n'He is the Dominant (al-Qāhir),\nabove His servants' (Qurʾān 6:18).",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -786,7 +786,7 @@ export const hikam = [
     arabic:
       "أَصْلُ كُلِّ مَعْصِيَةٍ وَغَفْلَةٍ وَشَهْوَةٍ؛ الرِّضا عَنِ النَّفْسِ. وَأَصْلُ كُلِّ طاعَةٍ وَيَقَظَةٍ وَعِفَّةٍ؛ عَدَمُ الرِّضا مِنْكَ عَنْها. وَلَئِنْ تَصْحَبَ جاهِلاً لا يَرْضى عَنْ نَفْسِهِ خَيرٌ لَكَ مِنْ أَنْ تَصْحَبَ عالِماً يَرْضى عَنْ نَفْسِهِ. فأَيُّ عِلْمٍ لِعالِمٍ يَرْضى عَنْ نَفْسِهِ. وَأَيُّ جَهْلٍ لِجاهِلٍ لا يَرْضى عَنْ نَفْسِهِ.",
     english: {
-      text: "The root of all disobedience, heedlessness and desire is contentment with the ego (nafs); the root of all obedience, wakefulness and restraint is your discontent with it. Companionship with an ignorant person who is not pleased with themselves is better for you than companionship with a scholar who is. For what knowledge does a self-satisfied scholar possess? And what ignorance does an ignorant person possess who is dissatisfied with themselves?",
+      text: "The root of all disobedience, heedlessness and desire\nis contentment with the ego (nafs);\nthe root of all obedience, wakefulness and restraint\nis your discontent with it.\nCompanionship with an ignorant person\nwho is not pleased with themselves\nis better for you\nthan companionship with a scholar who is.\nFor what knowledge does a self-satisfied scholar possess?\nAnd what ignorance does an ignorant person possess\nwho is dissatisfied with themselves?",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -815,7 +815,7 @@ export const hikam = [
     arabic:
       "شُعاعُ البَصيرَةِ يُشْهِدُكَ قُرْبَهُ مِنْكَ. وَعَيْنُ البَصيرَةِ تُشْهِدُكَ عَدَمَكَ لِوُجودِهِ. وَحَقُّ البَصيرَةِ يُشْهِدُكَ وُجودَهُ، لا عَدَمَكَ وَلا وُجودَكَ.",
     english: {
-      text: "The ray of inner sight (baṣīra) lets you behold how near He is to you. The eye of inner sight lets you behold your non-existence before His existence. And the truth of inner sight lets you behold His existence alone: neither your non-existence nor your existence.",
+      text: "The ray of inner sight (baṣīra)\nlets you behold how near He is to you.\nThe eye of inner sight\nlets you behold your non-existence before His existence.\nAnd the truth of inner sight\nlets you behold His existence alone:\nneither your non-existence nor your existence.",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "The triad echoes ʿilm, ʿayn and ḥaqq al-yaqīn. li-wujūdihi read as 'before (in the face of) His existence'.",
@@ -926,7 +926,7 @@ export const hikam = [
     arabic:
       'لا تَرْحَلْ مِنْ كَوْنٍ إلى كَوْنٍ فَتَكونَ كَحِمارِ الرَّحى؛ يَسيرُ وَالمَكانُ الَّذي ارْتَحَلَ إلَيْهِ هُوَ الَّذي ارْتَحَلَ عَنْهُ. وَلكِنِ ارْحَلْ مِنْ الأَكْوانِ إلى المُكَوِّنِ، وَأَنَّ إِلَى رَبِّكَ الْمُنْتَهَى. وَانْظُرْ إلى قَوْلِهِ - صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ - "فَمَنْ كانَتْ هِجْرَتُهُ إلى اللهِ وَرَسولِهِ فَهِجْرَتُهُ إلى اللهِ وَرَسولِهِ، وَمَنْ كانَتْ هِجْرَتُهُ إلى دُنْيا يُصيبُها أو امْرأةٍ يَتَزَوَّجُها فَهِجْرَتُهُ إلى ما هاجَرَ إلَيْهِ". فافْهَمْ قَوْلَهُ - عَلَيْهِ الصَّلاةُ وَالسَّلامُ - وَتَأَمَّلْ هذا الأمْرَ إنْ كُنْتَ ذا فَهْمٍ. والسَّلامُ.',
     english: {
-      text: "Do not travel from one created thing to another, or you will be like the donkey at the mill: it walks, and the place it goes to is the very place it left. Rather, travel from created things to their Creator: 'And to your Lord is the final end' (Qurʾān 53:42). Consider his saying (Allah bless him and give him peace): 'Whoever's emigration (hijra) is to Allah and His Messenger, his emigration is to Allah and His Messenger; and whoever's emigration is to some worldly thing he would gain, or a woman he would marry, his emigration is to that for which he emigrated.' So understand his words (upon him be blessing and peace), and reflect on this matter if you are a person of understanding. And peace.",
+      text: "Do not travel from one created thing to another,\nor you will be like the donkey at the mill:\nit walks, and the place it goes to is the very place it left.\nRather, travel from created things to their Creator:\n'And to your Lord is the final end' (Qurʾān 53:42).\nConsider his saying (Allah bless him and give him peace):\n'Whoever's emigration (hijra) is to Allah and His Messenger,\nhis emigration is to Allah and His Messenger;\nand whoever's emigration\nis to some worldly thing he would gain,\nor a woman he would marry,\nhis emigration is to that for which he emigrated.'\nSo understand his words (upon him be blessing and peace),\nand reflect on this matter\nif you are a person of understanding.\nAnd peace.",
       translator: "Dr Yusuf Chaudhary",
       notes: "Honorifics written out in words.",
       terms: [
@@ -1030,7 +1030,7 @@ export const hikam = [
     arabic:
       "لا تَتْرُكِ الذِّكْرَ لِعَدَمِ حُضورِكَ مَعَ اللهِ فيهِ، لِأَنَّ غَفْلَتَكَ عَنْ وُجودِ ذِكْرهِ أَشَدُّ مِنْ غَفْلَتِكَ في وُجودِ ذِكْرِهِ. فَعَسى أَنْ يَرْفَعَكَ مِنْ ذِكْرٍ مَعَ وُجودِ غَفْلَةٍ إلى ذِكْرٍ مَعَ وُجودِ يَقَظَةٍ، وَمِنْ ذِكرٍ مَعَ وُجودِ يَقَظَةٍ إلى ذِكرٍ مَعَ وُجودِ حُضورٍ، وَمِنْ ذِكرٍ مَعَ وُجودِ حُضورٍ إلى ذِكرٍ مَعَ وُجودِ غَيْبَةٍ عَمّا سِوَى المَذْكورِ ﴿وَمَا ذَلِكَ عَلَى اللهِ بِعَزِيزٍ﴾",
     english: {
-      text: "Do not abandon remembrance (dhikr) because you are not present with Allah in it, for your heedlessness when you have no remembrance of Him is graver than your heedlessness while remembering Him. Perhaps He will raise you from remembrance with heedlessness to remembrance with wakefulness, and from remembrance with wakefulness to remembrance with presence, and from remembrance with presence to remembrance with absence from all but the One remembered. 'That is no hard thing for Allah' (Qurʾān 14:20).",
+      text: "Do not abandon remembrance (dhikr)\nbecause you are not present with Allah in it,\nfor your heedlessness when you have no remembrance of Him\nis graver than your heedlessness while remembering Him.\nPerhaps He will raise you\nfrom remembrance with heedlessness\nto remembrance with wakefulness,\nand from remembrance with wakefulness\nto remembrance with presence,\nand from remembrance with presence\nto remembrance with absence\nfrom all but the One remembered.\n'That is no hard thing for Allah' (Qurʾān 14:20).",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -1278,7 +1278,7 @@ export const hikam = [
     arabic:
       "قَطَعَ السّائِرينَ لَهُ وَالواصِلينَ إلَيْهِ عَنْ رُؤْيةِ أَعْمالِهِمْ وَشُهودِ أحْوالِهِمْ. أمّا السّائِرونَ فَلِأنَّهُمْ لَمْ يَتَحَقَّقوا الصِّدْقَ مَعَ اللهِ فيها، وَأمّا الواصِلونَ فَلِأنَّهُ غَيَّبَهُمْ بِشُهودِهِ عَنْها.",
     english: {
-      text: "He has cut off those journeying to Him and those who have arrived at Him from seeing their deeds and witnessing their states. As for those journeying, it is because they have not yet realised truthfulness (ṣidq) with Allah in them. As for those who have arrived, it is because He has made them absent from them through witnessing Him.",
+      text: "He has cut off those journeying to Him\nand those who have arrived at Him\nfrom seeing their deeds and witnessing their states.\nAs for those journeying,\nit is because they have not yet realised\ntruthfulness (ṣidq) with Allah in them.\nAs for those who have arrived,\nit is because He has made them absent from them\nthrough witnessing Him.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -1414,7 +1414,7 @@ export const hikam = [
     arabic:
       "مِنْ جَهْلِ المُريدِ أنْ يُسيءَ الأَدَبَ فَتُؤَخَّرَ العُقوبةُ عَنْهُ، فَيَقولَ: لَوْ كَانَ هذا سُوءَ أَدَبٍ لَقَطَعَ الإِمْدادَ وَأَوْجَبَ الإِبْعادَ. فَقَدْ يَقْطَعُ المَدَدَ عَنْهُ مِنْ حَيْثُ لا يَشْعُرُ، وَلَوْ لَمْ يَكُنْ إلّا مَنْعُ المَزيدِ. وَقَدْ يُقامُ مَقامَ البُعْدَ وَهُوَ لا يَدْري، وَلَوْ لَمْ يَكُنْ إلّا أنْ يُخَلِّيَكَ وَما تُريدُ.",
     english: {
-      text: "It is part of the aspirant's (murīd) ignorance that they behave without courtesy (adab) and, when their punishment is delayed, say: 'Had this been discourtesy, He would have cut off His support and decreed my banishment.' Yet support may be cut off from them without their perceiving it, even if only by the withholding of increase; and they may be set in the station of distance without knowing it, even if it be only that He leaves you to your own wishes.",
+      text: "It is part of the aspirant's (murīd) ignorance\nthat they behave without courtesy (adab)\nand, when their punishment is delayed, say:\n'Had this been discourtesy,\nHe would have cut off His support\nand decreed my banishment.'\nYet support may be cut off from them\nwithout their perceiving it,\neven if only by the withholding of increase;\nand they may be set in the station of distance\nwithout knowing it,\neven if it be only that He leaves you to your own wishes.",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "The shift from the aspirant to 'you' in the last clause is in the Arabic and is kept.",
@@ -1445,7 +1445,7 @@ export const hikam = [
     arabic:
       "إذا رَأَيْتَ عَبْداً أقامَهُ اللهُ تَعالى بِوجودِ الأوْرادِ، وَأَدامَهُ عَلَيْها مَعَ طولِ الإمْدادِ، فَلا تَسْتَحْقِرَنَّ ما مَنَحَهُ مَوْلاهُ لِأَنَّكَ لَمْ تَرَ عَلَيْهِ سِيما العارِفينَ وَلا بَهْجَةَ المُحِبّينَ؛ فَلَوْلا وارِدٌ ما كانَ وِرْدٌ.",
     english: {
-      text: "Should you see a servant whom Allah, exalted is He, has set to the keeping of litanies (awrād) and kept constant in them with long-continued support, do not belittle what their Master has granted them because you do not see on them the marks of the knowers of Allah or the radiance of the lovers. Were there no inward arrival (wārid), there would be no litany (wird).",
+      text: "Should you see a servant whom Allah, exalted is He,\nhas set to the keeping of litanies (awrād)\nand kept constant in them with long-continued support,\ndo not belittle what their Master has granted them\nbecause you do not see on them\nthe marks of the knowers of Allah\nor the radiance of the lovers.\nWere there no inward arrival (wārid),\nthere would be no litany (wird).",
       translator: "Dr Yusuf Chaudhary",
       notes: "Wordplay wārid / wird cannot be kept in English.",
       terms: [
@@ -1532,7 +1532,7 @@ export const hikam = [
     arabic:
       "إنَّما جَعَلَ الدّارَ الآخِرَةَ مَحَلّاً لِجَزاءِ عِبادِهِ المُؤْمِنينَ؛ لأَنَّ هَذِهِ الدّارَ لا تَسَعُ ما يُريدُ أنْ يُعْطِيَهُمْ. وَلِأَنَّهُ أَجَلَّ أَقْدارَهُمْ عَنْ أنْ يُجازِيَهُمْ في دارٍ لا بَقاءَ لَها.",
     english: {
-      text: "He made the abode of the Hereafter the place where His believing servants receive their reward only because this abode is too small for what He wishes to give them, and because He esteems them too highly to repay them in an abode with no permanence.",
+      text: "He made the abode of the Hereafter\nthe place where His believing servants receive their reward\nonly because this abode is too small\nfor what He wishes to give them,\nand because He esteems them too highly\nto repay them in an abode with no permanence.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -1628,7 +1628,7 @@ export const hikam = [
     arabic:
       "ما العارِفُ مَنْ إذا أَشارَ وَجَدَ الحَقَّ أَقرَبَ إلَيْهِ مِنْ إِشارَتِهِ. بَلِ العارِفُ مَنْ لا إِشارَةَ لَهُ، لِفَنائِهِ في وُجودِهِ وَانْطِوائِهِ في شُهودِهِ.",
     english: {
-      text: "The knower of Allah (ʿārif) is not one who, when they make an allusion (ishāra), finds the Real nearer to them than their allusion. Rather, the knower is one who has no allusion, because of their extinction (fanāʾ) in His existence and their being enfolded in witnessing Him.",
+      text: "The knower of Allah (ʿārif) is not one who,\nwhen they make an allusion (ishāra),\nfinds the Real nearer to them than their allusion.\nRather, the knower is one who has no allusion,\nbecause of their extinction (fanāʾ) in His existence\nand their being enfolded in witnessing Him.",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "ishāra: the Sufi language of hint and pointing, as opposed to plain statement (ʿibāra).",
@@ -2165,7 +2165,7 @@ export const hikam = [
     arabic:
       "أنارَ الظَّواهِرَ بِأنْوارِ آثارِهِ، وَأنارَ السّرائِرَ بِأنْوارِ أوْصافِهِ. لِأَجْلِ ذلِكَ أَفَلَتْ أنْوارُ الظَّواهِرِ، وَلَمْ تَأفلْ أنْوارُ القُلوبِ وَالسَّرائِرِ وَلِذلِكَ قِيلَ إنّ شَمْسَ النَّهارِ تَغْرُبُ بِاللَيلِ وَشَمْسُ القُلوبِ لَيْسَتْ تَغيبُ",
     english: {
-      text: "He illumined outward things with the lights of His traces (āthār), and illumined innermost beings (sarāʾir) with the lights of His attributes. For that reason the lights of outward things set, while the lights of hearts and innermost beings do not set. Hence it has been said: 'The day's sun sets at nightfall, but the sun of hearts never goes down.'",
+      text: "He illumined outward things\nwith the lights of His traces (āthār),\nand illumined innermost beings (sarāʾir)\nwith the lights of His attributes.\nFor that reason the lights of outward things set,\nwhile the lights of hearts and innermost beings do not set.\nHence it has been said:\n'The day's sun sets at nightfall,\nbut the sun of hearts never goes down.'",
       translator: "Dr Yusuf Chaudhary",
       notes: "The closing quotation is a line of verse.",
       terms: [
@@ -2247,7 +2247,7 @@ export const hikam = [
     pages: [27],
     arabic: "سُبْحانَ مَنْ سَتَرَ سِرَّ الخُصوصِيَّةِ بِظُهورِ البَشَرِيَّةِ، وَظَهَرَ بِعَظَمَةِ الرُّبوبِيَّةِ في إظْهارِ العُبُودِيَّةِ.",
     english: {
-      text: "Glory be to Him who has concealed the secret of special election (khuṣūṣiyya) beneath the outward show of human nature (basharīya), and who has appeared in the majesty of Lordship (rubūbiyya) through the display of servanthood (ʿubūdiyya).",
+      text: "Glory be to Him\nwho has concealed the secret of special election (khuṣūṣiyya)\nbeneath the outward show of human nature (basharīya),\nand who has appeared in the majesty of Lordship (rubūbiyya)\nthrough the display of servanthood (ʿubūdiyya).",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "Commentators apply this to the saints (and the prophets), whose election is hidden by their ordinary humanity. The second clause is dense: Allah's greatness shows itself in making His servants manifest their servanthood.",
@@ -2340,7 +2340,7 @@ export const hikam = [
     arabic:
       "لا يَسْتَحْقِرُ الوِرْدَ إلا جَهولٌ. الوارِدُ يُوْجَدُ في الدّارِ الآخِرَةِ، وَالوِرْدُ يَنطَوي بانْطِواءِ هذِهِ الدّارِ. وأَوْلى ما يُعْتَنى بِهِ: ما لا يُخْلَفُ وُجودُهُ. الوِرْدُ هُوَ طالِبُهُ مِنْكَ، وَالوارِدُ أنْتَ تَطْلُبُهُ مِنْهُ. وَأيْنَ ما هُوَ طالِبُهُ مِنْكَ مِمّا هُوَ مَطْلَبُكَ مِنْهُ.",
     english: {
-      text: "Only an ignorant person belittles the litany (wird). The inward arrival (wārid) will be found in the abode of the Hereafter, but the litany is rolled up when this abode is rolled up; and what most deserves attention is that which, once gone, cannot be made up. The litany is what He asks of you; the inward arrival is what you ask of Him. How can what He asks of you compare with what you ask of Him!",
+      text: "Only an ignorant person belittles the litany (wird).\nThe inward arrival (wārid)\nwill be found in the abode of the Hereafter,\nbut the litany is rolled up when this abode is rolled up;\nand what most deserves attention\nis that which, once gone, cannot be made up.\nThe litany is what He asks of you;\nthe inward arrival is what you ask of Him.\nHow can what He asks of you\ncompare with what you ask of Him!",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "mā lā yukhlafu wujūduhu read as 'that whose existence cannot be replaced', i.e. a litany missed in this world cannot be performed in the next.",
@@ -2463,7 +2463,7 @@ export const hikam = [
     arabic:
       "لمّا عَلِمَ الحَقُّ مِنْكَ وُجودَ المَلَلِ، لَوَّنَ لَكَ الطّاعاتِ. وًعَلِمَ ما فيكَ مِنْ وُجودِ الشَّرَهِ فَحَجَرَها عَلَيْكَ في بَعْضِ الأوْقاتِ، لِيَكونَ هَمُّكَ إقامَةَ الصَّلاةِ لا وُجودَ الصَّلاةِ، فَما كُلُّ مُصَلٍّ مُقيمٌ.",
     english: {
-      text: "When the Real knew that you were prone to weariness, He gave you acts of obedience in many forms; and knowing the greed in you, He barred them to you at certain times, so that your concern would be to establish the prayer (iqāmat al-ṣalāt), not merely to have prayed. For not everyone who prays establishes the prayer.",
+      text: "When the Real knew that you were prone to weariness,\nHe gave you acts of obedience in many forms;\nand knowing the greed in you,\nHe barred them to you at certain times,\nso that your concern would be\nto establish the prayer (iqāmat al-ṣalāt),\nnot merely to have prayed.\nFor not everyone who prays establishes the prayer.",
       translator: "Dr Yusuf Chaudhary",
       notes: "The barred times are those in which voluntary prayer is disliked.",
       terms: [
@@ -2509,7 +2509,7 @@ export const hikam = [
     arabic:
       "الصَّلاةُ مَحَلُّ المُناجاةِ ومَعْدِنُ المُصافاةِ؛ تتَّسعُ فيها مَيادينُ الأسْرارِ، وَتُشْرِقُ فيها شَوارِقُ الأنْوارِ. عَلِمَ وُجودَ الضَّعْفِ مِنْكَ فَقَلَّلَ أعْدادَها. وَعَلِمَ احْتِياجَكَ إلى فَضْلِهِ فكَثَّرَ أَمدادها.",
     english: {
-      text: "The prayer is where intimate converse (munājāt) takes place and the mine of pure exchange (muṣāfāt). In it the fields of innermost secrets open wide and the rising lights shine forth. He knew your weakness, so He made the prayers few in number; and He knew your need for His bounty, so He made their blessings many.",
+      text: "The prayer is where intimate converse (munājāt) takes place\nand the mine of pure exchange (muṣāfāt).\nIn it the fields of innermost secrets open wide\nand the rising lights shine forth.\nHe knew your weakness,\nso He made the prayers few in number;\nand He knew your need for His bounty,\nso He made their blessings many.",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "muṣāfāt: mutual sincerity and purity of love between servant and Lord. amdād rendered 'blessings' (lit. supplies, reinforcements).",
@@ -2710,7 +2710,7 @@ export const hikam = [
     arabic:
       "لَوْ أَنَّكَ لا تَصِلُ إليهِ إلّا بَعْدَ فَنَاءِ مَسَاويكَ وَمَحْوِ دَعاويكَ لَمْ تَصِلْ إلَيْهِ أَبَداً. وَلكِنْ إذا أرادَ أَنْ يُوصِلَكَ إلَيْهِ سَتَرَ وَصْفَكَ بِوَصْفِهِ، وَغَطّى نَعْتَكَ بِنَعْتِهِ، فَوَصَلَكَ إلَيْهِ بِما مِنْهُ إلَيْكَ لا بِما مِنْكَ إلَيْهِ.",
     english: {
-      text: "Were your reaching Him conditional on your wrongs being extinguished and your pretensions erased, you would never reach Him. But when He wills to bring you to Him, He conceals your attribute beneath His own and your quality beneath His own, and brings you to Him by what comes to you from Him, not by what goes to Him from you.",
+      text: "Were your reaching Him conditional\non your wrongs being extinguished\nand your pretensions erased,\nyou would never reach Him.\nBut when He wills to bring you to Him,\nHe conceals your attribute beneath His own\nand your quality beneath His own,\nand brings you to Him by what comes to you from Him,\nnot by what goes to Him from you.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -2767,7 +2767,7 @@ export const hikam = [
     arabic:
       "السَّتْرُ عَلى قِسْمَيْنِ: سَّترٌ عَنِ المَعْصِيَةِ، وَسَتْرٌ فيها. فَالعامَّةُ يَطْلُبونَ مِنَ اللهِ السَّتْرَ فيها خَشْيَةَ سُقوطِ مَرْتَبَتِهِمْ عِنْدَ الخَلْقِ، وَالخاصَّةُ يَطْلُبونَ مِنَ اللهِ السَّتْرَ عَنْها خَشْيَةَ سُقوطِهِمْ مِنْ نَظَرِ المَلِكِ الحَقِّ.",
     english: {
-      text: "Veiling (satr) is of two kinds: being veiled from disobedience, and being veiled in it. The common folk ask Allah to veil them in it, fearing the loss of their standing with creatures; the elect ask Allah to veil them from it, fearing to fall from the regard of the True King.",
+      text: "Veiling (satr) is of two kinds:\nbeing veiled from disobedience, and being veiled in it.\nThe common folk ask Allah to veil them in it,\nfearing the loss of their standing with creatures;\nthe elect ask Allah to veil them from it,\nfearing to fall from the regard of the True King.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -2804,7 +2804,7 @@ export const hikam = [
     arabic:
       "ما صَحِبَكَ إلا مَنْ صَحِبَكَ وَهُوَ بِعَيْبِكَ عَليمٌ، وَلَيْسَ ذلِكَ إلَّا مَوْلاكَ الكَريم. خَيْرُ مَنْ تَصْحَبُ مَنْ يَطْلُبُكَ لَكَ لا لِشَيْءٍ يَعودُ مِنْكَ إليهِ.",
     english: {
-      text: "No one has truly kept you company except one who keeps you company knowing your faults, and that is none but your Generous Master. The best companion is one who seeks you for your own sake, not for anything that comes back to them from you.",
+      text: "No one has truly kept you company\nexcept one who keeps you company knowing your faults,\nand that is none but your Generous Master.\nThe best companion is one who seeks you for your own sake,\nnot for anything that comes back to them from you.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -2895,7 +2895,7 @@ export const hikam = [
     arabic:
       "أباحَ لَكَ أنْ تَنْظُرَ ما في المُكَوَّناتِ، وَما أذِنَ لَكَ أنْ تَقِفَ مَعَ ذَواتِ المُكَوَّناتِ؛ قال انْظُرُوا مَاذَا فِي السَّمَاوَاتِ وَلَمْ يَقُلْ انظروا السَّمواتِ والأَرْض. قال انْظُروا ماذا فيها، فَتَحَ لَكَ بابَ الإفْهامِ. وَلَمْ يَقُلْ انظُروا السَّمواتِ لِئَلّا يَدُلَّكَ عَلى وُجودِ الأجرامِ.",
     english: {
-      text: "He permitted you to look at what is in created things, but He did not give you leave to stop at the created things themselves. He said, 'Look at what is in the heavens' (Qurʾān 10:101); He did not say, 'Look at the heavens and the earth.' By saying 'Look at what is in them', He opened for you the door of understanding; and He did not say 'Look at the heavens', lest He direct you merely to the existence of bodies.",
+      text: "He permitted you to look at what is in created things,\nbut He did not give you leave\nto stop at the created things themselves.\nHe said, 'Look at what is in the heavens' (Qurʾān 10:101);\nHe did not say, 'Look at the heavens and the earth.'\nBy saying 'Look at what is in them',\nHe opened for you the door of understanding;\nand He did not say 'Look at the heavens',\nlest He direct you merely to the existence of bodies.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -3417,7 +3417,7 @@ export const hikam = [
     arabic:
       "عِنايتُهُ فيكَ لا لِشَيْءٍ مِنْكَ. وَأَيْنَ كُنْتَ حينَ واجَهَتْكَ عِنايتُهُ وَقابَلَتْكَ رِعايتُهُ. لَمْ يَكُنْ في أَزَلِهِ إخلاصُ أعْمالٍ وَلا وُجودُ أحْوالٍ. بَلْ لَمْ يَكُنْ هُناكَ إلّا مَحْضُ الإفْضالِ وَعَظيمُ النَّوالِ.",
     english: {
-      text: "His care for you is not because of anything from you. Where were you when His care came to meet you and His protection turned towards you? In His pre-eternity there was neither sincerity of deeds nor any spiritual state; there was nothing there but pure bounty and immense giving.",
+      text: "His care for you is not because of anything from you.\nWhere were you when His care came to meet you\nand His protection turned towards you?\nIn His pre-eternity there was neither sincerity of deeds\nnor any spiritual state;\nthere was nothing there but pure bounty and immense giving.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -3446,7 +3446,7 @@ export const hikam = [
     arabic:
       "عَلِمَ أَنَّ العِبادَ يَتَشَوَّفونَ إلى ظُهورِ سِرِّ العِنايةِ، فَقال ﴿يَخْتَصُّ بِرَحْمَتِهِ مَنْ يَشَاءُ﴾ وَعَلِمَ أَنَّهُ لَوْ خَلّاهُمْ وَذلِكَ لَتَرَكوا العَمَلَ اعْتِماداً عَلى الأَزَلِ. فَقال ﴿إِنَّ رَحْمَةَ اللهِ قَرِيبٌ مِنَ الْمُحْسِنِينَ﴾",
     english: {
-      text: "He knew that servants would long for the secret of His care to be made known, so He said: 'He singles out for His mercy whomever He wills' (Qurʾān 3:74). And He knew that if He left them with that alone, they would abandon action, relying on pre-eternity; so He said: 'Truly the mercy of Allah is near to those who do good' (Qurʾān 7:56).",
+      text: "He knew that servants would long\nfor the secret of His care to be made known,\nso He said:\n'He singles out for His mercy\nwhomever He wills' (Qurʾān 3:74).\nAnd He knew that if He left them with that alone,\nthey would abandon action, relying on pre-eternity;\nso He said:\n'Truly the mercy of Allah is near\nto those who do good' (Qurʾān 7:56).",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -3603,7 +3603,7 @@ export const hikam = [
     arabic:
       "تَحَقَّقْ بأوْصافِكَ يُمِدَّكَ بأوصافِهِ. تَحَقَّقْ بِذُلِّكَ يُمِدَّكَ بِعِزِّهِ. تَحَقَّقْ بِعَجْزِكَ يُمِدَّكَ بِقُدْرَتِهِ. تَحَقَّقْ بِضَعْفِكَ يُمِدَّكَ بِحَوْلِهِ وَقُوَّتِهِ.",
     english: {
-      text: "Realise your own attributes: He will support you with His attributes. Realise your abasement: He will support you with His might. Realise your incapacity: He will support you with His power. Realise your weakness: He will support you with His strength and force.",
+      text: "Realise your own attributes:\nHe will support you with His attributes.\nRealise your abasement:\nHe will support you with His might.\nRealise your incapacity:\nHe will support you with His power.\nRealise your weakness:\nHe will support you with His strength and force.",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "ʿizz as a divine attribute is 'might'; elsewhere 'honour' (86) and 'self-glory' (96).",
@@ -4189,7 +4189,7 @@ export const hikam = [
     arabic:
       "حُقوقٌ في الأوْقاتِ يُمْكِنُ قَضاؤها، وَحُقوقٌ في الأوْقاتِ لا يُمْكِنُ قَضاؤها. إذْ ما مِنْ وَقْتٍ يَرِدُ إلا وللهِ عَلَيْكَ فيهِ حَقٌ جَديدٌ وَأَمْرٌ أكيدٌ. فَكَيْفَ تَقْضي فيهِ حَقَّ غَيْرِهِ وَأنْتَ لَمْ تَقْضِ حَقَّ اللهِ فيهِ.",
     english: {
-      text: "There are duties within times that can be made up, and there are duties of the times themselves that cannot be made up. For no moment arrives without Allah having over you in it a new right and a binding command. How then can you discharge in it the right of another moment when you have not discharged Allah's right in this one?",
+      text: "There are duties within times that can be made up,\nand there are duties of the times themselves\nthat cannot be made up.\nFor no moment arrives\nwithout Allah having over you in it\na new right and a binding command.\nHow then can you discharge in it the right of another moment\nwhen you have not discharged Allah's right in this one?",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "Arabic reading: the PDF prints حُقوقٌ في الأوْقاتِ in both clauses. The standard text reads the second as وَحُقوقُ الأوْقاتِ ('the duties of the times themselves'), which the contrast requires; the translation follows it. ghayrihi read as 'another moment'.",
@@ -4359,7 +4359,7 @@ export const hikam = [
     arabic:
       "الوارِدُ يَأَتي مِنْ حَضْرَةِ قَهّارٍ، لِأجْلِ ذلِكَ لا يُصادِمُهُ شَيْءٌ إلّا دَمَغَهُ ﴿بَلْ نَقْذِفُ بِالْحَقِّ عَلَى الْبَاطِلِ فَيَدْمَغُهُ فَإِذَا هُوَ زَاهِقٌ﴾",
     english: {
-      text: "The inward arrival (wārid) comes from the presence of One who is All-Compelling; hence nothing confronts it without being shattered by it. 'Rather, We hurl the truth against falsehood, and it shatters it, and behold, it vanishes' (Qurʾān 21:18).",
+      text: "The inward arrival (wārid)\ncomes from the presence of One who is All-Compelling;\nhence nothing confronts it without being shattered by it.\n'Rather, We hurl the truth against falsehood,\nand it shatters it, and behold, it vanishes' (Qurʾān 21:18).",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -4471,7 +4471,7 @@ export const hikam = [
     arabic:
       "النَّعيمُ وإنْ تَنَوَّعَتْ مَظاهِرُهُ إنَّما هُوَ بِشُهودِهِ وَاقْتِرابِهِ. وَالعَذابُ وَإنْ تَنَوَّعَتْ مَظاهِرُهُ إنَّما هُوَ لِوجودِ حِجابِهِ. فَسَبَبُ العَذابِ وُجودُ الْحِجابِ، وإتْمامُ النَّعيمِ بِالنَّظَرِ إلى وَجْهِ اللهِ الكَريمِ.",
     english: {
-      text: "Bliss, however varied its forms, is only through witnessing Him and drawing near to Him; and torment, however varied its forms, is only because of His veil. So the cause of torment is the existence of the veil, and the completion of bliss is in gazing upon the Noble Face of Allah.",
+      text: "Bliss, however varied its forms,\nis only through witnessing Him and drawing near to Him;\nand torment, however varied its forms,\nis only because of His veil.\nSo the cause of torment is the existence of the veil,\nand the completion of bliss\nis in gazing upon the Noble Face of Allah.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -4661,7 +4661,7 @@ export const hikam = [
     arabic:
       "مَتى آلَمَكَ عَدَمُ إقْبالِ النّاسِ عَلَيْكَ أوْ تَوَجُهُهُمْ بِالذَّمِّ إلَيْكَ، فَارْجعْ إلى عِلْمِ اللهِ فيكَ، فَإنْ كانَ لا يُقْنِعُكَ عِلْمُهُ فَمُصيبَتُكَ بِعَدَمِ قَناعَتِكَ بِعِلْمِهِ أشَدُّ مِنْ مُصيبَتِكَ بِوُجودِ الأذى مِنْهُمْ.",
     english: {
-      text: "When it pains you that people do not turn to you, or that they turn to you with blame, go back to Allah's knowledge of you. If His knowledge does not content you, then your affliction in not being content with His knowledge is greater than your affliction in the harm they do you.",
+      text: "When it pains you that people do not turn to you,\nor that they turn to you with blame,\ngo back to Allah's knowledge of you.\nIf His knowledge does not content you,\nthen your affliction in not being content with His knowledge\nis greater than your affliction in the harm they do you.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -4834,7 +4834,7 @@ export const hikam = [
     arabic:
       "لَوْلا مَيادينُ النُّفوسِ ما تَحَقَّقَ سَيْرُ السّائِرينَ. إذْ لا مَسافَةَ بَيْنَكَ وَبَيْنَهُ حَتى تَطْوِيَها رِحْلَتُكَ. وَلا قَطيعَةَ بَيْنَكَ وَبَيْنَهُ تَمْحُوهَا وُصْلَتُكَ.",
     english: {
-      text: "Were it not for the arenas of the ego (nufūs), the journey of those journeying would not take place. No distance lies between you and Him for your travelling to fold up, and no breach lies between you and Him for your union (wuṣla) to mend.",
+      text: "Were it not for the arenas of the ego (nufūs),\nthe journey of those journeying would not take place.\nNo distance lies between you and Him\nfor your travelling to fold up,\nand no breach lies between you and Him\nfor your union (wuṣla) to mend.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -4952,7 +4952,7 @@ export const hikam = [
     arabic:
       "لا يَلْزَمُ مِنْ ثُبوتِ الخُصوصِيَّةِ عَدَمُ وَصْفِ البَشَرِيَّةِ، إنَّما مَثَلُ الخُصوصِيَّةِ كَإشْراقِ شَمْسِ النَّهارِ ظَهَرَتْ في الأُفُقِ وَلَيْسَتْ مِنْهُ. تارَةً تُشْرِقُ شُموسُ أوْصافِهِ عَلى لَيْلِ وُجودِكَ. وَتارَةً يَقْبِضُ ذلِكَ عَنْكَ فَيَرُدُّكَ إلى حُدودِكَ، فَالنَّهارُ لَيْسَ مِنْكَ وَإلَيْكَ، وَلكِنَّهُ وارِدٌ عَلَيْكَ.",
     english: {
-      text: "The establishment of special election (khuṣūṣiyya) does not require the absence of the attributes of human nature (basharīya). Special election is like the shining of the daytime sun: it appears on the horizon but is not of it. At times the suns of His attributes shine upon the night of your existence, and at times He withdraws that from you and returns you to your limits. So the daylight does not come from you or belong to you; it arrives upon you.",
+      text: "The establishment of special election (khuṣūṣiyya)\ndoes not require the absence\nof the attributes of human nature (basharīya).\nSpecial election is like the shining of the daytime sun:\nit appears on the horizon but is not of it.\nAt times the suns of His attributes\nshine upon the night of your existence,\nand at times He withdraws that from you\nand returns you to your limits.\nSo the daylight does not come from you or belong to you;\nit arrives upon you.",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "laysa minka wa-ilayka is compressed; read as 'neither originates in you nor returns to you as its own'.",
@@ -4975,7 +4975,7 @@ export const hikam = [
     arabic:
       "دَلَّ بِوُجودِ آثارِهِ عَلى وُجودِ أسْمائِهِ، وبِوجودِ أسْمائِهِ عَلى ثُبوتِ أوْصافِهِ، وَبِثُبوتِ أوْصافِهِ عَلى وُجودِ ذاتِهِ إذْ مُحالٌ أنْ يَقومَ الوَصْفُ بِنَفْسِهِ. فأرْبابُ الجَذْبِ يَكْشِفُ لَهُمْ عَنْ كَمالِ ذاتِهِ، ثُمَّ يَرُدُّهُمْ إلى شُهودِ صِفاتِهِ، ثُمَّ يُرْجِعُهُمْ إلى التَّعَلُّقِ بأسْمائِهِ، ثُمَّ يَرُدُّهُمْ إلى شُهودِ آثارِهِ. وَالسّالِكونَ عَلى عَكْسِ هذا. فَنِهايَةُ السّالِكينَ بِدايَةُ المَجْذوبينَ وَبِدايَةُ السّالِكينَ نِهايَةُ المَجْذوبينَ لكِنْ لا بِمَعْنىً واحِدٍ فَرُبَّما التَقَيا في الطَّريقِ، هذا في تَرَقّيهِ وهذا في تَدَلّيهِ.",
     english: {
-      text: "By the existence of His traces He points to the existence of His names; by the existence of His names, to the reality of His attributes; and by the reality of His attributes, to the existence of His Essence, since an attribute cannot subsist by itself. To those drawn by divine attraction (jadhb) He unveils the perfection of His Essence, then returns them to witnessing His attributes, then brings them back to attachment to His names, then returns them to witnessing His traces. Wayfarers go the opposite way. So the end of the wayfarers is the beginning of those drawn (majdhūbūn), and the beginning of the wayfarers is the end of those drawn, though not in the same sense. They may meet on the path, the one ascending and the other descending.",
+      text: "By the existence of His traces\nHe points to the existence of His names;\nby the existence of His names, to the reality of His attributes;\nand by the reality of His attributes,\nto the existence of His Essence,\nsince an attribute cannot subsist by itself.\nTo those drawn by divine attraction (jadhb)\nHe unveils the perfection of His Essence,\nthen returns them to witnessing His attributes,\nthen brings them back to attachment to His names,\nthen returns them to witnessing His traces.\nWayfarers go the opposite way.\nSo the end of the wayfarers\nis the beginning of those drawn (majdhūbūn),\nand the beginning of the wayfarers\nis the end of those drawn,\nthough not in the same sense.\nThey may meet on the path,\nthe one ascending and the other descending.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -5073,7 +5073,7 @@ export const hikam = [
     arabic:
       "قَوْمٌ تَسْبِقُ أنْوارُهُمْ أذْكارَهُمْ، وَقَوْمٌ تَسْبِقُ أذْكارُهُمْ أنْوارَهُمْ، وَقَوْمٌ تَتَساوى أذْكارُهُمْ وَأنْوارُهُمْ، وَقَوْمٌ لا أذْكارَ وَلا أنْوارَ. نَعوذُ بِاللهِ مِنْ ذلِكَ.",
     english: {
-      text: "There are people whose lights precede their remembrance (dhikr), people whose remembrance precedes their lights, people whose remembrance and lights are equal, and people who have neither remembrance nor lights. We seek refuge in Allah from that.",
+      text: "There are\npeople whose lights precede their remembrance (dhikr),\npeople whose remembrance precedes their lights,\npeople whose remembrance and lights are equal,\nand people who have neither remembrance nor lights.\nWe seek refuge in Allah from that.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -5090,7 +5090,7 @@ export const hikam = [
     arabic:
       "ذاكِرٌ ذَكَرَ لِيَسْتَنيرَ قَلْبُهُ فَكانَ ذاكِراً، وَذاكِرٌ اسْتَنارَ قَلْبُهُ فَكانَ ذاكِراً، وَالَّذي اسْتَوَتْ أذْكارُهُ وَأنْوارُهُ فَبِذِكْرِهِ يُهْتَدى وَبِنورِهِ يُقْتَدى.",
     english: {
-      text: "One remembers so that their heart may be illumined, and so is one who remembers; another, whose heart has been illumined, is thereby one who remembers. As for the one whose remembrance and lights are equal, by their remembrance others are guided and by their light others follow.",
+      text: "One remembers so that their heart may be illumined,\nand so is one who remembers;\nanother, whose heart has been illumined,\nis thereby one who remembers.\nAs for the one whose remembrance and lights are equal,\nby their remembrance others are guided\nand by their light others follow.",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "The final passives (yuhtadā, yuqtadā) are impersonal; read as others being guided and following.",
@@ -5154,7 +5154,7 @@ export const hikam = [
     arabic:
       "أكْرَمَكَ اللهُ بِكراماتٍ ثَلاثٍ: جَعَلَكَ ذاكِراً لَهُ، وَلَوْلا فَضْلُهُ لَمْ تَكُنْ أهْلاً لِجَرَيانِ ذِكْرِهِ عَلَيْكَ، وَجَعَلَكَ مَذْكوراً بِهِ، إذْ حَقَّقَ نِسْبَتَهُ لَدَيْكَ، وَجَعَلَكَ مَذْكوراً عِنْدَهُ فَتَمَّمَ نِعْمَتَهُ عَلَيْكَ.",
     english: {
-      text: "Allah has honoured you with three honours (karāmāt). He made you one who remembers Him; had it not been for His bounty, you would have had no claim to His remembrance flowing from you. He made you known by that remembrance, since He confirmed your belonging to Him. Lastly, He made you remembered in His presence, completing His blessing upon you.",
+      text: "Allah has honoured you with three honours (karāmāt).\nHe made you one who remembers Him;\nhad it not been for His bounty,\nyou would have had no claim\nto His remembrance flowing from you.\nHe made you known by that remembrance,\nsince He confirmed your belonging to Him.\nLastly, He made you remembered in His presence,\ncompleting His blessing upon you.",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "madhkūran bihi and ḥaqqaqa nisbatahu ladayka are compressed. Read as: people know and mention you as one of His, because He has confirmed your affiliation to Him. karāmāt here means honours, not marvels.",
