@@ -1,0 +1,20 @@
+{
+  "extends": "astro/tsconfigs/strictest",
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "types": ["bun"],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    ".astro/types.d.ts",
+    "src/**/*",
+    "data/**/*.ts",
+    "scripts/**/*.ts",
+    "tests/**/*.ts",
+    "astro.config.ts"
+  ],
+  "exclude": ["dist", "worker"]
+}
