@@ -297,7 +297,10 @@ export class AphorismPage {
     const id = `note-${note.commentary.id}`;
 
     const kind = el("div", "h-kind");
-    const tag = el("span", "tag", `Ḥāshiya ${note.number} · ${KIND_LABEL[note.kind]}`);
+    // The kind is spoken but not shown: the legend's swatch carries it, and the
+    // label must fit on one line beside the close button.
+    const tag = el("span", "tag", `Ḥāshiya ${note.number}`);
+    tag.append(el("span", "visually-hidden", ` · ${KIND_LABEL[note.kind]}`));
     tag.id = `${id}-title`;
     const arTag = el("span", "ar-tag", "حاشية");
     arTag.lang = "ar";

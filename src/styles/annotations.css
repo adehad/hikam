@@ -16,7 +16,7 @@
 ::highlight(note-pair) {
   background-color: var(--gold-wash);
   color: var(--pair-ink);
-  text-decoration: underline 1px var(--gold);
+  text-decoration: underline 1.5px var(--gold);
 }
 
 ::highlight(note-hover) {
@@ -36,19 +36,20 @@
   cursor: pointer;
 }
 
+/* The block padding only enlarges the hit area (about 24 px); it does not change the line box. */
 .note-marker {
-  margin-inline: 0.1em;
-  padding: 0 0.1em;
+  padding: 0.4em 0.3em;
   color: var(--rubric);
   text-decoration: none;
-  font: 600 0.5em/1 var(--font-display);
+  font: 600 max(0.62em, 14px) / 1 var(--font-display);
   vertical-align: super;
   cursor: pointer;
 }
 
 [lang="ar"] .note-marker {
+  padding-block: 0.25em;
   font-family: var(--font-arabic);
-  font-size: 0.45em;
+  font-size: max(0.55em, 14px);
 }
 
 .note-marker:hover,

@@ -102,8 +102,8 @@
   --frame-outer: light-dark(#22407a, rgb(142 166 236 / 55%));
   --ayah-bg: light-dark(rgb(214 178 90 / 8%), rgb(0 0 0 / 22%));
   --pair-ink: light-dark(#231b13, #e9cd8a);
-  --gold-wash: light-dark(rgb(214 178 90 / 24%), rgb(212 178 106 / 17%));
-  --gold-wash-strong: light-dark(rgb(214 178 90 / 42%), rgb(212 178 106 / 30%));
+  --gold-wash: light-dark(rgb(214 178 90 / 24%), rgb(212 178 106 / 10%));
+  --gold-wash-strong: light-dark(rgb(214 178 90 / 42%), rgb(212 178 106 / 18%));
   --lapis: light-dark(#22407a, #8ea6ec);
   --verdigris: light-dark(#2c5e50, #8cc9b6);
   --rule: light-dark(rgb(80 62 36 / 16%), rgb(212 178 106 / 16%));

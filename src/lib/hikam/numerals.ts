@@ -29,10 +29,32 @@ export function romanNumeral(n: number): string {
 
 export type Roundel = { text: string; fontSize: number; width: number; fit: number | undefined };
 
-/** A headpiece roundel that stretches into a pill for long numerals, so CCLXIV still fits. */
+/**
+ * Advance widths in em of the numeral glyphs as the headpiece sets them:
+ * Roman capitals in Cormorant Garamond 600, Arabic-Indic digits in Amiri.
+ */
+const ADVANCE: Readonly<Record<string, number>> = {
+  I: 0.33,
+  V: 0.7,
+  X: 0.68,
+  L: 0.6,
+  C: 0.68,
+  D: 0.76,
+  M: 0.88,
+};
+const DIGIT_ADVANCE = 0.52;
+
+/**
+ * A headpiece roundel that stretches into a pill for long numerals, so CCLXIV
+ * still fits. Long numerals also get `fit`, their estimated width, which the
+ * SVG enforces with textLength so a fallback font cannot overflow the pill.
+ */
 export function roundel(text: string): Roundel {
-  const length = [...text].length;
-  const fontSize = length <= 3 ? 20 : length <= 5 ? 17 : 15;
-  const width = Math.max(32, Math.ceil(length * fontSize * 0.62) + 14);
-  return { text, fontSize, width, fit: length > 4 ? width - 14 : undefined };
+  const glyphs = [...text];
+  const fontSize = glyphs.length <= 3 ? 20 : glyphs.length <= 5 ? 17 : 16;
+  const natural = Math.ceil(
+    glyphs.reduce((sum, g) => sum + (ADVANCE[g] ?? DIGIT_ADVANCE), 0) * fontSize,
+  );
+  const width = Math.max(32, natural + 16);
+  return { text, fontSize, width, fit: glyphs.length > 4 ? natural : undefined };
 }

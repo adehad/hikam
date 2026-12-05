@@ -30,12 +30,13 @@ const { hikmah } = Astro.props;
 </div>
 
 <style>
+  /* Centred and balanced: Chromium justifies Arabic by widening word spaces, not by kashida. */
   .hikmah-arabic {
     margin: 0.5rem 0;
     font-size: 2.1rem;
-    line-height: 2.25;
-    text-align: justify;
-    text-align-last: center;
+    line-height: 2.05;
+    text-align: center;
+    text-wrap: balance;
   }
 
   .divider {
