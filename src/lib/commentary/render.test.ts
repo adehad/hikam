@@ -1,0 +1,222 @@
+import { describe, expect, test } from "bun:test";
+import {
+  CommentaryDocSchema,
+  docText,
+  quranVerses,
+  termSlugs,
+} from "../../schema/commentary-doc.ts";
+import { renderQuranVerse } from "../quran/verse.ts";
+import { renderDoc, safeHref } from "./render.ts";
+
+const GHAFIR_60 = {
+  surah: 40,
+  ayahStart: 60,
+  ayahEnd: 60,
+  verses: ["وَقَالَ رَبُّكُمُ ٱدۡعُونِيٓ أَسۡتَجِبۡ لَكُمۡۚ"],
+  translation: "Your Lord has said: Call upon Me, I will respond to you.",
+};
+
+function parse(doc: unknown) {
+  return CommentaryDocSchema.parse(doc);
+}
+
+function link(href: string) {
+  return renderDoc(
+    parse({
+      type: "doc",
+      content: [
+        {
+          type: "paragraph",
+          content: [{ type: "text", text: "go", marks: [{ type: "link", attrs: { href } }] }],
+        },
+      ],
+    }),
+  );
+}
+
+describe("renderDoc sanitises", () => {
+  test("text is escaped, never parsed as markup", () => {
+    const html = renderDoc(
+      parse({
+        type: "doc",
+        content: [
+          {
+            type: "paragraph",
+            content: [{ type: "text", text: '<img src=x onerror="alert(1)">' }],
+          },
+        ],
+      }),
+    );
+    expect(html).toBe("<p>&lt;img src=x onerror=&quot;alert(1)&quot;&gt;</p>");
+  });
+
+  test("scriptable link targets are dropped and the text kept", () => {
+    expect(link("javascript:alert(1)")).toBe("<p>go</p>");
+    expect(link(" JaVaScRiPt:alert(1)")).toBe("<p>go</p>");
+    expect(link("data:text/html,<script>")).toBe("<p>go</p>");
+    expect(link("//evil.example")).toBe("<p>go</p>");
+    expect(link('https://example.com/"><script>')).toBe(
+      '<p><a href="https://example.com/%22%3E%3Cscript%3E" rel="noopener noreferrer">go</a></p>',
+    );
+    expect(link("/hikam/6#note-abc")).toBe('<p><a href="/hikam/6#note-abc">go</a></p>');
+  });
+
+  test("unknown nodes, marks and malformed term slugs are rejected by the schema", () => {
+    const bad = [
+      { type: "doc", content: [{ type: "html", content: "<script>" }] },
+      {
+        type: "doc",
+        content: [
+          { type: "paragraph", content: [{ type: "text", text: "x", marks: [{ type: "style" }] }] },
+        ],
+      },
+      {
+        type: "doc",
+        content: [
+          {
+            type: "paragraph",
+            content: [
+              { type: "text", text: "x", marks: [{ type: "term", attrs: { slug: '"><b>' } }] },
+            ],
+          },
+        ],
+      },
+    ];
+    for (const doc of bad) expect(CommentaryDocSchema.safeParse(doc).success).toBe(false);
+  });
+
+  test("marks nest in order and terms link to the glossary", () => {
+    const html = renderDoc(
+      parse({
+        type: "doc",
+        content: [
+          {
+            type: "paragraph",
+            content: [
+              { type: "text", text: "The " },
+              {
+                type: "text",
+                text: "ijāba",
+                marks: [{ type: "italic" }, { type: "term", attrs: { slug: "ijaba" } }],
+              },
+              { type: "hardBreak" },
+              { type: "text", text: "الإجابة", marks: [{ type: "arabic" }, { type: "bold" }] },
+            ],
+          },
+        ],
+      }),
+    );
+    expect(html).toBe(
+      '<p>The <em><a class="term" href="/glossary#ijaba">ijāba</a></em><br>' +
+        '<span lang="ar" dir="rtl"><strong>الإجابة</strong></span></p>',
+    );
+  });
+});
+
+describe("safeHref", () => {
+  test("keeps mailto and https, refuses other schemes", () => {
+    expect(safeHref("mailto:a@b.example")).toBe("mailto:a@b.example");
+    expect(safeHref("https://quran.com/40/60")).toBe("https://quran.com/40/60");
+    expect(safeHref("vbscript:x")).toBeNull();
+    expect(safeHref("not a url")).toBeNull();
+  });
+});
+
+describe("Qur'an verse node", () => {
+  test("ends each verse with Arabic-Indic digits and never U+06DD", () => {
+    const html = renderQuranVerse(GHAFIR_60);
+    expect(html).not.toContain("۝");
+    expect(html).toContain('<span class="ayah-end" aria-label="verse 60">٦٠</span>');
+    expect(html).toContain('lang="ar" dir="rtl">﴿');
+  });
+
+  test("keeps the last word, number and closing bracket together", () => {
+    const html = renderQuranVerse(GHAFIR_60);
+    expect(html).toContain(
+      '<span class="nw">لَكُمۡۚ <span class="ayah-end" aria-label="verse 60">٦٠</span>﴾</span>',
+    );
+  });
+
+  test("numbers every verse of a range and closes only after the last", () => {
+    const html = renderQuranVerse({
+      surah: 94,
+      ayahStart: 5,
+      ayahEnd: 6,
+      verses: ["فَإِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرًا", "إِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرٗا"],
+      translation: null,
+    });
+    expect(html.match(/class="ayah-end"/g)).toHaveLength(2);
+    expect(html).toContain("٥</span></span>");
+    expect(html).toContain("٦</span>﴾</span>");
+    expect(html.match(/﴾/g)).toHaveLength(1);
+    expect(html).not.toContain("ayah-tr");
+  });
+
+  test("cites the surah by name with a quran.com link", () => {
+    const html = renderQuranVerse(GHAFIR_60);
+    expect(html).toContain('href="https://quran.com/40/60"');
+    expect(html).toContain("Ghāfir 40:60</a>");
+  });
+
+  test("the schema refuses verse text carrying U+06DD or its own number", () => {
+    const withSign = { ...GHAFIR_60, verses: ["لَكُمۡ ۝٦٠"] };
+    const withDigits = { ...GHAFIR_60, verses: ["لَكُمۡ ٦٠"] };
+    const wrongCount = { ...GHAFIR_60, ayahEnd: 61 };
+    for (const attrs of [withSign, withDigits, wrongCount]) {
+      const doc = { type: "doc", content: [{ type: "quranVerse", attrs }] };
+      expect(CommentaryDocSchema.safeParse(doc).success).toBe(false);
+    }
+  });
+});
+
+describe("document helpers", () => {
+  const doc = parse({
+    type: "doc",
+    content: [
+      {
+        type: "paragraph",
+        content: [
+          { type: "text", text: "On " },
+          { type: "text", text: "hope", marks: [{ type: "term", attrs: { slug: "raja" } }] },
+          { type: "text", text: " and " },
+          { type: "text", text: "hope", marks: [{ type: "term", attrs: { slug: "raja" } }] },
+        ],
+      },
+      { type: "quranVerse", attrs: GHAFIR_60 },
+      {
+        type: "bulletList",
+        content: [
+          {
+            type: "listItem",
+            content: [
+              {
+                type: "paragraph",
+                content: [
+                  {
+                    type: "text",
+                    text: "fear",
+                    marks: [{ type: "term", attrs: { slug: "khawf" } }],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  });
+
+  test("termSlugs collects each linked term once, in order", () => {
+    expect(termSlugs(doc)).toEqual(["raja", "khawf"]);
+  });
+
+  test("quranVerses finds verse nodes", () => {
+    expect(quranVerses(doc).map((q) => q.surah)).toEqual([40]);
+  });
+
+  test("docText flattens blocks to lines", () => {
+    expect(docText(doc)).toBe(
+      ["On hope and hope", GHAFIR_60.verses[0], GHAFIR_60.translation, "fear"].join("\n"),
+    );
+  });
+});
