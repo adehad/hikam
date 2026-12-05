@@ -6,6 +6,7 @@ import Icon from "../../components/Icon.astro";
 import HikmahText from "../../components/HikmahText.astro";
 import "../../styles/annotations.css";
 import "../../styles/headpiece-bar.css";
+import { catchword } from "../../lib/hikam/catchword.ts";
 import { hikam } from "../../lib/hikam/data.ts";
 import { ogDescription, ogImagePath } from "../../lib/seo/meta.ts";
 import { scriptJson } from "../../lib/script-json.ts";
@@ -13,10 +14,11 @@ import { scriptJson } from "../../lib/script-json.ts";
 export const getStaticPaths = (() =>
   hikam.map((hikmah, i) => ({
     params: { n: String(hikmah.number) },
-    props: { hikmah, prev: hikam[i - 1]?.number, next: hikam[i + 1]?.number },
+    props: { hikmah, prev: hikam[i - 1]?.number, next: hikam[i + 1] },
   }))) satisfies GetStaticPaths;
 
-const { hikmah, prev, next } = Astro.props;
+const { hikmah, prev, next: nextHikmah } = Astro.props;
+const next = nextHikmah?.number;
 const translatorNote = hikmah.english?.notes;
 const pageData = {
   id: hikmah.id,
@@ -85,6 +87,20 @@ const pageData = {
           <i class="lg lg-pair"></i>Note on both
         </span>
       </div>
+      {nextHikmah && (
+        <a
+          class="catchword"
+          href={`/hikam/${nextHikmah.number}`}
+          rel="next"
+          aria-label={`Next: aphorism ${nextHikmah.number}`}
+          data-tip={`Aphorism ${nextHikmah.number}`}
+          data-tip-align="start"
+          lang="ar"
+          dir="rtl"
+        >
+          {catchword(nextHikmah.arabic)}
+        </a>
+      )}
     </div>
     <aside class="margin" aria-label="Commentary">
       <section class="hashiya" id="hashiya" tabindex="-1" hidden></section>
@@ -181,6 +197,23 @@ const pageData = {
   .lg-pair {
     background: var(--gold-wash-strong);
     border-bottom: 1px solid var(--gold);
+  }
+
+  /* The taʿqība: the next aphorism's opening words at the foot of the page, bottom left. */
+  .catchword {
+    display: block;
+    width: fit-content;
+    margin: 1.4rem auto -0.6rem 0;
+    padding: 0.1rem 0.3rem;
+    color: var(--ink-soft);
+    font-family: var(--font-arabic);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    text-decoration: none;
+  }
+
+  .catchword:hover {
+    color: var(--rubric);
   }
 
   .margin {
