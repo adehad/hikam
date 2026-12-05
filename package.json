@@ -13,7 +13,8 @@
     "test": "bun test",
     "prepare": "lefthook install",
     "schemas": "bun scripts/generate-schemas.ts",
-    "data": "bun scripts/emit-data.ts"
+    "data": "bun scripts/emit-data.ts",
+    "review-doc": "bun scripts/write-review-doc.ts"
   },
   "dependencies": {
     "astro": "^7.4.14",
