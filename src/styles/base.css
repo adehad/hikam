@@ -1,0 +1,85 @@
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+/* Panels scroll with thin bars; the page itself keeps the default width. */
+:root {
+  scrollbar-width: auto;
+}
+
+:not(:root)::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+:not(:root)::-webkit-scrollbar-track,
+:not(:root)::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+:not(:root)::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
+}
+
+:not(:root)::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+  background-clip: padding-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--surround);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+[lang="ar"] {
+  font-family: var(--font-arabic);
+}
+
+a {
+  color: var(--lapis);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  border-color: var(--gold);
+  color: var(--rubric);
+}

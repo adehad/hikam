@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { hikam, preview } from "../lib/hikam/data.ts";
+---
+
+<BaseLayout
+  title="al-Ḥikam"
+  description="The aphorisms of Ibn ʿAṭāʾillāh al-Iskandarī, Arabic and English."
+>
+  <article class="intro">
+    <h1>al-Ḥikam</h1>
+    <p class="intro-ar" lang="ar" dir="rtl">
+      الحِكَم العَطائِيَّة
+    </p>
+    <p>
+      The aphorisms of Ibn ʿAṭāʾillāh al-Iskandarī (d. 709/1309), with the Arabic and English side
+      by side and commentary on individual words and phrases.
+    </p>
+  </article>
+  <ol class="hikam-list">
+    {hikam.map((h) => (
+      <li>
+        <a href={`/hikam/${h.number}`}>
+          <span class="list-number">{h.number}</span>
+          <span class="list-ar" lang="ar" dir="rtl">
+            {preview(h.arabic, 120)}
+          </span>
+          {h.english && <span class="list-en">{preview(h.english.text, 120)}</span>}
+        </a>
+      </li>
+    ))}
+  </ol>
+</BaseLayout>
+
+<style>
+  .intro {
+    max-width: var(--content-width);
+    margin: 0 auto 2rem;
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--title-ink);
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+  }
+
+  .intro-ar {
+    margin: 0;
+    font-size: 1.8rem;
+  }
+
+  .hikam-list {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hikam-list a {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .hikam-list a:hover {
+    background: var(--hover);
+  }
+
+  .list-number {
+    grid-row: span 2;
+    color: var(--rubric);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    text-align: center;
+  }
+
+  .list-ar {
+    font-size: 1.3rem;
+    line-height: 2;
+  }
+
+  .list-en {
+    color: var(--ink-soft);
+  }
+</style>

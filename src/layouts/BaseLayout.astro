@@ -1,0 +1,83 @@
+---
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/layout.css";
+import Sidebar from "../components/Sidebar.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import { SIDEBAR_KEY, THEME_KEY } from "../lib/ui-state.ts";
+
+interface Props {
+  title: string;
+  description?: string;
+  currentNumber?: number;
+}
+
+const { title, description, currentNumber } = Astro.props;
+const fullTitle = title === "al-Ḥikam" ? title : `${title} · al-Ḥikam`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {description && <meta name="description" content={description} />}
+    <script is:inline define:vars={{ THEME_KEY, SIDEBAR_KEY }}>
+      // Runs before first paint so the stored theme and sidebar state never flash.
+      var root = document.documentElement;
+      var theme = "auto";
+      var sidebar = null;
+      try {
+        theme = localStorage.getItem(THEME_KEY) || "auto";
+        sidebar = localStorage.getItem(SIDEBAR_KEY);
+      } catch (e) {}
+      if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      else theme = "auto";
+      root.dataset.themeChoice = theme;
+      if (sidebar === "collapsed") root.dataset.sidebar = "collapsed";
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <div class="app">
+      <header class="topbar">
+        <button
+          type="button"
+          class="icon-button"
+          id="sidebar-toggle"
+          aria-controls="sidebar"
+          aria-expanded="true"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path
+              d="M3 5h14M3 10h14M3 15h14"
+              stroke="currentColor"
+              stroke-width="1.6"
+              fill="none"
+            ></path>
+          </svg>
+          <span class="visually-hidden">Aphorisms</span>
+        </button>
+        <a class="brand" href="/">
+          <span class="brand-en">al-Ḥikam</span>
+          <span class="brand-ar" lang="ar" dir="rtl">
+            الحِكَم
+          </span>
+        </a>
+        <nav class="topnav" aria-label="Site">
+          <a href="/glossary">Glossary</a>
+        </nav>
+        <ThemeToggle />
+      </header>
+      <Sidebar {...(currentNumber === undefined ? {} : { currentNumber })} />
+      <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>

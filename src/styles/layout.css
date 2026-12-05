@@ -1,0 +1,233 @@
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -3rem;
+  z-index: 30;
+  padding: 0.5rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "top top"
+    "side main";
+  min-height: 100dvh;
+}
+
+:root[data-sidebar="collapsed"] .app {
+  grid-template-columns: 0 minmax(0, 1fr);
+}
+
+.topbar {
+  grid-area: top;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  background: var(--paper-side);
+  border-bottom: 1px solid var(--paper-edge);
+}
+
+.brand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-en {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.brand-ar {
+  color: var(--title-ink);
+  font-size: 1.4rem;
+}
+
+.topnav {
+  margin-inline-start: auto;
+}
+
+.theme-toggle svg {
+  display: none;
+}
+
+:root[data-theme-choice="auto"] .theme-toggle .icon-auto,
+:root[data-theme-choice="light"] .theme-toggle .icon-light,
+:root[data-theme-choice="dark"] .theme-toggle .icon-dark {
+  display: block;
+}
+
+.sidebar {
+  grid-area: side;
+  position: sticky;
+  top: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 3.5rem);
+  overflow: hidden;
+  background: var(--paper-side);
+  border-inline-end: 1px solid var(--paper-edge);
+}
+
+:root[data-sidebar="collapsed"] .sidebar {
+  visibility: hidden;
+}
+
+.sidebar-head {
+  padding: 0.75rem 1rem 0.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.drawer-close {
+  display: none;
+}
+
+.search input {
+  width: 100%;
+  padding: 0.4rem 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--ink-faint);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.search input::placeholder {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+.search-status {
+  min-height: 1.4em;
+  margin: 0.25rem 0 0;
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+}
+
+.toc {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.toc a {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: 0.5rem;
+  padding: 0.5rem 1rem 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+}
+
+.toc a:hover {
+  background: var(--hover);
+}
+
+.toc a[aria-current="page"] {
+  background: var(--gold-wash);
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+.toc-number {
+  grid-row: span 2;
+  color: var(--rubric);
+  font-family: var(--font-display);
+  text-align: center;
+}
+
+.toc-en,
+.toc-ar {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toc-en {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.toc-ar {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+main {
+  grid-area: main;
+  padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  background: var(--backdrop);
+}
+
+/* Drawer breakpoint; keep in sync with DRAWER_QUERY in scripts/sidebar.ts. */
+@media (max-width: 760px) {
+  .app,
+  :root[data-sidebar="collapsed"] .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "top"
+      "main";
+  }
+
+  .sidebar,
+  :root[data-sidebar="collapsed"] .sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 20;
+    width: min(20rem, 85vw);
+    height: 100dvh;
+    visibility: hidden;
+    transform: translateX(-100%);
+    box-shadow: var(--shadow);
+  }
+
+  :root[data-drawer="open"] .sidebar {
+    visibility: visible;
+    transform: none;
+  }
+
+  .drawer-close {
+    display: inline-grid;
+    float: inline-end;
+    margin-inline-start: 0.5rem;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .sidebar {
+    transition:
+      transform 0.2s ease,
+      visibility 0.2s;
+  }
+}

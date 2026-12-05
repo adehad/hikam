@@ -1,0 +1,32 @@
+/** localStorage keys, shared by the pre-paint inline script and the client modules. */
+export const THEME_KEY = "hikam-theme";
+export const SIDEBAR_KEY = "hikam-sidebar";
+
+export const THEME_CHOICES = ["auto", "light", "dark"] as const;
+export type ThemeChoice = (typeof THEME_CHOICES)[number];
+
+export function isThemeChoice(value: unknown): value is ThemeChoice {
+  return THEME_CHOICES.some((choice) => choice === value);
+}
+
+export function nextThemeChoice(choice: ThemeChoice): ThemeChoice {
+  return THEME_CHOICES[(THEME_CHOICES.indexOf(choice) + 1) % THEME_CHOICES.length] ?? "auto";
+}
+
+/** Storage can throw when site data is blocked; the UI must still work without it. */
+export function writeStored(key: string, value: string | null): void {
+  try {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  } catch {
+    // Preference simply isn't remembered.
+  }
+}
+
+export function readStored(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}

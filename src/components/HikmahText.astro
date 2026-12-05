@@ -1,0 +1,96 @@
+---
+import { translatorCaption } from "../lib/hikam/caption.ts";
+import type { Hikmah } from "../schema/hikmah.ts";
+
+interface Props {
+  hikmah: Hikmah;
+}
+
+const { hikmah } = Astro.props;
+---
+
+<div class="hikmah-text">
+  <div class="base-text" data-base="ar">
+    <p class="hikmah-arabic" lang="ar" dir="rtl" data-anchor-lang="ar">
+      {hikmah.arabic}
+    </p>
+  </div>
+  <div class="divider" aria-hidden="true">
+    ❦
+  </div>
+  <figure class="base-text hikmah-english" data-base="en" hidden={!hikmah.english}>
+    <p data-anchor-lang="en">{hikmah.english?.text ?? ""}</p>
+    <figcaption data-translator>
+      {hikmah.english && translatorCaption(hikmah.english.translator)}
+    </figcaption>
+  </figure>
+  <p class="hikmah-english-pending" data-english-pending hidden={Boolean(hikmah.english)}>
+    English translation forthcoming.
+  </p>
+</div>
+
+<style>
+  .hikmah-arabic {
+    margin: 0.5rem 0;
+    font-size: 2.1rem;
+    line-height: 2.25;
+    text-align: justify;
+    text-align-last: center;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0.5rem 2.5rem;
+    color: var(--gold);
+  }
+
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hikmah-english {
+    margin: 0;
+  }
+
+  .hikmah-english p {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+    /* Line breaks in the translation are meaningful. */
+    white-space: pre-line;
+  }
+
+  .hikmah-english figcaption,
+  .hikmah-english-pending {
+    margin-top: 0.9rem;
+    color: var(--ink-faint);
+    font-size: 0.9rem;
+    font-style: italic;
+    text-align: center;
+  }
+
+  @media (max-width: 760px) {
+    .hikmah-arabic {
+      font-size: 1.65rem;
+      line-height: 2.15;
+      text-align: center;
+    }
+
+    .hikmah-english p {
+      font-size: 1.25rem;
+    }
+
+    .divider {
+      margin: 0.5rem 0.6rem;
+    }
+  }
+</style>
