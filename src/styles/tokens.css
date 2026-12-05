@@ -55,6 +55,13 @@
   font-display: block;
 }
 
+/* Registered so scripts/sticky-headpiece.ts reads it in pixels. */
+@property --headpiece-compact {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 48px;
+}
+
 :root {
   color-scheme: light dark;
 

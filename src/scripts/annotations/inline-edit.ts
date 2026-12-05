@@ -161,6 +161,8 @@ export function inlineEdit(options: InlineEditOptions): InlineEditor | null {
   open = editor;
   fitToContent(field);
   field.focus({ preventScroll: true });
+  // The root's scroll-padding keeps it clear of the top bar and the stuck headpiece.
+  root.scrollIntoView({ block: "nearest" });
   const caret = Math.min(options.caret ?? field.value.length, field.value.length);
   field.setSelectionRange(caret, caret);
   return editor;

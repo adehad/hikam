@@ -2,8 +2,10 @@
 import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Headpiece from "../../components/Headpiece.astro";
+import Icon from "../../components/Icon.astro";
 import HikmahText from "../../components/HikmahText.astro";
 import "../../styles/annotations.css";
+import "../../styles/headpiece-bar.css";
 import { hikam } from "../../lib/hikam/data.ts";
 import { ogDescription, ogImagePath } from "../../lib/seo/meta.ts";
 import { scriptJson } from "../../lib/script-json.ts";
@@ -39,14 +41,37 @@ const pageData = {
 >
   <article class="folio" data-folio>
     <div class="text-block">
-      <div class="crumbs">
-        {prev === undefined ? <span></span> : <a href={`/hikam/${prev}`}>‹ {prev}</a>}
-        <span>
-          Aphorism {hikmah.number} of {hikam.length}
-        </span>
-        {next === undefined ? <span></span> : <a href={`/hikam/${next}`}>{next} ›</a>}
+      <div class="headpiece-sentinel" data-headpiece-sentinel aria-hidden="true"></div>
+      <div class="headpiece-bar" data-headpiece-bar>
+        <Headpiece number={hikmah.number} />
+        <nav class="pager" aria-label="Aphorisms">
+          {prev !== undefined && (
+            <a
+              class="icon-button pager-link"
+              href={`/hikam/${prev}`}
+              rel="prev"
+              aria-label={`Previous: aphorism ${prev}`}
+              data-tip={`Aphorism ${prev}`}
+              data-tip-align="start"
+            >
+              <Icon name="prev" />
+            </a>
+          )}
+          {next !== undefined && (
+            <a
+              class="icon-button pager-link"
+              href={`/hikam/${next}`}
+              rel="next"
+              aria-label={`Next: aphorism ${next}`}
+              data-tip={`Aphorism ${next}`}
+              data-tip-align="end"
+            >
+              <Icon name="next" />
+            </a>
+          )}
+        </nav>
       </div>
-      <Headpiece number={hikmah.number} />
+      <div class="headpiece-give" data-headpiece-give aria-hidden="true"></div>
       <div class="master-tools" data-master-tools hidden></div>
       <HikmahText hikmah={hikmah} />
       <div class="legend" data-legend hidden aria-label="Annotation key">
@@ -89,26 +114,13 @@ const pageData = {
     </aside>
     <svg class="leader" data-leader aria-hidden="true"></svg>
   </article>
-  <nav class="pager" aria-label="Aphorisms">
-    <a class="export-link" href={`/export?set=${hikmah.number}`}>
-      Export this aphorism
-    </a>
-    {prev !== undefined && (
-      <a href={`/hikam/${prev}`} rel="prev">
-        ‹ Aphorism {prev}
-      </a>
-    )}
-    {next !== undefined && (
-      <a href={`/hikam/${next}`} rel="next">
-        Aphorism {next} ›
-      </a>
-    )}
-  </nav>
   <script type="application/json" id="hikmah-data" set:html={scriptJson(pageData)} />
 </BaseLayout>
 
 <script>
   import { initAphorismPage } from "../../scripts/annotations/page.ts";
+  import { initStickyHeadpiece } from "../../scripts/sticky-headpiece.ts";
+  initStickyHeadpiece();
   void initAphorismPage();
 </script>
 
@@ -125,32 +137,19 @@ const pageData = {
   }
 
   .text-block {
+    --pad-inline: 2.5rem;
+
     position: relative;
     margin: 2.1rem 0 2.1rem 2.1rem;
-    padding: 1.6rem 2.5rem 2.1rem;
+    padding: 1.6rem var(--pad-inline) 2.1rem;
+    /* The headpiece changes size as it sticks; anchoring would fight that. */
+    overflow-anchor: none;
     border: 1px solid var(--ink-faint);
     outline: 3px solid var(--gold-leaf);
     outline-offset: 3px;
     box-shadow:
       0 0 0 8px var(--paper),
       0 0 0 9px var(--frame-outer);
-  }
-
-  .crumbs {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.9rem;
-    color: var(--ink-faint);
-    font-size: 0.85rem;
-  }
-
-  .crumbs a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .crumbs a:hover {
-    color: var(--rubric);
   }
 
   .legend {
@@ -198,39 +197,16 @@ const pageData = {
     pointer-events: none;
   }
 
-  .pager {
-    display: flex;
-    justify-content: space-between;
-    max-width: 68rem;
-    margin: 1rem auto 0;
-  }
-
-  .pager a {
-    color: var(--ink-soft);
-    text-decoration: none;
-  }
-
-  .pager a[rel="next"] {
-    margin-inline-start: auto;
-  }
-
-  .pager .export-link {
-    order: 1;
-    margin-inline: auto;
-  }
-
-  .pager a[rel="next"] {
-    order: 2;
-  }
-
   @media (max-width: 760px) {
     .folio {
       grid-template-columns: minmax(0, 1fr);
     }
 
     .text-block {
+      --pad-inline: 1rem;
+
       margin: 1rem 0.9rem;
-      padding: 1rem 1rem 1.4rem;
+      padding: 1rem var(--pad-inline) 1.4rem;
       box-shadow:
         0 0 0 6px var(--paper),
         0 0 0 7px var(--frame-outer);

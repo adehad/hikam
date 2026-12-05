@@ -1,3 +1,7 @@
+:root {
+  scroll-padding-top: calc(var(--topbar-height) + 0.75rem);
+}
+
 .skip-link {
   position: absolute;
   inset-inline-start: 1rem;

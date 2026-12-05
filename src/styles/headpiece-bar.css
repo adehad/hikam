@@ -1,0 +1,121 @@
+/*
+ * The aphorism headpiece as a bar that sticks under the top bar, flanked by
+ * the previous and next links. The --pad-inline of .text-block is the frame
+ * padding the bar spans.
+ */
+:root {
+  --headpiece-compact: 3rem;
+
+  /* Anchor targets land below the top bar and the stuck headpiece. */
+  scroll-padding-top: calc(var(--topbar-height) + var(--headpiece-compact) + 1.5rem);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --headpiece-compact: 2.75rem;
+  }
+}
+
+.headpiece-sentinel {
+  height: 0;
+}
+
+/*
+ * Sticks under the top bar, on the paper colour and across the frame's
+ * padding so text never shows through beside it. While stuck
+ * (scripts/sticky-headpiece.ts) the art shrinks to --headpiece-compact and
+ * the spacer after the bar takes up the difference.
+ */
+.headpiece-bar {
+  position: sticky;
+  top: var(--topbar-height);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
+  align-items: center;
+  margin: 0 calc(-1 * var(--pad-inline)) 0;
+  padding: 0.35rem calc(var(--pad-inline) - 2.5rem) 0;
+  background: var(--paper);
+}
+
+.headpiece-bar > .headpiece {
+  grid-area: 1 / 2;
+}
+
+.headpiece-bar .sarlawh-frame {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.headpiece-bar[data-stuck] {
+  box-shadow: 0 1px 0 var(--rule);
+}
+
+.headpiece-give {
+  height: 0;
+}
+
+.headpiece-bar[data-stuck] .sarlawh-frame {
+  width: calc(var(--headpiece-compact) * var(--crop-w) / 96);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .headpiece-give,
+  .headpiece-bar .sarlawh-frame {
+    transition-duration: 0.18s;
+    transition-timing-function: ease-out;
+  }
+
+  .headpiece-give {
+    transition-property: height;
+  }
+
+  .headpiece-bar .sarlawh-frame {
+    transition-property: width;
+  }
+}
+
+.pager {
+  display: flex;
+  grid-area: 1 / 1 / 2 / -1;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.pager-link {
+  border-color: transparent;
+  pointer-events: auto;
+}
+
+.pager-link:hover {
+  border-color: var(--rule);
+}
+
+.pager-link[rel="next"] {
+  margin-inline-start: auto;
+}
+
+@media (max-width: 760px) {
+  .headpiece-bar {
+    grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem;
+    padding-inline: 0;
+  }
+
+  .pager-link {
+    width: 2.25rem;
+  }
+
+  /* Crop to the cartouche with the roundels drawn in beside it, so the title stays legible. */
+  .headpiece-bar .sarlawh-frame {
+    --crop-x: 100;
+    --crop-w: 400;
+  }
+
+  .headpiece-bar .roundel-start {
+    transform: translate(150px, 49px);
+  }
+
+  .headpiece-bar .roundel-end {
+    transform: translate(450px, 49px);
+  }
+}

@@ -38,7 +38,9 @@ function html(script: string, css: string, notes: string | null): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css}</style></head>
 <body><header class="topbar"><button type="button" data-editor-toggle hidden></button>
 <button type="button" data-editor-logout hidden></button></header>
-<main><article class="folio" data-folio><div class="text-block">
+<main><article class="folio" data-folio style="position: relative"><div class="text-block">
+<div class="headpiece-bar" data-headpiece-bar style="position: sticky; top: var(--topbar-height); z-index: 2; height: 4rem; background: var(--paper)"></div>
+<div style="height: 400px"></div>
 <div class="master-tools" data-master-tools hidden></div>
 <div class="hikmah-text">
   <div class="base-text" data-base="ar"><p lang="ar" dir="rtl" data-anchor-lang="ar">${ARABIC}</p></div>
@@ -53,6 +55,7 @@ function html(script: string, css: string, notes: string | null): string {
 <button type="button" data-translator-note-open ${notes === null ? "hidden" : ""}>Translator's note</button>
 <nav data-note-index hidden><ol></ol></nav></aside>
 <svg data-leader></svg></article></main>
+<div style="height: 2000px"></div>
 <script type="application/json" id="hikmah-data">${data}</script>
 <script type="module">${script}</script></body></html>`;
 }
@@ -221,6 +224,25 @@ test("a double-click selects a word to annotate instead of opening the editor", 
   await page.locator(".note-marker").waitFor();
   const posted = api.posts.at(-1)?.body as { anchors: Array<{ quote: { exact: string } }> };
   expect(posted.anchors[0]?.quote.exact).toBe("planning");
+  await page.close();
+});
+
+test("the annotate toolbar stays below the stuck headpiece", async () => {
+  const page = await open();
+  await page.evaluate(() => {
+    const text = document.querySelector('[data-anchor-lang="en"]')!.getBoundingClientRect();
+    const bar = document.querySelector("[data-headpiece-bar]")!.getBoundingClientRect();
+    window.scrollBy(0, text.top - bar.bottom - 4);
+  });
+  await clickWord(page, "en", "planning", 2);
+  const tools = page.locator(".selection-tools");
+  await tools.waitFor();
+  const bar = await page.locator("[data-headpiece-bar]").boundingBox();
+  const topbar = await page.locator(".topbar").boundingBox();
+  const box = await tools.boundingBox();
+  // Stuck: the bar sits right under the top bar.
+  expect(bar!.y).toBeCloseTo(topbar!.y + topbar!.height, 0);
+  expect(box!.y).toBeGreaterThanOrEqual(bar!.y + bar!.height);
   await page.close();
 });
 

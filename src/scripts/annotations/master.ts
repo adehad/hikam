@@ -154,8 +154,15 @@ function initSelection(
     // The selection's end: the right edge in English, the left edge in Arabic.
     const x = (selected.lang === "ar" ? last.left : last.right) - folio.left;
     const left = Math.min(Math.max(8, x - width / 2), folio.width - width - 8);
+    // Above the selection, unless that would tuck it under the top bar or the stuck headpiece.
+    const ceiling = Math.max(
+      0,
+      ...[...document.querySelectorAll(".topbar, [data-headpiece-bar]")].map(
+        (bar) => bar.getBoundingClientRect().bottom,
+      ),
+    );
     const above = last.top - folio.top - tools.offsetHeight - 8;
-    const top = above + folio.top > 8 ? above : last.bottom - folio.top + 8;
+    const top = above + folio.top > ceiling + 8 ? above : last.bottom - folio.top + 8;
     tools.style.left = `${left}px`;
     tools.style.top = `${top}px`;
   };
