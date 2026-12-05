@@ -7,6 +7,8 @@ export const SEARCH_NOTES_KEY = "hikam-search-notes";
  * the session itself is an HttpOnly cookie that scripts cannot see.
  */
 export const EDITOR_HINT_KEY = "hikam-editor";
+/** "off" while the signed-in master has switched editing off to read the page as a reader. */
+export const EDITING_KEY = "hikam-editing";
 
 export const THEME_CHOICES = ["auto", "light", "dark"] as const;
 export type ThemeChoice = (typeof THEME_CHOICES)[number];
