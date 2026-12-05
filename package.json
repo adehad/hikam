@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "bun run data && astro build",
     "preview": "astro preview",
     "check": "astro check",
     "lint": "oxlint --deny-warnings",
@@ -12,7 +12,8 @@
     "format:check": "oxfmt --check",
     "test": "bun test",
     "prepare": "lefthook install",
-    "schemas": "bun scripts/generate-schemas.ts"
+    "schemas": "bun scripts/generate-schemas.ts",
+    "data": "bun scripts/emit-data.ts"
   },
   "dependencies": {
     "astro": "^7.4.14",
