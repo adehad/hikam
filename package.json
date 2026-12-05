@@ -30,6 +30,7 @@
     "seed": "bun worker/scripts/seed-sql.ts",
     "export:d1": "bun scripts/export-d1.ts",
     "pwa-assets": "pwa-assets-generator",
+    "export:pdf": "bun scripts/export-pdf.ts",
     "screenshots": "playwright test -c playwright.screenshots.config.ts"
   },
   "dependencies": {

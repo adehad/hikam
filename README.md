@@ -8,7 +8,7 @@ The Hikam (aphorisms) of Ibn ʿAṭāʾillāh al-Iskandarī, with Arabic and Eng
 | Glossary         | `data/glossary.ts`         | Terms with Arabic, transliteration, rendering and note                                 |
 | Review questions | `data/review-questions.ts` | Open questions for the translator, keyed by aphorism number                            |
 | Qur'an text      | `data/quran/`              | KFGQPC Hafs data, split per surah into `public/quran/` at build                        |
-| Site             | `src/`                     | Static Astro site: index, `/hikam/[n]`, `/glossary`, `/edit`                           |
+| Site             | `src/`                     | Static Astro site: index, `/hikam/[n]`, `/glossary`, `/export`, `/edit`                |
 | API              | `worker/`                  | Cloudflare Worker (Hono) over D1: commentaries, base-text revisions, glossary, sign-in |
 
 One Worker serves both: static files from `dist/`, and everything under `/api/*`. The site installs as an app and keeps the aphorisms a reader has opened available offline.
@@ -41,7 +41,8 @@ Requires:
 
 - [Bun](https://bun.sh) for everything except the Cloudflare CLI.
 - [Node.js](https://nodejs.org) in the range that `engines.node` in `package.json` names, for the Cloudflare CLI ([`cf`](https://developers.cloudflare.com/cf/)). cf cannot load its configuration on Bun, so the scripts that use it run the `node` on `PATH`. `.node-version` pins the major version for fnm, nvm and CI.
-- [uv](https://docs.astral.sh/uv/) for the extraction scripts.
+- [uv](https://docs.astral.sh/uv/) for the extraction scripts and the PDF text test.
+- Chromium through Playwright for the PDF test and export: install it once with `bunx playwright install chromium`.
 
 ```sh
 bun install            # also installs the lefthook pre-commit hooks
@@ -163,6 +164,36 @@ Each aphorism opens under a sarlawh, an illuminated headpiece (`src/components/H
 - the number in Roman and Arabic-Indic numerals in roundels either side.
 
 Its colours are the `--s-*` tokens in `src/styles/tokens.css`, so it follows the theme.
+
+## Print and PDF
+
+`/export` picks the aphorisms (`12`, `1-12`, `3, 6, 21, 46` or `all`; a list keeps its order), the format, the theme and whether to include the commentaries and the translator's notes. Each aphorism page links to it with that aphorism chosen. The form opens `/export/print`, which lays out one sheet per aphorism for the browser's print dialog, where Save as PDF gives the file.
+
+| Format     | Sheet                  |
+| ---------- | ---------------------- |
+| Slide 4:3  | 10 × 7.5 in            |
+| Slide 16:9 | 13.333 × 7.5 in        |
+| A4 page    | 210 × 297 mm, portrait |
+
+- The print view takes the newest site revision of each text, as the aphorism pages do, and the commentaries from the API.
+- Type is scaled down until a sheet fits. Notes that do not fit beside the aphorism flow onto continuation sheets, and a long note splits between paragraphs.
+- `src/scripts/print/sheets.ts` does the layout and `src/styles/print.css` the look. The headpiece is the site's `src/components/Headpiece.astro`, rendered once per aphorism into a `<template>` on the print page.
+
+The same export from the command line, after `bun run build`:
+
+```sh
+bun run export:pdf -- --set 1-12 --size 4:3 --theme dark [--annotations] [--notes] [--api <origin>] [--out <file>]
+```
+
+It serves `dist/` locally, prints the view with headless Chromium at the CSS page size, and writes to `exports/`. Site revisions and commentaries come from `--api`: the deployed site, or `http://localhost:8787` from `bun run dev:worker`. Without it the repository text is used and `--annotations` is refused. It fails if any sheet still clips its text.
+
+### Arabic in the PDF
+
+Chromium writes each shaped cluster (a letter with its harakat) with its Unicode in logical order as `/ActualText`, inside `/ReversedChars` runs in visual order. General extractors (MuPDF, Poppler, Xpdf) reorder the glyphs by position and misplace the marks, so `scripts/pdf_text.py` reads the content stream as the PDF specification defines those markers. `src/scripts/print/sheets.pdf.test.ts` prints sheets and checks that their Arabic reads back unchanged after NFC.
+
+```sh
+uv run scripts/pdf_text.py exports/hikam-1_12-4x3-dark.pdf
+```
 
 ## Search
 

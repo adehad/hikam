@@ -9,3 +9,4 @@ __pycache__/
 public/quran/
 test-results/
 playwright-report/
+exports/
