@@ -218,9 +218,9 @@ export const reviewQuestions = {
           id: "121-murib",
           topic: "rendering",
           question:
-            "murīb is ambiguous: one in doubt, or one who is suspect. The draft reads it as one unsure of his sincerity, who should be content to escape blame.",
+            "murīb is ambiguous: one in doubt, or one who is suspect. The draft reads it as one unsure of their sincerity, who should be content to escape blame.",
           options: [
-            '"one who doubts his own sincerity"',
+            '"one who doubts their own sincerity"',
             '"one who is under suspicion"',
             '"the doubter", leaving the object open',
           ],
@@ -347,9 +347,9 @@ export const reviewQuestions = {
           question:
             'The closing passives yuhtadā and yuqtadā are impersonal. The draft names "others" as the subject.',
           options: [
-            '"by his remembrance others are guided and by his light others follow"',
-            '"by his remembrance guidance is found, and by his light he is followed"',
-            '"by his remembrance one is guided, and by his light one is led"',
+            '"by their remembrance others are guided and by their light others follow"',
+            '"by their remembrance guidance is found, and by their light they are followed"',
+            '"by their remembrance one is guided, and by their light one is led"',
           ],
         },
       ],

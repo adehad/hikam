@@ -312,7 +312,7 @@ export const hikam = [
     arabic:
       "الكونُ كلُّهُ ظُلْمَةٌ وإِنَّما أَنارَهُ ظُهورُ الحقِّ فيهِ. فَمَنْ رَأى الكَوْنَ وَلَمْ يَشْهَدْهُ فيهِ أَوْ عِنْدَهُ أَوْ قَبْلَهُ أَوْ بَعْدَه فَقَدْ أَعْوَزَهُ وُجودُ الأَنْوارِ وَحُجِبَتْ عَنْهُ شُموسُ المَعارِفِ بِسُحُبِ الآثارِ.",
     english: {
-      text: "The created world (kawn) is all darkness; it is lit only by the manifestation of the Real (al-Ḥaqq) within it. Whoever sees the created world without witnessing Him in it, with it, before it or after it has been deprived of lights, and the suns of knowledge of Allah (maʿārif) are hidden from him behind the clouds of traces (āthār).",
+      text: "The created world (kawn) is all darkness; it is lit only by the manifestation of the Real (al-Ḥaqq) within it. Whoever sees the created world without witnessing Him in it, with it, before it or after it has been deprived of lights, and the suns of knowledge of Allah (maʿārif) are hidden from them behind the clouds of traces (āthār).",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "maʿārif: the plural of maʿrifa, the knowings of Allah granted to the heart. āthār: created effects that point to their Maker.",
@@ -786,7 +786,7 @@ export const hikam = [
     arabic:
       "أَصْلُ كُلِّ مَعْصِيَةٍ وَغَفْلَةٍ وَشَهْوَةٍ؛ الرِّضا عَنِ النَّفْسِ. وَأَصْلُ كُلِّ طاعَةٍ وَيَقَظَةٍ وَعِفَّةٍ؛ عَدَمُ الرِّضا مِنْكَ عَنْها. وَلَئِنْ تَصْحَبَ جاهِلاً لا يَرْضى عَنْ نَفْسِهِ خَيرٌ لَكَ مِنْ أَنْ تَصْحَبَ عالِماً يَرْضى عَنْ نَفْسِهِ. فأَيُّ عِلْمٍ لِعالِمٍ يَرْضى عَنْ نَفْسِهِ. وَأَيُّ جَهْلٍ لِجاهِلٍ لا يَرْضى عَنْ نَفْسِهِ.",
     english: {
-      text: "The root of all disobedience, heedlessness and desire is contentment with the ego (nafs); the root of all obedience, wakefulness and restraint is your discontent with it. Companionship with an ignorant man who is not pleased with himself is better for you than companionship with a scholar who is. For what knowledge does a self-satisfied scholar possess? And what ignorance does an ignorant man possess who is dissatisfied with himself?",
+      text: "The root of all disobedience, heedlessness and desire is contentment with the ego (nafs); the root of all obedience, wakefulness and restraint is your discontent with it. Companionship with an ignorant person who is not pleased with themselves is better for you than companionship with a scholar who is. For what knowledge does a self-satisfied scholar possess? And what ignorance does an ignorant person possess who is dissatisfied with themselves?",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -870,7 +870,7 @@ export const hikam = [
     arabic:
       "لا تَرْفَعَنَّ إلى غَيْرِهِ حاجَةً هُوَ مُوْرِدُها عَلَيْكَ. فَكَيْفَ يَرْفَعُ غَيْرُهُ ما كانَ هُوَ لَهُ واضِعاً. مَنْ لا يَسْتَطيعُ أَنْ يَرْفَعَ حاجَةً عَنْ نَفْسِهِ فَكَيْفَ يَسْتَطيعُ أنْ يَكونَ لَها عَنْ غَيْرِهِ رافِعاً.",
     english: {
-      text: "Do not raise to anyone but Him a need He Himself has brought down upon you. How can another lift what He has set down? And one who cannot lift a need from himself, how can he lift it from someone else?",
+      text: "Do not raise to anyone but Him a need He Himself has brought down upon you. How can another lift what He has set down? And those who cannot lift a need from themselves, how can they lift it from someone else?",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "Wordplay on rafaʿa (to raise a petition; to lift a burden) is kept with 'raise / lift'.",
@@ -914,7 +914,7 @@ export const hikam = [
     arabic:
       "العَجَبُ كُلُّ العَجَبِ مِمَّنْ يَهْرُبُ مِمَّنْ لا انْفِكاكَ لَهُ عَنْهُ، وَيَطْلُبُ ما لا بَقاءَ لَهُ مَعَهُ ﴿فَإِنَّهَا لَا تَعْمَى الْأَبْصَارُ وَلَكِنْ تَعْمَى الْقُلُوبُ الَّتِي فِي الصُّدُورِ﴾",
     english: {
-      text: "How utterly strange is the one who flees from Him from whom he can never be free, and seeks what will never remain with him! 'For truly, the eyes do not go blind; it is the hearts within the breasts that go blind' (Qurʾān 22:46).",
+      text: "How utterly strange are those who flee from Him from whom they can never be free, and seek what will never remain with them! 'For truly, the eyes do not go blind; it is the hearts within the breasts that go blind' (Qurʾān 22:46).",
       translator: "Dr Yusuf Chaudhary",
       terms: [],
     },
@@ -1085,7 +1085,7 @@ export const hikam = [
     arabic:
       "لا يَعْظُمِ الذَنْبُ عِنْدَكَ عَظَمَةً تَصُدُّكَ عَنْ حُسْنِ الظَّنِّ باللهِ تَعالى، فإنَّ مَنْ عَرَفَ رَبَّهُ اسْتَصْغَرَ في جَنْبِ كَرَمِهِ ذَنْبَهُ.",
     english: {
-      text: "Let no sin loom so large for you that it bars you from thinking well of Allah, exalted is He; for whoever knows his Lord deems his sin small beside His generosity.",
+      text: "Let no sin loom so large for you that it bars you from thinking well of Allah, exalted is He; for whoever knows their Lord deems their sin small beside His generosity.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -1220,7 +1220,7 @@ export const hikam = [
     arabic:
       "النّورُ جُنْدُ القَلْبِ، كَما أَنَّ الظُّلْمَةَ جُنْدُ النَفْسِ. فإذا أرادَ اللهُ أنْ يَنْصُرَ عَبْدَهُ أَمَدَّهُ بِجُنودِ الأَنْوارِ وَقَطَعَ عَنْهُ مَدَدَ الظُّلَمِ وَالأَغْيارِ.",
     english: {
-      text: "Light is the heart's army, just as the ego's (nafs) army is darkness. When Allah wishes to grant His servant victory, He reinforces him with legions of lights and severs the supply of darkness and of things other than Him (aghyār).",
+      text: "Light is the heart's army, just as the ego's (nafs) army is darkness. When Allah wishes to grant His servant victory, He reinforces that servant with legions of lights and severs the supply of darkness and of things other than Him (aghyār).",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -1414,9 +1414,10 @@ export const hikam = [
     arabic:
       "مِنْ جَهْلِ المُريدِ أنْ يُسيءَ الأَدَبَ فَتُؤَخَّرَ العُقوبةُ عَنْهُ، فَيَقولَ: لَوْ كَانَ هذا سُوءَ أَدَبٍ لَقَطَعَ الإِمْدادَ وَأَوْجَبَ الإِبْعادَ. فَقَدْ يَقْطَعُ المَدَدَ عَنْهُ مِنْ حَيْثُ لا يَشْعُرُ، وَلَوْ لَمْ يَكُنْ إلّا مَنْعُ المَزيدِ. وَقَدْ يُقامُ مَقامَ البُعْدَ وَهُوَ لا يَدْري، وَلَوْ لَمْ يَكُنْ إلّا أنْ يُخَلِّيَكَ وَما تُريدُ.",
     english: {
-      text: "It is part of the aspirant's (murīd) ignorance that he behaves without courtesy (adab) and, when his punishment is delayed, says: 'Had this been discourtesy, He would have cut off His support and decreed my banishment.' Yet support may be cut off from him without his perceiving it, even if only by the withholding of increase; and he may be set in the station of distance without knowing it, even if it be only that He leaves you to your own wishes.",
+      text: "It is part of the aspirant's (murīd) ignorance that they behave without courtesy (adab) and, when their punishment is delayed, say: 'Had this been discourtesy, He would have cut off His support and decreed my banishment.' Yet support may be cut off from them without their perceiving it, even if only by the withholding of increase; and they may be set in the station of distance without knowing it, even if it be only that He leaves you to your own wishes.",
       translator: "Dr Yusuf Chaudhary",
-      notes: "The shift from 'him' to 'you' in the last clause is in the Arabic and is kept.",
+      notes:
+        "The shift from the aspirant to 'you' in the last clause is in the Arabic and is kept.",
       terms: [
         {
           slug: "murid",
@@ -1444,7 +1445,7 @@ export const hikam = [
     arabic:
       "إذا رَأَيْتَ عَبْداً أقامَهُ اللهُ تَعالى بِوجودِ الأوْرادِ، وَأَدامَهُ عَلَيْها مَعَ طولِ الإمْدادِ، فَلا تَسْتَحْقِرَنَّ ما مَنَحَهُ مَوْلاهُ لِأَنَّكَ لَمْ تَرَ عَلَيْهِ سِيما العارِفينَ وَلا بَهْجَةَ المُحِبّينَ؛ فَلَوْلا وارِدٌ ما كانَ وِرْدٌ.",
     english: {
-      text: "Should you see a servant whom Allah, exalted is He, has set to the keeping of litanies (awrād) and kept constant in them with long-continued support, do not belittle what his Master has granted him because you do not see on him the marks of the knowers of Allah or the radiance of the lovers. Were there no inward arrival (wārid), there would be no litany (wird).",
+      text: "Should you see a servant whom Allah, exalted is He, has set to the keeping of litanies (awrād) and kept constant in them with long-continued support, do not belittle what their Master has granted them because you do not see on them the marks of the knowers of Allah or the radiance of the lovers. Were there no inward arrival (wārid), there would be no litany (wird).",
       translator: "Dr Yusuf Chaudhary",
       notes: "Wordplay wārid / wird cannot be kept in English.",
       terms: [
@@ -1519,7 +1520,7 @@ export const hikam = [
     arabic:
       "مَنْ رَأيْتَهُ مُجيباً عَنْ كُلِّ ما سُئِلَ، وَمُعَبِّراً عَنْ كُلِّ ما شَهِدَ، وَذاكِراً كُلَّ ما عَلِمَ، فاسْتَدِلَّ بِذلِكَ عَلى وُجودِ جَهْلِهِ.",
     english: {
-      text: "When you see someone answering everything he is asked, giving expression to everything he witnesses and mentioning everything he knows, take that as proof of his ignorance.",
+      text: "When you see someone answering everything they are asked, giving expression to everything they witness and mentioning everything they know, take that as proof of their ignorance.",
       translator: "Dr Yusuf Chaudhary",
       terms: [],
     },
@@ -1547,7 +1548,7 @@ export const hikam = [
     pages: [20],
     arabic: "مَنْ وَجَدَ ثَمَرَةَ عَمَلِهِ عاجِلاً فَهُوَ دَليلٌ عَلى وُجودِ القَبولِ آجلاً.",
     english: {
-      text: "One who finds the fruit of his deed here and now has a sign that it will be accepted hereafter.",
+      text: "One who finds the fruit of their deed here and now has a sign that it will be accepted hereafter.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -1627,7 +1628,7 @@ export const hikam = [
     arabic:
       "ما العارِفُ مَنْ إذا أَشارَ وَجَدَ الحَقَّ أَقرَبَ إلَيْهِ مِنْ إِشارَتِهِ. بَلِ العارِفُ مَنْ لا إِشارَةَ لَهُ، لِفَنائِهِ في وُجودِهِ وَانْطِوائِهِ في شُهودِهِ.",
     english: {
-      text: "The knower of Allah (ʿārif) is not one who, when he makes an allusion (ishāra), finds the Real nearer to him than his allusion. Rather, the knower is one who has no allusion, because of his extinction (fanāʾ) in His existence and his being enfolded in witnessing Him.",
+      text: "The knower of Allah (ʿārif) is not one who, when they make an allusion (ishāra), finds the Real nearer to them than their allusion. Rather, the knower is one who has no allusion, because of their extinction (fanāʾ) in His existence and their being enfolded in witnessing Him.",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "ishāra: the Sufi language of hint and pointing, as opposed to plain statement (ʿibāra).",
@@ -1931,7 +1932,7 @@ export const hikam = [
     pages: [23],
     arabic: "مَنْ عَبَدَه لِشَيْءٍ يَرْجوهُ مِنْهُ أَوْ لِيَدْفَعَ بِطاعَتِهِ وُرودَ العُقوبَةِ عَنْهُ، فَما قامَ بِحَقِّ أَوْصافِهِ.",
     english: {
-      text: "Whoever worships Him for something he hopes to gain from Him, or to ward off punishment from himself by his obedience, has not fulfilled what His attributes demand.",
+      text: "Whoever worships Him in hope of gaining something from Him, or to ward off punishment from themselves by their obedience, has not fulfilled what His attributes demand.",
       translator: "Dr Yusuf Chaudhary",
       terms: [],
     },
@@ -2317,7 +2318,7 @@ export const hikam = [
     pages: [27],
     arabic: "لَيْسَ كُلُّ مَنْ ثَبَتَ تَخْصيصُهُ كَمُلَ تَخْليصُهُ.",
     english: {
-      text: "Not everyone whose special election (takhṣīṣ) is established has completed his purification (takhlīṣ).",
+      text: "Not everyone whose special election (takhṣīṣ) is established has completed their purification (takhlīṣ).",
       translator: "Dr Yusuf Chaudhary",
       notes: "Rhyme takhṣīṣ / takhlīṣ cannot be kept.",
       terms: [
@@ -2385,7 +2386,7 @@ export const hikam = [
     pages: [28],
     arabic: "الغافِلُ إذا أَصْبَحَ يَنْظُرُ ماذا يَفْعَلُ، وَالعاقِلُ يَنْظُرُ ماذا يَفْعَلُ اللهُ بِهِ.",
     english: {
-      text: "The heedless man, when morning comes, considers what he will do; the man of intellect considers what Allah will do with him.",
+      text: "The heedless person, when morning comes, considers what they will do; the person of intellect considers what Allah will do with them.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -2394,7 +2395,7 @@ export const hikam = [
         },
         {
           slug: "aqil",
-          rendering: "man of intellect",
+          rendering: "person of intellect",
         },
       ],
     },
@@ -2538,10 +2539,10 @@ export const hikam = [
     pages: [30],
     arabic: "مَتى طَلَبْتَ عِوَضاً عَلى عَمَلٍ، طولِبْتَ بِوجودِ الصِّدْقِ فيهِ. وَيَكْفي المُريبَ وِجْدانُ السَّلامَةِ.",
     english: {
-      text: "If you seek recompense (ʿiwaḍ) for any deed, you will be asked to show the truthfulness in it. For one who doubts his own sincerity, it is enough to come away safe.",
+      text: "If you seek recompense (ʿiwaḍ) for any deed, you will be asked to show the truthfulness in it. For one who doubts their own sincerity, it is enough to come away safe.",
       translator: "Dr Yusuf Chaudhary",
       notes:
-        "murīb is ambiguous: 'one in doubt' or 'one who is suspect'. Read as one unsure of his sincerity, who should be content to escape blame.",
+        "murīb is ambiguous: 'one in doubt' or 'one who is suspect'. Read as one unsure of their sincerity, who should be content to escape blame.",
       terms: [
         {
           slug: "iwad",
@@ -2553,7 +2554,7 @@ export const hikam = [
         },
         {
           slug: "murib",
-          rendering: "one who doubts his own sincerity",
+          rendering: "one who doubts their own sincerity",
         },
       ],
     },
@@ -2803,7 +2804,7 @@ export const hikam = [
     arabic:
       "ما صَحِبَكَ إلا مَنْ صَحِبَكَ وَهُوَ بِعَيْبِكَ عَليمٌ، وَلَيْسَ ذلِكَ إلَّا مَوْلاكَ الكَريم. خَيْرُ مَنْ تَصْحَبُ مَنْ يَطْلُبُكَ لَكَ لا لِشَيْءٍ يَعودُ مِنْكَ إليهِ.",
     english: {
-      text: "No one has truly kept you company except one who keeps you company knowing your faults, and that is none but your Generous Master. The best companion is one who seeks you for your own sake, not for anything that comes back to him from you.",
+      text: "No one has truly kept you company except one who keeps you company knowing your faults, and that is none but your Generous Master. The best companion is one who seeks you for your own sake, not for anything that comes back to them from you.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -2949,7 +2950,7 @@ export const hikam = [
     pages: [34],
     arabic: "المؤمِنُ إذا مُدِحَ اسْتَحْيا مِنَ اللهِ تَعالى أنْ يُثْنى عَلَيْهِ بِوَصْفٍ لا يَشْهَدُهُ مِنْ نَفْسِهِ.",
     english: {
-      text: "The believer, when praised, feels shame before Allah, exalted is He, at being lauded for a quality he cannot find in himself.",
+      text: "The believer, when praised, feels shame before Allah, exalted is He, at being lauded for a quality they cannot find in themselves.",
       translator: "Dr Yusuf Chaudhary",
       terms: [],
     },
@@ -2960,10 +2961,10 @@ export const hikam = [
     pages: [35],
     arabic: "أجْهَلُ النّاسِ مَنْ تَرَكَ يَقينَ ما عِنْدَهُ لِظَنِّ ما عِنْدَ النّاسِ.",
     english: {
-      text: "The most ignorant of people is one who abandons the certainty he has for the opinion that people hold.",
+      text: "The most ignorant of people is one who abandons the certainty they have for the opinion that people hold.",
       translator: "Dr Yusuf Chaudhary",
       notes:
-        "Commentators: the certainty he has of his own faults, set aside for people's good opinion of him.",
+        "Commentators: the certainty one has of one's own faults, set aside for people's good opinion of oneself.",
       terms: [
         {
           slug: "yaqin-zann",
@@ -3233,7 +3234,7 @@ export const hikam = [
     arabic:
       "مَنْ اطَّلَعَ عَلى أسْرارِ العِبادِ وَلَمْ يَتَخَلَّقْ بالرَّحْمَةِ الإلهِيَّةِ كانَ اطِّلاعُهُ فِتْنَةً عَلَيْهِ وَسَبَباً لِجَرِّ الوَبال إليهِ.",
     english: {
-      text: "Whoever looks into the secrets of servants without taking on the character of divine mercy finds that his insight becomes a trial (fitna) to him and draws ruin upon him.",
+      text: "Whoever looks into the secrets of servants without taking on the character of divine mercy finds that their insight becomes a trial (fitna) to them and draws ruin upon them.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -3669,7 +3670,7 @@ export const hikam = [
     arabic:
       "مَنْ عَبَّرَ مِنْ بِساطِ إحْسانِهِ أَصْمَتَتْهُ الإساءةُ، وَمَنْ عَبَّرَ مِنْ بِساطِ إحْسانِ اللهِ إلَيْهِ لَمْ يَصْمُتْ إذا أساءَ.",
     english: {
-      text: "Whoever speaks from the ground of his own good conduct is silenced when he does wrong; whoever speaks from the ground of Allah's benevolence towards him is not silenced when he does wrong.",
+      text: "Whoever speaks from the ground of their own good conduct is silenced when they do wrong; whoever speaks from the ground of Allah's benevolence towards them is not silenced when they do wrong.",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "iḥsān is the servant's good conduct in the first clause and Allah's benevolence in the second. bisāṭ: lit. 'carpet', the footing one stands on.",
@@ -3722,7 +3723,7 @@ export const hikam = [
     pages: [42],
     arabic: "مَنْ أُذِنَ لهُ في التَّعْبيرِ فُهِمَتْ في مَسامِعِ الخَلْقِ عِبارَتُهُ، وَجُلِّيَتْ إلَيْهِمْ إشارَتُهُ.",
     english: {
-      text: "Whoever has been granted leave to give expression, his words are understood in the ears of creatures and his allusion (ishāra) is made clear to them.",
+      text: "Whoever has been granted leave to give expression, their words are understood in the ears of creatures and their allusion (ishāra) is made clear to them.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -3820,7 +3821,7 @@ export const hikam = [
     arabic:
       "لا يَنْبَغي لِلسّالِكِ أنْ يُعَبِّرَ عَنْ وارِداتِهِ؛ فإنَّ ذلِكَ يُقِلَّ عَمَلَها في قَلبِهِ وَيَمْنَعْهُ وُجودَ الصِّدْقِ مَعَ رَبِّهِ.",
     english: {
-      text: "The wayfarer should not speak of his inward arrivals (wāridāt), for that lessens their working in his heart and keeps him from truthfulness with his Lord.",
+      text: "The wayfarer should not speak of their inward arrivals (wāridāt), for that lessens the working of those arrivals in the heart and keeps the wayfarer from truthfulness with their Lord.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -3863,7 +3864,7 @@ export const hikam = [
     arabic:
       "رُبَّما اسْتَحْيا العارِفُ أنْ يَرفَعَ حاجَتَهُ إلى مَوْلاهُ اكْتِفاءً بِمَشيئَتِهِ. فَكَيْفَ لا يَسْتَحْيي أنْ يَرْفَعَها إلى خَليقَتِهِ.",
     english: {
-      text: "The knower of Allah (ʿārif) may be ashamed to raise his need to his Master, content with His will; how then should he not be ashamed to raise it to His creatures?",
+      text: "The knower of Allah (ʿārif) may be ashamed to raise their need to their Master, content with His will; how then should they not be ashamed to raise it to His creatures?",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -3987,7 +3988,7 @@ export const hikam = [
     arabic:
       "مَنْ اسْتَغْرَبَ أنْ يُنْقِذَهُ اللهُ مِنْ شَهْوَتِهِ، وَأنْ يُخْرِجَهُ مِنْ وُجودِ غَفْلَتِهِ. فَقَدِ اسْتَعْجَزَ القُدْرَةَ الإلهِيَّة ﴿وَكَانَ اللهُ عَلَى كُلِّ شَيْءٍ مُقْتَدِرًا﴾",
     english: {
-      text: "Whoever thinks it strange that Allah should rescue him from his desire and bring him forth from his heedlessness has deemed the divine power incapable. 'And Allah has power over all things' (Qurʾān 18:45).",
+      text: "Whoever thinks it strange that Allah should rescue them from their desire and bring them forth from their heedlessness has deemed the divine power incapable. 'And Allah has power over all things' (Qurʾān 18:45).",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -4018,7 +4019,7 @@ export const hikam = [
     pages: [45],
     arabic: "مَنْ لَمْ يَعْرِفْ قَدْرَ النِّعَمِ بِوجْدانِها عَرَفَها بِوُجودِ فُقْدانِها.",
     english: {
-      text: "Whoever does not know the worth of blessings while he has them learns it when they are lost.",
+      text: "Whoever does not know the worth of blessings while possessing them learns it when they are lost.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -4723,7 +4724,7 @@ export const hikam = [
     arabic:
       "مَنْ أثْبَتَ لِنَفْسِهِ تَواضُعاً فَهُوَ المُتَكَبِّرُ حَقّاً. إذْ لَيْسَ التَّواضُعُ إلّا عَنْ رِفْعَهٍ. فَمَتى أثْبَتَّ لِنَفْسِكَ تَواضُعاً فَأنْتَ المُتَكَبِّرُ حَقّاً.",
     english: {
-      text: "Whoever ascribes humility to himself is truly arrogant, for humility can only come down from a height. So whenever you ascribe humility to yourself, you are truly arrogant.",
+      text: "Whoever ascribes humility to themselves is truly arrogant, for humility can only come down from a height. So whenever you ascribe humility to yourself, you are truly arrogant.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -4744,12 +4745,12 @@ export const hikam = [
     arabic:
       "لَيْسَ المُتَواضعُ الَّذي إذا تَواضَعَ رَأى أنَّهُ فَوْقَ ما صَنَعَ. وَلكِنَّ المُتَواضعَ الَّذي إذا تَواضَعَ رَأى أنَّهُ دُونَ ما صَنَعَ.",
     english: {
-      text: "The humble one is not he who, when he humbles himself, sees himself as above what he has done; the humble one is he who, when he humbles himself, sees himself as beneath what he has done.",
+      text: "The humble are not those who, when they humble themselves, see themselves as above what they have done; the humble are those who, when they humble themselves, see themselves as beneath what they have done.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
           slug: "mutawadi",
-          rendering: "the humble one",
+          rendering: "the humble",
         },
       ],
     },
@@ -4799,12 +4800,12 @@ export const hikam = [
     arabic:
       "المُؤْمِنُ يَشْغَلُهُ الثَّناءُ عَلى اللهِ عَنْ أنْ يَكونَ لِنَفْسِهِ شاكِراً. وَتَشْغَلُهُ حُقوقُ اللهِ عَنْ أنْ يَكونَ لِحُظوظِهِ ذاكِراً.",
     english: {
-      text: "The believer is so taken up with praising Allah that he does not thank himself, and so taken up with Allah's rights that he does not remember his own interests.",
+      text: "The believer is so taken up with praising Allah that they do not thank themselves, and so taken up with Allah's rights that they do not remember their own interests.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
           slug: "huzuz",
-          rendering: "his own interests",
+          rendering: "their own interests",
         },
       ],
     },
@@ -4816,7 +4817,7 @@ export const hikam = [
     arabic:
       "لَيْسَ المُحِبُّ الَّذي يَرْجو مِنْ مَحْبوبِهِ عِوَضاً أوْ يَطْلُبُ مِنهُ غَرَضاً، فَإنَّ المُحِبَّ مَنْ يَبْذُلُ لَكَ، لَيْسَ المُحِبُّ مَنْ تَبْذُلُ لَهُ.",
     english: {
-      text: "The lover is not one who hopes for recompense from his beloved or seeks some aim from him. The lover is the one who gives himself to you; the lover is not the one to whom you give.",
+      text: "The lover is not one who hopes for recompense from their beloved or seeks some aim from them. The lover is the one who gives to you; the lover is not the one to whom you give.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -4906,7 +4907,7 @@ export const hikam = [
     pages: [54],
     arabic: "الكائِنُ في الكَونِ، وَلَمْ تُفْتَحْ لَهُ مَيادينُ الغُيوبِ، مَسْجونٌ بِمُحيطاتِهِ، وَمَحْصورٌ في هَيْكَلِ ذاتِهِ.",
     english: {
-      text: "Whoever is in the created world without the fields of the unseen being opened to him is imprisoned by what surrounds him and confined in the frame of his own self.",
+      text: "Whoever is in the created world without the fields of the unseen being opened to them is imprisoned by what surrounds them and confined in the frame of their own self.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {
@@ -5089,7 +5090,7 @@ export const hikam = [
     arabic:
       "ذاكِرٌ ذَكَرَ لِيَسْتَنيرَ قَلْبُهُ فَكانَ ذاكِراً، وَذاكِرٌ اسْتَنارَ قَلْبُهُ فَكانَ ذاكِراً، وَالَّذي اسْتَوَتْ أذْكارُهُ وَأنْوارُهُ فَبِذِكْرِهِ يُهْتَدى وَبِنورِهِ يُقْتَدى.",
     english: {
-      text: "One remembers so that his heart may be illumined, and so he is one who remembers; another's heart has been illumined, and so he is one who remembers. As for the one whose remembrance and lights are equal, by his remembrance others are guided and by his light others follow.",
+      text: "One remembers so that their heart may be illumined, and so is one who remembers; another, whose heart has been illumined, is thereby one who remembers. As for the one whose remembrance and lights are equal, by their remembrance others are guided and by their light others follow.",
       translator: "Dr Yusuf Chaudhary",
       notes:
         "The final passives (yuhtadā, yuqtadā) are impersonal; read as others being guided and following.",
@@ -5197,7 +5198,7 @@ export const hikam = [
     arabic:
       "مَنْ بُورِكَ لَهُ في عُمُرِهِ أدْرَكَ في يَسيرٍ مِنَ الزَّمَنِ مِنْ مِنَنِ اللهِ تَعالى ما لا يَدْخُلُ تَحْتَ دَوائِرِ العِبارَةِ وَلا تَلْحَقُهُ الإشارَةِ.",
     english: {
-      text: "Whoever is blessed in his lifetime attains in a short span such favours from Allah, exalted is He, as no expression can encompass and no allusion can reach.",
+      text: "Whoever is blessed in their lifetime attains in a short span such favours from Allah, exalted is He, as no expression can encompass and no allusion can reach.",
       translator: "Dr Yusuf Chaudhary",
       terms: [
         {

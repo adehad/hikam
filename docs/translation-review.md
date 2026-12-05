@@ -129,7 +129,7 @@ Confidence in the current English: medium.
 
 <p dir="rtl" lang="ar">ما العارِفُ مَنْ إذا أَشارَ وَجَدَ الحَقَّ أَقرَبَ إلَيْهِ مِنْ إِشارَتِهِ. بَلِ العارِفُ مَنْ لا إِشارَةَ لَهُ، لِفَنائِهِ في وُجودِهِ وَانْطِوائِهِ في شُهودِهِ.</p>
 
-> The knower of Allah (ʿārif) is not one who, when he makes an allusion (ishāra), finds the Real nearer to him than his allusion. Rather, the knower is one who has no allusion, because of his extinction (fanāʾ) in His existence and his being enfolded in witnessing Him.
+> The knower of Allah (ʿārif) is not one who, when they make an allusion (ishāra), finds the Real nearer to them than their allusion. Rather, the knower is one who has no allusion, because of their extinction (fanāʾ) in His existence and their being enfolded in witnessing Him.
 
 **Question (rendering):** ishāra is the Sufi language of hint and pointing, as against plain statement (ʿibāra). Which English word?
 
@@ -199,11 +199,11 @@ Confidence in the current English: medium.
 
 <p dir="rtl" lang="ar">مَتى طَلَبْتَ عِوَضاً عَلى عَمَلٍ، طولِبْتَ بِوجودِ الصِّدْقِ فيهِ. وَيَكْفي المُريبَ وِجْدانُ السَّلامَةِ.</p>
 
-> If you seek recompense (ʿiwaḍ) for any deed, you will be asked to show the truthfulness in it. For one who doubts his own sincerity, it is enough to come away safe.
+> If you seek recompense (ʿiwaḍ) for any deed, you will be asked to show the truthfulness in it. For one who doubts their own sincerity, it is enough to come away safe.
 
-**Question (rendering):** murīb is ambiguous: one in doubt, or one who is suspect. The draft reads it as one unsure of his sincerity, who should be content to escape blame.
+**Question (rendering):** murīb is ambiguous: one in doubt, or one who is suspect. The draft reads it as one unsure of their sincerity, who should be content to escape blame.
 
-1. "one who doubts his own sincerity" (current)
+1. "one who doubts their own sincerity" (current)
 2. "one who is under suspicion"
 3. "the doubter", leaving the object open
 
@@ -311,13 +311,13 @@ Confidence in the current English: medium.
 
 <p dir="rtl" lang="ar">ذاكِرٌ ذَكَرَ لِيَسْتَنيرَ قَلْبُهُ فَكانَ ذاكِراً، وَذاكِرٌ اسْتَنارَ قَلْبُهُ فَكانَ ذاكِراً، وَالَّذي اسْتَوَتْ أذْكارُهُ وَأنْوارُهُ فَبِذِكْرِهِ يُهْتَدى وَبِنورِهِ يُقْتَدى.</p>
 
-> One remembers so that his heart may be illumined, and so he is one who remembers; another's heart has been illumined, and so he is one who remembers. As for the one whose remembrance and lights are equal, by his remembrance others are guided and by his light others follow.
+> One remembers so that their heart may be illumined, and so is one who remembers; another, whose heart has been illumined, is thereby one who remembers. As for the one whose remembrance and lights are equal, by their remembrance others are guided and by their light others follow.
 
 **Question (rendering):** The closing passives yuhtadā and yuqtadā are impersonal. The draft names "others" as the subject.
 
-1. "by his remembrance others are guided and by his light others follow" (current)
-2. "by his remembrance guidance is found, and by his light he is followed"
-3. "by his remembrance one is guided, and by his light one is led"
+1. "by their remembrance others are guided and by their light others follow" (current)
+2. "by their remembrance guidance is found, and by their light they are followed"
+3. "by their remembrance one is guided, and by their light one is led"
 
 ## 257
 

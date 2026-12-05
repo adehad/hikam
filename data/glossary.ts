@@ -107,7 +107,7 @@ export const glossaryTerms = [
     slug: "aqil",
     arabic: "العاقل",
     transliteration: "ʿāqil",
-    rendering: "man of intellect",
+    rendering: "person of intellect",
   },
   {
     slug: "arbab-al-makina-wa-l-muhaqqiqin",
@@ -590,7 +590,7 @@ export const glossaryTerms = [
     slug: "huzuz",
     arabic: "حظوظ",
     transliteration: "ḥuẓūẓ",
-    rendering: "his own interests",
+    rendering: "their own interests",
   },
   {
     slug: "ibara",
@@ -1108,7 +1108,7 @@ export const glossaryTerms = [
     slug: "murib",
     arabic: "المريب",
     transliteration: "murīb",
-    rendering: "one who doubts his own sincerity",
+    rendering: "one who doubts their own sincerity",
   },
   {
     slug: "murid",
@@ -1162,7 +1162,7 @@ export const glossaryTerms = [
     slug: "mutawadi",
     arabic: "المتواضع",
     transliteration: "mutawāḍiʿ",
-    rendering: "the humble one",
+    rendering: "the humble",
   },
   {
     slug: "muwafaqat",
