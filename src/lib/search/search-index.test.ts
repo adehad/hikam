@@ -1,6 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import {
+  createNotesIndex,
   createSearchIndex,
+  exportNotesIndex,
+  importNotesIndex,
+  noteSnippet,
+  searchNoteIds,
   exportSearchIndex,
   importSearchIndex,
   searchIds,
@@ -62,5 +67,38 @@ describe("search index", () => {
     const restored = importSearchIndex(exportSearchIndex(index));
     expect(searchIds(restored, "tajrid")).toEqual([2]);
     expect(searchIds(restored, "الاقدار")).toEqual([3]);
+  });
+});
+
+describe("translator's notes", () => {
+  const NOTES = [
+    { id: 4, notes: "The word maʿrifa is rendered 'gnosis' throughout." },
+    { id: 9, notes: "ghayruka means Allah, a long explanation follows here so the note runs on." },
+  ];
+  const notes = createNotesIndex();
+  for (const doc of NOTES) notes.add(doc);
+
+  test("the base index never returns a note-only word", () => {
+    expect(searchIds(buildIndex(), "gnosis")).toEqual([]);
+    expect(searchIds(buildIndex(), "ghayruka")).toEqual([]);
+  });
+
+  test("the notes index finds them, folded", () => {
+    expect(searchNoteIds(notes, "gnosis")).toEqual([4]);
+    expect(searchNoteIds(notes, "marifa")).toEqual([4]);
+    expect(searchNoteIds(notes, "ma'rifa")).toEqual([4]);
+    expect(searchNoteIds(notes, "ghayr")).toEqual([9]);
+  });
+
+  test("an exported notes index answers the same after import", () => {
+    expect(searchNoteIds(importNotesIndex(exportNotesIndex(notes)), "marifa")).toEqual([4]);
+  });
+
+  test("the snippet is cut from the original text around the match", () => {
+    expect(noteSnippet(NOTES[0]!.notes, "marifa")).toContain("maʿrifa");
+    const long = `${"word ".repeat(30)}maʿrifa ends here`;
+    const snippet = noteSnippet(long, "marifa", 60);
+    expect(snippet.startsWith("…")).toBe(true);
+    expect(snippet).toContain("maʿrifa");
   });
 });
