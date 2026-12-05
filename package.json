@@ -11,10 +11,12 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test": "bun test",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "schemas": "bun scripts/generate-schemas.ts"
   },
   "dependencies": {
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
