@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import FasilaText from "../components/FasilaText.astro";
 import Icon from "../components/Icon.astro";
 import Unwan from "../components/Unwan.astro";
 import { hikam, preview } from "../lib/hikam/data.ts";
@@ -39,7 +40,7 @@ import { hikam, preview } from "../lib/hikam/data.ts";
             <a href={`/hikam/${h.number}`}>
               <span class="list-number">{h.number}</span>
               <span class="list-ar" lang="ar" dir="rtl">
-                {preview(h.arabic, 120)}
+                <FasilaText text={preview(h.arabic, 120)} />
               </span>
               {h.english && <span class="list-en">{preview(h.english.text, 120)}</span>}
             </a>

@@ -392,6 +392,37 @@
   line-height: 1.8;
 }
 
+/*
+ * Chromium hides the characters text-overflow cuts but still paints positioned
+ * and atomic boxes, so here the disc is glyph ink: Amiri's bullet (0.21em
+ * across, centred 0.2565em above the baseline, 0.366em advance) gilded by
+ * clipping the gradient to it. At 1.5rem it is 0.3em of the row's 1.05rem,
+ * sits on the row's mid-line and takes the advance of the stop it replaces.
+ */
+.toc-ar .fasila {
+  position: static;
+  font-size: 0;
+}
+
+.toc-ar .fasila::before {
+  content: "\2022";
+  position: static;
+  width: auto;
+  height: auto;
+  margin-inline: -0.108rem;
+  border-radius: 0;
+  background: radial-gradient(
+    circle at 50% 49.3%,
+    var(--lapis) 0 0.044em,
+    var(--gold-leaf) 0.054em
+  );
+  background-clip: text;
+  color: transparent;
+  font-size: 1.5rem;
+  translate: none;
+  vertical-align: -0.128rem;
+}
+
 main {
   grid-area: main;
   padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;

@@ -1,5 +1,6 @@
 ---
 import { hikam, preview } from "../lib/hikam/data.ts";
+import FasilaText from "./FasilaText.astro";
 
 interface Props {
   currentNumber?: number;
@@ -58,7 +59,7 @@ const { currentNumber } = Astro.props;
           <span class="toc-number">{h.number}</span>
           {h.english && <span class="toc-en">{preview(h.english.text, 60)}</span>}
           <span class="toc-ar" lang="ar" dir="rtl">
-            {preview(h.arabic, 60)}
+            <FasilaText text={preview(h.arabic, 60)} />
           </span>
         </a>
       </li>

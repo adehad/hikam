@@ -2,7 +2,7 @@
 import { translatorCaption } from "../lib/hikam/caption.ts";
 import { isSenseLined } from "../lib/hikam/sense-lines.ts";
 import { TORANJ } from "../lib/hikam/toranj.ts";
-import { splitAtStops } from "../lib/text/arabic.ts";
+import FasilaText from "./FasilaText.astro";
 import type { Hikmah } from "../schema/hikmah.ts";
 
 interface Props {
@@ -16,9 +16,7 @@ const english = hikmah.english?.text ?? "";
 <div class="hikmah-text">
   <div class="base-text" data-base="ar">
     <p class="hikmah-arabic" lang="ar" dir="rtl" data-anchor-lang="ar">
-      {splitAtStops(hikmah.arabic).map((piece) =>
-        piece.stop ? <span class="fasila">{piece.text}</span> : piece.text,
-      )}
+      <FasilaText text={hikmah.arabic} />
     </p>
   </div>
   <div class="divider" aria-hidden="true">
