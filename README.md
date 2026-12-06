@@ -75,6 +75,8 @@ The pre-commit hook and CI run the same checks:
 | `bun test`             | unit tests, and Worker tests against an in-memory local D1                |
 | `bun run deploy:check` | CI only: `cf deploy --dry-run` builds the Worker and validates its config |
 
+`.pre-commit-config.yaml` runs the same hooks as `lefthook.yml` for anyone using `pre-commit` or `prek`.
+
 The Worker tests get their D1 from [Miniflare](https://www.npmjs.com/package/miniflare), the local runtime that cf itself runs, because cf has no API for using a local database from a test.
 
 ## Data
