@@ -36,6 +36,8 @@ for (const file of [
   "src/components/Unwan.astro",
   "src/lib/hikam/islimi.ts",
   "src/lib/hikam/numerals.ts",
+  "src/lib/hikam/toranj.ts",
+  "src/components/HikmahText.astro",
   "src/lib/text/arabic.ts",
   "src/styles/tokens.css",
 ]) {

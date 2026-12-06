@@ -154,7 +154,11 @@ body.print-view {
   gap: 0.8em;
   margin: 0.1em 12%;
   color: var(--gold);
-  font-size: 0.9em;
+}
+
+.b-divider svg {
+  flex: none;
+  width: 2.6em;
 }
 
 .b-divider::before,

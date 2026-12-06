@@ -25,7 +25,8 @@ export const CARD_CSS = `
     align-items: center; justify-content: center; text-align: center;
   }
   .card .ar { flex: none; margin: 0; font-family: var(--font-arabic); line-height: 1.85; color: var(--ink); }
-  .card .rule { display: flex; align-items: center; gap: 16px; width: 560px; margin: 4px 0 8px; color: var(--gold); font-size: 22px; flex: none; }
+  .card .rule { display: flex; align-items: center; gap: 16px; width: 560px; margin: 4px 0 8px; color: var(--gold); flex: none; }
+  .card .rule svg { flex: none; width: 84px; }
   .card .rule::before, .card .rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
   .card .en {
     flex: none; margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 500;
@@ -47,6 +48,7 @@ export async function layoutCard({ data, css }: { data: CardData; css: string })
   // The site card opens with the home page's ʿunwān, an aphorism's with its headpiece.
   const headpiece = document.querySelector(data.kind === "site" ? ".unwan-frame" : ".headpiece");
   if (!headpiece) throw new Error("page has no headpiece");
+  const ornament = document.querySelector(".divider svg")?.cloneNode(true);
   const style = document.createElement("style");
   style.textContent = css;
   document.head.append(style);
@@ -89,7 +91,11 @@ export async function layoutCard({ data, css }: { data: CardData; css: string })
   arabic.dir = "rtl";
   body.append(arabic);
   const english = data.english === undefined ? null : el("p", "en", data.english);
-  if (english) body.append(el("div", "rule", "❦"), english);
+  if (english) {
+    const rule = el("div", "rule");
+    if (ornament) rule.append(ornament);
+    body.append(rule, english);
+  }
   const label = el("span", "", "Ibn ʿAṭāʾillāh al-Iskandarī");
   const count = el("span", "", `${data.number} of ${data.total}`);
   const foot = el("div", "foot");

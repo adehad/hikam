@@ -9,6 +9,7 @@ import {
   type Segment,
 } from "../../lib/print/segments.ts";
 import { isSenseLined } from "../../lib/hikam/sense-lines.ts";
+import { toranjSvg } from "../../lib/hikam/toranj.ts";
 import { arabicIndicDigits, splitAtStops } from "../../lib/text/arabic.ts";
 
 export type PrintItem = {
@@ -279,7 +280,9 @@ function textBlocks(item: PrintItem, placed: PlacedNote<Commentary>[]): HTMLElem
   if (!item.english) return [arabic];
 
   const english = el("div", "b-english");
-  english.append(el("div", "b-divider", "❦"));
+  const divider = el("div", "b-divider");
+  divider.append(toranjSvg());
+  english.append(divider);
   const text = el("p", "b-english-text");
   text.lang = "en";
   text.classList.toggle("sense-lines", isSenseLined(item.english.text));

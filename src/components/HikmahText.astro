@@ -1,6 +1,7 @@
 ---
 import { translatorCaption } from "../lib/hikam/caption.ts";
 import { isSenseLined } from "../lib/hikam/sense-lines.ts";
+import { TORANJ } from "../lib/hikam/toranj.ts";
 import { splitAtStops } from "../lib/text/arabic.ts";
 import type { Hikmah } from "../schema/hikmah.ts";
 
@@ -21,7 +22,15 @@ const english = hikmah.english?.text ?? "";
     </p>
   </div>
   <div class="divider" aria-hidden="true">
-    ❦
+    <svg viewBox={`0 0 ${TORANJ.width} ${TORANJ.height}`}>
+      {TORANJ.gilt.map((d) => (
+        <path d={d} fill="currentColor"></path>
+      ))}
+      <path d={TORANJ.ground} style="fill: var(--s-ground)"></path>
+      {[0, 90, 180, 270].map((turn) => (
+        <path d={TORANJ.petal} fill="currentColor" transform={`rotate(${turn} 24 8)`}></path>
+      ))}
+    </svg>
   </div>
   <figure
     class="base-text hikmah-english"
@@ -55,6 +64,11 @@ const english = hikmah.english?.text ?? "";
     gap: 0.9rem;
     margin: 0.5rem 2.5rem;
     color: var(--gold);
+  }
+
+  .divider svg {
+    flex: none;
+    width: 3.5rem;
   }
 
   .divider::before,
