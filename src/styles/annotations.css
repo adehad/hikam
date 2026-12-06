@@ -516,7 +516,7 @@
 @container main (width > 52rem) {
   :root:not([data-editing]) .folio:not(:has(> .margin > :not([hidden], .master-only))) {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 46rem;
+    max-width: 49.5rem;
   }
 
   :root:not([data-editing])
