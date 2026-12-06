@@ -5,6 +5,7 @@ import { isEditing } from "../edit-mode.ts";
 import { iconButton } from "./icons.ts";
 import { inlineEdit, isInlineEditing, type InlineEditor } from "./inline-edit.ts";
 import { el, textButton, type AphorismPage } from "./page.ts";
+import { lastPressWasTouch } from "./pointer.ts";
 import { offsetOf } from "./text-offsets.ts";
 
 const LANG_NAME: Record<Language, string> = { ar: "Arabic", en: "English" };
@@ -34,13 +35,24 @@ export function initBaseTextTools(page: AphorismPage): void {
     );
 
     let pending = 0;
+    // A press that starts on a selection only clears it.
+    let dismissing = false;
+    container.addEventListener("pointerdown", () => {
+      dismissing = !(document.getSelection()?.isCollapsed ?? true);
+    });
     container.addEventListener("click", (event) => {
       clearTimeout(pending);
-      if (!isEditing() || isInlineEditing() || event.detail > 1) return;
+      if (!isEditing() || isInlineEditing() || event.detail > 1 || dismissing) return;
       if (event.target instanceof Element && event.target.closest(".note-marker")) return;
       if (!document.getSelection()?.isCollapsed) return;
       if (page.notesAt(event.clientX, event.clientY).length > 0) return;
       const caret = caretOffset(container, event.clientX, event.clientY);
+      // Touch selects with a long press, not a double tap, so a tap opens the
+      // editor at once: iOS shows the keyboard only for focus inside the tap.
+      if (lastPressWasTouch()) {
+        openEditor(page, lang, caret);
+        return;
+      }
       pending = window.setTimeout(() => {
         if (document.getSelection()?.isCollapsed ?? true) openEditor(page, lang, caret);
       }, DOUBLE_CLICK_MS);

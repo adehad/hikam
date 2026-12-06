@@ -2,7 +2,7 @@ import { afterAll, beforeAll, beforeEach, expect, setDefaultTimeout, test } from
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { chromium, type Browser, type Page } from "@playwright/test";
+import { chromium, devices, type Browser, type Page } from "@playwright/test";
 
 /*
  * Loads the aphorism page scripts as the signed-in master, against an API
@@ -35,7 +35,8 @@ function html(script: string, css: string, notes: string | null): string {
     arabic: ARABIC,
     english: { text: ENGLISH, translator: "Dr Yusuf Chaudhary", notes },
   });
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css}</style></head>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head>
 <body><header class="topbar"><button type="button" data-editor-toggle hidden></button>
 <button type="button" data-editor-logout hidden></button></header>
 <main><article class="folio" data-folio style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 20.5rem"><div class="text-block">
@@ -144,9 +145,11 @@ afterAll(async () => {
 });
 
 async function open(
-  options: { notes?: string; editing?: boolean; clock?: boolean } = {},
+  options: { notes?: string; editing?: boolean; clock?: boolean; phone?: boolean } = {},
 ): Promise<Page> {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await browser.newPage(
+    options.phone ? devices["Pixel 7"] : { viewport: { width: 1280, height: 900 } },
+  );
   if (options.clock) await page.clock.install();
   await page.addInitScript((editing) => {
     localStorage.setItem("hikam-editor", "1");
@@ -155,11 +158,14 @@ async function open(
   const query = options.notes === undefined ? "" : `?notes=${encodeURIComponent(options.notes)}`;
   await page.goto(`${server.url}${query}`);
   await page.locator("[data-master-tools]:not([hidden])").waitFor({ state: "attached" });
+  if (options.phone) {
+    await page.evaluate(() => document.querySelector(".hikmah-text")!.scrollIntoView());
+  }
   return page;
 }
 
-async function clickWord(page: Page, lang: "ar" | "en", word: string, clicks = 1) {
-  const point = await page.evaluate(
+async function wordPoint(page: Page, lang: "ar" | "en", word: string) {
+  return page.evaluate(
     (target) => {
       const p = document.querySelector(`[data-anchor-lang="${target.lang}"]`)!;
       const text = p.firstChild as Text;
@@ -172,7 +178,28 @@ async function clickWord(page: Page, lang: "ar" | "en", word: string, clicks = 1
     },
     { lang, word },
   );
+}
+
+async function clickWord(page: Page, lang: "ar" | "en", word: string, clicks = 1) {
+  const point = await wordPoint(page, lang, word);
   await page.mouse.click(point.x, point.y, { clickCount: clicks });
+}
+
+/** Selects a word with no pointer events, as the browser does at the end of a long press. */
+async function selectWord(page: Page, lang: "ar" | "en", word: string) {
+  await page.evaluate(
+    (target) => {
+      const text = document.querySelector(`[data-anchor-lang="${target.lang}"]`)!.firstChild!;
+      const at = (text as Text).data.indexOf(target.word);
+      document.getSelection()!.setBaseAndExtent(text, at, text, at + target.word.length);
+    },
+    { lang, word },
+  );
+}
+
+async function tapCentre(page: Page, selector: string) {
+  const box = (await page.locator(selector).boundingBox())!;
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
 }
 
 test("a click on the English opens it for editing in place, and Ctrl+Enter saves", async () => {
@@ -277,6 +304,71 @@ test("the annotate toolbar stays below the stuck headpiece", async () => {
   // Stuck: the bar sits right under the top bar.
   expect(bar!.y).toBeCloseTo(topbar!.y + topbar!.height, 0);
   expect(box!.y).toBeGreaterThanOrEqual(bar!.y + bar!.height);
+  await page.close();
+});
+
+test("on a phone a tap focuses the editor within the tap, so iOS shows the keyboard", async () => {
+  const page = await open({ phone: true });
+  await page.evaluate(() => {
+    window.addEventListener("click", () => {
+      const focused = document.activeElement?.matches(".inline-editor-field") ?? false;
+      document.body.dataset["focusedInTap"] = String(focused);
+    });
+  });
+  const point = await wordPoint(page, "en", "planning");
+  await page.touchscreen.tap(point.x, point.y);
+  expect(await page.locator("body").getAttribute("data-focused-in-tap")).toBe("true");
+  await page.close();
+});
+
+test("on a phone a long press selects to annotate instead of opening the editor", async () => {
+  const page = await open({ phone: true });
+  const point = await wordPoint(page, "en", "planning");
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Input.synthesizeTapGesture", {
+    ...point,
+    duration: 800,
+    tapCount: 1,
+    gestureSourceType: "touch",
+  });
+  expect(await page.locator(".inline-editor-field").count()).toBe(0);
+  await selectWord(page, "en", "planning");
+
+  const tools = page.locator(".selection-tools.is-docked");
+  await tools.waitFor();
+  const box = (await tools.boundingBox())!;
+  const viewport = page.viewportSize()!;
+  expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
+  expect(box.y).toBeGreaterThan(viewport.height / 2);
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  expect(await tools.getByText("Annotate").isVisible()).toBe(true);
+
+  await tapCentre(page, '.selection-tools [aria-label="Annotate the English"]');
+  const editor = page.locator(".composer-editor");
+  await editor.waitFor();
+  await editor.pressSequentially("On planning.");
+  await editor.press("Control+Enter");
+  await page.locator(".note-marker").waitFor();
+  const posted = api.posts.at(-1)?.body as { anchors: Array<{ quote: { exact: string } }> };
+  expect(posted.anchors[0]?.quote.exact).toBe("planning");
+  await page.close();
+});
+
+test("on a phone a tap on a selection clears it without opening the editor", async () => {
+  const page = await open({ phone: true });
+  await selectWord(page, "en", "planning");
+  const tools = page.locator(".selection-tools");
+  await tools.waitFor();
+  const point = await wordPoint(page, "en", "yourself");
+  await page.touchscreen.tap(point.x, point.y);
+  await tools.waitFor({ state: "hidden" });
+  expect(await page.locator(".inline-editor-field").count()).toBe(0);
+  await page.close();
+});
+
+test("the edit hint says tap on a touch screen", async () => {
+  const page = await open({ phone: true });
+  expect(await page.locator(".master-hint").textContent()).toContain("Tap the text to edit it");
   await page.close();
 });
 

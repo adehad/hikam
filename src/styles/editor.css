@@ -238,6 +238,33 @@
   border-color: var(--gold);
 }
 
+.selection-tools .tool-name {
+  display: none;
+}
+
+/* Clear of the browser's selection menu above a touch selection and its handles below. */
+.selection-tools.is-docked {
+  position: fixed;
+  inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+  inset-inline-start: 50%;
+  z-index: 26;
+  translate: -50% 0;
+}
+
+.selection-tools.is-docked .edit-icon {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding-inline: 0.9rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.selection-tools.is-docked .tool-name {
+  display: inline;
+}
+
 /* ---------- Translator's note ---------- */
 
 .translator-note-head {
