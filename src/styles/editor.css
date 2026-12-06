@@ -251,11 +251,30 @@
   gap: 0.35rem;
 }
 
+/*
+ * A long text's save and cancel stay on screen while its field is: stuck to the
+ * foot of the screen, or to the top of an on-screen keyboard (--keyboard-inset).
+ */
+.base-text .inline-editor > .inline-editor-foot {
+  position: sticky;
+  inset-block-end: calc(var(--keyboard-inset, 0px) + 0.4rem);
+  z-index: 1;
+  padding-block: 0.3rem;
+  background: var(--paper);
+}
+
 .inline-editor-hint {
   order: -1;
   margin-inline-end: auto;
   color: var(--ink-faint);
   font-size: 0.8rem;
+}
+
+/* Keyboard shortcuts mean nothing on a touch-only device. */
+@media (hover: none) and (pointer: coarse) {
+  .inline-editor-hint {
+    display: none;
+  }
 }
 
 .inline-editor-status {
@@ -871,6 +890,16 @@
 
 .verse-preview .ayah {
   margin: 0;
+}
+
+/* In the bottom sheet the editor can outgrow the room above a keyboard; save and cancel stay in reach. */
+@container main (max-width: 52rem) {
+  .hashiya .inline-editor-foot {
+    position: sticky;
+    inset-block-end: 0;
+    padding-block: 0.4rem;
+    background: var(--paper);
+  }
 }
 
 .composer-status {

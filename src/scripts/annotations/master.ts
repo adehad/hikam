@@ -14,6 +14,7 @@ import type { ComposerOptions } from "./composer.ts";
 import { initDraft } from "./draft.ts";
 import { icon, iconButton, type IconName } from "./icons.ts";
 import { isInlineEditing } from "./inline-edit.ts";
+import { trackKeyboardInset } from "./keyboard.ts";
 import { el, type AphorismPage } from "./page.ts";
 import { initReviewFlag } from "./review.ts";
 import { initTranslatorNoteTools } from "./translator-note.ts";
@@ -37,6 +38,7 @@ export async function initMaster(page: AphorismPage): Promise<void> {
     if (isEditing() && !isInlineEditing()) void openComposer({ note });
   };
 
+  trackKeyboardInset();
   initToolSwitch(page);
   page.masterTools.append(hint());
   initDraft(page, (options) => void openComposer(options));
