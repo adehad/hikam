@@ -52,9 +52,14 @@
   font-size: max(0.55em, 14px);
 }
 
-.note-marker:hover,
 .note-marker[aria-expanded="true"] {
   color: var(--gold-ink);
+}
+
+@media (hover: hover) {
+  .note-marker:hover {
+    color: var(--gold-ink);
+  }
 }
 
 /* ---------- Margin note ---------- */
@@ -90,6 +95,13 @@
 .h-close {
   width: 2rem;
   height: 2rem;
+}
+
+@media (pointer: coarse) {
+  .h-close {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
 
 .h-lemma {
@@ -225,6 +237,12 @@
   text-decoration: none;
 }
 
+@media (pointer: coarse) {
+  .ayah-cite {
+    min-block-size: 2.75rem;
+  }
+}
+
 .nw {
   white-space: nowrap;
 }
@@ -254,9 +272,17 @@
   cursor: pointer;
 }
 
-.text-button:hover {
-  border-color: var(--gold);
-  color: var(--rubric);
+@media (pointer: coarse) {
+  .text-button {
+    min-block-size: 2.75rem;
+  }
+}
+
+@media (hover: hover) {
+  .text-button:hover {
+    border-color: var(--gold);
+    color: var(--rubric);
+  }
 }
 
 .text-button.primary {
@@ -380,10 +406,23 @@
   cursor: pointer;
 }
 
-.note-index button:hover,
-.other-notes button:hover,
 .note-index button[aria-current="true"] {
   color: var(--ink);
+}
+
+@media (pointer: coarse) {
+  .note-index button,
+  .other-notes button {
+    min-block-size: 2.75rem;
+    align-items: center;
+  }
+}
+
+@media (hover: hover) {
+  .note-index button:hover,
+  .other-notes button:hover {
+    color: var(--ink);
+  }
 }
 
 .note-index b,
@@ -454,6 +493,12 @@
     text-align: start;
     text-transform: uppercase;
     cursor: pointer;
+  }
+}
+
+@media (pointer: coarse) {
+  .translator-note-open {
+    min-block-size: 2.75rem;
   }
 }
 

@@ -78,6 +78,12 @@
   white-space: nowrap;
 }
 
+@media (pointer: coarse) {
+  .brand {
+    padding-block: 0.25rem;
+  }
+}
+
 .brand-en {
   font-family: var(--font-display);
   font-size: 1.4rem;
@@ -152,8 +158,10 @@
   border-color: transparent;
 }
 
-.topbar .icon-button:hover {
-  border-color: var(--rule);
+@media (hover: hover) {
+  .topbar .icon-button:hover {
+    border-color: var(--rule);
+  }
 }
 
 .topnav [aria-current="page"] {
@@ -263,8 +271,21 @@
   cursor: pointer;
 }
 
-.notes-toggle:hover {
-  background: var(--hover);
+@media (pointer: coarse) {
+  .notes-toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .search input[type="search"] {
+    min-block-size: 2.75rem;
+  }
+}
+
+@media (hover: hover) {
+  .notes-toggle:hover {
+    background: var(--hover);
+  }
 }
 
 .notes-toggle:has(input:checked) {
@@ -329,8 +350,10 @@
   text-decoration: none;
 }
 
-.toc a:hover {
-  background: var(--hover);
+@media (hover: hover) {
+  .toc a:hover {
+    background: var(--hover);
+  }
 }
 
 .toc a[aria-current="page"] {
@@ -617,9 +640,11 @@ main:focus {
   color: var(--ink-faint);
 }
 
-.menu-item:hover {
-  background: var(--hover);
-  color: var(--rubric);
+@media (hover: hover) {
+  .menu-item:hover {
+    background: var(--hover);
+    color: var(--rubric);
+  }
 }
 
 .menu-item[aria-current="page"] {

@@ -141,8 +141,10 @@ import { hikam, preview } from "../lib/hikam/data.ts";
     text-transform: uppercase;
   }
 
-  .continue:hover {
-    background: var(--gold-wash);
+  @media (hover: hover) {
+    .continue:hover {
+      background: var(--gold-wash);
+    }
   }
 
   .hikam-list {
@@ -168,8 +170,10 @@ import { hikam, preview } from "../lib/hikam/data.ts";
     text-decoration: none;
   }
 
-  .hikam-list a:hover {
-    background: var(--hover);
+  @media (hover: hover) {
+    .hikam-list a:hover {
+      background: var(--hover);
+    }
   }
 
   .list-number {

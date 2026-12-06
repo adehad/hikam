@@ -121,9 +121,14 @@
   inset-inline-start: -1.6rem;
 }
 
-.base-text:hover .base-edit,
 .base-edit:focus-visible {
   opacity: 1;
+}
+
+@media (hover: hover) {
+  .base-text:hover .base-edit {
+    opacity: 1;
+  }
 }
 
 .base-text:has(.inline-editor) .base-edit {
@@ -283,6 +288,13 @@
   min-block-size: 1.75rem;
 }
 
+@media (pointer: coarse) {
+  .translator-note-head .edit-icon {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+}
+
 .translator-note [data-translator-note-text] {
   white-space: pre-line;
 }
@@ -353,6 +365,13 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 0.75rem;
+}
+
+@media (max-width: 760px) {
+  /* Room under the hint for the Arabic pencil, which sits above the text's first line. */
+  .master-tools {
+    margin-bottom: 2.75rem;
+  }
 }
 
 /* A save's status takes the hint's place while it shows, so the text below never moves. */
@@ -459,8 +478,17 @@
   font-style: italic;
 }
 
-.tool:hover {
-  border-color: var(--gold);
+@media (pointer: coarse) {
+  .tool {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+}
+
+@media (hover: hover) {
+  .tool:hover {
+    border-color: var(--gold);
+  }
 }
 
 .tool[aria-pressed="true"] {
@@ -545,6 +573,18 @@
   font-size: 0.95rem;
 }
 
+/* iOS Safari zooms the page into any field set smaller than 16px. */
+@media (pointer: coarse) {
+  .field input,
+  .field select,
+  .field textarea,
+  .composer-popover > input,
+  .review-item textarea {
+    min-block-size: 2.75rem;
+    font-size: max(1rem, 16px);
+  }
+}
+
 .field-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -574,9 +614,14 @@
   cursor: pointer;
 }
 
-.term-option:hover,
 .term-option:focus-visible {
   background: var(--hover);
+}
+
+@media (hover: hover) {
+  .term-option:hover {
+    background: var(--hover);
+  }
 }
 
 .term-option.create {
@@ -598,6 +643,12 @@
   color: var(--lapis);
   font-size: 0.9rem;
   cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .text-history summary {
+    padding-block: 0.7rem;
+  }
 }
 
 .revision-list {

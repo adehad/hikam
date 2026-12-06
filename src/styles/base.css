@@ -102,7 +102,16 @@ a {
   cursor: pointer;
 }
 
-.icon-button:hover {
-  border-color: var(--gold);
-  color: var(--rubric);
+@media (pointer: coarse) {
+  .icon-button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+@media (hover: hover) {
+  .icon-button:hover {
+    border-color: var(--gold);
+    color: var(--rubric);
+  }
 }

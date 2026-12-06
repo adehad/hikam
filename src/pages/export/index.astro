@@ -215,8 +215,10 @@ const sizes = Object.entries(SHEET_SIZES).map(([value, size]) => ({
     cursor: pointer;
   }
 
-  .actions button:hover {
-    background: var(--gold-wash-strong);
+  @media (hover: hover) {
+    .actions button:hover {
+      background: var(--gold-wash-strong);
+    }
   }
 
   .cli {

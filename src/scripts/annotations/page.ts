@@ -458,12 +458,14 @@ export class AphorismPage {
         const [hit] = this.notesAt(event.clientX, event.clientY);
         if (hit) this.openNote(hit.commentary.id, { trigger: null });
       });
-      container.addEventListener("mousemove", (event) => {
+      // A finger has no hover; its tap opens the note instead.
+      container.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
         const [hit] = this.notesAt(event.clientX, event.clientY);
         container.classList.toggle("has-hit", hit !== undefined);
         this.hoverNote(hit ?? null);
       });
-      container.addEventListener("mouseleave", () => {
+      container.addEventListener("pointerleave", () => {
         container.classList.remove("has-hit");
         this.hoverNote(null);
       });
@@ -482,7 +484,8 @@ export class AphorismPage {
         this.openNote(id, { trigger });
       }
     });
-    this.folio.addEventListener("mouseover", (event) => {
+    this.folio.addEventListener("pointerover", (event) => {
+      if (event.pointerType === "touch") return;
       const target = event.target instanceof Element ? event.target : null;
       if (target?.closest("[data-anchor-lang]") && !target.closest(".note-marker")) return;
       const id = target?.closest<HTMLElement>("a.note-marker, button[data-note-id]")?.dataset[
