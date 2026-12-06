@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PencilIcon from "../components/PencilIcon.astro";
+---
+
+<BaseLayout title="Edit" noindex>
+  <form class="sign-in" data-sign-in>
+    <div class="mark">
+      <PencilIcon size={36} />
+    </div>
+    <h1 class="visually-hidden">Editor sign-in</h1>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required />
+    <button type="submit" class="text-button primary" data-sign-in-button>
+      <span class="label">Sign in</span>
+      <span class="label busy">Signing in…</span>
+    </button>
+    <p class="sign-in-status" data-sign-in-status role="status" aria-live="polite"></p>
+  </form>
+</BaseLayout>
+
+<script>
+  import { initSignIn } from "../scripts/edit.ts";
+  initSignIn();
+</script>
+
+<style>
+  .sign-in {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 22rem;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background: var(--paper);
+    border: 1px solid var(--paper-edge);
+    box-shadow: var(--shadow);
+  }
+
+  .mark {
+    justify-self: center;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 0.25rem;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: var(--gold-wash);
+    color: var(--title-ink);
+  }
+
+  input {
+    padding: 0.45rem 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  .text-button {
+    justify-self: center;
+    display: inline-grid;
+    min-height: 2.75rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    background: var(--gold-wash);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  /* Both labels share one cell, so the button keeps the width of the longer. */
+  .label {
+    grid-area: 1 / 1;
+  }
+
+  .text-button .busy,
+  .text-button[aria-busy="true"] .label:not(.busy) {
+    visibility: hidden;
+  }
+
+  .text-button[aria-busy="true"] .busy {
+    visibility: visible;
+  }
+
+  .text-button:disabled {
+    cursor: progress;
+  }
+
+  .sign-in-status {
+    min-height: 1.4em;
+    margin: 0;
+    color: var(--rubric);
+  }
+</style>

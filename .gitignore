@@ -1,7 +1,14 @@
 node_modules/
 dist/
 .astro/
-.wrangler/
+.cloudflare/
 public/search-index.json
+generated/
 __pycache__/
 .venv/
+public/quran/
+test-results/
+playwright-report/
+exports/
+public/search-notes.json
+.cache/

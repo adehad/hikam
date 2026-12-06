@@ -1,0 +1,704 @@
+/*
+ * Same-origin navigations cross-fade, with the top bar and sidebar held
+ * still, so moving between pages never flashes a blank or half-styled shell.
+ */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+::view-transition-group(root) {
+  animation-duration: 0.15s;
+}
+
+:root {
+  scroll-padding-top: calc(var(--topbar-height) + 0.75rem);
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -3rem;
+  z-index: 30;
+  padding: 0.5rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* --main-start: where the main column begins, for fixed panels that span it. */
+.app {
+  --main-start: var(--sidebar-width);
+
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "top top"
+    "side main";
+  min-height: 100dvh;
+}
+
+:root[data-sidebar="collapsed"] .app {
+  --main-start: 0px;
+
+  grid-template-columns: 0 minmax(0, 1fr);
+}
+
+.topbar {
+  view-transition-name: topbar;
+  grid-area: top;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--topbar-height);
+  padding: 0 1rem;
+  background: var(--paper-side);
+  border-bottom: 1px solid var(--paper-edge);
+}
+
+.brand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .brand {
+    padding-block: 0.25rem;
+  }
+}
+
+.brand-en {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.brand-ar {
+  color: var(--title-ink);
+  font-size: 1.4rem;
+}
+
+.topbar-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.preview-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.15rem 0.6rem 0.15rem 0.45rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: var(--gold-wash);
+  color: var(--gold-ink);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.preview-chip .icon {
+  flex-shrink: 0;
+}
+
+.preview-chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-chip code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+.icon-button.quiet {
+  width: 2rem;
+  height: 2rem;
+  color: var(--ink-faint);
+}
+
+/*
+ * The editor's controls are rendered hidden; scripts/edit-mode.ts reveals them
+ * for the master's session. Their display rules must not override that.
+ */
+[data-editor-toggle][hidden],
+[data-editor-logout][hidden],
+[data-menu-section][hidden] {
+  display: none;
+}
+
+.topnav {
+  display: flex;
+  gap: 0.25rem;
+  margin-inline-start: auto;
+}
+
+.topbar .icon-button {
+  border-color: transparent;
+}
+
+@media (hover: hover) {
+  .topbar .icon-button:hover {
+    border-color: var(--rule);
+  }
+}
+
+.topnav [aria-current="page"] {
+  border-color: var(--gold);
+  background: var(--gold-wash);
+  color: var(--title-ink);
+}
+
+.editor-toggle[aria-pressed="true"] {
+  color: var(--gold-ink);
+}
+
+/* On wide screens the menu holds only the editor's controls. */
+:root:not(:has([data-menu-section="editor"]:not([hidden]))) .menu-toggle {
+  display: none;
+}
+
+/* On a phone the preview chip shrinks to its icon, so the menu spells it out. */
+.menu-site,
+.menu-notice {
+  display: none;
+}
+
+.menu-notice {
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: var(--gold-wash);
+  color: var(--gold-ink);
+  font-size: 0.9rem;
+}
+
+.menu-notice .icon {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.menu-notice code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.theme-toggle svg {
+  display: none;
+}
+
+:root[data-theme-choice="auto"] .theme-toggle .icon-auto,
+:root[data-theme-choice="light"] .theme-toggle .icon-light,
+:root[data-theme-choice="dark"] .theme-toggle .icon-dark {
+  display: block;
+}
+
+.sidebar {
+  view-transition-name: sidebar;
+  grid-area: side;
+  position: sticky;
+  top: var(--topbar-height);
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--topbar-height));
+  overflow: hidden;
+  background: var(--paper-side);
+  border-inline-end: 1px solid var(--paper-edge);
+}
+
+:root[data-sidebar="collapsed"] .sidebar {
+  visibility: hidden;
+}
+
+/* Search lives in the sidebar; this reaches it while the sidebar is collapsed. */
+.search-open {
+  display: none;
+}
+
+@media (min-width: 761px) {
+  :root[data-sidebar="collapsed"] .search-open {
+    display: inline-grid;
+  }
+}
+
+.sidebar-head {
+  padding: 0.75rem 1rem 0.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.drawer-close {
+  display: none;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.notes-toggle {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.25rem;
+  color: var(--ink-faint);
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .notes-toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .search input[type="search"] {
+    min-block-size: 2.75rem;
+  }
+}
+
+@media (hover: hover) {
+  .notes-toggle:hover {
+    background: var(--hover);
+  }
+}
+
+.notes-toggle:has(input:checked) {
+  background: var(--gold-wash);
+  color: var(--rubric);
+  box-shadow: inset 0 -2px 0 var(--gold);
+}
+
+.notes-toggle:has(input:focus-visible) {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.notes-toggle input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.search input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 0.4rem 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--ink-faint);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.search input::placeholder {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+.search-status {
+  min-height: 1.4em;
+  margin: 0.25rem 0 0;
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+}
+
+.toc {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.toc a {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: 0.5rem;
+  padding: 0.5rem 1rem 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .toc a:hover {
+    background: var(--hover);
+  }
+}
+
+.toc a[aria-current="page"] {
+  background: var(--gold-wash);
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+.toc-number {
+  grid-row: 1 / span 3;
+  color: var(--rubric);
+  font-family: var(--font-display);
+  text-align: center;
+}
+
+.toc-en,
+.toc-note,
+.toc-ar {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toc-en {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.toc-note {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.toc-ar {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/*
+ * Chromium hides the characters text-overflow cuts but still paints positioned
+ * and atomic boxes, so here the disc is glyph ink: Amiri's bullet (0.21em
+ * across, centred 0.2565em above the baseline, 0.366em advance) gilded by
+ * clipping the gradient to it. At 1.5rem it is 0.3em of the row's 1.05rem,
+ * sits on the row's mid-line and takes the advance of the stop it replaces.
+ */
+.toc-ar .fasila {
+  position: static;
+  font-size: 0;
+}
+
+.toc-ar .fasila::before {
+  content: "\2022";
+  position: static;
+  width: auto;
+  height: auto;
+  margin-inline: -0.108rem;
+  border-radius: 0;
+  background: radial-gradient(
+    circle at 50% 49.3%,
+    var(--lapis) 0 0.044em,
+    var(--gold-leaf) 0.054em
+  );
+  background-clip: text;
+  color: transparent;
+  font-size: 1.5rem;
+  translate: none;
+  vertical-align: -0.128rem;
+}
+
+main {
+  grid-area: main;
+  padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
+  container: main / inline-size;
+}
+
+main:focus {
+  outline: none;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  background: var(--backdrop);
+}
+
+/* Drawer breakpoint; keep in sync with DRAWER_QUERY in scripts/sidebar.ts. */
+@media (max-width: 760px) {
+  .app,
+  :root[data-sidebar="collapsed"] .app {
+    --main-start: 0px;
+
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "top"
+      "main";
+  }
+
+  .sidebar,
+  :root[data-sidebar="collapsed"] .sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 20;
+    width: min(20rem, 85vw);
+    height: 100dvh;
+    visibility: hidden;
+    transform: translateX(-100%);
+    box-shadow: var(--shadow);
+  }
+
+  :root[data-drawer="open"] .sidebar {
+    visibility: visible;
+    transform: none;
+  }
+
+  .drawer-close {
+    display: inline-grid;
+    float: inline-end;
+    margin-inline-start: 0.5rem;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .sidebar {
+    transition:
+      transform 0.2s ease,
+      visibility 0.2s;
+  }
+}
+
+/* Glossary and Export move from the bar into the menu. */
+@media (max-width: 600px) {
+  .topnav {
+    display: none;
+  }
+
+  .menu-toggle,
+  :root:not(:has([data-menu-section="editor"]:not([hidden]))) .menu-toggle {
+    display: inline-grid;
+    margin-inline-start: auto;
+  }
+
+  .menu-site {
+    display: block;
+  }
+
+  .menu-notice {
+    display: flex;
+  }
+
+  .preview-chip {
+    padding: 0.3rem;
+  }
+
+  .preview-chip-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  .topbar:has([data-editor-toggle]:not([hidden])) .brand-ar,
+  .topbar:has(.preview-chip) .brand-ar {
+    display: none;
+  }
+}
+
+/* ---------- Tooltips on icon controls ---------- */
+
+[data-tip] {
+  position: relative;
+}
+
+[data-tip]::after {
+  content: attr(data-tip);
+  content: attr(data-tip) / "";
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 50%;
+  z-index: 40;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 0.8rem/1.3 var(--font-body);
+  letter-spacing: normal;
+  white-space: nowrap;
+  text-transform: none;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  translate: -50% 0;
+}
+
+[data-tip-align="start"]::after {
+  left: 0;
+  translate: none;
+}
+
+[data-tip-align="end"]::after {
+  right: 0;
+  left: auto;
+  translate: none;
+}
+
+[data-tip]:focus-visible::after {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  [data-tip]:hover::after {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.12s 0.35s;
+  }
+}
+
+:root[data-tips-hidden] [data-tip]::after {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* ---------- Right-hand menu ---------- */
+
+.site-menu {
+  inset-block: 0;
+  inset-inline: auto 0;
+  width: min(20rem, 85vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--paper-edge);
+  background: var(--paper-side);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.site-menu::backdrop {
+  background: var(--backdrop);
+}
+
+/* Fills the dialog, so a click whose target is the dialog itself is on the backdrop. */
+.site-menu-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.site-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--topbar-height);
+  padding: 0 0.75rem 0 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-menu-head h2 {
+  margin: 0;
+  color: var(--title-ink);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.menu-section {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.menu-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.25rem 1rem 0.35rem;
+  color: var(--rubric);
+  font-size: 0.75rem;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu-item .icon {
+  flex-shrink: 0;
+  color: var(--ink-faint);
+}
+
+@media (hover: hover) {
+  .menu-item:hover {
+    background: var(--hover);
+    color: var(--rubric);
+  }
+}
+
+.menu-item[aria-current="page"] {
+  background: var(--gold-wash);
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu {
+    translate: 100% 0;
+    transition:
+      translate 0.2s ease,
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+
+  .site-menu[open] {
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .site-menu[open] {
+      translate: 100% 0;
+    }
+  }
+}

@@ -1,0 +1,59 @@
+---
+/**
+ * A gold-framed roundel of radius `r` holding a shamsa (sun medallion): a
+ * lobed lapis disc with a gilt four-petal flower, rays between the lobes.
+ * Centred on the origin; the shamsa is drawn for a roundel of radius 22 and
+ * scaled to `r`.
+ */
+interface Props {
+  r: number;
+  /** Id of the gold gradient that strokes the frame. */
+  gold: string;
+  frameWidth: number;
+}
+
+const { r, gold, frameWidth } = Astro.props;
+
+const LOBES = 12;
+const lobeAt = (i: number, radius: number) => {
+  const a = (i / LOBES) * 2 * Math.PI;
+  return `${(radius * Math.sin(a)).toFixed(2)} ${(-radius * Math.cos(a)).toFixed(2)}`;
+};
+const lobes = `M${lobeAt(0, 12)}${Array.from({ length: LOBES }, (_, i) => `A3.4 3.4 0 0 1 ${lobeAt(i + 1, 12)}`).join("")}Z`;
+const rays = Array.from(
+  { length: LOBES },
+  (_, i) => `M${lobeAt(i + 0.5, 13)}L${lobeAt(i + 0.5, 18.5)}`,
+).join("");
+const petal = "M0 -1.5C2.8 -3.4 2.9 -7 0 -9.2-2.9 -7-2.8 -3.4 0 -1.5Z";
+---
+
+<circle class="frame" r={r} stroke={`url(#${gold})`} stroke-width={frameWidth}></circle>
+<g transform={`scale(${r / 22})`}>
+  <path class="rays" d={rays} stroke-width=".8" stroke-linecap="round"></path>
+  <path class="disc" d={lobes}></path>
+  {[0, 90, 180, 270].map((turn) => (
+    <path class="petal" d={petal} transform={`rotate(${turn})`}></path>
+  ))}
+  <circle class="frame" r="1.6"></circle>
+</g>
+
+<style>
+  .frame {
+    fill: var(--s-cartouche);
+  }
+
+  .rays {
+    fill: none;
+    stroke: var(--s-num);
+  }
+
+  .disc {
+    fill: var(--s-ground);
+    stroke: var(--s-gold-2);
+    stroke-width: 0.8;
+  }
+
+  .petal {
+    fill: var(--s-gold-1);
+  }
+</style>

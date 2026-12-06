@@ -1,0 +1,986 @@
+/* The master's editing tools, loaded only for a signed-in session. */
+
+/* Editing switched off: the page reads as it does for anyone. */
+:root:not([data-editing]) .master-only {
+  display: none !important;
+}
+
+/* Controls that belong to the Edit text tool; scripts/edit-mode.ts sets the tool. */
+:root:not([data-edit-tool="text"]) .text-tool-only {
+  display: none !important;
+}
+
+/* ---------- Tool switch ---------- */
+
+.edit-tools {
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.15rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+
+.topbar .edit-tools .edit-tool {
+  border-radius: 999px;
+}
+
+.topbar .edit-tools .edit-tool[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold-wash);
+  color: var(--gold-ink);
+}
+
+.edit-tool:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+/* The top bar has no room for 44px buttons beside the title on a phone: the hit areas grow, not the drawing. */
+@media (pointer: coarse) {
+  .topbar .edit-tool,
+  .topbar [data-editor-toggle] {
+    position: relative;
+  }
+
+  .topbar .edit-tool::after,
+  .topbar [data-editor-toggle]::after {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+  }
+
+  .topbar [data-editor-toggle]::after {
+    inset-inline: -6px;
+  }
+
+  .topbar .edit-tool:first-child::after {
+    inset-inline-start: -5px;
+  }
+
+  .topbar .edit-tool:last-child::after {
+    inset-inline-end: -6px;
+  }
+}
+
+/* ---------- Icon buttons ---------- */
+
+.edit-icon {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.edit-icon.primary {
+  border-color: var(--gold);
+  background: var(--gold-wash);
+  color: var(--ink);
+}
+
+.edit-icon.danger {
+  color: var(--rubric);
+}
+
+.edit-icon[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.edit-icon:focus-visible,
+.tool:focus-visible,
+.add-note:focus-visible,
+.add-pair:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .edit-icon:hover {
+    border-color: var(--gold);
+    color: var(--rubric);
+  }
+}
+
+@media (pointer: coarse) {
+  .edit-icon {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+}
+
+/* ---------- Hints ---------- */
+
+.master-hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.2rem;
+  justify-content: center;
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+}
+
+.master-hint span {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.notes-empty {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-top: 1.2rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+}
+
+.notes-empty svg {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--gold);
+}
+
+.notes-empty p {
+  margin: 0;
+}
+
+.margin:has(.hashiya:not([hidden])) .notes-empty {
+  visibility: hidden;
+}
+
+/* ---------- Click-to-edit ---------- */
+
+.base-text {
+  position: relative;
+}
+
+.base-edit {
+  position: absolute;
+  inset-block-start: -0.25rem;
+  inset-inline-end: -1.6rem;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+[data-base="ar"] .base-edit {
+  inset-inline-end: auto;
+  inset-inline-start: -1.6rem;
+}
+
+.base-edit:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .base-text:hover .base-edit {
+    opacity: 1;
+  }
+}
+
+.base-text:has(.inline-editor) .base-edit {
+  display: none;
+}
+
+@media (hover: none) {
+  .base-edit {
+    opacity: 1;
+  }
+}
+
+:root[data-editing][data-edit-tool="text"] [data-anchor-lang],
+:root[data-editing][data-edit-tool="text"] [data-translator-note-text],
+:root[data-editing] .hashiya .h-body {
+  cursor: text;
+  border-radius: 4px;
+  transition: background-color 0.15s;
+}
+
+@media (hover: hover) {
+  :root[data-editing][data-edit-tool="text"] [data-anchor-lang]:not(.has-hit):hover,
+  :root[data-editing][data-edit-tool="text"] [data-translator-note-text]:hover,
+  :root[data-editing] .hashiya .h-body:hover {
+    background-color: var(--hover);
+  }
+}
+
+.inline-editor {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.inline-editor-field {
+  field-sizing: content;
+  width: 100%;
+  min-block-size: 2lh;
+  max-block-size: 70vh;
+  margin: 0.5rem 0 0;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  resize: none;
+}
+
+.inline-editor-field:focus {
+  outline: 2px solid var(--gold-wash-strong);
+  outline-offset: 1px;
+}
+
+.inline-editor-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.inline-editor-bar {
+  display: flex;
+  gap: 0.35rem;
+}
+
+/*
+ * A long text's save and cancel stay on screen while its field is: stuck to the
+ * foot of the screen, or to the top of an on-screen keyboard (--keyboard-inset).
+ */
+.base-text .inline-editor > .inline-editor-foot {
+  position: sticky;
+  inset-block-end: calc(var(--keyboard-inset, 0px) + 0.4rem);
+  z-index: 1;
+  padding-block: 0.3rem;
+  background: var(--paper);
+}
+
+.inline-editor-hint {
+  order: -1;
+  margin-inline-end: auto;
+  color: var(--ink-faint);
+  font-size: 0.8rem;
+}
+
+/* Keyboard shortcuts mean nothing on a touch-only device. */
+@media (hover: none) and (pointer: coarse) {
+  .inline-editor-hint {
+    display: none;
+  }
+}
+
+.inline-editor-status {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.inline-editor-status:empty {
+  display: none;
+}
+
+.inline-editor-extra {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper-side);
+}
+
+/* ---------- Draft ḥāshiya ---------- */
+
+/* Docked clear of the browser's selection menu above a touch selection and its handles below. */
+.draft-bar {
+  position: fixed;
+  touch-action: manipulation;
+  inset-block-end: calc(0.75rem + env(safe-area-inset-bottom));
+  inset-inline-start: 50%;
+  z-index: 26;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  width: min(34rem, calc(100vw - 1.5rem));
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--gold);
+  border-radius: 0.9rem;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  translate: -50% 0;
+}
+
+.draft-bar[hidden],
+.draft-pill[hidden],
+:root:has(#hashiya:not([hidden])) :is(.draft-bar, .draft-pill) {
+  display: none;
+}
+
+.draft-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+}
+
+.draft-row,
+.draft-prompt {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-block-size: 2rem;
+}
+
+.draft-lang,
+.draft-prompt-label {
+  flex: none;
+  min-inline-size: 4.2rem;
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+}
+
+.draft-prompt-label {
+  flex-basis: 100%;
+}
+
+.draft-none {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+.draft-span {
+  display: flex;
+  flex: 1;
+  gap: 0.25rem;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.draft-span .draft-quote {
+  flex: 1;
+  text-align: center;
+}
+
+.draft-nudge {
+  flex: none;
+  border-color: transparent;
+  background: var(--paper-side);
+}
+
+.draft-nudge:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/*
+ * A phone, upright or on its side, has no room for a label column beside the
+ * quote and its nudges; the quote's script says which text it is from.
+ */
+@media (max-width: 480px), (max-height: 500px) {
+  .draft-row:has(.draft-span) .draft-lang {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    min-inline-size: 0;
+    white-space: nowrap;
+  }
+}
+
+/* On its side a phone is short: the two spans share a line, so the bar leaves the text some room. */
+@media (max-height: 500px) and (min-width: 640px) {
+  .draft-bar {
+    inset-block-end: calc(0.4rem + env(safe-area-inset-bottom));
+    gap: 0.35rem;
+    width: min(52rem, calc(100vw - 1.5rem));
+    padding-block: 0.4rem;
+  }
+
+  .draft-rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .draft-row + .draft-row {
+    padding-inline-start: 0.75rem;
+    border-inline-start: 1px solid var(--rule);
+  }
+
+  .draft-prompt,
+  .draft-actions {
+    padding-block-start: 0.35rem;
+  }
+
+  .draft-prompt-label {
+    flex-basis: auto;
+  }
+}
+
+/* Two lines at most; draft.ts cuts a longer quote down to its first and last words. */
+.draft-quote {
+  display: -webkit-box;
+  overflow: hidden;
+  min-inline-size: 0;
+  line-height: 1.2;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.draft-quote.is-measured {
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
+.draft-quote:lang(ar) {
+  font-family: var(--font-arabic);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.draft-prompt {
+  flex-wrap: wrap;
+  row-gap: 0.15rem;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.draft-prompt[hidden],
+.draft-actions[hidden] {
+  display: none;
+}
+
+.draft-prompt .draft-quote {
+  flex: 1;
+}
+
+.draft-choice {
+  min-block-size: 2rem;
+  padding: 0.2rem 0.9rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: var(--gold-wash);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.draft-actions {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.draft-action,
+.draft-pill {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding-inline: 0.8rem;
+  border-radius: 999px;
+  font: inherit;
+}
+
+.draft-close {
+  margin-inline-start: auto;
+  border-color: transparent;
+}
+
+.draft-prompt .draft-close {
+  margin-inline-start: 0;
+}
+
+.draft-choice:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .draft-choice:hover {
+    background: var(--gold-wash-strong);
+  }
+}
+
+@media (pointer: coarse) {
+  .draft-choice {
+    min-block-size: 2.75rem;
+  }
+}
+
+/* What a closed bar leaves behind, in reach however far the page has scrolled. */
+.draft-pill {
+  position: fixed;
+  inset-block-end: calc(0.75rem + env(safe-area-inset-bottom));
+  inset-inline-end: 0.75rem;
+  z-index: 26;
+  border: 1px dashed var(--lapis);
+  color: var(--lapis);
+  box-shadow: var(--shadow);
+  touch-action: manipulation;
+}
+
+/* ---------- Translator's note ---------- */
+
+.translator-note-head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.translator-note:has(.inline-editor) .translator-note-head .edit-icon {
+  visibility: hidden;
+}
+
+.translator-note-head .edit-icon {
+  min-inline-size: 1.75rem;
+  min-block-size: 1.75rem;
+}
+
+@media (pointer: coarse) {
+  .translator-note-head .edit-icon {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+}
+
+.translator-note [data-translator-note-text] {
+  white-space: pre-line;
+}
+
+.translator-note.is-empty {
+  background: none;
+  border-inline-start-style: dashed;
+}
+
+.add-note,
+.add-pair {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-top: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px dashed var(--gold);
+  border-radius: 4px;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.add-pair {
+  margin-top: 0;
+  font-size: 0.85rem;
+}
+
+@media (hover: hover) {
+  .add-note:hover,
+  .add-pair:hover {
+    background: var(--gold-wash);
+    color: var(--ink);
+  }
+}
+
+/* Keep the width in sync with the folio's container query in pages/hikam/[n].astro. */
+@container main (max-width: 52rem) {
+  :root[data-editing] .translator-note {
+    display: block;
+  }
+
+  :root[data-editing] .translator-note-open {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .base-edit {
+    inset-inline-end: 0;
+    /* No gutter beside the text on a phone: the pencil sits above the first line, clear of the words. */
+    inset-block-start: -2.25rem;
+  }
+
+  [data-base="ar"] .base-edit {
+    inset-inline-start: 0;
+  }
+}
+
+/* ---------- Review flag ---------- */
+
+.master-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 760px) {
+  /* Room under the hint for the Arabic pencil, which sits above the text's first line. */
+  .master-tools {
+    margin-bottom: 2.75rem;
+  }
+}
+
+/* A save's status takes the hint's place while it shows, so the text below never moves. */
+.master-tools [data-master-status] {
+  display: flex;
+  order: -1;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  text-align: center;
+}
+
+.master-tools [data-master-status]:empty,
+.master-tools:has(> [data-master-status]:not(:empty)) > .master-hint {
+  display: none;
+}
+
+.master-tools [data-master-status].is-fading {
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+}
+
+.review-flag {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--rubric);
+  border-radius: 3px;
+  background: none;
+  color: var(--rubric);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.review-flag.resolved {
+  border-color: var(--rule);
+  color: var(--verdigris);
+}
+
+.composer-anchors {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.composer-anchor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: baseline;
+}
+
+.composer-anchor .lang {
+  color: var(--ink-faint);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.composer-anchor .quote {
+  flex: 1;
+  font-style: italic;
+}
+
+.composer-anchor .quote[lang="ar"] {
+  font-size: 1.15rem;
+  font-style: normal;
+}
+
+.composer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.tool {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  padding: 0 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.tool[lang="ar"] {
+  font-family: var(--font-arabic);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.tool-bold {
+  font-weight: 700;
+}
+
+.tool-italic {
+  font-style: italic;
+}
+
+@media (pointer: coarse) {
+  .tool {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+}
+
+@media (hover: hover) {
+  .tool:hover {
+    border-color: var(--gold);
+  }
+}
+
+.tool[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold-wash);
+  color: var(--ink);
+}
+
+.composer-surface {
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+}
+
+.composer-editor {
+  min-height: 8rem;
+  padding: 0.6rem 0.7rem;
+  outline: none;
+}
+
+.composer-surface:focus-within {
+  border-color: var(--gold);
+}
+
+.composer-editor .quran-node.ProseMirror-selectednode {
+  outline: 2px solid var(--gold);
+}
+
+.composer-popover {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+  padding: 0.6rem;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: var(--paper-side);
+}
+
+.popover-title {
+  margin: 0;
+  color: var(--rubric);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.popover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.popover-error {
+  color: var(--rubric);
+  font-size: 0.85rem;
+}
+
+.popover-error:empty {
+  display: none;
+}
+
+.field {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+}
+
+.field input,
+.field select,
+.field textarea,
+.composer-popover > input,
+.review-item textarea {
+  width: 100%;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+/* iOS Safari zooms the page into any field set smaller than 16px. */
+@media (pointer: coarse) {
+  .field input,
+  .field select,
+  .field textarea,
+  .composer-popover > input,
+  .review-item textarea {
+    min-block-size: 2.75rem;
+    font-size: max(1rem, 16px);
+  }
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.term-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.term-option {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.35rem 0.4rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.term-option:focus-visible {
+  background: var(--hover);
+}
+
+@media (hover: hover) {
+  .term-option:hover {
+    background: var(--hover);
+  }
+}
+
+.term-option.create {
+  color: var(--lapis);
+}
+
+.verse-preview .ayah {
+  margin: 0;
+}
+
+/* In the bottom sheet the editor can outgrow the room above a keyboard; save and cancel stay in reach. */
+@container main (max-width: 52rem) {
+  .hashiya .inline-editor-foot {
+    position: sticky;
+    inset-block-end: 0;
+    padding-block: 0.4rem;
+    background: var(--paper);
+  }
+}
+
+.composer-status {
+  min-height: 1.2em;
+  margin: 0.4rem 0 0;
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+}
+
+.text-history summary {
+  color: var(--lapis);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .text-history summary {
+    padding-block: 0.7rem;
+  }
+}
+
+.revision-list {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline-start: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.revision-list li {
+  display: grid;
+  gap: 0.15rem;
+  justify-items: start;
+}
+
+.revision-when {
+  color: var(--ink-faint);
+}
+
+.revision-note {
+  font-style: italic;
+}
+
+.revision-text {
+  white-space: pre-line;
+}
+
+/* ---------- Review questions ---------- */
+
+.review-list {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-item {
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.review-item.resolved .review-question {
+  color: var(--ink-faint);
+}
+
+.review-question {
+  margin: 0 0 0.25rem;
+}
+
+.review-context {
+  margin: 0 0 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.review-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  list-style: none;
+}

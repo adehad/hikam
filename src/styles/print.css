@@ -1,0 +1,439 @@
+/*
+ * Export sheets: one slide or page per aphorism inside a double gold frame
+ * (jadwal), with its headpiece above the text and a source line below. The
+ * page size and --sheet-w/--sheet-h come from pageCss() in scripts/print/sheets.ts.
+ * Type inside .sheet-body scales with --fit, which the layout lowers until the
+ * text fits.
+ *
+ * Arabic runs must not get letter-spacing, text-transform or anything else
+ * that splits a word into separately shaped pieces: the PDF text layer and the
+ * placement of the harakat both depend on whole-word shaping.
+ */
+
+* {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+body.print-view {
+  background: var(--surround);
+}
+
+.sheets {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 0 3rem;
+  zoom: var(--screen-zoom, 1);
+}
+
+.sheet {
+  --base: 15pt;
+  position: relative;
+  flex: none;
+  width: var(--sheet-w);
+  height: var(--sheet-h);
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  break-after: page;
+  break-inside: avoid;
+}
+
+.sheet[data-size="a4"] {
+  --base: 13.5pt;
+}
+
+.sheet-frame {
+  position: absolute;
+  inset: 0.4in;
+  display: flex;
+  flex-direction: column;
+  padding: 0.18in 0.4in 0.12in;
+  border: 2.25pt solid var(--gold-leaf);
+  box-shadow:
+    inset 0 0 0 2.5pt var(--paper),
+    inset 0 0 0 3.25pt var(--gold),
+    0 0 0 3.5pt var(--paper),
+    0 0 0 4.25pt var(--frame-outer);
+}
+
+.sheet[data-size="a4"] .sheet-frame {
+  inset: 0.55in 0.5in;
+  padding-inline: 0.45in;
+}
+
+.sheet-head {
+  flex: none;
+  display: flex;
+  justify-content: center;
+}
+
+.headpiece-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.sheet-head .headpiece {
+  width: 100%;
+  margin: 0;
+}
+
+.sheet-head svg {
+  max-height: 1.15in;
+}
+
+.sheet-continued {
+  margin: 0.05in 0 0.1in;
+  color: var(--title-ink);
+  font-family: var(--font-display);
+  font-size: 13pt;
+  font-weight: 600;
+}
+
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  padding-block: 0.14in 0.1in;
+  font-size: calc(var(--fit, 1) * var(--base));
+}
+
+.sheet-flow {
+  display: grid;
+  height: 100%;
+  gap: 0.3in;
+}
+
+.sheet-flow[data-cols="2"] {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+
+.sheet[data-kind="continued"] .sheet-flow[data-cols="2"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The aphorism sits in the middle of its column; notes start at the top. */
+.col-text {
+  justify-content: safe center;
+}
+
+.col-text:has(.b-note) {
+  justify-content: flex-start;
+}
+
+.sheet[data-kind="continued"] .col {
+  justify-content: safe center;
+}
+
+.b-arabic {
+  margin: 0.25em 0;
+  font-family: var(--font-arabic);
+  font-size: 2em;
+  line-height: 2.05;
+  text-align: justify;
+  text-align-last: center;
+}
+
+.b-english {
+  margin: 0;
+}
+
+.b-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin: 0.1em 12%;
+  color: var(--gold);
+}
+
+.b-divider svg {
+  flex: none;
+  width: 2.6em;
+}
+
+.b-divider::before,
+.b-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.b-english-text {
+  margin: 0.3em 0 0;
+  font-family: var(--font-display);
+  font-size: 1.4em;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  white-space: pre-line;
+}
+
+.b-english-text.sense-lines {
+  width: fit-content;
+  max-width: 34em;
+  margin-inline: auto;
+  font-family: var(--font-body);
+  font-size: 1.2em;
+  font-weight: 400;
+  text-align: start;
+  text-indent: 1.5em hanging each-line;
+}
+
+/* ---------- Commentary highlights and notes ---------- */
+
+.hl-en {
+  text-decoration: underline dotted 0.1em var(--rubric);
+}
+
+.hl-pair {
+  background-color: var(--gold-wash);
+  color: var(--pair-ink);
+  text-decoration: underline 1px var(--gold);
+}
+
+.mk {
+  margin-inline: 0.08em;
+  color: var(--rubric);
+  font: 600 0.5em/1 var(--font-display);
+}
+
+.b-arabic {
+  position: relative;
+  isolation: isolate;
+}
+
+.hl-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hl-box {
+  position: absolute;
+}
+
+.hl-box-ar {
+  border-top: 0.06em solid var(--rubric);
+}
+
+.hl-box-pair {
+  z-index: -1;
+  background-color: var(--gold-wash);
+  border-bottom: 1px solid var(--gold);
+}
+
+/* The stop character stays in the PDF text layer; ::highlight(fasila-stop) hides its glyph. */
+::highlight(fasila-stop) {
+  color: transparent;
+}
+
+.fasila-disc {
+  position: absolute;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--lapis) 0 30%, var(--gold-leaf) 36%);
+  transform: translate(-50%, -50%);
+}
+
+/* Sits in the leading above the end of the word, which line-height 2 leaves free. */
+.mk-ar {
+  position: absolute;
+  font-family: var(--font-arabic);
+  font-weight: 400;
+  font-size: 0.45em;
+  line-height: 1;
+  transform: translate(-100%, -35%);
+}
+
+.b-note {
+  margin-top: 0.7em;
+  padding: 0.35em 0 0.35em 0.8em;
+  border-inline-start: 1.5pt solid var(--rubric);
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+
+.col-notes > .b-note:first-child {
+  margin-top: 0;
+}
+
+.b-tnote {
+  border-inline-start-color: var(--gold);
+}
+
+.note-head {
+  margin: 0 0 0.25em;
+  color: var(--ink-faint);
+  font-size: 0.9em;
+}
+
+.note-number {
+  color: var(--rubric);
+  font-weight: 600;
+}
+
+.note-quote {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.note-quote[lang="ar"] {
+  font-style: normal;
+}
+
+.note-body p {
+  margin: 0 0 0.4em;
+}
+
+/* The ḥāshiya's قوله and اهـ, as on the aphorism page. */
+.note-head > .note-quote:not(.note-quote ~ .note-quote)::before {
+  content: "قوله";
+  content: "قوله" / "";
+  margin-inline-end: 0.35em;
+  color: var(--rubric);
+  font-family: var(--font-arabic);
+  font-style: normal;
+}
+
+.note-body > p:last-child::after {
+  content: "اهـ";
+  content: "اهـ" / "";
+  margin-inline-start: 0.35em;
+  color: var(--rubric);
+  font-family: var(--font-arabic);
+  font-size: 0.85em;
+}
+
+.note-body [lang="ar"] {
+  font-size: 1.15em;
+}
+
+.note-body .ayah {
+  margin: 0.5em 0;
+  padding: 0.4em 0.5em;
+}
+
+.note-body .ayah-text {
+  font-size: 1.3em;
+}
+
+.note-body .ayah-tr,
+.note-body .ayah-cite {
+  font-size: 0.85em;
+}
+
+.note-body .ayah-cite svg {
+  display: none;
+}
+
+.note-body a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Footer ---------- */
+
+.sheet-foot {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 1em;
+  padding-top: 0.08in;
+  border-top: 0.5pt solid var(--rule);
+  color: var(--ink-faint);
+  font-size: 8.5pt;
+}
+
+.foot-translator {
+  font-style: italic;
+  text-align: center;
+}
+
+.foot-number {
+  color: var(--gold-ink);
+  text-align: end;
+}
+
+/* ---------- Screen chrome ---------- */
+
+.print-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.6rem 1rem;
+  background: var(--paper-side);
+  border-bottom: 1px solid var(--paper-edge);
+  font-family: var(--font-body);
+}
+
+.print-bar p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.print-bar .print-hint {
+  flex-basis: 100%;
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+}
+
+.print-bar .print-error {
+  color: var(--rubric);
+}
+
+.print-bar button,
+.print-bar a {
+  font: inherit;
+}
+
+.print-bar button {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  background: var(--gold-wash);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.print-bar button:hover {
+  background: var(--gold-wash-strong);
+}
+
+@media print {
+  html,
+  body.print-view {
+    background: var(--paper);
+  }
+
+  .print-bar {
+    display: none;
+  }
+
+  .sheets {
+    display: block;
+    padding: 0;
+    zoom: 1;
+  }
+
+  .sheet {
+    box-shadow: none;
+  }
+}

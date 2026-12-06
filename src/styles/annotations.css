@@ -1,0 +1,534 @@
+/*
+ * Annotation layer of an aphorism page: highlights over the base text, note
+ * markers, and the margin note (ḥāshiya) with its rendered commentary.
+ * Highlights use the CSS Custom Highlight API; the names are registered in
+ * scripts/annotations/highlights.ts.
+ */
+
+::highlight(note-ar) {
+  text-decoration: overline 2px var(--rubric);
+}
+
+::highlight(note-en) {
+  text-decoration: underline dotted 2px var(--rubric);
+}
+
+::highlight(note-pair) {
+  background-color: var(--gold-wash);
+  color: var(--pair-ink);
+  text-decoration: underline 1.5px var(--gold);
+}
+
+::highlight(note-hover) {
+  background-color: var(--hover);
+}
+
+::highlight(note-active) {
+  background-color: var(--gold-wash-strong);
+}
+
+::highlight(note-draft) {
+  background-color: var(--lapis-wash);
+  text-decoration: underline dashed 1.5px var(--lapis);
+}
+
+[data-anchor-lang].has-hit {
+  cursor: pointer;
+}
+
+/* The block padding only enlarges the hit area (about 24 px); it does not change the line box. */
+.note-marker {
+  padding: 0.4em 0.3em;
+  color: var(--rubric);
+  text-decoration: none;
+  font: 600 max(0.62em, 14px) / 1 var(--font-display);
+  vertical-align: super;
+  cursor: pointer;
+}
+
+[lang="ar"] .note-marker {
+  padding-block: 0.25em;
+  font-family: var(--font-arabic);
+  font-size: max(0.55em, 14px);
+}
+
+.note-marker[aria-expanded="true"] {
+  color: var(--gold-ink);
+}
+
+@media (hover: hover) {
+  .note-marker:hover {
+    color: var(--gold-ink);
+  }
+}
+
+/* ---------- Margin note ---------- */
+
+.hashiya {
+  position: absolute;
+  inset-inline: 1.6rem 1.75rem;
+  top: var(--note-top, 2.1rem);
+  max-height: calc(100dvh - 6rem);
+  overflow: auto;
+  padding: 1.1rem 1rem 1.1rem 1.25rem;
+  border-inline-start: 1px solid var(--rubric);
+  background: linear-gradient(90deg, var(--hover), transparent 60%);
+}
+
+.hashiya:focus {
+  outline: none;
+}
+
+.h-kind {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.h-kind .ar-tag {
+  margin-inline-start: auto;
+  color: var(--rubric);
+  font-size: 1.1rem;
+}
+
+.h-close {
+  width: 2rem;
+  height: 2rem;
+}
+
+@media (pointer: coarse) {
+  .h-close {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+.h-lemma {
+  margin: 0.5rem 0 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.h-lemma [lang="ar"] {
+  display: block;
+  font-size: 1.3rem;
+  line-height: 1.8;
+}
+
+.h-lemma .en {
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+/*
+ * A ḥāshiya opens its lemma with a rubric قوله and closes with اهـ. Both are
+ * generated with empty alternative text, so they are neither copied nor read
+ * aloud; browsers without that syntax fall back to the plain content.
+ */
+.h-lemma > :first-child::before {
+  content: "قوله";
+  content: "قوله" / "";
+  margin-inline-end: 0.45em;
+  color: var(--rubric);
+  font-family: var(--font-arabic);
+  font-size: 1.15rem;
+  font-style: normal;
+}
+
+.h-body > p:last-child::after,
+.h-body:not(:has(> p:last-child))::after {
+  content: "اهـ";
+  content: "اهـ" / "";
+  color: var(--rubric);
+  font-family: var(--font-arabic);
+  font-size: 0.85em;
+  font-style: normal;
+}
+
+.h-body > p:last-child::after {
+  margin-inline-start: 0.4em;
+}
+
+.h-body:not(:has(> p:last-child))::after {
+  display: block;
+  text-align: end;
+}
+
+.h-orphan {
+  color: var(--rubric);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.h-body p,
+.commentary p {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.h-body blockquote {
+  margin: 0 0 0.75rem;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 2px solid var(--rule);
+}
+
+.term {
+  border-bottom: 1px solid currentColor;
+  color: var(--verdigris);
+  font-style: italic;
+  text-decoration: none;
+}
+
+.term::after {
+  content: "\2042";
+  margin-inline-start: 2px;
+  font-size: 0.62em;
+  font-style: normal;
+  vertical-align: super;
+}
+
+.ayah {
+  margin: 0.9rem 0;
+  padding: 0.75rem 0.75rem 0.6rem;
+  border-block: 1px solid var(--gold);
+  background: var(--ayah-bg);
+  text-align: center;
+}
+
+.ayah-text {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-quran);
+  font-size: 1.3rem;
+  line-height: 2;
+}
+
+.ayah-text[lang="ar"] {
+  font-family: var(--font-quran);
+}
+
+.ayah-end {
+  color: var(--gold);
+}
+
+.ayah figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ayah-tr {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.ayah-cite {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+  color: var(--lapis);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+@media (pointer: coarse) {
+  .ayah-cite {
+    min-block-size: 2.75rem;
+  }
+}
+
+.nw {
+  white-space: nowrap;
+}
+
+.h-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin-top: 0.4rem;
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+}
+
+.h-foot .h-status {
+  margin-inline-end: auto;
+}
+
+.text-button {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .text-button {
+    min-block-size: 2.75rem;
+  }
+}
+
+@media (hover: hover) {
+  .text-button:hover {
+    border-color: var(--gold);
+    color: var(--rubric);
+  }
+}
+
+.text-button.primary {
+  border-color: var(--gold);
+  background: var(--gold-wash);
+  color: var(--ink);
+}
+
+.text-button.danger {
+  color: var(--rubric);
+}
+
+/* ---------- Translator's note ---------- */
+
+.translator-note {
+  padding: 0.9rem 1rem 0.9rem 1.25rem;
+  border-inline-start: 1px solid var(--rubric);
+  background: linear-gradient(90deg, var(--hover), transparent 60%);
+}
+
+.translator-note h2,
+.h-kind .tag {
+  margin: 0;
+  color: var(--rubric);
+  font-size: 0.75rem;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.translator-note p,
+.translator-note-body {
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.translator-note-open {
+  display: none;
+}
+
+/*
+ * With only a translator's note in the margin, it hangs beside the English it
+ * comments on. Out of flow, it cannot grow the folio; AphorismPage.position
+ * sets the margin's min-height to cover it.
+ */
+@supports (anchor-name: --a) {
+  [data-base="en"] {
+    anchor-name: --english;
+  }
+
+  .margin {
+    anchor-name: --margin;
+  }
+
+  @container main (width > 52rem) {
+    .margin:has(> .translator-note:not([hidden])):not(
+        :has(> .note-index:not([hidden]), > .hashiya:not([hidden]))
+      ) {
+      position: static;
+    }
+
+    .margin:has(> .translator-note:not([hidden])):not(
+        :has(> .note-index:not([hidden]), > .hashiya:not([hidden]))
+      )
+      > .translator-note {
+      position: absolute;
+      top: anchor(--english top);
+      right: calc(anchor(--margin right) + 1.75rem);
+      left: calc(anchor(--margin left) + 1.6rem);
+    }
+  }
+}
+
+/* ---------- Note index ---------- */
+
+.margin:has(.hashiya:not([hidden])) :is(.note-index, .translator-note) {
+  visibility: hidden;
+}
+
+.note-index {
+  margin-top: 1.6rem;
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+}
+
+.note-index h2 {
+  margin: 0 0 0.25rem;
+  color: var(--rubric);
+  font-size: 0.75rem;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.note-index ol,
+.other-notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.other-notes {
+  margin-top: 1.2rem;
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+}
+
+.note-index button,
+.other-notes button {
+  display: flex;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.4rem 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.note-index button[aria-current="true"] {
+  color: var(--ink);
+}
+
+@media (pointer: coarse) {
+  .note-index button,
+  .other-notes button {
+    min-block-size: 2.75rem;
+    align-items: center;
+  }
+}
+
+@media (hover: hover) {
+  .note-index button:hover,
+  .other-notes button:hover {
+    color: var(--ink);
+  }
+}
+
+.note-index b,
+.other-notes b {
+  color: var(--rubric);
+  font-weight: 500;
+}
+
+.note-index .quote,
+.other-notes .quote {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Leader line ---------- */
+
+.leader path {
+  fill: none;
+  stroke: var(--rubric);
+  stroke-dasharray: 4 3;
+  stroke-width: 1;
+}
+
+.leader rect {
+  fill: var(--rubric);
+}
+
+/* ---------- Bottom sheet where the margin does not fit beside the text ---------- */
+
+/* Keep the width in sync with the folio's container query in pages/hikam/[n].astro. */
+@container main (max-width: 52rem) {
+  .hashiya {
+    position: fixed;
+    inset: auto 0 0;
+    inset-inline-start: var(--main-start);
+    z-index: 25;
+    /* scripts/annotations/keyboard.ts sets the inset while an on-screen keyboard covers the foot of the page. */
+    inset-block-end: var(--keyboard-inset, 0px);
+    max-height: min(55dvh, 100dvh - var(--keyboard-inset, 0px) - var(--topbar-height));
+    padding: 0.9rem 1rem calc(1rem + env(safe-area-inset-bottom));
+    border-inline-start: 0;
+    border-top: 2px solid var(--rubric);
+    border-radius: 10px 10px 0 0;
+    background: var(--paper);
+    box-shadow: 0 -18px 40px -20px var(--shadow-color);
+  }
+
+  .leader {
+    display: none;
+  }
+
+  .translator-note {
+    display: none;
+  }
+
+  .translator-note-open {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-inline-start: 1px solid var(--rubric);
+    background: linear-gradient(90deg, var(--hover), transparent 60%);
+    color: var(--rubric);
+    font: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-align: start;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+}
+
+@media (pointer: coarse) {
+  .translator-note-open {
+    min-block-size: 2.75rem;
+  }
+}
+
+/* ---------- A folio without a margin ---------- */
+
+/*
+ * The margin shows only while it holds something: a ḥāshiya, the note index,
+ * the translator's note or, in edit mode, the editor's prompts. With all of
+ * them hidden the folio is one column.
+ */
+:root:not([data-editing]) .folio:not(:has(> .margin > :not([hidden], .master-only))) > .margin {
+  display: none;
+}
+
+@container main (width > 52rem) {
+  :root:not([data-editing]) .folio:not(:has(> .margin > :not([hidden], .master-only))) {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 49.5rem;
+  }
+
+  :root:not([data-editing])
+    .folio:not(:has(> .margin > :not([hidden], .master-only)))
+    > .text-block {
+    margin-inline-end: 2.1rem;
+  }
+}
+
+/* Scoped styles set display on these; the hidden attribute must still win. */
+.folio [hidden] {
+  display: none !important;
+}

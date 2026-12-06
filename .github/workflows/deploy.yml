@@ -1,0 +1,96 @@
+name: Deploy
+
+# main deploys the reviewed site to production. Every other branch deploys a
+# Workers Preview named after it, built with the preview banner and bound to
+# the preview database (see worker/cloudflare.config.ts).
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  production:
+    if: github.ref_name == 'main'
+    needs: ci
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      # cf, which the Worker steps run, needs Node; everything else runs on Bun.
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+      - run: bun install --frozen-lockfile
+      # The build renders the link-preview cards in Chromium.
+      - run: bunx playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        with:
+          path: .cache/og
+          key: og-${{ hashFiles('scripts/og/**', 'scripts/build-og.ts', 'src/components/Headpiece.astro', 'src/lib/hikam/numerals.ts', 'src/lib/text/arabic.ts', 'src/styles/tokens.css', 'public/fonts/*', 'data/hikam.ts') }}
+          restore-keys: og-
+      - run: bun run build
+      - name: Apply D1 migrations
+        run: bun run migrate --remote
+      - name: Store the master password hash
+        env:
+          MASTER_PASSWORD: ${{ secrets.HIKAM_MASTER_PASSWORD }}
+        run: bun run password --remote
+      - name: Seed the glossary and review questions
+        run: bun run seed --remote
+      - run: bun run deploy
+
+  preview:
+    if: github.ref_name != 'main'
+    needs: ci
+    runs-on: ubuntu-latest
+    environment: preview
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      # cf, which the Worker steps run, needs Node; everything else runs on Bun.
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+      - run: bun install --frozen-lockfile
+      # The build renders the link-preview cards in Chromium.
+      - run: bunx playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        with:
+          path: .cache/og
+          key: og-${{ hashFiles('scripts/og/**', 'scripts/build-og.ts', 'src/components/Headpiece.astro', 'src/lib/hikam/numerals.ts', 'src/lib/text/arabic.ts', 'src/styles/tokens.css', 'public/fonts/*', 'data/hikam.ts') }}
+          restore-keys: og-
+      # GITHUB_REF_NAME names the branch, so every page carries the preview banner.
+      - run: bun run build
+      - name: Apply D1 migrations to the preview database
+        run: bun run migrate --remote --preview
+      - name: Store the master password hash
+        env:
+          MASTER_PASSWORD: ${{ secrets.HIKAM_MASTER_PASSWORD }}
+        run: bun run password --remote --preview
+      - name: Seed the glossary and review questions
+        run: bun run seed --remote --preview
+      # cf names the Preview after the branch it reads from GitHub Actions.
+      - name: Deploy the Preview
+        run: |
+          set -o pipefail
+          output="$(bun run --silent deploy:preview)"
+          url="$(printf '%s' "$output" | jq -er '.preview_urls[0]')"
+          echo "Preview of \`$GITHUB_REF_NAME\`: $url" >> "$GITHUB_STEP_SUMMARY"
