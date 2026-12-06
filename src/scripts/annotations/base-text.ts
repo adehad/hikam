@@ -5,7 +5,7 @@ import { editTool, isEditing } from "../edit-mode.ts";
 import { iconButton } from "./icons.ts";
 import { inlineEdit, isInlineEditing, type InlineEditor } from "./inline-edit.ts";
 import { el, textButton, type AphorismPage } from "./page.ts";
-import { offsetOf } from "./text-offsets.ts";
+import { offsetAtPoint } from "./text-offsets.ts";
 
 const LANG_NAME: Record<Language, string> = { ar: "Arabic", en: "English" };
 const SavedSchema = z.object({ id: z.number().optional(), changed: z.boolean() });
@@ -38,7 +38,7 @@ export function initBaseTextTools(page: AphorismPage): void {
       if (event.target instanceof Element && event.target.closest(".note-marker")) return;
       if (!document.getSelection()?.isCollapsed) return;
       if (page.notesAt(event.clientX, event.clientY).length > 0) return;
-      openEditor(page, lang, caretOffset(container, event.clientX, event.clientY));
+      openEditor(page, lang, offsetAtPoint(container, event.clientX, event.clientY));
     });
   }
 
@@ -51,15 +51,6 @@ export function initBaseTextTools(page: AphorismPage): void {
       "master-only text-tool-only",
     ),
   );
-}
-
-/** Base-text offset under the pointer, so the editor opens with the caret where you clicked. */
-function caretOffset(container: HTMLElement, x: number, y: number): number | undefined {
-  const position = document.caretPositionFromPoint?.(x, y);
-  if (position) return offsetOf(container, position.offsetNode, position.offset) ?? undefined;
-  const range = document.caretRangeFromPoint?.(x, y);
-  if (range) return offsetOf(container, range.startContainer, range.startOffset) ?? undefined;
-  return undefined;
 }
 
 function openEditor(page: AphorismPage, lang: Language, caret?: number): void {

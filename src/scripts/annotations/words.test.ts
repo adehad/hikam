@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { nudge, snapToWords } from "./words.ts";
+import { nudge, snapToWords, wordAt } from "./words.ts";
 
 const ENGLISH = "Give yourself rest from planning: do not take it on yourself.";
 const ARABIC = "أَرِحْ نَفْسَكَ مِنَ التَّدْبيرِ.";
@@ -37,6 +37,19 @@ function spanOf(text: string, phrase: string) {
   const start = text.indexOf(phrase);
   return { start, end: start + phrase.length };
 }
+
+test("the word at an offset is whole, with its ḥarakāt, from anywhere inside or at its edges", () => {
+  const word = "نَفْسَكَ";
+  const at = ARABIC.indexOf(word);
+  expect(quote(ARABIC, wordAt(ARABIC, at + 3))).toBe(word);
+  expect(quote(ARABIC, wordAt(ARABIC, at))).toBe(word);
+  expect(quote(ARABIC, wordAt(ARABIC, at + word.length))).toBe(word);
+  expect(quote(ENGLISH, wordAt(ENGLISH, ENGLISH.indexOf("planning") + 2))).toBe("planning");
+});
+
+test("no word lies between a colon and the space after it", () => {
+  expect(wordAt(ENGLISH, ENGLISH.indexOf(":") + 1)).toBeNull();
+});
 
 test("nudges add and drop a word at either end", () => {
   const span = spanOf(ENGLISH, "rest from");

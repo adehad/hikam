@@ -5,8 +5,8 @@ import type { ComposerOptions } from "./composer.ts";
 import { icon, iconButton, type IconName } from "./icons.ts";
 import { isInlineEditing } from "./inline-edit.ts";
 import { el, textButton, type AphorismPage } from "./page.ts";
-import { offsetsFromRange, rangeFromOffsets } from "./text-offsets.ts";
-import { nudge, snapToWords, type Edge } from "./words.ts";
+import { offsetAtPoint, offsetsFromRange, rangeFromOffsets } from "./text-offsets.ts";
+import { nudge, snapToWords, wordAt, type Edge } from "./words.ts";
 
 /** A selection in one base text, snapped to whole words. */
 export type Selected = { lang: Language; start: number; end: number };
@@ -16,11 +16,8 @@ const LANG_NAME: Record<Language, string> = { ar: "Arabic", en: "English" };
 
 /** How long a keyboard or touch selection must stay unchanged before it is taken. */
 const SETTLE_MS = 250;
-/**
- * Quotes longer than this many words show only their first and last words,
- * which are what the nudges change.
- */
-const QUOTE_WORDS = 4;
+/** How many times a settled selection waits out a finger still on the screen. */
+const HELD_WAITS = 6;
 
 const active = () => isEditing() && editTool() === "annotate";
 
@@ -56,11 +53,13 @@ export function capturePairSelection(listener: SelectionListener | null): void {
 /**
  * The draft ḥāshiya of the Annotate tool. The first selection becomes the
  * draft and stays drawn after the selection clears; it holds at most one span
- * per language. A later selection is offered to replace a span or add to the
- * draft. Write hands the spans to the composer.
+ * per language. A later selection, or a tap on a word while the bar is open,
+ * is offered to replace a span or add to the draft. Write hands the spans to
+ * the composer.
  *
  * The bar is docked at the foot of the screen, clear of the browser's own
- * selection menu and handles on touch, and of the text being selected.
+ * selection menu and handles on touch, and of the text being selected. Closed,
+ * it leaves a pill there that brings it back from anywhere on the page.
  */
 export function initDraft(page: AphorismPage, write: (options: ComposerOptions) => void): void {
   const draft = new Map<Language, Anchor>();
@@ -80,8 +79,8 @@ export function initDraft(page: AphorismPage, write: (options: ComposerOptions) 
   const status = el("p", "visually-hidden");
   status.setAttribute("role", "status");
   actions.append(
-    labelled("pencil", "Write", "Write the ḥāshiya", () => startWriting(), "primary"),
-    labelled("trash", "Discard", "Discard the draft", () => discard()),
+    labelled("pencil", "Write", "Write the ḥāshiya", () => startWriting(), "draft-action primary"),
+    labelled("trash", "Discard", "Discard the draft", () => discard(), "draft-action"),
     iconButton("close", "Close the draft bar", () => close(), "draft-close"),
   );
   bar.append(rows, prompt, actions, status);
@@ -92,8 +91,15 @@ export function initDraft(page: AphorismPage, write: (options: ComposerOptions) 
   });
   document.body.append(bar);
 
-  const resume = textButton("Show the draft ḥāshiya", () => show(), "draft-resume master-only");
-  page.masterTools.append(resume);
+  const pill = labelled(
+    "annotate",
+    "Draft ḥāshiya",
+    "Show the draft ḥāshiya",
+    () => reopen(),
+    "draft-pill master-only",
+  );
+  pill.hidden = true;
+  document.body.append(pill);
 
   const anchorFor = (lang: Language, start: number, end: number): Anchor | null => {
     const text = page.text(lang);
@@ -111,7 +117,7 @@ export function initDraft(page: AphorismPage, write: (options: ComposerOptions) 
   function render(): void {
     const on = active();
     bar.hidden = !(on && shown && draft.size > 0 && !writing);
-    resume.hidden = !(on && !shown && draft.size > 0 && !writing);
+    pill.hidden = !(on && !shown && draft.size > 0 && !writing);
     if (!writing) {
       page.setDraft(on ? [...draft.values()].flatMap((a) => rangeOf(a) ?? []) : []);
     }
@@ -126,9 +132,26 @@ export function initDraft(page: AphorismPage, write: (options: ComposerOptions) 
       const end = focused.split("-").slice(0, 2).join("-");
       const same = rows.querySelector<HTMLButtonElement>(`[data-nudge="${focused}"]`);
       const other = rows.querySelector<HTMLButtonElement>(`[data-nudge^="${end}-"]:enabled`);
-      (same && !same.disabled ? same : other)?.focus();
+      // A removed span leaves no nudge; focus goes on to the bar's actions.
+      (same && !same.disabled ? same : (other ?? actions.querySelector("button")))?.focus();
     }
     renderPrompt();
+    fitQuotes();
+  }
+
+  /** A quote too long for its two lines keeps its first and last words, the ones the nudges change. */
+  function fitQuotes(): void {
+    for (const quote of bar.querySelectorAll<HTMLElement>(".draft-quote")) {
+      const words = quote.title.split(/\s+/);
+      quote.textContent = quote.title;
+      const clamped = quote.offsetHeight;
+      quote.classList.add("is-measured");
+      const full = quote.offsetHeight;
+      quote.classList.remove("is-measured");
+      if (full > clamped + 1 && words.length > 2) {
+        quote.textContent = `${words[0]} … ${words.at(-1)}`;
+      }
+    }
   }
 
   function row(lang: Language): HTMLElement {
@@ -137,7 +160,10 @@ export function initDraft(page: AphorismPage, write: (options: ComposerOptions) 
     line.append(el("span", "draft-lang", LANG_NAME[lang]));
     const anchor = draft.get(lang);
     if (!anchor) {
-      line.append(el("span", "draft-none", "none"));
+      const how = matchMedia("(pointer: coarse)").matches
+        ? "tap a word to pair it"
+        : "select words to pair them";
+      line.append(el("span", "draft-none", draft.size > 0 ? `none · ${how}` : "none"));
       return line;
     }
     // The span's direction puts each end's nudges on that end's side of the quote.
@@ -158,27 +184,35 @@ export function initDraft(page: AphorismPage, write: (options: ComposerOptions) 
     const text = page.text(lang) ?? "";
     const span = draft.get(lang)?.position ?? { start: 0, end: 0 };
     const next = nudge(text, span, edge, grow);
-    const what = grow
-      ? `Add the ${LANG_NAME[lang]} word ${edge === "start" ? "before" : "after"}`
-      : `Drop the ${edge === "start" ? "first" : "last"} ${LANG_NAME[lang]} word`;
+    const stuck = next.start === span.start && next.end === span.end;
+    // A pair's span that is down to one word can go altogether, from its end.
+    const removes = stuck && !grow && edge === "end" && draft.size > 1;
+    const what = removes
+      ? `Remove the ${LANG_NAME[lang]} span`
+      : grow
+        ? `Add the ${LANG_NAME[lang]} word ${edge === "start" ? "before" : "after"}`
+        : `Drop the ${edge === "start" ? "first" : "last"} ${LANG_NAME[lang]} word`;
     const button = iconButton(
-      grow ? "plus" : "minus",
+      removes ? "close" : grow ? "plus" : "minus",
       what,
       () => {
-        set(lang, next.start, next.end);
+        if (removes) draft.delete(lang);
+        else set(lang, next.start, next.end);
         announce();
         render();
       },
       "draft-nudge",
     );
     button.dataset["nudge"] = `${lang}-${edge}-${grow ? "grow" : "shrink"}`;
-    button.disabled = next.start === span.start && next.end === span.end;
+    button.disabled = stuck && !removes;
     return button;
   }
 
   function renderPrompt(): void {
     prompt.replaceChildren();
     prompt.hidden = pending === null;
+    // One decision at a time: the new selection is settled before the draft is written or dropped.
+    actions.hidden = pending !== null;
     if (pending === null) return;
     const { lang } = pending;
     const name = LANG_NAME[lang];
@@ -200,6 +234,7 @@ export function initDraft(page: AphorismPage, write: (options: ComposerOptions) 
         has ? `Add the selection to the ${name} span` : `Add the ${name} selection as the pair`,
         () => add(),
       ),
+      iconButton("close", "Leave the draft as it is", () => settled(), "draft-close"),
     );
   }
 
@@ -214,6 +249,19 @@ export function initDraft(page: AphorismPage, write: (options: ComposerOptions) 
   function show(): void {
     shown = true;
     render();
+  }
+
+  /** Show the bar from the pill, with the draft's text brought back on screen above it. */
+  function reopen(): void {
+    show();
+    actions.querySelector("button")?.focus({ preventScroll: true });
+    const range = [...draft.values()].map(rangeOf).find((r) => r !== null);
+    const box = range?.getBoundingClientRect();
+    if (!range || !box) return;
+    const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const foot = bar.getBoundingClientRect().top;
+    if (box.top >= top && box.bottom <= foot) return;
+    window.scrollBy(0, box.top + box.height / 2 - (top + foot) / 2);
   }
 
   function settled(): void {
@@ -285,13 +333,32 @@ export function initDraft(page: AphorismPage, write: (options: ComposerOptions) 
       return;
     }
     pending = selected;
+    const quote = (page.text(selected.lang) ?? "").slice(selected.start, selected.end);
+    status.textContent = `New ${LANG_NAME[selected.lang]} selection: ${quote}. Replace or add.`;
     render();
   }
 
   let mouseDown = false;
   let settle = 0;
+  // A finger can stay down after a long press and drag the selection on.
+  let touching = false;
+  let lastPointer = "mouse";
+  // A press that starts on a selection only clears it.
+  let dismissing = false;
+  const takeOnceLifted = (waits: number) => {
+    if (touching && waits > 0) settle = window.setTimeout(takeOnceLifted, SETTLE_MS, waits - 1);
+    else take();
+  };
+  const lifted = () => {
+    touching = false;
+  };
+  document.addEventListener("touchstart", () => (touching = true), { passive: true });
+  document.addEventListener("touchend", lifted, { passive: true });
+  document.addEventListener("touchcancel", lifted, { passive: true });
   document.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse") mouseDown = true;
+    lastPointer = event.pointerType;
+    dismissing = !(document.getSelection()?.isCollapsed ?? true);
     if (!(event.target instanceof Node && bar.contains(event.target))) pressing = false;
   });
   document.addEventListener("pointerup", (event) => {
@@ -310,7 +377,7 @@ export function initDraft(page: AphorismPage, write: (options: ComposerOptions) 
       return;
     }
     // A mouse drag is finished on release; keyboard and touch selections once they settle.
-    if (!mouseDown) settle = window.setTimeout(take, SETTLE_MS);
+    if (!mouseDown) settle = window.setTimeout(takeOnceLifted, SETTLE_MS, HELD_WAITS);
   });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || bar.hidden) return;
@@ -318,20 +385,42 @@ export function initDraft(page: AphorismPage, write: (options: ComposerOptions) 
     if (target?.closest(".composer-editor, .inline-editor")) return;
     close();
   });
-  // A press on the drawn draft brings its bar back.
+  // A press on the drawn draft brings its bar back. With the bar open, a tap
+  // on another word offers that word as a selection would, without a long press.
   for (const lang of LANGS) {
-    page.container(lang).addEventListener("click", (event) => {
+    const container = page.container(lang);
+    container.addEventListener("click", (event) => {
+      if (!active() || writing || draft.size === 0) return;
+      if (dismissing || !document.getSelection()?.isCollapsed) return;
+      const inside = (range: Range | null) =>
+        [...(range?.getClientRects() ?? [])].some(
+          (r) =>
+            event.clientX >= r.left &&
+            event.clientX <= r.right &&
+            event.clientY >= r.top &&
+            event.clientY <= r.bottom,
+        );
       const anchor = draft.get(lang);
-      if (!anchor || !active() || writing || !document.getSelection()?.isCollapsed) return;
-      const range = rangeOf(anchor);
-      const hit = [...(range?.getClientRects() ?? [])].some(
-        (r) =>
-          event.clientX >= r.left &&
-          event.clientX <= r.right &&
-          event.clientY >= r.top &&
-          event.clientY <= r.bottom,
-      );
-      if (hit) show();
+      if (anchor && inside(rangeOf(anchor))) {
+        show();
+        return;
+      }
+      if (!shown || lastPointer === "mouse" || isInlineEditing()) return;
+      if (page.notesAt(event.clientX, event.clientY).length > 0) return;
+      const text = page.text(lang);
+      const offset = offsetAtPoint(container, event.clientX, event.clientY);
+      const word = text === null || offset === undefined ? null : wordAt(text, offset);
+      const range = word && rangeFromOffsets(container, word.start, word.end);
+      if (!range || !inside(range)) return;
+      document
+        .getSelection()
+        ?.setBaseAndExtent(
+          range.startContainer,
+          range.startOffset,
+          range.endContainer,
+          range.endOffset,
+        );
+      take();
     });
   }
 
@@ -354,12 +443,7 @@ export function initDraft(page: AphorismPage, write: (options: ComposerOptions) 
 }
 
 function quoteElement(lang: Language, text: string): HTMLElement {
-  const words = text.split(/\s+/);
-  const short =
-    words.length > QUOTE_WORDS
-      ? `${words.slice(0, QUOTE_WORDS / 2).join(" ")} … ${words.slice(-QUOTE_WORDS / 2).join(" ")}`
-      : text;
-  const quote = el("span", "draft-quote", short);
+  const quote = el("span", "draft-quote", text);
   quote.title = text;
   if (lang === "ar") {
     quote.lang = "ar";
@@ -381,9 +465,9 @@ function labelled(
   text: string,
   label: string,
   onClick: () => void,
-  className = "",
+  className: string,
 ): HTMLButtonElement {
-  const button = iconButton(name, label, onClick, `draft-action ${className}`.trim());
+  const button = iconButton(name, label, onClick, className);
   button.innerHTML = `${icon(name)}<span>${text}</span>`;
   return button;
 }

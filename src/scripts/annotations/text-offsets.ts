@@ -68,3 +68,12 @@ export function offsetsFromRange(
   if (start === null || end === null || end <= start) return null;
   return { start, end };
 }
+
+/** Base-text offset under a viewport point. */
+export function offsetAtPoint(container: Element, x: number, y: number): number | undefined {
+  const caret = document.caretPositionFromPoint?.(x, y);
+  if (caret) return offsetOf(container, caret.offsetNode, caret.offset) ?? undefined;
+  const range = document.caretRangeFromPoint?.(x, y);
+  if (range) return offsetOf(container, range.startContainer, range.startOffset) ?? undefined;
+  return undefined;
+}

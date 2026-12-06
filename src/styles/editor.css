@@ -300,7 +300,8 @@
 }
 
 .draft-bar[hidden],
-:root:has(#hashiya:not([hidden])) .draft-bar {
+.draft-pill[hidden],
+:root:has(#hashiya:not([hidden])) :is(.draft-bar, .draft-pill) {
   display: none;
 }
 
@@ -359,28 +360,72 @@
   cursor: default;
 }
 
-/* A phone has no room for a label column beside the quote and its nudges. */
-@media (max-width: 480px) {
-  .draft-row:has(.draft-span) {
-    flex-wrap: wrap;
-    row-gap: 0;
-  }
-
+/*
+ * A phone, upright or on its side, has no room for a label column beside the
+ * quote and its nudges; the quote's script says which text it is from.
+ */
+@media (max-width: 480px), (max-height: 500px) {
   .draft-row:has(.draft-span) .draft-lang {
-    flex-basis: 100%;
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    min-inline-size: 0;
+    white-space: nowrap;
   }
 }
 
+/* On its side a phone is short: the two spans share a line, so the bar leaves the text some room. */
+@media (max-height: 500px) and (min-width: 640px) {
+  .draft-bar {
+    inset-block-end: calc(0.4rem + env(safe-area-inset-bottom));
+    gap: 0.35rem;
+    width: min(52rem, calc(100vw - 1.5rem));
+    padding-block: 0.4rem;
+  }
+
+  .draft-rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .draft-row + .draft-row {
+    padding-inline-start: 0.75rem;
+    border-inline-start: 1px solid var(--rule);
+  }
+
+  .draft-prompt,
+  .draft-actions {
+    padding-block-start: 0.35rem;
+  }
+
+  .draft-prompt-label {
+    flex-basis: auto;
+  }
+}
+
+/* Two lines at most; draft.ts cuts a longer quote down to its first and last words. */
 .draft-quote {
+  display: -webkit-box;
   overflow: hidden;
   min-inline-size: 0;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.2;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.draft-quote.is-measured {
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
 }
 
 .draft-quote:lang(ar) {
   font-family: var(--font-arabic);
   font-size: 1.15rem;
+  line-height: 1.6;
 }
 
 .draft-prompt {
@@ -390,7 +435,8 @@
   border-block-start: 1px solid var(--rule);
 }
 
-.draft-prompt[hidden] {
+.draft-prompt[hidden],
+.draft-actions[hidden] {
   display: none;
 }
 
@@ -417,7 +463,8 @@
   border-block-start: 1px solid var(--rule);
 }
 
-.draft-action {
+.draft-action,
+.draft-pill {
   display: inline-flex;
   gap: 0.4rem;
   align-items: center;
@@ -429,6 +476,10 @@
 .draft-close {
   margin-inline-start: auto;
   border-color: transparent;
+}
+
+.draft-prompt .draft-close {
+  margin-inline-start: 0;
 }
 
 .draft-choice:focus-visible {
@@ -448,19 +499,16 @@
   }
 }
 
-.draft-resume {
-  padding: 0.15rem 0.6rem;
+/* What a closed bar leaves behind, in reach however far the page has scrolled. */
+.draft-pill {
+  position: fixed;
+  inset-block-end: calc(0.75rem + env(safe-area-inset-bottom));
+  inset-inline-end: 0.75rem;
+  z-index: 26;
   border: 1px dashed var(--lapis);
-  border-radius: 999px;
-  background: none;
   color: var(--lapis);
-  font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.draft-resume[hidden] {
-  display: none;
+  box-shadow: var(--shadow);
+  touch-action: manipulation;
 }
 
 /* ---------- Translator's note ---------- */

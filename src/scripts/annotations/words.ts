@@ -26,6 +26,12 @@ export function snapToWords(text: string, start: number, end: number): Span | nu
   return { start: from, end: to };
 }
 
+/** The word that holds or touches `offset`; null in a run of spaces or punctuation. */
+export function wordAt(text: string, offset: number): Span | null {
+  const at = isWordChar(text, offset) ? offset : offset - 1;
+  return at >= 0 && isWordChar(text, at) ? snapToWords(text, at, at + 1) : null;
+}
+
 export type Edge = "start" | "end";
 
 /**

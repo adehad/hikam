@@ -407,6 +407,20 @@ test("Add in the other language pairs it, and Write opens the composer on both",
   await page.close();
 });
 
+test("a pair's one-word span can be removed, and the last span cannot", async () => {
+  const page = await open({ tool: "annotate" });
+  await draftThenSelect(page, { lang: "en", word: "planning" }, { lang: "ar", word: "التَّدْبيرِ" });
+  await page.getByRole("button", { name: "Add the Arabic selection as the pair" }).click();
+  await draftIs(page, ["planning", "التَّدْبيرِ"]);
+  await page.getByRole("button", { name: "Remove the Arabic span" }).click();
+  await draftIs(page, ["planning"]);
+  expect(await page.getByRole("button", { name: "Remove the English span" }).count()).toBe(0);
+  expect(await page.getByRole("button", { name: "Drop the last English word" }).isDisabled()).toBe(
+    true,
+  );
+  await page.close();
+});
+
 test("Replace in the other language starts the draft again", async () => {
   const page = await open({ tool: "annotate" });
   await draftThenSelect(page, { lang: "en", word: "planning" }, { lang: "ar", word: "نَفْسَكَ" });
@@ -521,6 +535,92 @@ test("on a phone a tap on the Replace button keeps the selection it replaces wit
   await draftThenSelect(page, { lang: "en", word: "rest" }, { lang: "en", word: "planning" });
   await tapCentre(page, '.draft-bar [aria-label="Replace the English span with the selection"]');
   await draftIs(page, ["planning"]);
+  await page.close();
+});
+
+test("on a phone a tap on a word offers it to the open draft, and a tap with no draft does nothing", async () => {
+  const page = await open({ phone: true, tool: "annotate" });
+  const planning = await wordPoint(page, "en", "planning");
+  await page.touchscreen.tap(planning.x, planning.y);
+  expect(await page.locator(".draft-bar").isHidden()).toBe(true);
+  await selectWord(page, "en", "rest");
+  await draftIs(page, ["rest"]);
+  await page.touchscreen.tap(planning.x, planning.y);
+  await page.locator(".draft-prompt:not([hidden])").waitFor();
+  await tapCentre(page, '.draft-bar [aria-label="Add the selection to the English span"]');
+  await draftIs(page, ["rest from planning"]);
+  const arabic = await wordPoint(page, "ar", "التَّدْبيرِ");
+  await page.touchscreen.tap(arabic.x, arabic.y);
+  await tapCentre(page, '.draft-bar [aria-label="Add the Arabic selection as the pair"]');
+  await draftIs(page, ["rest from planning", "التَّدْبيرِ"]);
+  await page.close();
+});
+
+test("a new selection is settled before the draft can be written, and can be left aside", async () => {
+  const page = await open({ tool: "annotate" });
+  await draftThenSelect(page, { lang: "en", word: "rest" }, { lang: "en", word: "planning" });
+  const write = page.getByRole("button", { name: "Write the ḥāshiya" });
+  expect(await write.isHidden()).toBe(true);
+  await page.getByRole("button", { name: "Leave the draft as it is" }).click();
+  await write.waitFor();
+  await draftIs(page, ["rest"]);
+  expect(await page.evaluate(() => document.getSelection()?.isCollapsed)).toBe(true);
+  await page.close();
+});
+
+test("on a phone a selection is not taken while the finger that made it is still down", async () => {
+  const page = await open({ phone: true, tool: "annotate", clock: true });
+  await page.evaluate(() => {
+    document.body.dataset["changes"] = "0";
+    document.addEventListener("selectionchange", () => {
+      document.body.dataset["changes"] = String(Number(document.body.dataset["changes"]) + 1);
+    });
+  });
+  const changed = (times: number) => page.locator(`body[data-changes="${times}"]`).waitFor();
+  const point = await wordPoint(page, "en", "planning");
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
+  await selectWord(page, "en", "planning");
+  await changed(1);
+  await page.clock.runFor(600);
+  expect(await draftQuotes(page)).toEqual([]);
+  await selectWord(page, "en", "from planning");
+  await changed(2);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await page.clock.runFor(600);
+  expect(await draftQuotes(page)).toEqual(["from planning"]);
+  await page.close();
+});
+
+test("on a phone a closed bar leaves a pill that brings the bar and the draft back from far down the page", async () => {
+  const page = await open({ phone: true, tool: "annotate" });
+  await selectWord(page, "en", "planning");
+  await draftIs(page, ["planning"]);
+  await tapCentre(page, '.draft-bar [aria-label="Close the draft bar"]');
+  await page.locator(".draft-bar").waitFor({ state: "hidden" });
+  await page.evaluate(() => window.scrollBy(0, 1500));
+  const pill = page.getByRole("button", { name: "Show the draft ḥāshiya" });
+  const box = (await pill.boundingBox())!;
+  const viewport = page.viewportSize()!;
+  expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  await tapCentre(page, ".draft-pill");
+  const bar = (await page.locator(".draft-bar").boundingBox())!;
+  await page.waitForFunction((foot) => {
+    const [range] = CSS.highlights.get("note-draft") ?? [];
+    const word = (range as Range | undefined)?.getBoundingClientRect();
+    return word !== undefined && word.top > 0 && word.bottom < foot;
+  }, bar.y);
+  await page.close();
+});
+
+test("on a phone a quote too long for the bar keeps its first and last words", async () => {
+  const page = await open({ phone: true, tool: "annotate" });
+  await selectWord(page, "en", ENGLISH.slice(0, -1));
+  await draftIs(page, [ENGLISH.slice(0, -1)]);
+  expect(await page.locator('.draft-row[data-lang="en"] .draft-quote').textContent()).toBe(
+    "Give … yourself",
+  );
   await page.close();
 });
 
