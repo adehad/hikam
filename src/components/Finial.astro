@@ -1,10 +1,11 @@
 ---
 /**
  * A gilt finial like the pointed ends of an illuminated headpiece band, drawn
- * pointing next (right); `prev` mirrors it. Decorative, so label the control.
+ * pointing next (right); `prev` mirrors it and `down` hangs it as a pendant.
+ * Decorative, so label any control it sits in.
  */
 interface Props {
-  direction: "prev" | "next";
+  direction: "prev" | "next" | "down";
 }
 
 const { direction } = Astro.props;
@@ -37,6 +38,15 @@ const { direction } = Astro.props;
 
   .prev {
     scale: -1 1;
+  }
+
+  .down {
+    rotate: 90deg;
+  }
+
+  /* A pendant is an ending, not a direction. */
+  .down .arrow {
+    display: none;
   }
 
   .tail,

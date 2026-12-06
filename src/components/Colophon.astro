@@ -1,4 +1,5 @@
 ---
+import Finial from "./Finial.astro";
 import { hikam } from "../lib/hikam/data.ts";
 import { taperLines } from "../lib/text/taper.ts";
 
@@ -53,13 +54,9 @@ const lines = taperLines(
       </span>
     ))}
   </p>
-  <svg class="apex" viewBox="-12 -12 24 24" width="22" height="22" aria-hidden="true">
-    <g fill="none" stroke-width="1.3">
-      <rect x="-7" y="-7" width="14" height="14"></rect>
-      <rect x="-7" y="-7" width="14" height="14" transform="rotate(45)"></rect>
-    </g>
-    <circle r="2.2"></circle>
-  </svg>
+  <span class="apex">
+    <Finial direction="down" />
+  </span>
 </section>
 
 <style>
@@ -109,13 +106,9 @@ const lines = taperLines(
     font-weight: 600;
   }
 
+  /* The taper ends in a hanging pendant. */
   .apex {
-    margin-top: 0.6rem;
-    fill: var(--lapis);
-  }
-
-  .apex g {
-    stroke: var(--gold);
+    margin-top: 1rem;
   }
 
   @media (max-width: 760px) {
