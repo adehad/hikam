@@ -167,7 +167,7 @@ Credit: Qur'an text and font by the King Fahd Glorious Qur'an Printing Complex, 
 
 Each aphorism opens under a sarlawh, an illuminated headpiece (`src/components/Headpiece.astro`):
 
-- a lapis panel of eight-point stars;
+- a lapis panel grounded with an islīmī scroll, a running stem with split palmettes (`src/lib/hikam/islimi.ts`);
 - a lobed cartouche reading «الحِكْمَةُ» and the number in Arabic-Indic digits, set in Aref Ruqaa (SIL Open Font License, `public/fonts/aref-ruqaa-arabic-400.woff2`);
 - the number in Western digits in a roundel on the left.
 

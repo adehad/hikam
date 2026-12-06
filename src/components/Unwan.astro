@@ -1,23 +1,44 @@
 ---
+import { ISLIMI } from "../lib/hikam/islimi.ts";
+
 /**
- * The book's opening panel (ʿunwān): the headpiece's lapis star ground and gold
+ * The book's opening panel (ʿunwān): the headpiece's lapis islīmī ground and gold
  * frame at full width, with the title in a large cartouche.
  */
 const cartouche =
   "M190 49 C190 30 212 24 228 26 C250 18 350 18 372 26 C388 24 410 30 410 49 C410 68 388 74 372 72 C350 80 250 80 228 72 C212 74 190 68 190 49 Z";
 const toCentre = "translate(300 68) scale(1.3) translate(-300 -49)";
+/** Two rows of the scroll, the second offset by half a repeat, fill the 94-unit band. */
+const scroll = 94 / (ISLIMI.height * 2);
 ---
 
 <span class="unwan-frame">
   <svg class="unwan" viewBox="0 0 600 132" aria-hidden="true">
     <defs>
-      <pattern id="unwan-star" width="24" height="24" patternUnits="userSpaceOnUse">
-        <rect class="ground" width="24" height="24"></rect>
-        <g class="star" fill="none" stroke-width=".9">
-          <rect x="6" y="6" width="12" height="12"></rect>
-          <rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"></rect>
+      <pattern
+        id="unwan-islimi"
+        width={ISLIMI.width}
+        height={ISLIMI.height * 2}
+        patternUnits="userSpaceOnUse"
+        patternTransform={`translate(${300 - (ISLIMI.width * scroll) / 2} 21) scale(${scroll})`}
+      >
+        <rect class="ground" width={ISLIMI.width} height={ISLIMI.height * 2}></rect>
+        <g id="unwan-scroll">
+          <g class="scroll" fill="none" stroke-width="1.4" stroke-linecap="round">
+            {ISLIMI.stems.map((d) => (
+              <path d={d}></path>
+            ))}
+          </g>
+          {ISLIMI.leaves.map((d) => (
+            <path class="leaf" d={d}></path>
+          ))}
+          {ISLIMI.buds.map(([cx, cy]) => (
+            <circle class="leaf" cx={cx} cy={cy} r="1.3"></circle>
+          ))}
         </g>
-        <circle class="star-dot" cx="12" cy="12" r="1.6"></circle>
+        {[-1, 1].map((side) => (
+          <use href="#unwan-scroll" x={(side * ISLIMI.width) / 2} y={ISLIMI.height}></use>
+        ))}
       </pattern>
       <linearGradient id="unwan-gold" x1="0" x2="0" y1="0" y2="1">
         <stop class="g1" offset="0"></stop>
@@ -27,7 +48,7 @@ const toCentre = "translate(300 68) scale(1.3) translate(-300 -49)";
     </defs>
     <path d="M300 2 l8 12 h-16 z" fill="url(#unwan-gold)"></path>
     <rect x="20" y="14" width="560" height="108" fill="url(#unwan-gold)"></rect>
-    <rect x="27" y="21" width="546" height="94" fill="url(#unwan-star)"></rect>
+    <rect x="27" y="21" width="546" height="94" fill="url(#unwan-islimi)"></rect>
     <rect class="line" x="27" y="21" width="546" height="94" stroke-width=".8"></rect>
     <g transform={toCentre}>
       <path class="cart" d={cartouche} stroke="url(#unwan-gold)" stroke-width="3.2"></path>
@@ -78,12 +99,12 @@ const toCentre = "translate(300 68) scale(1.3) translate(-300 -49)";
     fill: var(--s-ground);
   }
 
-  .star {
-    stroke: var(--s-star);
+  .scroll {
+    stroke: var(--s-scroll);
   }
 
-  .star-dot {
-    fill: var(--s-star);
+  .leaf {
+    fill: var(--s-scroll);
   }
 
   .g1 {
