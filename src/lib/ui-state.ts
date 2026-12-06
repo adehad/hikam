@@ -11,6 +11,8 @@ export const LAST_READ_KEY = "hikam-last-read";
 export const EDITOR_HINT_KEY = "hikam-editor";
 /** "off" while the signed-in master has switched editing off to read the page as a reader. */
 export const EDITING_KEY = "hikam-editing";
+/** The editing tool last chosen: "text" or "annotate". */
+export const EDIT_TOOL_KEY = "hikam-edit-tool";
 
 export const THEME_CHOICES = ["auto", "light", "dark"] as const;
 export type ThemeChoice = (typeof THEME_CHOICES)[number];

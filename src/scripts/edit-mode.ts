@@ -1,8 +1,25 @@
 import { SessionSchema, api } from "../lib/api-client.ts";
-import { EDITING_KEY, EDITOR_HINT_KEY, readStored, writeStored } from "../lib/ui-state.ts";
+import {
+  EDITING_KEY,
+  EDITOR_HINT_KEY,
+  EDIT_TOOL_KEY,
+  readStored,
+  writeStored,
+} from "../lib/ui-state.ts";
 
 /** Fired on document when editing is switched on or off. */
 export const EDITING_EVENT = "hikam:editing";
+/** Fired on document when the editing tool changes. */
+export const TOOL_EVENT = "hikam:edit-tool";
+
+/**
+ * The two tools of edit mode, used one at a time so a press on the text means
+ * one thing: `text` opens it for editing, `annotate` lets it be selected for a
+ * ḥāshiya. Annotate is the default: commentary is the everyday work, and a
+ * stray tap then never opens a field and the keyboard.
+ */
+export const EDIT_TOOLS = ["annotate", "text"] as const;
+export type EditTool = (typeof EDIT_TOOLS)[number];
 
 let session: Promise<boolean> | null = null;
 
@@ -21,6 +38,16 @@ export function isEditing(): boolean {
   return document.documentElement.dataset["editing"] !== undefined;
 }
 
+export function editTool(): EditTool {
+  return document.documentElement.dataset["editTool"] === "text" ? "text" : "annotate";
+}
+
+export function setEditTool(tool: EditTool): void {
+  document.documentElement.dataset["editTool"] = tool;
+  writeStored(EDIT_TOOL_KEY, tool);
+  document.dispatchEvent(new CustomEvent(TOOL_EVENT, { detail: tool }));
+}
+
 async function checkSession(): Promise<boolean> {
   if (readStored(EDITOR_HINT_KEY) === null) return false;
   const authenticated = await api("/auth/session", SessionSchema)
@@ -31,6 +58,8 @@ async function checkSession(): Promise<boolean> {
     return false;
   }
   document.documentElement.dataset["master"] = "";
+  document.documentElement.dataset["editTool"] =
+    readStored(EDIT_TOOL_KEY) === "text" ? "text" : "annotate";
   showEditorControls();
   setEditing(readStored(EDITING_KEY) !== "off");
   return true;

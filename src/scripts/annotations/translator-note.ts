@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { ApiError, api } from "../../lib/api-client.ts";
-import { EDITING_EVENT, isEditing } from "../edit-mode.ts";
+import { EDITING_EVENT, TOOL_EVENT, editTool, isEditing } from "../edit-mode.ts";
 import { flash } from "./base-text.ts";
 import { icon, iconButton } from "./icons.ts";
 import { inlineEdit, isInlineEditing } from "./inline-edit.ts";
@@ -9,7 +9,7 @@ import { el, type AphorismPage } from "./page.ts";
 const SavedSchema = z.object({ note: z.string().nullable(), changed: z.boolean() });
 
 /**
- * Click-to-edit for the translator's note in the margin, and an empty state
+ * With the Edit text tool: click-to-edit for the translator's note in the margin, and an empty state
  * that adds one where the aphorism has an English translation but no note.
  */
 export function initTranslatorNoteTools(page: AphorismPage): void {
@@ -21,17 +21,23 @@ export function initTranslatorNoteTools(page: AphorismPage): void {
   const head = el("div", "translator-note-head");
   heading?.replaceWith(head);
   if (heading) head.append(heading);
-  const edit = iconButton("pencil", "Edit the translator's note", () => open(), "master-only");
+  const edit = iconButton(
+    "pencil",
+    "Edit the translator's note",
+    () => open(),
+    "master-only text-tool-only",
+  );
   head.append(edit);
 
-  const add = el("button", "add-note master-only");
+  const add = el("button", "add-note master-only text-tool-only");
   add.type = "button";
   add.innerHTML = `${icon("plus", 16)}<span>Add a translator's note</span>`;
   add.addEventListener("click", () => open());
   section.append(add);
 
   text.addEventListener("click", () => {
-    if (isEditing() && !isInlineEditing() && document.getSelection()?.isCollapsed) open();
+    if (!isEditing() || editTool() !== "text" || isInlineEditing()) return;
+    if (document.getSelection()?.isCollapsed) open();
   });
 
   const sync = () => {
@@ -40,9 +46,10 @@ export function initTranslatorNoteTools(page: AphorismPage): void {
     add.hidden = !empty;
     edit.hidden = empty;
     text.hidden = empty;
-    section.hidden = page.texts.en === null || (empty && !isEditing());
+    section.hidden = page.texts.en === null || (empty && !(isEditing() && editTool() === "text"));
   };
   document.addEventListener(EDITING_EVENT, sync);
+  document.addEventListener(TOOL_EVENT, sync);
   const previous = page.onRender;
   page.onRender = () => {
     previous();

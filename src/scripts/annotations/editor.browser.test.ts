@@ -144,17 +144,30 @@ afterAll(async () => {
   rmSync(dir, { recursive: true, force: true });
 });
 
+type Tool = "annotate" | "text";
+
+/** Opens with the Edit text tool unless `tool` says otherwise; null stores no choice. */
 async function open(
-  options: { notes?: string; editing?: boolean; clock?: boolean; phone?: boolean } = {},
+  options: {
+    notes?: string;
+    editing?: boolean;
+    clock?: boolean;
+    phone?: boolean;
+    tool?: Tool | null;
+  } = {},
 ): Promise<Page> {
   const page = await browser.newPage(
     options.phone ? devices["Pixel 7"] : { viewport: { width: 1280, height: 900 } },
   );
   if (options.clock) await page.clock.install();
-  await page.addInitScript((editing) => {
-    localStorage.setItem("hikam-editor", "1");
-    if (!editing) localStorage.setItem("hikam-editing", "off");
-  }, options.editing ?? true);
+  await page.addInitScript(
+    ([editing, tool]) => {
+      localStorage.setItem("hikam-editor", "1");
+      if (!editing) localStorage.setItem("hikam-editing", "off");
+      if (tool) localStorage.setItem("hikam-edit-tool", tool);
+    },
+    [options.editing ?? true, options.tool === undefined ? "text" : options.tool] as const,
+  );
   const query = options.notes === undefined ? "" : `?notes=${encodeURIComponent(options.notes)}`;
   await page.goto(`${server.url}${query}`);
   await page.locator("[data-master-tools]:not([hidden])").waitFor({ state: "attached" });
@@ -195,6 +208,25 @@ async function selectWord(page: Page, lang: "ar" | "en", word: string) {
     },
     { lang, word },
   );
+}
+
+/** Whether an inline editor was open once the page had handled the click that `act` makes. */
+async function editorOpenAfterClick(page: Page, act: () => Promise<void>): Promise<boolean> {
+  await page.evaluate(() => {
+    delete document.body.dataset["editorAfterClick"];
+    window.addEventListener(
+      "click",
+      () => {
+        const editing = document.querySelector(".inline-editor-field") !== null;
+        document.body.dataset["editorAfterClick"] = String(editing);
+      },
+      { once: true },
+    );
+  });
+  await act();
+  const body = page.locator("body[data-editor-after-click]");
+  await body.waitFor({ state: "attached" });
+  return (await body.getAttribute("data-editor-after-click")) === "true";
 }
 
 async function tapCentre(page: Page, selector: string) {
@@ -272,7 +304,7 @@ test("Escape discards edits only when pressed twice", async () => {
 });
 
 test("a double-click selects a word to annotate instead of opening the editor", async () => {
-  const page = await open();
+  const page = await open({ tool: "annotate" });
   await clickWord(page, "en", "planning", 2);
   const tools = page.locator(".selection-tools");
   await tools.waitFor();
@@ -289,7 +321,7 @@ test("a double-click selects a word to annotate instead of opening the editor", 
 });
 
 test("the annotate toolbar stays below the stuck headpiece", async () => {
-  const page = await open();
+  const page = await open({ tool: "annotate" });
   await page.evaluate(() => {
     const text = document.querySelector('[data-anchor-lang="en"]')!.getBoundingClientRect();
     const bar = document.querySelector("[data-headpiece-bar]")!.getBoundingClientRect();
@@ -322,7 +354,7 @@ test("on a phone a tap focuses the editor within the tap, so iOS shows the keybo
 });
 
 test("on a phone a long press selects to annotate instead of opening the editor", async () => {
-  const page = await open({ phone: true });
+  const page = await open({ phone: true, tool: "annotate" });
   const point = await wordPoint(page, "en", "planning");
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Input.synthesizeTapGesture", {
@@ -355,7 +387,7 @@ test("on a phone a long press selects to annotate instead of opening the editor"
 });
 
 test("on a phone a tap on a selection clears it without opening the editor", async () => {
-  const page = await open({ phone: true });
+  const page = await open({ phone: true, tool: "annotate" });
   await selectWord(page, "en", "planning");
   const tools = page.locator(".selection-tools");
   await tools.waitFor();
@@ -372,9 +404,51 @@ test("the edit hint says tap on a touch screen", async () => {
   await page.close();
 });
 
+test("the annotate hint names the long press on a touch screen", async () => {
+  const page = await open({ phone: true, tool: "annotate" });
+  expect(await page.locator(".master-hint").textContent()).toContain("Press and hold a word");
+  await page.close();
+});
+
+test("edit mode starts with the Annotate tool, where a click on the text opens no editor", async () => {
+  const page = await open({ tool: null });
+  const annotate = page.getByRole("button", { name: "Annotate", exact: true });
+  const text = page.getByRole("button", { name: "Edit text" });
+  expect(await annotate.getAttribute("aria-pressed")).toBe("true");
+  expect(await text.getAttribute("aria-pressed")).toBe("false");
+  expect(await page.locator(".master-hint").textContent()).toContain("Select words");
+  expect(await editorOpenAfterClick(page, () => clickWord(page, "en", "planning"))).toBe(false);
+  expect(await page.locator(".add-note").isVisible()).toBe(false);
+  await page.close();
+});
+
+test("the tool switch is exclusive and remembered", async () => {
+  const page = await open({ tool: null });
+  const annotate = page.getByRole("button", { name: "Annotate", exact: true });
+  const text = page.getByRole("button", { name: "Edit text" });
+  await text.click();
+  expect(await text.getAttribute("aria-pressed")).toBe("true");
+  expect(await annotate.getAttribute("aria-pressed")).toBe("false");
+  await clickWord(page, "en", "planning");
+  await page.locator(".inline-editor-field").waitFor();
+  await page.reload();
+  await page.locator("[data-master-tools]:not([hidden])").waitFor({ state: "attached" });
+  expect(await text.getAttribute("aria-pressed")).toBe("true");
+  await annotate.click();
+  expect(await page.evaluate(() => localStorage.getItem("hikam-edit-tool"))).toBe("annotate");
+  await page.close();
+});
+
+test("on a phone in Annotate mode a tap on the text never opens the editor", async () => {
+  const page = await open({ phone: true, tool: "annotate" });
+  const point = await wordPoint(page, "en", "planning");
+  const opened = await editorOpenAfterClick(page, () => page.touchscreen.tap(point.x, point.y));
+  expect(opened).toBe(false);
+  await page.close();
+});
+
 async function saveEnglish(page: Page): Promise<void> {
   await clickWord(page, "en", "planning");
-  await page.clock.runFor(1000);
   const field = page.locator(".inline-editor-field");
   await field.press("Control+End");
   await field.pressSequentially(" Revised.");
@@ -405,10 +479,8 @@ test("with reduced motion the status goes without fading", async () => {
 });
 
 test("with editing switched off the text is not editable", async () => {
-  const page = await open({ editing: false, clock: true });
-  await clickWord(page, "en", "planning");
-  await page.clock.runFor(2000);
-  expect(await page.locator(".inline-editor-field").count()).toBe(0);
+  const page = await open({ editing: false });
+  expect(await editorOpenAfterClick(page, () => clickWord(page, "en", "planning"))).toBe(false);
   expect(await page.locator(".add-note").isVisible()).toBe(false);
   await page.close();
 });

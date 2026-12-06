@@ -5,6 +5,63 @@
   display: none !important;
 }
 
+/* Controls that belong to the Edit text tool; scripts/edit-mode.ts sets the tool. */
+:root:not([data-edit-tool="text"]) .text-tool-only {
+  display: none !important;
+}
+
+/* ---------- Tool switch ---------- */
+
+.edit-tools {
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.15rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+
+.topbar .edit-tools .edit-tool {
+  border-radius: 999px;
+}
+
+.topbar .edit-tools .edit-tool[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold-wash);
+  color: var(--gold-ink);
+}
+
+.edit-tool:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+/* The top bar has no room for 44px buttons beside the title on a phone: the hit areas grow, not the drawing. */
+@media (pointer: coarse) {
+  .topbar .edit-tool,
+  .topbar [data-editor-toggle] {
+    position: relative;
+  }
+
+  .topbar .edit-tool::after,
+  .topbar [data-editor-toggle]::after {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+  }
+
+  .topbar [data-editor-toggle]::after {
+    inset-inline: -6px;
+  }
+
+  .topbar .edit-tool:first-child::after {
+    inset-inline-start: -5px;
+  }
+
+  .topbar .edit-tool:last-child::after {
+    inset-inline-end: -6px;
+  }
+}
+
 /* ---------- Icon buttons ---------- */
 
 .edit-icon {
@@ -141,8 +198,8 @@
   }
 }
 
-:root[data-editing] [data-anchor-lang],
-:root[data-editing] [data-translator-note-text],
+:root[data-editing][data-edit-tool="text"] [data-anchor-lang],
+:root[data-editing][data-edit-tool="text"] [data-translator-note-text],
 :root[data-editing] .hashiya .h-body {
   cursor: text;
   border-radius: 4px;
@@ -150,8 +207,8 @@
 }
 
 @media (hover: hover) {
-  :root[data-editing] [data-anchor-lang]:not(.has-hit):hover,
-  :root[data-editing] [data-translator-note-text]:hover,
+  :root[data-editing][data-edit-tool="text"] [data-anchor-lang]:not(.has-hit):hover,
+  :root[data-editing][data-edit-tool="text"] [data-translator-note-text]:hover,
   :root[data-editing] .hashiya .h-body:hover {
     background-color: var(--hover);
   }

@@ -1,21 +1,14 @@
 import { z } from "zod";
 import { ApiError, RevisionHistorySchema, api } from "../../lib/api-client.ts";
 import type { Language } from "../../schema/anchor.ts";
-import { isEditing } from "../edit-mode.ts";
+import { editTool, isEditing } from "../edit-mode.ts";
 import { iconButton } from "./icons.ts";
 import { inlineEdit, isInlineEditing, type InlineEditor } from "./inline-edit.ts";
 import { el, textButton, type AphorismPage } from "./page.ts";
-import { lastPressWasTouch } from "./pointer.ts";
 import { offsetOf } from "./text-offsets.ts";
 
 const LANG_NAME: Record<Language, string> = { ar: "Arabic", en: "English" };
 const SavedSchema = z.object({ id: z.number().optional(), changed: z.boolean() });
-
-/**
- * A second click within this time makes a double-click, which selects a word
- * to annotate rather than opening the editor.
- */
-const DOUBLE_CLICK_MS = 260;
 
 /**
  * Click-to-edit for the base text. Each save is a new D1 revision; commentary
@@ -30,38 +23,33 @@ export function initBaseTextTools(page: AphorismPage): void {
         "pencil",
         `Edit the ${LANG_NAME[lang]}`,
         () => openEditor(page, lang),
-        "base-edit master-only",
+        "base-edit master-only text-tool-only",
       ),
     );
 
-    let pending = 0;
     // A press that starts on a selection only clears it.
     let dismissing = false;
     container.addEventListener("pointerdown", () => {
       dismissing = !(document.getSelection()?.isCollapsed ?? true);
     });
+    // The editor opens within the click: iOS shows the keyboard only for focus inside a tap.
     container.addEventListener("click", (event) => {
-      clearTimeout(pending);
-      if (!isEditing() || isInlineEditing() || event.detail > 1 || dismissing) return;
+      if (!isEditing() || editTool() !== "text" || isInlineEditing() || dismissing) return;
       if (event.target instanceof Element && event.target.closest(".note-marker")) return;
       if (!document.getSelection()?.isCollapsed) return;
       if (page.notesAt(event.clientX, event.clientY).length > 0) return;
-      const caret = caretOffset(container, event.clientX, event.clientY);
-      // Touch selects with a long press, not a double tap, so a tap opens the
-      // editor at once: iOS shows the keyboard only for focus inside the tap.
-      if (lastPressWasTouch()) {
-        openEditor(page, lang, caret);
-        return;
-      }
-      pending = window.setTimeout(() => {
-        if (document.getSelection()?.isCollapsed ?? true) openEditor(page, lang, caret);
-      }, DOUBLE_CLICK_MS);
+      openEditor(page, lang, caretOffset(container, event.clientX, event.clientY));
     });
   }
 
   const pending = document.querySelector<HTMLElement>("[data-english-pending]");
   pending?.append(
-    iconButton("plus", "Add the English translation", () => openEditor(page, "en"), "master-only"),
+    iconButton(
+      "plus",
+      "Add the English translation",
+      () => openEditor(page, "en"),
+      "master-only text-tool-only",
+    ),
   );
 }
 

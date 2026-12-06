@@ -1,6 +1,15 @@
 import "../../styles/editor.css";
 import type { Language } from "../../schema/anchor.ts";
-import { EDITING_EVENT, editSession, isEditing } from "../edit-mode.ts";
+import {
+  EDITING_EVENT,
+  EDIT_TOOLS,
+  TOOL_EVENT,
+  editSession,
+  editTool,
+  isEditing,
+  setEditTool,
+  type EditTool,
+} from "../edit-mode.ts";
 import { initBaseTextTools } from "./base-text.ts";
 import type { ComposerOptions } from "./composer.ts";
 import { icon, iconButton, toolbar, type IconName } from "./icons.ts";
@@ -34,6 +43,7 @@ export async function initMaster(page: AphorismPage): Promise<void> {
     if (isEditing() && !isInlineEditing()) void openComposer({ note });
   };
 
+  initToolSwitch(page);
   page.masterTools.append(hint());
   initSelection(page, (selected, pair) => openComposer({ selected, pair }));
   initBaseTextTools(page);
@@ -46,12 +56,53 @@ export async function initMaster(page: AphorismPage): Promise<void> {
   await initReviewFlag(page);
 }
 
+const TOOL: Record<EditTool, { icon: IconName; label: string }> = {
+  annotate: { icon: "annotate", label: "Annotate" },
+  text: { icon: "text", label: "Edit text" },
+};
+
+/**
+ * The tool switch, beside the edit-mode pencil in the top bar so it stays in
+ * reach on a phone however far the page scrolls.
+ */
+function initToolSwitch(page: AphorismPage): void {
+  const group = el("div", "edit-tools master-only");
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", "Editing tool");
+  const buttons = EDIT_TOOLS.map((tool) => {
+    const button = el("button", "icon-button quiet edit-tool");
+    button.type = "button";
+    button.setAttribute("aria-label", TOOL[tool].label);
+    button.dataset["tip"] = TOOL[tool].label;
+    button.innerHTML = icon(TOOL[tool].icon);
+    button.addEventListener("click", () => setEditTool(tool));
+    group.append(button);
+    return { tool, button };
+  });
+  const sync = () => {
+    for (const { tool, button } of buttons) {
+      button.setAttribute("aria-pressed", String(tool === editTool()));
+    }
+  };
+  document.addEventListener(TOOL_EVENT, sync);
+  sync();
+  const toggle = document.querySelector("[data-editor-toggle]");
+  if (toggle) toggle.after(group);
+  else page.masterTools.prepend(group);
+}
+
 function hint(): HTMLElement {
   const line = el("p", "master-hint master-only");
-  const press = matchMedia("(pointer: coarse)").matches ? "Tap" : "Click";
-  line.innerHTML =
-    `<span>${icon("pencil", 14)} ${press} the text to edit it</span>` +
-    `<span>${icon("annotate", 14)} Select words to annotate</span>`;
+  const render = () => {
+    const touch = matchMedia("(pointer: coarse)").matches;
+    const select = touch ? "Press and hold a word" : "Select words";
+    line.innerHTML =
+      editTool() === "text"
+        ? `<span>${icon("text", 14)} ${touch ? "Tap" : "Click"} the text to edit it</span>`
+        : `<span>${icon("annotate", 14)} ${select} to start a ḥāshiya</span>`;
+  };
+  document.addEventListener(TOOL_EVENT, render);
+  render();
   return line;
 }
 
@@ -146,7 +197,8 @@ function initSelection(
   page.folio.append(tools);
 
   const update = () => {
-    const selected = isEditing() && !isInlineEditing() ? selectionIn(page) : null;
+    const selected =
+      isEditing() && editTool() === "annotate" && !isInlineEditing() ? selectionIn(page) : null;
     if (selected && pairListener) {
       pairListener(selected);
       hide();
@@ -217,6 +269,7 @@ function initSelection(
     if (!mouseDown) settle = window.setTimeout(update, SETTLE_MS);
   });
   document.addEventListener(EDITING_EVENT, () => update());
+  document.addEventListener(TOOL_EVENT, () => update());
 }
 
 /** An icon button whose short name shows beside the icon where the toolbar is docked. */
