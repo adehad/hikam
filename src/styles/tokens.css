@@ -143,6 +143,7 @@
   --s-cartouche: light-dark(#fbf8f1, #0e1329);
   --s-line: light-dark(#231b13, #050814);
   --s-num: light-dark(#22407a, #e9cd8a);
+  --s-ground-hover: light-dark(#9a2e1c, #7a2a1c);
   --backdrop: light-dark(rgb(35 27 19 / 45%), rgb(0 0 0 / 60%));
   --shadow-color: light-dark(rgb(60 40 10 / 30%), rgb(0 0 0 / 80%));
   --shadow: 0 18px 40px -26px var(--shadow-color);

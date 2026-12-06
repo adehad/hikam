@@ -3,7 +3,7 @@ import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Headpiece from "../../components/Headpiece.astro";
 import Colophon from "../../components/Colophon.astro";
-import Icon from "../../components/Icon.astro";
+import Finial from "../../components/Finial.astro";
 import HikmahText from "../../components/HikmahText.astro";
 import "../../styles/annotations.css";
 import "../../styles/headpiece-bar.css";
@@ -57,7 +57,7 @@ const pageData = {
               data-tip={`Aphorism ${prev}`}
               data-tip-align="start"
             >
-              <Icon name="prev" />
+              <Finial direction="prev" />
             </a>
           )}
           {next !== undefined && (
@@ -69,7 +69,7 @@ const pageData = {
               data-tip={`Aphorism ${next}`}
               data-tip-align="end"
             >
-              <Icon name="next" />
+              <Finial direction="next" />
             </a>
           )}
         </nav>
