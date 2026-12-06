@@ -198,16 +198,52 @@ async function clickWord(page: Page, lang: "ar" | "en", word: string, clicks = 1
   await page.mouse.click(point.x, point.y, { clickCount: clicks });
 }
 
-/** Selects a word with no pointer events, as the browser does at the end of a long press. */
-async function selectWord(page: Page, lang: "ar" | "en", word: string) {
+/**
+ * Selects `phrase`, or the characters `from` to `to` inside it, with no
+ * pointer events, as the browser does at the end of a long press.
+ */
+async function selectWord(
+  page: Page,
+  lang: "ar" | "en",
+  phrase: string,
+  from = 0,
+  to = phrase.length,
+) {
   await page.evaluate(
     (target) => {
       const text = document.querySelector(`[data-anchor-lang="${target.lang}"]`)!.firstChild!;
-      const at = (text as Text).data.indexOf(target.word);
-      document.getSelection()!.setBaseAndExtent(text, at, text, at + target.word.length);
+      const at = (text as Text).data.indexOf(target.phrase);
+      document.getSelection()!.setBaseAndExtent(text, at + target.from, text, at + target.to);
     },
-    { lang, word },
+    { lang, phrase, from, to },
   );
+}
+
+/** The words the draft highlight paints, in the order its spans were set. */
+async function draftQuotes(page: Page): Promise<string[]> {
+  return page.evaluate(() => [...(CSS.highlights.get("note-draft") ?? [])].map(String));
+}
+
+/** Waits for the draft to paint exactly `quotes`. */
+async function draftIs(page: Page, quotes: string[]): Promise<void> {
+  await page.waitForFunction(
+    (want) =>
+      JSON.stringify([...(CSS.highlights.get("note-draft") ?? [])].map(String).toSorted()) ===
+      JSON.stringify(want.toSorted()),
+    quotes,
+  );
+}
+
+/** Starts a draft on `word`, then selects `next` so the bar offers Replace and Add. */
+async function draftThenSelect(
+  page: Page,
+  first: { lang: "ar" | "en"; word: string },
+  next: { lang: "ar" | "en"; word: string },
+) {
+  await selectWord(page, first.lang, first.word);
+  await draftIs(page, [first.word]);
+  await selectWord(page, next.lang, next.word);
+  await page.locator(".draft-prompt:not([hidden])").waitFor();
 }
 
 /** Whether an inline editor was open once the page had handled the click that `act` makes. */
@@ -303,39 +339,109 @@ test("Escape discards edits only when pressed twice", async () => {
   await page.close();
 });
 
-test("a double-click selects a word to annotate instead of opening the editor", async () => {
+test("a double-click in Annotate mode starts a draft, which Write turns into a ḥāshiya", async () => {
   const page = await open({ tool: "annotate" });
   await clickWord(page, "en", "planning", 2);
-  const tools = page.locator(".selection-tools");
-  await tools.waitFor();
+  await draftIs(page, ["planning"]);
   expect(await page.locator(".inline-editor-field").count()).toBe(0);
-  await tools.getByRole("button", { name: "Annotate the English" }).click();
+  const bar = page.getByRole("region", { name: "Draft ḥāshiya" });
+  expect(await bar.locator('.draft-row[data-lang="en"]').textContent()).toContain("planning");
+  expect(await bar.locator('.draft-row[data-lang="ar"]').textContent()).toContain("none");
+  await bar.getByRole("button", { name: "Write the ḥāshiya" }).click();
   const editor = page.locator(".composer-editor");
   await editor.waitFor();
   await editor.pressSequentially("On planning.");
   await editor.press("Control+Enter");
   await page.locator(".note-marker").waitFor();
   const posted = api.posts.at(-1)?.body as { anchors: Array<{ quote: { exact: string } }> };
-  expect(posted.anchors[0]?.quote.exact).toBe("planning");
+  expect(posted.anchors.map((a) => a.quote.exact)).toEqual(["planning"]);
+  expect(await draftQuotes(page)).toEqual([]);
+  expect(await bar.isHidden()).toBe(true);
   await page.close();
 });
 
-test("the annotate toolbar stays below the stuck headpiece", async () => {
+test("a selection inside words becomes a draft of the whole words", async () => {
   const page = await open({ tool: "annotate" });
-  await page.evaluate(() => {
-    const text = document.querySelector('[data-anchor-lang="en"]')!.getBoundingClientRect();
-    const bar = document.querySelector("[data-headpiece-bar]")!.getBoundingClientRect();
-    window.scrollBy(0, text.top - bar.bottom - 4);
-  });
-  await clickWord(page, "en", "planning", 2);
-  const tools = page.locator(".selection-tools");
-  await tools.waitFor();
-  const bar = await page.locator("[data-headpiece-bar]").boundingBox();
-  const topbar = await page.locator(".topbar").boundingBox();
-  const box = await tools.boundingBox();
-  // Stuck: the bar sits right under the top bar.
-  expect(bar!.y).toBeCloseTo(topbar!.y + topbar!.height, 0);
-  expect(box!.y).toBeGreaterThanOrEqual(bar!.y + bar!.height);
+  await selectWord(page, "en", "yourself rest", 3, 10);
+  await draftIs(page, ["yourself rest"]);
+  await page.close();
+});
+
+test("Replace swaps the span of the selection's language", async () => {
+  const page = await open({ tool: "annotate" });
+  await draftThenSelect(page, { lang: "en", word: "rest" }, { lang: "en", word: "planning" });
+  await page.getByRole("button", { name: "Replace the English span with the selection" }).click();
+  await draftIs(page, ["planning"]);
+  expect(await page.locator(".draft-prompt").isHidden()).toBe(true);
+  await page.close();
+});
+
+test("Add in the same language unions the spans", async () => {
+  const page = await open({ tool: "annotate" });
+  await draftThenSelect(page, { lang: "en", word: "planning" }, { lang: "en", word: "rest" });
+  await page.getByRole("button", { name: "Add the selection to the English span" }).click();
+  await draftIs(page, ["rest from planning"]);
+  await page.close();
+});
+
+test("Add in the other language pairs it, and Write opens the composer on both", async () => {
+  const page = await open({ tool: "annotate" });
+  await draftThenSelect(page, { lang: "en", word: "planning" }, { lang: "ar", word: "التَّدْبيرِ" });
+  await page.getByRole("button", { name: "Add the Arabic selection as the pair" }).click();
+  await draftIs(page, ["planning", "التَّدْبيرِ"]);
+  await page.getByRole("button", { name: "Write the ḥāshiya" }).click();
+  const anchors = page.locator(".composer-anchors");
+  await anchors.getByText("التَّدْبيرِ").waitFor();
+  expect(await anchors.textContent()).toContain("planning");
+  const editor = page.locator(".composer-editor");
+  await editor.pressSequentially("On planning.");
+  await editor.press("Control+Enter");
+  await page.locator(".note-marker").first().waitFor();
+  const posted = api.posts.at(-1)?.body as {
+    anchors: Array<{ lang: string; quote: { exact: string } }>;
+  };
+  expect(posted.anchors.map((a) => [a.lang, a.quote.exact])).toEqual([
+    ["ar", "التَّدْبيرِ"],
+    ["en", "planning"],
+  ]);
+  await page.close();
+});
+
+test("Replace in the other language starts the draft again", async () => {
+  const page = await open({ tool: "annotate" });
+  await draftThenSelect(page, { lang: "en", word: "planning" }, { lang: "ar", word: "نَفْسَكَ" });
+  await page.getByRole("button", { name: "Replace the draft with the selection" }).click();
+  await draftIs(page, ["نَفْسَكَ"]);
+  await page.close();
+});
+
+test("Escape closes the bar but keeps the draft, and a click on it brings the bar back", async () => {
+  const page = await open({ tool: "annotate" });
+  await selectWord(page, "en", "planning");
+  await draftIs(page, ["planning"]);
+  const bar = page.locator(".draft-bar");
+  await page.keyboard.press("Escape");
+  await bar.waitFor({ state: "hidden" });
+  expect(await draftQuotes(page)).toEqual(["planning"]);
+  await page.getByRole("button", { name: "Show the draft ḥāshiya" }).waitFor();
+  await clickWord(page, "en", "planning");
+  await bar.waitFor();
+  await bar.getByRole("button", { name: "Discard the draft" }).click();
+  await bar.waitFor({ state: "hidden" });
+  expect(await draftQuotes(page)).toEqual([]);
+  await page.close();
+});
+
+test("cancelling the composer returns to the draft", async () => {
+  const page = await open({ tool: "annotate" });
+  await selectWord(page, "en", "planning");
+  await draftIs(page, ["planning"]);
+  await page.getByRole("button", { name: "Write the ḥāshiya" }).click();
+  await page.locator(".composer-editor").waitFor();
+  await page.locator(".draft-bar").waitFor({ state: "hidden" });
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await page.locator(".draft-bar").waitFor();
+  await draftIs(page, ["planning"]);
   await page.close();
 });
 
@@ -353,7 +459,7 @@ test("on a phone a tap focuses the editor within the tap, so iOS shows the keybo
   await page.close();
 });
 
-test("on a phone a long press selects to annotate instead of opening the editor", async () => {
+test("on a phone a long press starts a draft that stays drawn once the selection clears", async () => {
   const page = await open({ phone: true, tool: "annotate" });
   const point = await wordPoint(page, "en", "planning");
   const cdp = await page.context().newCDPSession(page);
@@ -365,17 +471,19 @@ test("on a phone a long press selects to annotate instead of opening the editor"
   });
   expect(await page.locator(".inline-editor-field").count()).toBe(0);
   await selectWord(page, "en", "planning");
+  await draftIs(page, ["planning"]);
+  expect(await page.evaluate(() => document.getSelection()?.isCollapsed)).toBe(true);
 
-  const tools = page.locator(".selection-tools.is-docked");
-  await tools.waitFor();
-  const box = (await tools.boundingBox())!;
+  const bar = page.locator(".draft-bar");
+  const box = (await bar.boundingBox())!;
   const viewport = page.viewportSize()!;
   expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
   expect(box.y).toBeGreaterThan(viewport.height / 2);
-  expect(box.height).toBeGreaterThanOrEqual(44);
-  expect(await tools.getByText("Annotate").isVisible()).toBe(true);
+  const write = bar.getByRole("button", { name: "Write the ḥāshiya" });
+  expect((await write.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  expect(await write.getByText("Write").isVisible()).toBe(true);
 
-  await tapCentre(page, '.selection-tools [aria-label="Annotate the English"]');
+  await tapCentre(page, '.draft-bar [aria-label="Write the ḥāshiya"]');
   const editor = page.locator(".composer-editor");
   await editor.waitFor();
   await editor.pressSequentially("On planning.");
@@ -386,15 +494,20 @@ test("on a phone a long press selects to annotate instead of opening the editor"
   await page.close();
 });
 
-test("on a phone a tap on a selection clears it without opening the editor", async () => {
+test("on a phone a tap on the Replace button keeps the selection it replaces with", async () => {
   const page = await open({ phone: true, tool: "annotate" });
+  await draftThenSelect(page, { lang: "en", word: "rest" }, { lang: "en", word: "planning" });
+  await tapCentre(page, '.draft-bar [aria-label="Replace the English span with the selection"]');
+  await draftIs(page, ["planning"]);
+  await page.close();
+});
+
+test("on a phone with the Edit text tool a tap on a selection clears it without opening the editor", async () => {
+  const page = await open({ phone: true });
   await selectWord(page, "en", "planning");
-  const tools = page.locator(".selection-tools");
-  await tools.waitFor();
   const point = await wordPoint(page, "en", "yourself");
-  await page.touchscreen.tap(point.x, point.y);
-  await tools.waitFor({ state: "hidden" });
-  expect(await page.locator(".inline-editor-field").count()).toBe(0);
+  const opened = await editorOpenAfterClick(page, () => page.touchscreen.tap(point.x, point.y));
+  expect(opened).toBe(false);
   await page.close();
 });
 

@@ -28,8 +28,8 @@
 }
 
 ::highlight(note-draft) {
-  background-color: var(--gold-wash-strong);
-  text-decoration: underline dashed 1px var(--lapis);
+  background-color: var(--lapis-wash);
+  text-decoration: underline dashed 1.5px var(--lapis);
 }
 
 [data-anchor-lang].has-hit {

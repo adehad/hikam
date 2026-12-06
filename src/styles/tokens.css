@@ -130,6 +130,7 @@
   --gold-wash: light-dark(rgb(214 178 90 / 24%), rgb(212 178 106 / 10%));
   --gold-wash-strong: light-dark(rgb(214 178 90 / 42%), rgb(212 178 106 / 18%));
   --lapis: light-dark(#22407a, #8ea6ec);
+  --lapis-wash: light-dark(rgb(52 96 196 / 17%), rgb(142 166 236 / 22%));
   --verdigris: light-dark(#2c5e50, #8cc9b6);
   --rule: light-dark(rgb(80 62 36 / 16%), rgb(212 178 106 / 16%));
   --hover: light-dark(rgb(154 46 28 / 6%), rgb(255 255 255 / 4%));

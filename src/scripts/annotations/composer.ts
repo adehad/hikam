@@ -13,31 +13,38 @@ import {
 } from "../../schema/commentary-doc.ts";
 import { z } from "zod";
 import { commentaryExtensions } from "./extensions.ts";
-import { capturePairSelection, type Selected } from "./master.ts";
+import { capturePairSelection } from "./draft.ts";
 import { icon, iconButton, toolbar as toolbarElement, type IconName } from "./icons.ts";
 import { el, textButton, type AphorismPage, type Note } from "./page.ts";
 import { rangeFromOffsets } from "./text-offsets.ts";
 
-/** `pair` starts by asking for the matching words in the other language. */
-export type ComposerOptions = { selected: Selected; pair?: boolean } | { note: Note };
+/**
+ * A new note on the draft's anchors, or an existing note. `onDone` hands the
+ * anchors back when the composer closes, whether or not the note was published.
+ */
+export type ComposerOptions =
+  | { anchors: Anchor[]; onDone: (published: boolean, anchors: Anchor[]) => void }
+  | { note: Note };
 
 const LANG_NAME: Record<Language, string> = { ar: "Arabic", en: "English" };
 const SAVE_KEYS = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘↵" : "Ctrl+Enter";
 const SavedSchema = z.object({ id: z.string() });
 
-let current: { editor: Editor } | null = null;
+let current: { editor: Editor; done: (published: boolean) => void } | null = null;
 
-/** The commentary editor in the margin, for a new note on a selection or an existing note. */
+/** The commentary editor in the margin, for a new note on the draft's anchors or an existing note. */
 export function openComposer(page: AphorismPage, options: ComposerOptions): void {
-  current?.editor.destroy();
+  if (current) {
+    current.editor.destroy();
+    current.done(false);
+  }
   const existing = "note" in options ? options.note : null;
   const anchors = new Map<Language, Anchor>();
-  if ("note" in options) for (const a of options.note.commentary.anchors) anchors.set(a.lang, a);
-  else {
-    const s = options.selected;
-    const text = page.text(s.lang);
-    if (text !== null) anchors.set(s.lang, createAnchor(text, s.lang, s.start, s.end));
-  }
+  const initial = "note" in options ? options.note.commentary.anchors : options.anchors;
+  for (const anchor of initial) anchors.set(anchor.lang, anchor);
+  const done = (published: boolean) => {
+    if ("onDone" in options) options.onDone(published, [...anchors.values()]);
+  };
 
   const title = existing ? `Edit ḥāshiya ${existing.number}` : "New ḥāshiya";
   const firstRange = () => {
@@ -85,7 +92,7 @@ export function openComposer(page: AphorismPage, options: ComposerOptions): void
       },
     },
   });
-  current = { editor };
+  current = { editor, done };
   let dirty = false;
   let armedCancel = false;
   editor.on("update", () => {
@@ -158,9 +165,6 @@ export function openComposer(page: AphorismPage, options: ComposerOptions): void
 
   buildToolbar(toolbar, editor, popover);
   editor.commands.focus("end");
-  if ("selected" in options && options.pair) {
-    startPair(options.selected.lang === "ar" ? "en" : "ar");
-  }
 
   function cancel(): void {
     if (dirty && !armedCancel) {
@@ -179,6 +183,7 @@ export function openComposer(page: AphorismPage, options: ComposerOptions): void
     current = null;
     if (existing) page.openNote(existing.commentary.id, { focus: true });
     else page.closePanel();
+    done(false);
   }
 
   async function submit(): Promise<void> {
@@ -210,6 +215,7 @@ export function openComposer(page: AphorismPage, options: ComposerOptions): void
       page.setDraft([]);
       editor.destroy();
       current = null;
+      done(true);
       await page.load();
       page.openNote(saved.id);
     } catch (error) {
