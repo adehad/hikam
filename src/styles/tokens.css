@@ -85,6 +85,31 @@
   initial-value: 48px;
 }
 
+/* The stuck headpiece's crop, registered so it can transition (headpiece-bar.css). */
+@property --frame-h {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --crop-w {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 600;
+}
+
+@property --crop-y {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --crop-h {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 96;
+}
+
 :root {
   color-scheme: light dark;
 

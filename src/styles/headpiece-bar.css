@@ -10,12 +10,6 @@
   scroll-padding-top: calc(var(--topbar-height) + var(--headpiece-compact) + 1.5rem);
 }
 
-@media (max-width: 760px) {
-  :root {
-    --headpiece-compact: 2.75rem;
-  }
-}
-
 .headpiece-sentinel {
   height: 0;
 }
@@ -23,8 +17,9 @@
 /*
  * Sticks under the top bar, on the paper colour and across the frame's
  * padding so text never shows through beside it. While stuck
- * (scripts/sticky-headpiece.ts) the art shrinks to --headpiece-compact and
- * the spacer after the bar takes up the difference.
+ * (scripts/sticky-headpiece.ts) the frame crops the art to the band and
+ * shrinks to --headpiece-compact, and the spacer after the bar takes up the
+ * difference.
  */
 .headpiece-bar {
   position: sticky;
@@ -42,9 +37,27 @@
   grid-area: 1 / 2;
 }
 
+.headpiece-bar > .headpiece {
+  container-type: inline-size;
+}
+
+/*
+ * The frame also crops vertically, to --crop-h user units from --crop-y, and
+ * is sized by its height, so its height and the spacer change at the same
+ * rate while both transition.
+ */
 .headpiece-bar .sarlawh-frame {
-  width: 100%;
+  --crop-y: 0;
+  --crop-h: 96;
+  --frame-h: calc(100cqi * var(--crop-h) / var(--crop-w));
+
+  width: calc(var(--frame-h) * var(--crop-w) / var(--crop-h));
+  height: var(--frame-h);
   margin-inline: auto;
+}
+
+.headpiece-bar .sarlawh {
+  margin-block-start: calc(-100% * var(--crop-y) / var(--crop-w));
 }
 
 .headpiece-bar[data-stuck] {
@@ -55,8 +68,11 @@
   height: 0;
 }
 
+/* Crops off the finial and the paper above and below the band, so the title loses less size. */
 .headpiece-bar[data-stuck] .sarlawh-frame {
-  width: calc(var(--headpiece-compact) * var(--crop-w) / 96);
+  --crop-y: 14;
+  --crop-h: 70;
+  --frame-h: var(--headpiece-compact);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -71,7 +87,7 @@
   }
 
   .headpiece-bar .sarlawh-frame {
-    transition-property: width;
+    transition-property: --frame-h, --crop-y, --crop-w, --crop-h;
   }
 }
 
@@ -109,12 +125,19 @@
    * Crop to the cartouche, centred between the links, with the roundel drawn
    * in beside it, so the title stays legible.
    */
-  .headpiece-bar .sarlawh-frame {
+  .headpiece-bar > .headpiece {
     --crop-x: 128;
     --crop-w: 344;
   }
 
   .headpiece-bar .roundel {
     transform: translate(160px, 49px);
+  }
+}
+
+/* Stuck on the narrowest phones, the band right of the cartouche goes too, so the art fits between the links. */
+@container (width < 15rem) {
+  .headpiece-bar[data-stuck] .sarlawh-frame {
+    --crop-w: 284;
   }
 }

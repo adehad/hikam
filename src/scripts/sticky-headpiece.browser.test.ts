@@ -32,9 +32,9 @@ beforeAll(async () => {
   const lines = Array.from({ length: 80 }, (_, i) => `<p id="line-${i}">Line ${i}</p>`).join("");
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css}
 .text-block { --pad-inline: 2.5rem; padding: 1.6rem var(--pad-inline); overflow-anchor: none; }
-.headpiece { margin: 0 0 0.4rem; }
-.sarlawh-frame { --crop-x: 0; --crop-w: 600; display: block; overflow: hidden; }
-.sarlawh { display: block; width: calc(100% * 600 / var(--crop-w)); height: auto; }
+.headpiece { --crop-x: 0; --crop-w: 600; margin: 0 0 0.4rem; }
+.sarlawh-frame { display: block; overflow: hidden; }
+.sarlawh { display: block; width: calc(100% * 600 / var(--crop-w)); height: auto; margin-inline-start: calc(-100% * var(--crop-x) / var(--crop-w)); }
 </style></head>
 <body><div class="app"><header class="topbar">Top</header>
 <main id="main"><div class="text-block">
@@ -81,13 +81,16 @@ for (const width of [1440, 390]) {
       document.querySelector("[data-headpiece-bar]")!.hasAttribute("data-stuck"),
     );
     const after = await lineOffset(page, 10);
-    const art = await page.evaluate(
-      () => document.querySelector(".sarlawh")!.getBoundingClientRect().height,
-    );
+    const { frame, scale } = await page.evaluate(() => ({
+      frame: document.querySelector(".sarlawh-frame")!.getBoundingClientRect().height,
+      scale: document.querySelector(".sarlawh")!.getBoundingClientRect().width / 600,
+    }));
     await page.close();
 
     expect(Math.abs(after - before)).toBeLessThan(1);
-    expect(art).toBeLessThan(50);
+    expect(frame).toBeLessThan(50);
+    // The headpiece title is set at 34 user units; cropping rather than scaling keeps it legible.
+    expect(34 * scale).toBeGreaterThanOrEqual(20);
   });
 
   test(`at ${width}px an anchor jump lands below the stuck headpiece`, async () => {

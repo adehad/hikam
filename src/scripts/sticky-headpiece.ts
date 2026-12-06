@@ -46,13 +46,16 @@ export function initStickyHeadpiece(): void {
 }
 
 /**
- * The art's unstuck height: the frame shows --crop-w of the art's 600 x 96
- * user units across the heading's width. Computed from the heading, whose width
- * the stuck state does not change, so a transition still running cannot skew it.
+ * The art's unstuck height: the frame shows the heading's --crop-w of the art's
+ * 600 x 96 user units across the heading's width. Read from the heading, whose
+ * width and crop the stuck state does not change, so a transition still running
+ * cannot skew it.
  */
 function fullHeight(frame: HTMLElement): number {
-  const cropWidth = parseFloat(getComputedStyle(frame).getPropertyValue("--crop-w")) || 600;
-  return ((frame.parentElement?.clientWidth ?? 0) * 96) / cropWidth;
+  const heading = frame.parentElement;
+  if (!heading) return 0;
+  const cropWidth = parseFloat(getComputedStyle(heading).getPropertyValue("--crop-w")) || 600;
+  return (heading.clientWidth * 96) / cropWidth;
 }
 
 /** --headpiece-compact is registered as a <length>, so it computes to pixels. */

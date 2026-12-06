@@ -68,12 +68,15 @@ const cartouche =
 
   /*
    * The frame shows --crop-w user units of the 600-wide art starting at
-   * --crop-x, so a page can crop the art without a second SVG.
+   * --crop-x, so a page can crop the art without a second SVG. Low
+   * specificity, so a page's crop wins whatever order the styles load in.
    */
-  .sarlawh-frame {
+  :where(.headpiece) {
     --crop-x: 0;
     --crop-w: 600;
+  }
 
+  .sarlawh-frame {
     display: block;
     overflow: hidden;
   }
