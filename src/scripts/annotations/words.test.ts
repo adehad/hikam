@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { snapToWords } from "./words.ts";
+import { nudge, snapToWords } from "./words.ts";
 
 const ENGLISH = "Give yourself rest from planning: do not take it on yourself.";
 const ARABIC = "أَرِحْ نَفْسَكَ مِنَ التَّدْبيرِ.";
@@ -31,4 +31,44 @@ test("an Arabic word keeps the ḥarakāt on both edges", () => {
   const last = "التَّدْبيرِ";
   const end = ARABIC.indexOf(last) + last.length;
   expect(quote(ARABIC, snapToWords(ARABIC, end - 3, end - 1))).toBe(last);
+});
+
+function spanOf(text: string, phrase: string) {
+  const start = text.indexOf(phrase);
+  return { start, end: start + phrase.length };
+}
+
+test("nudges add and drop a word at either end", () => {
+  const span = spanOf(ENGLISH, "rest from");
+  expect(quote(ENGLISH, nudge(ENGLISH, span, "end", true))).toBe("rest from planning");
+  expect(quote(ENGLISH, nudge(ENGLISH, span, "start", true))).toBe("yourself rest from");
+  expect(quote(ENGLISH, nudge(ENGLISH, span, "end", false))).toBe("rest");
+  expect(quote(ENGLISH, nudge(ENGLISH, span, "start", false))).toBe("from");
+});
+
+test("a nudge steps over punctuation between words", () => {
+  const span = spanOf(ENGLISH, "planning");
+  expect(quote(ENGLISH, nudge(ENGLISH, span, "end", true))).toBe("planning: do");
+  const longer = spanOf(ENGLISH, "planning: do");
+  expect(quote(ENGLISH, nudge(ENGLISH, longer, "end", false))).toBe("planning");
+});
+
+test("a nudge never drops the last word or runs past the text", () => {
+  const word = spanOf(ENGLISH, "rest");
+  expect(nudge(ENGLISH, word, "end", false)).toEqual(word);
+  expect(nudge(ENGLISH, word, "start", false)).toEqual(word);
+  const first = spanOf(ENGLISH, "Give");
+  expect(nudge(ENGLISH, first, "start", true)).toEqual(first);
+  const last = spanOf(ENGLISH, "yourself.");
+  const lastWord = { start: last.start, end: last.end - 1 };
+  expect(nudge(ENGLISH, lastWord, "end", true)).toEqual(lastWord);
+});
+
+test("Arabic nudges move by whole vowelled words", () => {
+  const span = spanOf(ARABIC, "نَفْسَكَ");
+  expect(quote(ARABIC, nudge(ARABIC, span, "end", true))).toBe("نَفْسَكَ مِنَ");
+  expect(quote(ARABIC, nudge(ARABIC, span, "start", true))).toBe("أَرِحْ نَفْسَكَ");
+  const three = spanOf(ARABIC, "نَفْسَكَ مِنَ التَّدْبيرِ");
+  expect(quote(ARABIC, nudge(ARABIC, three, "end", false))).toBe("نَفْسَكَ مِنَ");
+  expect(quote(ARABIC, nudge(ARABIC, three, "start", false))).toBe("مِنَ التَّدْبيرِ");
 });

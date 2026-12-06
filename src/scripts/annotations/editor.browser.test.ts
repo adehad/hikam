@@ -415,6 +415,28 @@ test("Replace in the other language starts the draft again", async () => {
   await page.close();
 });
 
+test("nudges move each end of a span by whole vowelled words", async () => {
+  const page = await open({ tool: "annotate" });
+  await selectWord(page, "ar", "نَفْسَكَ", 2, 5);
+  await draftIs(page, ["نَفْسَكَ"]);
+  const bar = page.locator(".draft-bar");
+  expect(await bar.getByRole("button", { name: "Drop the first Arabic word" }).isDisabled()).toBe(
+    true,
+  );
+  await bar.getByRole("button", { name: "Add the Arabic word after" }).click();
+  await draftIs(page, ["نَفْسَكَ مِنَ"]);
+  const before = bar.getByRole("button", { name: "Add the Arabic word before" });
+  await before.focus();
+  await page.keyboard.press("Enter");
+  await draftIs(page, ["أَرِحْ نَفْسَكَ مِنَ"]);
+  expect(await before.isDisabled()).toBe(true);
+  const dropFirst = bar.getByRole("button", { name: "Drop the first Arabic word" });
+  expect(await dropFirst.evaluate((b) => b === document.activeElement)).toBe(true);
+  await bar.getByRole("button", { name: "Drop the last Arabic word" }).click();
+  await draftIs(page, ["أَرِحْ نَفْسَكَ"]);
+  await page.close();
+});
+
 test("Escape closes the bar but keeps the draft, and a click on it brings the bar back", async () => {
   const page = await open({ tool: "annotate" });
   await selectWord(page, "en", "planning");

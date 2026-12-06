@@ -6,7 +6,7 @@ import { icon, iconButton, type IconName } from "./icons.ts";
 import { isInlineEditing } from "./inline-edit.ts";
 import { el, textButton, type AphorismPage } from "./page.ts";
 import { offsetsFromRange, rangeFromOffsets } from "./text-offsets.ts";
-import { snapToWords } from "./words.ts";
+import { nudge, snapToWords, type Edge } from "./words.ts";
 
 /** A selection in one base text, snapped to whole words. */
 export type Selected = { lang: Language; start: number; end: number };
@@ -16,8 +16,11 @@ const LANG_NAME: Record<Language, string> = { ar: "Arabic", en: "English" };
 
 /** How long a keyboard or touch selection must stay unchanged before it is taken. */
 const SETTLE_MS = 250;
-/** Quotes longer than this many words show their first and last few. */
-const QUOTE_WORDS = 6;
+/**
+ * Quotes longer than this many words show only their first and last words,
+ * which are what the nudges change.
+ */
+const QUOTE_WORDS = 4;
 
 const active = () => isEditing() && editTool() === "annotate";
 
@@ -112,7 +115,19 @@ export function initDraft(page: AphorismPage, write: (options: ComposerOptions) 
     if (!writing) {
       page.setDraft(on ? [...draft.values()].flatMap((a) => rangeOf(a) ?? []) : []);
     }
+    // Rebuilding the rows drops focus; a nudge pressed from the keyboard keeps it.
+    const focused =
+      document.activeElement instanceof HTMLElement && bar.contains(document.activeElement)
+        ? document.activeElement.dataset["nudge"]
+        : undefined;
     rows.replaceChildren(...LANGS.filter((lang) => page.text(lang) !== null).map(row));
+    if (focused) {
+      // A nudge that can go no further hands focus to the other one at its end.
+      const end = focused.split("-").slice(0, 2).join("-");
+      const same = rows.querySelector<HTMLButtonElement>(`[data-nudge="${focused}"]`);
+      const other = rows.querySelector<HTMLButtonElement>(`[data-nudge^="${end}-"]:enabled`);
+      (same && !same.disabled ? same : other)?.focus();
+    }
     renderPrompt();
   }
 
@@ -125,11 +140,40 @@ export function initDraft(page: AphorismPage, write: (options: ComposerOptions) 
       line.append(el("span", "draft-none", "none"));
       return line;
     }
+    // The span's direction puts each end's nudges on that end's side of the quote.
     const span = el("span", "draft-span");
     span.dir = lang === "ar" ? "rtl" : "ltr";
-    span.append(quoteElement(lang, anchor.quote.exact));
+    span.append(
+      nudgeButton(lang, "start", true),
+      nudgeButton(lang, "start", false),
+      quoteElement(lang, anchor.quote.exact),
+      nudgeButton(lang, "end", false),
+      nudgeButton(lang, "end", true),
+    );
     line.append(span);
     return line;
+  }
+
+  function nudgeButton(lang: Language, edge: Edge, grow: boolean): HTMLButtonElement {
+    const text = page.text(lang) ?? "";
+    const span = draft.get(lang)?.position ?? { start: 0, end: 0 };
+    const next = nudge(text, span, edge, grow);
+    const what = grow
+      ? `Add the ${LANG_NAME[lang]} word ${edge === "start" ? "before" : "after"}`
+      : `Drop the ${edge === "start" ? "first" : "last"} ${LANG_NAME[lang]} word`;
+    const button = iconButton(
+      grow ? "plus" : "minus",
+      what,
+      () => {
+        set(lang, next.start, next.end);
+        announce();
+        render();
+      },
+      "draft-nudge",
+    );
+    button.dataset["nudge"] = `${lang}-${edge}-${grow ? "grow" : "shrink"}`;
+    button.disabled = next.start === span.start && next.end === span.end;
+    return button;
   }
 
   function renderPrompt(): void {
