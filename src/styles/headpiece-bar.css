@@ -117,8 +117,8 @@
   }
 
   /*
-   * Crop to the cartouche, centred between the links, with the roundel drawn
-   * in beside it, so the title stays legible.
+   * Crop to the cartouche, centred between the links, with the roundel and
+   * the medallion drawn in either side of it, so the title stays legible.
    */
   .headpiece-bar > .headpiece {
     --crop-x: 128;
@@ -127,6 +127,10 @@
 
   .headpiece-bar .roundel {
     transform: translate(160px, 49px);
+  }
+
+  .headpiece-bar .medallion {
+    transform: translate(440px, 49px);
   }
 }
 

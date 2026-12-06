@@ -169,7 +169,8 @@ Each aphorism opens under a sarlawh, an illuminated headpiece (`src/components/H
 
 - a lapis panel grounded with an islīmī scroll, a running stem with split palmettes (`src/lib/hikam/islimi.ts`);
 - a lobed cartouche reading «الحِكْمَةُ» and the number in Arabic-Indic digits, set in Aref Ruqaa (SIL Open Font License, `public/fonts/aref-ruqaa-arabic-400.woff2`);
-- the number in Western digits in a roundel on the left.
+- the number in Western digits in a roundel on the left;
+- a shamsa, a sun medallion, in a matching roundel on the right (`src/components/Shamsa.astro`, shared with the home page's ʿunwān).
 
 Its colours are the `--s-*` tokens in `src/styles/tokens.css`, so it follows the theme.
 

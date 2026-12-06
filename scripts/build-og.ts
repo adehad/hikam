@@ -34,6 +34,7 @@ for (const file of [
   "scripts/build-og.ts",
   "src/components/Headpiece.astro",
   "src/components/Unwan.astro",
+  "src/components/Shamsa.astro",
   "src/lib/hikam/islimi.ts",
   "src/lib/hikam/numerals.ts",
   "src/lib/hikam/toranj.ts",

@@ -2,6 +2,7 @@
 import { ROUNDEL_FONT_SIZE, roundel } from "../lib/hikam/numerals.ts";
 import { ISLIMI } from "../lib/hikam/islimi.ts";
 import { arabicIndicDigits } from "../lib/text/arabic.ts";
+import Shamsa from "./Shamsa.astro";
 
 interface Props {
   number: number;
@@ -69,6 +70,9 @@ const cartouche =
         <text class="num" y="7" text-anchor="middle" font-size={ROUNDEL_FONT_SIZE}>
           {numeral.text}
         </text>
+      </g>
+      <g class="medallion" transform="translate(482 49)">
+        <Shamsa r={16} gold="sarlawh-gold" frameWidth={3} />
       </g>
       <path class="line" d="M40 84 h520" stroke-width=".8"></path>
     </svg>
