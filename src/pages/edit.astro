@@ -11,8 +11,9 @@ import PencilIcon from "../components/PencilIcon.astro";
     <h1 class="visually-hidden">Editor sign-in</h1>
     <label for="password">Password</label>
     <input id="password" name="password" type="password" autocomplete="current-password" required />
-    <button type="submit" class="text-button primary">
-      Sign in
+    <button type="submit" class="text-button primary" data-sign-in-button>
+      <span class="label">Sign in</span>
+      <span class="label busy">Signing in…</span>
     </button>
     <p class="sign-in-status" data-sign-in-status role="status" aria-live="polite"></p>
   </form>
@@ -58,7 +59,9 @@ import PencilIcon from "../components/PencilIcon.astro";
   }
 
   .text-button {
-    justify-self: start;
+    justify-self: center;
+    display: inline-grid;
+    min-height: 2.75rem;
     padding: 0.3rem 0.9rem;
     border: 1px solid var(--gold);
     border-radius: 3px;
@@ -66,6 +69,24 @@ import PencilIcon from "../components/PencilIcon.astro";
     color: var(--ink);
     font: inherit;
     cursor: pointer;
+  }
+
+  /* Both labels share one cell, so the button keeps the width of the longer. */
+  .label {
+    grid-area: 1 / 1;
+  }
+
+  .text-button .busy,
+  .text-button[aria-busy="true"] .label:not(.busy) {
+    visibility: hidden;
+  }
+
+  .text-button[aria-busy="true"] .busy {
+    visibility: visible;
+  }
+
+  .text-button:disabled {
+    cursor: progress;
   }
 
   .sign-in-status {
