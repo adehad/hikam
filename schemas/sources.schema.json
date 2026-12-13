@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "sources": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "description": "Stable identifier; the entry's fragment is #source-<id>."
+          },
+          "short": {
+            "type": "string",
+            "minLength": 1,
+            "description": "How a page cites it: the author, with a short title where the author has several."
+          },
+          "citation": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The full entry in the list of sources."
+          },
+          "url": {
+            "description": "Where the work can be read, if anywhere.",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "id",
+          "short",
+          "citation"
+        ]
+      }
+    }
+  },
+  "required": [
+    "sources"
+  ]
+}

@@ -1,8 +1,9 @@
 ---
 import Finial from "./Finial.astro";
+import { commentaryWorks } from "../lib/commentary/works.ts";
 import { hikam } from "../lib/hikam/data.ts";
 import { SITE } from "../lib/site.ts";
-import { taperLines } from "../lib/text/taper.ts";
+import { taperLines, type Run } from "../lib/text/taper.ts";
 
 interface Props {
   /** The heading level the colophon's تمّت takes on its page. */
@@ -13,6 +14,14 @@ const { heading: Heading = "h2" } = Astro.props;
 const translators = [
   ...new Set(hikam.flatMap((h) => (h.english ? [h.english.translator] : []))),
 ].join(" and ");
+const commentaries = commentaryWorks
+  .filter((w) => w.available)
+  .flatMap((w, i, all): Run[] => {
+    const lead = i === 0 ? ". Commentaries of " : i === all.length - 1 ? " and of " : ", of ";
+    const runs: Run[] = [{ text: lead }, { text: w.commentator.shortName, kind: "name" }];
+    if (w.translator) runs.push({ text: `, translated by ${w.translator}` });
+    return runs;
+  });
 /** Characters in the first line; the font scales so this fits the narrowest page. */
 const WIDEST = 46;
 const lines = taperLines(
@@ -23,6 +32,7 @@ const lines = taperLines(
     { text: translators, kind: "name" },
     { text: ". Arabic transcribed from " },
     { text: "Al-Hikam of Ibn Ata Illah Iskandari (English & Arabic)", kind: "title" },
+    ...commentaries,
     {
       text: ". Qurʾān text and font by the King Fahd Glorious Qurʾān Printing Complex, Madinah. Set in Cormorant Garamond, EB Garamond, Aref Ruqaa and Amiri.",
     },

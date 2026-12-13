@@ -1,0 +1,58 @@
+---
+import Prose from "./Prose.astro";
+import { bibliography, sourceAnchor } from "../lib/sources/sources.ts";
+import type { SourceRef } from "../schema/source.ts";
+
+interface Props {
+  refs: Iterable<Pick<SourceRef, "source">>;
+}
+
+const entries = bibliography(Astro.props.refs);
+---
+
+<section class="bibliography" aria-labelledby="sources">
+  <h2 id="sources">Sources</h2>
+  <ul>
+    {entries.map((source) => (
+      <li id={sourceAnchor(source.id)}>
+        {source.url ? (
+          <a href={source.url} rel="noopener noreferrer">
+            <Prose text={source.citation} />
+          </a>
+        ) : (
+          <Prose text={source.citation} />
+        )}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .bibliography {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  li {
+    padding-inline-start: 1.5rem;
+    text-indent: -1.5rem;
+    scroll-margin-top: calc(var(--topbar-height) + 1rem);
+  }
+
+  li + li {
+    margin-top: 0.35rem;
+  }
+
+  li:target {
+    background: var(--gold-wash);
+  }
+</style>

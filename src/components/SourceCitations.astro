@@ -1,0 +1,24 @@
+---
+import Prose from "./Prose.astro";
+import { sourceAnchor, sourceById } from "../lib/sources/sources.ts";
+import type { SourceRef } from "../schema/source.ts";
+
+interface Props {
+  refs: readonly SourceRef[];
+}
+
+const { refs } = Astro.props;
+---
+
+<p class="page-sources">
+  Sources:{" "}
+  {refs.map((ref, i) => (
+    <>
+      {i > 0 && " · "}
+      <a href={`#${sourceAnchor(ref.source)}`}>
+        <Prose text={sourceById(ref.source).short} />
+      </a>
+      {ref.locator && `, ${ref.locator}`}
+    </>
+  ))}
+</p>

@@ -2,14 +2,16 @@
 
 _Al-Ḥikam al-ʿAṭāʾiyya_ (الحِكَم العَطائِيّة), The Book of Wisdom: the aphorisms of Ibn ʿAṭāʾ Allāh al-Iskandarī (d. 709/1309), with Arabic and English side by side and a commentary layer. The title and author are `SITE` in `src/lib/site.ts`.
 
-| Part             | Where                      | What                                                                                   |
-| ---------------- | -------------------------- | -------------------------------------------------------------------------------------- |
-| Base text        | `data/hikam.ts`            | One entry per aphorism: Arabic, English and the glossary terms its translation uses    |
-| Glossary         | `data/glossary.ts`         | Terms with Arabic, transliteration, rendering and note                                 |
-| Review questions | `data/review-questions.ts` | Open questions for the translator, keyed by aphorism number                            |
-| Qur'an text      | `data/quran/`              | KFGQPC Hafs data, split per surah into `public/quran/` at build                        |
-| Site             | `src/`                     | Static Astro site: index, `/hikam/[n]`, `/glossary`, `/about`, `/export`, `/edit`      |
-| API              | `worker/`                  | Cloudflare Worker (Hono) over D1: commentaries, base-text revisions, glossary, sign-in |
+| Part             | Where                      | What                                                                                                                        |
+| ---------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Base text        | `data/hikam.ts`            | One entry per aphorism: Arabic, English and the glossary terms its translation uses                                         |
+| Glossary         | `data/glossary.ts`         | Terms with Arabic, transliteration, rendering and note                                                                      |
+| Review questions | `data/review-questions.ts` | Open questions for the translator, keyed by aphorism number                                                                 |
+| Commentary works | `data/commentary-works.ts` | Each commentary on the Ḥikam and its commentator; the commentary text itself is in D1                                       |
+| Sources          | `data/sources.ts`          | Works cited on the Author, Works and Commentators pages, each listed once                                                   |
+| Qur'an text      | `data/quran/`              | KFGQPC Hafs data, split per surah into `public/quran/` at build                                                             |
+| Site             | `src/`                     | Static Astro site: index, `/hikam/[n]`, `/glossary`, `/about`, `/export`, `/edit`, and `/author`, `/works`, `/commentators` |
+| API              | `worker/`                  | Cloudflare Worker (Hono) over D1: commentaries, base-text revisions, glossary, sign-in                                      |
 
 One Worker serves both: static files from `dist/`, and everything under `/api/*`. The site installs as an app and keeps the aphorisms a reader has opened available offline.
 
@@ -110,6 +112,10 @@ Each entry's `english` records its translator, an optional translator's note, an
 The translator reviews the English in the Cloudflare D1 database through the editor. An export script then writes his changes back into `data/hikam.ts` and `data/glossary.ts`. The repository stays the source of truth for the published site. See [Editing on the site](#editing-on-the-site).
 
 `data/review-questions.ts` holds his open questions, each with options whose first is the current English. Questions on one aphorism are seeded into D1 and shown on that aphorism's page. Questions about the whole translation (`general`) are not on the site; they go in the pull request description. `bun run review-doc` writes all of them as `docs/translation-review.md`.
+
+### Commentary works
+
+`data/commentary-works.ts` lists the commentaries on the Ḥikam: each work's title, language, translator, source and availability, and its commentator's dates and biography (`*words*` in its prose are italic). A work still being prepared has `available: false`. The commentary text is not in the repository: it is stored in D1 as segments of a work, keyed by the work's `id`. `/commentators` shows the biographies, `/works` the author's own works, and `/author` his life; the sidebar links all three. `data/sources.ts` lists the works these pages cite, once each: a biography cites them by id with an optional locator such as a volume and page, as a short linked citation, and each page ends with a list of the sources it cites.
 
 ### Glossary
 
@@ -226,12 +232,12 @@ uv run scripts/pdf_text.py exports/hikam-1_12-4x3-dark.pdf
 
 `sw/sw.ts` is the service worker. `scripts/build-sw.ts` bundles it into `dist/sw.js` at the end of `bun run build` and injects the precache list with Workbox:
 
-| What                                                               | How it is cached                                            |
-| ------------------------------------------------------------------ | ----------------------------------------------------------- |
-| Home, glossary, about, offline page, scripts, styles, fonts, icons | Precached at install                                        |
-| Aphorism pages                                                     | On first read; network first, the cached copy offline       |
-| Search index, Qur'an files                                         | On first use; served from the cache and refreshed behind it |
-| Any other page, offline                                            | The offline page                                            |
+| What                                                                                            | How it is cached                                            |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Home, glossary, about, author, works, commentators, offline page, scripts, styles, fonts, icons | Precached at install                                        |
+| Aphorism pages                                                                                  | On first read; network first, the cached copy offline       |
+| Search index, Qur'an files                                                                      | On first use; served from the cache and refreshed behind it |
+| Any other page, offline                                                                         | The offline page                                            |
 
 The API is never cached, so commentaries need a connection.
 
