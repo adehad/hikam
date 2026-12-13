@@ -18,6 +18,7 @@ import { icon, iconButton, type IconName } from "./icons.ts";
 import { isInlineEditing } from "./inline-edit.ts";
 import { trackKeyboardInset } from "./keyboard.ts";
 import { el, type AphorismPage } from "./page.ts";
+import { segmentMoves } from "./reorder.ts";
 import { initReviewFlag } from "./review.ts";
 import { initTranslatorNoteTools } from "./translator-note.ts";
 
@@ -48,17 +49,22 @@ export async function initMaster(page: AphorismPage): Promise<void> {
     isEditing()
       ? [iconButton("plus", "Add prose", () => openProse({ workId }), "master-only")]
       : [];
-  page.proseActions = (segment) =>
-    isEditing()
-      ? [
-          iconButton(
-            "pencil",
-            "Edit prose",
-            () => openProse({ workId: segment.workId, segment }),
-            "master-only",
-          ),
-        ]
-      : [];
+  const moves = segmentMoves(page);
+  page.segmentActions = (segment) => {
+    if (!isEditing()) return [];
+    const actions = moves(segment);
+    if (segment.kind === "prose") {
+      actions.push(
+        iconButton(
+          "pencil",
+          "Edit prose",
+          () => openProse({ workId: segment.workId, segment }),
+          "master-only",
+        ),
+      );
+    }
+    return actions;
+  };
   page.renderWorks();
 
   trackKeyboardInset();

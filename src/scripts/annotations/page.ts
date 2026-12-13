@@ -79,8 +79,8 @@ export class AphorismPage {
   renderWorks: () => void = () => {};
   /** Buttons under a work's segments in the panel; the editor adds Add prose here. */
   workActions: (workId: string) => HTMLElement[] = () => [];
-  /** Buttons on a prose segment in the panel; the editor adds Edit here. */
-  proseActions: (segment: CommentarySegment) => HTMLElement[] = () => [];
+  /** Buttons on a segment in the panel; the editor adds the moves, and Edit on prose, here. */
+  segmentActions: (segment: CommentarySegment) => HTMLElement[] = () => [];
 
   private readonly containers: Record<Language, HTMLElement>;
   private readonly index: HTMLElement;

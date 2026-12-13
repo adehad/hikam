@@ -205,6 +205,28 @@ async function listCommentaries(hikmahId: string) {
   return (await listWorks(hikmahId)).flatMap((w) => w.segments);
 }
 
+/** Posts the segments to the aphorism in the order given, and returns their ids. */
+async function postSegments(cookie: string, hikmahId: string, ...segments: object[]) {
+  const responses = await Promise.all(
+    segments.map((json, position) =>
+      request("/commentaries", {
+        method: "POST",
+        cookie,
+        json: { hikmahId, body: doc, position, ...json },
+      }),
+    ),
+  );
+  return Promise.all(responses.map(async (res) => ((await res.json()) as { id: string }).id));
+}
+
+function reorder(hikmahId: string, workId: string, order: unknown, cookie?: string) {
+  return request(`/hikam/${hikmahId}/commentaries/${workId}/order`, {
+    method: "PUT",
+    json: { ids: order },
+    ...(cookie === undefined ? {} : { cookie }),
+  });
+}
+
 describe("commentaries and the glossary", () => {
   test("term and verse links are derived from the body and read publicly", async () => {
     const cookie = await sessionCookie("10.0.2.1");
@@ -401,6 +423,56 @@ describe("commentary works and segments", () => {
     expect(edited.status).toBe(200);
     const [listed] = await listCommentaries("hikmah-021");
     expect(listed).toMatchObject({ id, kind: "note", position: 4, anchors: [anchor] });
+  });
+
+  test("a work's segments are reordered, and its other aphorisms and works keep their order", async () => {
+    const cookie = await sessionCookie("10.0.2.10");
+    const note = { ...prose, kind: "note", anchors: [anchor] };
+    const [a, b, c] = await postSegments(cookie, "hikmah-023", prose, note, prose);
+    const [margin] = await postSegments(cookie, "hikmah-023", { ...hawashi, anchors: [anchor] });
+    const [elsewhere] = await postSegments(cookie, "hikmah-024", { ...prose, position: 7 });
+
+    const res = await reorder("hikmah-023", "ajiba", [c, a, b], cookie);
+    expect(res.status).toBe(204);
+    const works = await listWorks("hikmah-023");
+    expect(works.map((w) => w.segments.map((s) => [s.id, s.position]))).toEqual([
+      [
+        [c, 0],
+        [a, 1],
+        [b, 2],
+      ],
+      [[margin, 0]],
+    ]);
+    const [other] = await listCommentaries("hikmah-024");
+    expect(other).toMatchObject({ id: elsewhere, position: 7 });
+  });
+
+  test("an order that is not exactly the work's segments on the aphorism changes nothing", async () => {
+    const cookie = await sessionCookie("10.0.2.11");
+    const [a, b] = await postSegments(cookie, "hikmah-025", prose, prose);
+    const [margin] = await postSegments(cookie, "hikmah-025", { ...hawashi, anchors: [anchor] });
+    const [elsewhere] = await postSegments(cookie, "hikmah-026", prose);
+    const cases: Array<[unknown, number]> = [
+      [[b], 409],
+      [[b, a, margin], 409],
+      [[b, elsewhere], 409],
+      [[b, "no-such-id"], 409],
+      [[b, a, a], 400],
+      [[], 400],
+      ["ab", 400],
+    ];
+    const statuses = await Promise.all(
+      cases.map(async ([order]) => (await reorder("hikmah-025", "ajiba", order, cookie)).status),
+    );
+    expect(statuses).toEqual(cases.map(([, status]) => status));
+    expect((await reorder("hikmah-025", "no-such-work", [a, b], cookie)).status).toBe(404);
+    expect((await reorder("hikmah-xyz", "ajiba", [a, b], cookie)).status).toBe(404);
+    expect((await reorder("hikmah-025", "ajiba", [b, a])).status).toBe(401);
+    const [listed] = await listWorks("hikmah-025");
+    expect(listed?.segments.map((s) => [s.id, s.position])).toEqual([
+      [a, 0],
+      [b, 1],
+    ]);
   });
 
   test.each([

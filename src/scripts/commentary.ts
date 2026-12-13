@@ -258,10 +258,9 @@ export function initCommentaryPanel(page: AphorismPage): void {
     if (!body) return;
     const segments = page.segments(workId);
     const shown = state.layout === "full" ? segments : segments.filter((s) => s.kind === "prose");
+    panel.dataset["layout"] = state.layout;
     const lang = body.lang === "ar" ? "ar" : "en";
-    body.replaceChildren(
-      ...shown.map((s) => segmentView(s, s.kind === "prose" ? page.proseActions(s) : [], lang)),
-    );
+    body.replaceChildren(...shown.map((s) => segmentView(s, page.segmentActions(s), lang)));
     const notes = segments.length - segments.filter((s) => s.kind === "prose").length;
     if (segments.length === 0) {
       showWorkNote(workId, "This commentary has nothing on this aphorism yet.");

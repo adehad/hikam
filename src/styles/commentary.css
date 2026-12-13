@@ -742,6 +742,29 @@ mark.commentary-hit {
   margin-top: 0.25rem;
 }
 
+/* The moves reorder the full prose; in the attached layout the notes are not in the list to move past. */
+.commentary-panel[data-layout="attached"] .segment-move,
+.work-body:has(.prose-composer) .segment-move {
+  display: none;
+}
+
+.segment:has(.move-status) > .segment-actions {
+  align-items: center;
+}
+
+.segment-actions .move-status {
+  flex: 1;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: start;
+  hyphens: manual;
+}
+
+.move-error {
+  color: var(--rubric);
+}
+
 .work-body > .segment-actions {
   justify-content: flex-start;
   margin-top: 1rem;

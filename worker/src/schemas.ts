@@ -32,6 +32,14 @@ export const CommentaryInputSchema = z
   });
 export type CommentaryInput = z.infer<typeof CommentaryInputSchema>;
 
+/** Every segment of one work on one aphorism, by id, in their new order. */
+export const SegmentOrderSchema = z.object({
+  ids: z
+    .array(z.string().min(1))
+    .min(1)
+    .refine((ids) => new Set(ids).size === ids.length, "an id is listed twice"),
+});
+
 export const GlossaryTermInputSchema = GlossaryTermSchema.omit({ slug: true });
 
 export const BaseTextInputSchema = z.object({

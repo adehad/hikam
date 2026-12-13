@@ -4,6 +4,7 @@ import type { z } from "zod";
 import { verifyPassword, type PasswordHash } from "./password.ts";
 import { clearFailedLogins, isLoginBlocked, recordFailedLogin } from "./rate-limit.ts";
 import { LanguageSchema, type Language } from "../../src/schema/anchor.ts";
+import { WorkIdSchema } from "../../src/schema/commentary.ts";
 import { HikmahSchema } from "../../src/schema/hikmah.ts";
 import {
   SlugSchema,
@@ -21,6 +22,7 @@ import {
   HikmahIdSchema,
   LoginSchema,
   ReviewResolutionSchema,
+  SegmentOrderSchema,
   TranslatorNoteInputSchema,
 } from "./schemas.ts";
 import {
@@ -194,6 +196,37 @@ export function createApp(options: AppOptions = {}): Hono<Env> {
     ]);
     if (!saved) return c.json({ error: "unknown glossary term" }, 400);
     return c.json({ id });
+  });
+
+  app.put("/hikam/:hikmahId/commentaries/:workId/order", requireAdmin, async (c) => {
+    const hikmahId = HikmahIdSchema.safeParse(c.req.param("hikmahId"));
+    const workId = WorkIdSchema.safeParse(c.req.param("workId"));
+    if (!hikmahId.success || !workId.success) return c.json({ error: "not found" }, 404);
+    const input = await parseJson(c, SegmentOrderSchema);
+    if (!input.success) return invalid(c, "invalid order", input.error);
+    const db = c.env.DB;
+    const { results } = await db
+      .prepare("SELECT id FROM commentaries WHERE hikmah_id = ? AND work_id = ?")
+      .bind(hikmahId.data, workId.data)
+      .all<{ id: string }>();
+    const { ids } = input.data;
+    const stored = new Set(results.map((r) => r.id));
+    if (ids.length !== stored.size || !ids.every((id) => stored.has(id))) {
+      return c.json(
+        { error: "the order must list every segment of the work, and only those" },
+        409,
+      );
+    }
+    await db.batch(
+      ids.map((id, position) =>
+        db
+          .prepare(
+            "UPDATE commentaries SET position = ? WHERE id = ? AND hikmah_id = ? AND work_id = ?",
+          )
+          .bind(position, id, hikmahId.data, workId.data),
+      ),
+    );
+    return c.body(null, 204);
   });
 
   app.delete("/commentaries/:id", requireAdmin, async (c) => {

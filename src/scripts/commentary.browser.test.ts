@@ -23,6 +23,8 @@ const TEXTS: Record<Language, string> = { ar: ARABIC, en: ENGLISH };
 setDefaultTimeout(20_000);
 
 let posts: Array<{ path: string; body: unknown }> = [];
+let orders: unknown[] = [];
+let orderStatus = 204;
 let dir: string;
 let browser: Browser;
 let server: ReturnType<typeof Bun.serve>;
@@ -168,6 +170,12 @@ beforeAll(async () => {
         return Response.json({ questions: [] });
       if (path === "/api/hikam/hikmah-004/text") return Response.json({ ar: null, en: null });
       if (path === "/api/hikam/hikmah-004/commentaries") return Response.json({ works: WORKS });
+      if (request.method === "PUT" && path === "/api/hikam/hikmah-004/commentaries/ajiba/order") {
+        orders.push(await request.json());
+        return orderStatus === 204
+          ? new Response(null, { status: 204 })
+          : Response.json({ error: "the database is busy" }, { status: orderStatus });
+      }
       if (request.method === "POST" && path === "/api/commentaries") {
         posts.push({ path, body: await request.json() });
         return Response.json({ id: "new" }, { status: 201 });
@@ -575,5 +583,65 @@ test("a note written while a work's notes are on the text is a note of that work
   await editor.press("Control+Enter");
   await page.waitForFunction(() => document.querySelector(".composer-editor") === null);
   expect(posts.map((p) => p.body)).toMatchObject([{ workId: "ajiba", kind: "note" }]);
+  await page.close();
+});
+
+test("the master moves a segment down in the full prose, keeping focus on it", async () => {
+  orders = [];
+  orderStatus = 204;
+  const page = await open("", { open: true, work: "ajiba", layout: "full" }, true);
+  const down = page.locator("#segment-a-prose").getByRole("button", { name: "Move down" });
+  expect(
+    await page.locator("#segment-a-prose").getByRole("button", { name: "Move up" }).isDisabled(),
+  ).toBe(true);
+  await down.focus();
+  await page.keyboard.press("Enter");
+  expect(await shownSegments(page)).toEqual(["segment-a-note", "segment-a-prose"]);
+  await page.waitForFunction(() => document.activeElement?.closest("#segment-a-prose") !== null);
+  expect(await page.evaluate(() => document.activeElement?.getAttribute("aria-label"))).toBe(
+    "Move up",
+  );
+  await page.waitForFunction(() => document.querySelector(".move-status")?.textContent !== "");
+  expect(orders).toEqual([{ ids: ["a-note", "a-prose"] }]);
+  await page.close();
+});
+
+test("the search's marks come back after an edit re-renders the work", async () => {
+  orders = [];
+  orderStatus = 204;
+  const page = await open("", { open: true, work: "ajiba", layout: "full" }, true);
+  await page.click("[data-work-button]");
+  await page.fill("#commentary-query", "soul");
+  await page.click("#passage-a-prose");
+  await page.locator("#segment-a-prose").getByRole("button", { name: "Move down" }).click();
+  expect(await shownSegments(page)).toEqual(["segment-a-note", "segment-a-prose"]);
+  expect(await hits(page)).toEqual(["soul"]);
+  expect(await page.textContent("[data-search-count]")).toBe("1");
+  await page.close();
+});
+
+test("a move that fails to save goes back, with the reason beside the segment", async () => {
+  orders = [];
+  orderStatus = 503;
+  const page = await open("", { open: true, work: "ajiba", layout: "full" }, true);
+  await page.locator("#segment-a-note").getByRole("button", { name: "Move up" }).click();
+  await page.locator("#segment-a-note .move-error").waitFor();
+  expect(await shownSegments(page)).toEqual(["segment-a-prose", "segment-a-note"]);
+  expect(await page.textContent("#segment-a-note .move-error")).toBe(
+    "Not moved: the database is busy",
+  );
+  expect(await page.evaluate(() => document.activeElement?.closest(".segment")?.id)).toBe(
+    "segment-a-note",
+  );
+  expect(orders).toEqual([{ ids: ["a-note", "a-prose"] }]);
+  orderStatus = 204;
+  await page.close();
+});
+
+test("the moves are only in the full prose", async () => {
+  const page = await open("", { open: true, work: "ajiba", layout: "attached" }, true);
+  await page.getByRole("button", { name: "Add prose" }).waitFor();
+  expect(await page.locator(".segment-move").count()).toBeGreaterThan(0);
+  expect(await page.locator(".segment-move:visible").count()).toBe(0);
   await page.close();
 });
