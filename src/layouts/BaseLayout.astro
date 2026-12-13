@@ -10,7 +10,7 @@ import Icon from "../components/Icon.astro";
 import PencilIcon from "../components/PencilIcon.astro";
 import { previewBranch } from "../lib/build/branch.ts";
 import { SITE, pageTitle } from "../lib/site.ts";
-import { SIDEBAR_KEY, THEME_KEY, VIEW_KEY } from "../lib/ui-state.ts";
+import { COMMENTARY_KEY, SIDEBAR_KEY, THEME_KEY, VIEW_KEY } from "../lib/ui-state.ts";
 
 interface Props {
   /** The page's name; the home page has none and is titled with the book alone. */
@@ -72,18 +72,21 @@ const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     {!noindex && <SeoMeta title={fullTitle} description={description} image={image} />}
-    <script is:inline define:vars={{ THEME_KEY, SIDEBAR_KEY, VIEW_KEY }}>
-      // Runs before first paint so the stored theme, sidebar state and reading view never flash.
+    <script is:inline define:vars={{ THEME_KEY, SIDEBAR_KEY, VIEW_KEY, COMMENTARY_KEY }}>
+      // Runs before first paint so the stored theme, sidebar state and reading settings never flash.
       var root = document.documentElement;
       var theme = "auto";
       var sidebar = null;
       var view = null;
+      var commentary = null;
       try {
         theme = localStorage.getItem(THEME_KEY) || "auto";
         sidebar = localStorage.getItem(SIDEBAR_KEY);
         view = localStorage.getItem(VIEW_KEY);
+        commentary = localStorage.getItem(COMMENTARY_KEY);
       } catch (e) {}
       if (view === "ar" || view === "en") root.dataset.view = view;
+      if (commentary === "off") root.dataset.commentary = "off";
       if (theme === "light" || theme === "dark") root.dataset.theme = theme;
       else theme = "auto";
       root.dataset.themeChoice = theme;

@@ -166,6 +166,16 @@
   --sidebar-width: 300px;
   --topbar-height: 3.5rem;
   --content-width: 72rem;
+  /* The aphorism folio's margin round its text frame, and the frame's own padding. */
+  --folio-margin: 2.1rem;
+  --folio-pad: 2.5rem;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --folio-margin: 0.9rem;
+    --folio-pad: 1rem;
+  }
 }
 
 :root[data-theme="light"] {

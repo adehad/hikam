@@ -4,6 +4,10 @@ const views = [
   { value: "both", label: "Both", lang: "en" },
   { value: "en", label: "English", lang: "en" },
 ] as const;
+const commentary = [
+  { value: "on", label: "Shown" },
+  { value: "off", label: "Hidden" },
+] as const;
 ---
 
 <button
@@ -32,6 +36,17 @@ const views = [
           <label>
             <input type="radio" name="view" value={view.value} />
             <span lang={view.lang}>{view.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset class="settings-view">
+      <legend>Commentaries</legend>
+      <div class="segmented">
+        {commentary.map((choice) => (
+          <label>
+            <input type="radio" name="commentary" value={choice.value} />
+            <span>{choice.label}</span>
           </label>
         ))}
       </div>
@@ -104,6 +119,10 @@ const views = [
     border: 0;
   }
 
+  .settings-view + .settings-view {
+    margin-top: 0.9rem;
+  }
+
   .settings-view legend {
     margin-bottom: 0.45rem;
     padding: 0;
@@ -115,7 +134,8 @@ const views = [
 
   .segmented {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
     border: 1px solid var(--rule);
     border-radius: 4px;
   }

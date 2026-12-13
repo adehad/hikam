@@ -58,8 +58,8 @@ function backlinks(links: GlossaryEntry["backlinks"]): HTMLElement {
   links.forEach((link, i) => {
     const number = Number(link.hikmahId.replace("hikmah-", ""));
     const a = document.createElement("a");
-    a.href =
-      link.workId === HAWASHI ? `/hikam/${number}#note-${link.commentaryId}` : `/hikam/${number}`;
+    const fragment = link.workId === HAWASHI ? "note" : "segment";
+    a.href = `/hikam/${number}#${fragment}-${link.commentaryId}`;
     a.textContent = String(number);
     if (i > 0) dd.append(", ");
     dd.append(a);

@@ -1,6 +1,11 @@
 import { resolveAnchor } from "../../lib/anchors/anchor.ts";
-import { BaseTextResponseSchema, CommentariesResponseSchema, api } from "../../lib/api-client.ts";
-import { HAWASHI } from "../../lib/commentary/works.ts";
+import {
+  BaseTextResponseSchema,
+  CommentariesResponseSchema,
+  api,
+  type CommentaryWorks,
+} from "../../lib/api-client.ts";
+import { HAWASHI, workById } from "../../lib/commentary/works.ts";
 import { renderDoc } from "../../lib/commentary/render.ts";
 import { translatorCaption } from "../../lib/hikam/caption.ts";
 import { SITE } from "../../lib/site.ts";
@@ -8,7 +13,7 @@ import { arabicIndicDigits, splitAtStops } from "../../lib/text/arabic.ts";
 import { clauseLines, firstClause, leadPunctuation } from "../../lib/text/clauses.ts";
 import { EDITOR_HINT_KEY, readStored } from "../../lib/ui-state.ts";
 import type { Anchor, Language } from "../../schema/anchor.ts";
-import type { NoteSegment } from "../../schema/commentary.ts";
+import type { CommentarySegment, NoteSegment } from "../../schema/commentary.ts";
 import { clearLayer, setLayer, type Layer } from "./highlights.ts";
 import { rangeFromOffsets } from "./text-offsets.ts";
 
@@ -21,7 +26,7 @@ type PageData = {
 
 export type NoteSpan = { anchor: Anchor; range: Range | null };
 
-/** A note of the site's ḥawāshī, in the margin. */
+/** A note on words of the aphorism, in the margin: one of the site's ḥawāshī or of a commentary work. */
 export type Note = {
   commentary: NoteSegment;
   number: number;
@@ -56,12 +61,20 @@ export class AphorismPage {
   readonly masterTools: HTMLElement;
   texts: BaseTexts;
   notes: Note[] = [];
+  /** Every commentary work's segments on this aphorism, as last loaded. */
+  works: CommentaryWorks = [];
+  /** The work whose notes are marked on the text and open in the margin. */
+  noteWork: string = HAWASHI;
   /** Extra footer buttons for an open note; the editor adds Edit here. */
   noteActions: (note: Note) => HTMLElement[] = () => [];
   /** A click on an open note's body; the editor opens it for editing. */
   onNoteBody: ((note: Note) => void) | null = null;
+  /** An open note's body, as it is shown; the commentary panel marks its search there. */
+  onNoteView: (body: HTMLElement, note: Note) => void = () => {};
   /** Called after the base text or the notes are re-rendered. */
   onRender: () => void = () => {};
+  /** Called after the commentary works are loaded. */
+  onWorks: () => void = () => {};
 
   private readonly containers: Record<Language, HTMLElement>;
   private readonly index: HTMLElement;
@@ -115,9 +128,30 @@ export class AphorismPage {
       }
       if (translatorNote) this.texts.note = translatorNote.note;
     }
-    const works = commentaries.status === "fulfilled" ? commentaries.value.works : [];
-    const hawashi = works.find((w) => w.workId === HAWASHI)?.segments ?? [];
-    this.render(hawashi.filter((s) => s.kind === "note"));
+    this.works = commentaries.status === "fulfilled" ? commentaries.value.works : [];
+    this.render(this.notesOf(this.noteWork));
+    this.onWorks();
+  }
+
+  segments(workId: string): CommentarySegment[] {
+    return this.works.find((w) => w.workId === workId)?.segments ?? [];
+  }
+
+  private notesOf(workId: string): NoteSegment[] {
+    return this.segments(workId).filter((s) => s.kind === "note");
+  }
+
+  /** Mark a work's notes on the text in place of the ones shown. */
+  showNotesOf(workId: string): void {
+    if (workId === this.noteWork) return;
+    if (this.openId !== null) this.closePanel();
+    this.noteWork = workId;
+    this.render(this.notesOf(workId));
+  }
+
+  /** The fragment that opens a note: the panel opens a work's segments, the page the ḥawāshī. */
+  noteHash(id: string): string {
+    return this.noteWork === HAWASHI ? `#note-${id}` : `#segment-${id}`;
   }
 
   /** Re-render the text and the margin notes. */
@@ -196,7 +230,7 @@ export class AphorismPage {
     for (const { note, span, range } of placements) {
       // A link, not a button: an atomic inline box would let the line break before punctuation.
       const marker = document.createElement("a");
-      marker.href = `#note-${note.commentary.id}`;
+      marker.href = this.noteHash(note.commentary.id);
       marker.className = "note-marker";
       marker.dataset["marker"] = "";
       marker.dataset["noteId"] = note.commentary.id;
@@ -248,6 +282,8 @@ export class AphorismPage {
   }
 
   private renderIndex(): void {
+    const heading = this.index.querySelector("h2");
+    if (heading) heading.textContent = workById(this.noteWork)?.commentator.shortName ?? "Ḥawāshī";
     this.index.querySelector("ol")?.replaceChildren(...this.notes.map((n) => indexItem(n)));
     this.index.hidden = this.notes.length === 0;
   }
@@ -280,7 +316,8 @@ export class AphorismPage {
         node.setAttribute("aria-expanded", String(current));
       } else node.setAttribute("aria-current", String(current));
     }
-    if (location.hash !== `#note-${id}`) history.replaceState(null, "", `#note-${id}`);
+    const hash = this.noteHash(id);
+    if (location.hash !== hash) history.replaceState(null, "", hash);
     const sheet = this.isSheet();
     if (sheet && firstRange) scrollAboveSheet(firstRange);
     if (options.focus !== false) panel.focus({ preventScroll: !sheet });
@@ -298,7 +335,7 @@ export class AphorismPage {
       else node.removeAttribute("aria-current");
     }
     document.querySelector("[data-translator-note-open]")?.setAttribute("aria-expanded", "false");
-    if (location.hash.startsWith("#note-")) {
+    if (/^#(note|segment)-/.test(location.hash)) {
       history.replaceState(null, "", location.pathname + location.search);
     }
     this.returnFocus?.focus();
@@ -328,14 +365,15 @@ export class AphorismPage {
   private noteView(note: Note): DocumentFragment {
     const fragment = document.createDocumentFragment();
     const id = `note-${note.commentary.id}`;
+    const work = workById(this.noteWork);
 
     const kind = el("div", "h-kind");
     // The kind is spoken but not shown: the legend's swatch carries it, and the
     // label must fit on one line beside the close button.
-    const tag = el("span", "tag", `Ḥāshiya ${note.number}`);
+    const tag = el("span", "tag", `${work?.commentator.shortName ?? "Ḥāshiya"} ${note.number}`);
     tag.append(el("span", "visually-hidden", ` · ${KIND_LABEL[note.kind]}`));
     tag.id = `${id}-title`;
-    const arTag = el("span", "ar-tag", "حاشية");
+    const arTag = el("span", "ar-tag", work ? "شرح" : "حاشية");
     arTag.lang = "ar";
     arTag.dir = "rtl";
     const close = closeButton(() => this.closePanel());
@@ -355,7 +393,12 @@ export class AphorismPage {
     }
 
     const body = el("div", "h-body commentary");
+    if (work?.language === "ar") {
+      body.lang = "ar";
+      body.dir = "rtl";
+    }
     body.innerHTML = renderDoc(note.commentary.body);
+    this.onNoteView(body, note);
     body.addEventListener("click", (event) => {
       const target = event.target instanceof Element ? event.target : null;
       if (target?.closest("a") || !document.getSelection()?.isCollapsed) return;
@@ -365,7 +408,7 @@ export class AphorismPage {
     const foot = el("div", "h-foot");
     const status = el("span", "h-status");
     status.setAttribute("role", "status");
-    const url = `${location.origin}/hikam/${this.number}#${id}`;
+    const url = `${location.origin}/hikam/${this.number}${this.noteHash(note.commentary.id)}`;
     const share = textButton("Share", async () => {
       if (typeof navigator.share === "function") {
         await navigator
@@ -376,7 +419,9 @@ export class AphorismPage {
       }
     });
     const cite = textButton("Cite", async () => {
-      const citation = `${SITE.author}, ${SITE.title}, aphorism ${this.number}, ḥāshiya ${note.number}. ${url}`;
+      const citation = work
+        ? `${work.commentator.name}, ${work.title}, on aphorism ${this.number} of ${SITE.title}. ${url}`
+        : `${SITE.author}, ${SITE.title}, aphorism ${this.number}, ḥāshiya ${note.number}. ${url}`;
       status.textContent = (await copy(citation)) ? "Citation copied" : citation;
     });
     foot.append(status, share, cite, ...this.noteActions(note));
@@ -658,10 +703,12 @@ export function closeButton(onClick: () => void): HTMLButtonElement {
   return button;
 }
 
-export async function initAphorismPage(): Promise<void> {
+/** `extend` runs before the first load, so it sees every render and load. */
+export async function initAphorismPage(extend?: (page: AphorismPage) => void): Promise<void> {
   const dataElement = document.getElementById("hikmah-data");
   if (!dataElement?.textContent) return;
   const page = new AphorismPage(JSON.parse(dataElement.textContent) as PageData);
+  extend?.(page);
   page.bindEvents();
   await page.load();
   page.openFromHash();

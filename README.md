@@ -222,7 +222,18 @@ uv run scripts/pdf_text.py exports/hikam-1_12-4x3-dark.pdf
 
 ## Reading settings
 
-The eight-pointed-star cog beside the theme button opens the reading settings: the aphorisms in Arabic, English or both. The choice is kept in `localStorage` (keys in `src/lib/ui-state.ts`) and applied by the layout's inline script before first paint, as the theme is; `src/scripts/settings.ts` runs the popover.
+The eight-pointed-star cog beside the theme button opens the reading settings: the aphorisms in Arabic, English or both. It also hides or shows the commentaries. The choices are kept in `localStorage` (keys in `src/lib/ui-state.ts`) and applied by the layout's inline script before first paint, as the theme is; `src/scripts/settings.ts` runs the popover.
+
+## Commentaries
+
+The book icon at the foot of an aphorism opens its commentary panel (`src/components/CommentaryPanel.astro`, run by `src/scripts/commentary.ts`) under the folio:
+
+- **Choosing a work.** The button in the panel's bar names the chosen work and opens a menu of the available works of `data/commentary-works.ts`; works still in preparation are only on `/works` and `/commentators`. The search box at the top of the menu matches commentator names and work titles in either script, with the search fold, and the arrow keys, Enter and Escape work the menu from it. The filter menu limits the menu by language.
+- **Searching the text.** The search lists the works it matches, tagging any the language filter hides; choosing one lifts the filter. When no work matches, or after "Search the commentaries for …", it lists the passages of this aphorism's commentaries that hold every word of the search, in the works the reading view shows, and goes back to works when no passage matches. Choosing a passage opens it in the current layout and keeps the search: a chip beside the work's button gives the words and their count, every match in the shown work's commentary is marked, on the page and in the margin, whichever work is chosen, the chip reopens the menu with the search, and its × clears it. The marks come from `src/lib/search/hits.ts`, which maps the folded text back to the original characters, one text node at a time, so a word split by inline markup is not found.
+- **Notes on the words.** The work's notes take the place of the ḥawāshī on the text and in the margin, and open as ḥawāshī do; its prose is listed in the panel.
+- **Full prose.** Every segment in order, each note led by the words it comments on.
+
+The panel's state (open, work and layout) carries from one aphorism to the next. A link to `#segment-<id>` opens the panel at that segment; the glossary links commentaries of the works that way.
 
 ## Search
 
