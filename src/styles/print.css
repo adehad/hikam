@@ -42,6 +42,11 @@ body.print-view {
   break-inside: avoid;
 }
 
+/* A break after the last sheet would print a blank page. */
+.sheet:last-child {
+  break-after: auto;
+}
+
 .sheet[data-size="a4"] {
   --base: 13.5pt;
 }
