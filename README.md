@@ -152,6 +152,7 @@ The layout renders the editor controls hidden on every page: `edit-mode.ts` bind
 
 ### How it is stored
 
+- Every commentary row is a segment of one work (`work_id`): a work in `data/commentary-works.ts`, or `hawashi`, the site's own ḥawāshī shown in the margin (`HAWASHI` in `src/lib/commentary/works.ts`). A segment is a `note` anchored to words of the aphorism or, outside the ḥawāshī, `prose` with no anchors, and its `position` orders the work's segments on the aphorism. `GET /api/hikam/:id/commentaries` returns them grouped by work, each work's in position order; a segment posted without a position goes after the work's last.
 - Commentaries keep the editor document as JSON. The server derives the plain text, the glossary links and the Qur'an references from it, and rejects any node or mark the editor does not offer. The reader renders the document to HTML through a whitelist that escapes every text and attribute (`src/lib/commentary/render.ts`).
 - The newest base-text revision for an aphorism and language replaces the repository text on the page. Anchors re-attach by quote, so notes survive rewording; a note whose quote is gone is listed as "text changed".
 - Translator's notes are revisions too (`translator_note_revisions`): the newest per aphorism replaces the repository note, and a blank one removes it. `GET /api/hikam/:id/text` returns it as `translatorNote`; `PUT /api/hikam/:id/translator-note` saves one.
@@ -161,12 +162,12 @@ The layout renders the editor controls hidden on every page: `edit-mode.ts` bind
 
 `bun run export:d1 --remote` (or `--local`, and `--preview` for the preview database) reads D1 through `cf d1 raw` and rewrites the data modules:
 
-| Module                       | Receives                                               |
-| ---------------------------- | ------------------------------------------------------ |
-| `data/hikam.ts`              | The newest revision of each text and translator's note |
-| `data/glossary.ts`           | Terms created or edited on the site, by slug           |
-| `data/commentaries.ts`       | Every commentary, by aphorism and creation time        |
-| `data/review-resolutions.ts` | Resolved review questions, by id                       |
+| Module                       | Receives                                                 |
+| ---------------------------- | -------------------------------------------------------- |
+| `data/hikam.ts`              | The newest revision of each text and translator's note   |
+| `data/glossary.ts`           | Terms created or edited on the site, by slug             |
+| `data/commentaries.ts`       | Every commentary segment, by aphorism, work and position |
+| `data/review-resolutions.ts` | Resolved review questions, by id                         |
 
 Every module is validated with its zod schema before anything is written, then formatted with oxfmt. The output depends only on the data, so running the export twice changes nothing. Review the diff and commit it like any other change.
 

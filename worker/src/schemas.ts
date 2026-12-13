@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { AnchorSetSchema } from "../../src/schema/anchor.ts";
+import { HAWASHI } from "../../src/lib/commentary/works.ts";
+import { WorkIdSchema } from "../../src/schema/commentary.ts";
 import { CommentaryDocSchema } from "../../src/schema/commentary-doc.ts";
 import { GlossaryTermSchema } from "../../src/schema/glossary.ts";
 
@@ -7,12 +9,28 @@ export const HikmahIdSchema = z.string().regex(/^hikmah-\d{3}$/);
 
 export const LoginSchema = z.object({ password: z.string().min(1).max(1024) });
 
-/** Term and verse links and the plain text are derived from the body on the server. */
-export const CommentaryInputSchema = z.object({
+const segmentFields = {
   hikmahId: HikmahIdSchema,
-  anchors: AnchorSetSchema,
+  workId: WorkIdSchema,
+  /** Left out, a new segment goes after the work's last on the aphorism, and an edit keeps its place. */
+  position: z.int().nonnegative().optional(),
   body: CommentaryDocSchema,
-});
+};
+
+/**
+ * A commentary segment: a note anchored to words, or prose with no anchors.
+ * Term and verse links and the plain text are derived from the body on the server.
+ */
+export const CommentaryInputSchema = z
+  .discriminatedUnion("kind", [
+    z.object({ ...segmentFields, kind: z.literal("note"), anchors: AnchorSetSchema }),
+    z.object({ ...segmentFields, kind: z.literal("prose"), anchors: z.null().default(null) }),
+  ])
+  .refine((input) => input.workId !== HAWASHI || input.kind === "note", {
+    message: "the ḥawāshī hold notes on words, not prose",
+    path: ["kind"],
+  });
+export type CommentaryInput = z.infer<typeof CommentaryInputSchema>;
 
 export const GlossaryTermInputSchema = GlossaryTermSchema.omit({ slug: true });
 

@@ -17,6 +17,8 @@ const none: D1Rows = {
   notes: [],
 };
 
+/** A note of the site's ḥawāshī at the given position. */
+const hawashi = (position: number) => ({ work_id: "hawashi", position, kind: "note" });
 const anchors = JSON.stringify([
   {
     lang: "en",
@@ -39,9 +41,44 @@ const rows: D1Rows = {
     { slug: "aaa-new", arabic: "قديم", transliteration: "qadīm", rendering: "old", note: "n" },
   ],
   commentaries: [
-    { id: "b", hikmah_id: "hikmah-004", anchors, body, created_at: 20, updated_at: 20 },
-    { id: "a", hikmah_id: "hikmah-004", anchors, body, created_at: 10, updated_at: 30 },
-    { id: "c", hikmah_id: "hikmah-001", anchors, body, created_at: 50, updated_at: 50 },
+    {
+      id: "b",
+      ...hawashi(1),
+      hikmah_id: "hikmah-004",
+      anchors,
+      body,
+      created_at: 20,
+      updated_at: 20,
+    },
+    {
+      id: "a",
+      ...hawashi(0),
+      hikmah_id: "hikmah-004",
+      anchors,
+      body,
+      created_at: 10,
+      updated_at: 30,
+    },
+    {
+      id: "c",
+      ...hawashi(0),
+      hikmah_id: "hikmah-001",
+      anchors,
+      body,
+      created_at: 50,
+      updated_at: 50,
+    },
+    {
+      id: "d",
+      work_id: "ajiba",
+      position: 0,
+      kind: "prose",
+      hikmah_id: "hikmah-001",
+      anchors: null,
+      body,
+      created_at: 60,
+      updated_at: 60,
+    },
   ],
   resolutions: [
     { id: "4-ghayruka", resolution: "Keep lower case.", resolved_at: 5 },
@@ -75,12 +112,12 @@ describe("export from D1", () => {
     expect(buildExport(reversed(rows), repo)).toEqual(buildExport(rows, repo));
   });
 
-  test("orders commentaries by aphorism, then creation, and resolutions by id", () => {
+  test("orders commentaries by aphorism, work and position, and resolutions by id", () => {
     const files = buildExport(rows, repo);
     const ids = [...(files["data/commentaries.ts"] ?? "").matchAll(/"id": "(\w)"/g)].map(
       (m) => m[1],
     );
-    expect(ids).toEqual(["c", "a", "b"]);
+    expect(ids).toEqual(["d", "c", "a", "b"]);
     expect(files["data/review-resolutions.ts"]).toMatch(/3-sawabiq[\s\S]*4-ghayruka/);
   });
 

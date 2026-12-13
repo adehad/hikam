@@ -1,10 +1,6 @@
 import { resolveAnchor } from "../../lib/anchors/anchor.ts";
-import {
-  BaseTextResponseSchema,
-  CommentariesResponseSchema,
-  api,
-  type Commentary,
-} from "../../lib/api-client.ts";
+import { BaseTextResponseSchema, CommentariesResponseSchema, api } from "../../lib/api-client.ts";
+import { HAWASHI } from "../../lib/commentary/works.ts";
 import { renderDoc } from "../../lib/commentary/render.ts";
 import { translatorCaption } from "../../lib/hikam/caption.ts";
 import { SITE } from "../../lib/site.ts";
@@ -12,6 +8,7 @@ import { arabicIndicDigits, splitAtStops } from "../../lib/text/arabic.ts";
 import { clauseLines, firstClause, leadPunctuation } from "../../lib/text/clauses.ts";
 import { EDITOR_HINT_KEY, readStored } from "../../lib/ui-state.ts";
 import type { Anchor, Language } from "../../schema/anchor.ts";
+import type { NoteSegment } from "../../schema/commentary.ts";
 import { clearLayer, setLayer, type Layer } from "./highlights.ts";
 import { rangeFromOffsets } from "./text-offsets.ts";
 
@@ -24,8 +21,9 @@ type PageData = {
 
 export type NoteSpan = { anchor: Anchor; range: Range | null };
 
+/** A note of the site's ḥawāshī, in the margin. */
 export type Note = {
-  commentary: Commentary;
+  commentary: NoteSegment;
   number: number;
   kind: Language | "pair";
   spans: NoteSpan[];
@@ -117,12 +115,13 @@ export class AphorismPage {
       }
       if (translatorNote) this.texts.note = translatorNote.note;
     }
-    const list = commentaries.status === "fulfilled" ? commentaries.value.commentaries : [];
-    this.render(list);
+    const works = commentaries.status === "fulfilled" ? commentaries.value.works : [];
+    const hawashi = works.find((w) => w.workId === HAWASHI)?.segments ?? [];
+    this.render(hawashi.filter((s) => s.kind === "note"));
   }
 
-  /** Re-render the text and notes from the given commentaries. */
-  render(commentaries: Commentary[]): void {
+  /** Re-render the text and the margin notes. */
+  render(commentaries: NoteSegment[]): void {
     this.renderBaseText();
     const resolved = commentaries.map((commentary) => {
       const spans = commentary.anchors.map((anchor) => ({

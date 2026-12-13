@@ -25,7 +25,7 @@ async function fixtureApi(page: Page): Promise<void> {
     if (path === `/api/hikam/hikmah-${String(FIXTURE_NUMBER).padStart(3, "0")}/commentaries`) {
       return route.fulfill({ json: fixtureCommentaries });
     }
-    if (path.endsWith("/commentaries")) return route.fulfill({ json: { commentaries: [] } });
+    if (path.endsWith("/commentaries")) return route.fulfill({ json: { works: [] } });
     return route.fulfill({ status: 404, json: { error: "not in the screenshot fixtures" } });
   });
 }

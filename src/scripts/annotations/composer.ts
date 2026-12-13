@@ -3,6 +3,7 @@ import { createAnchor } from "../../lib/anchors/anchor.ts";
 import { ApiError, GlossaryResponseSchema, api, type GlossaryEntry } from "../../lib/api-client.ts";
 import { foldLatin } from "../../lib/text/latin.ts";
 import { safeHref } from "../../lib/commentary/render.ts";
+import { HAWASHI } from "../../lib/commentary/works.ts";
 import { SURAHS } from "../../lib/quran/surahs.ts";
 import { renderQuranVerse } from "../../lib/quran/verse.ts";
 import type { Anchor, Language } from "../../schema/anchor.ts";
@@ -198,6 +199,8 @@ export function openComposer(page: AphorismPage, options: ComposerOptions): void
     }
     const payload = {
       hikmahId: page.hikmahId,
+      workId: HAWASHI,
+      kind: "note",
       anchors: [...anchors.values()].toSorted((a, b) => a.lang.localeCompare(b.lang)),
       body: body.data,
     };

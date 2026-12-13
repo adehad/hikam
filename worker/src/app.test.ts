@@ -1,10 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { readdirSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { bindings } from "cf/config";
-import { Miniflare } from "miniflare";
 import { adminCredentialSql } from "../scripts/admin-credential-sql.ts";
 import { glossarySql, reviewQuestionsSql } from "../scripts/seed-sql.ts";
+import { localD1, migrate, runSql } from "../test/d1.ts";
 import { reviewQuestions } from "../test/review-questions.fixture.ts";
 import { createApp, type Bindings } from "./app.ts";
 import { MAX_FAILED_LOGINS, LOGIN_WINDOW_SECONDS } from "./rate-limit.ts";
@@ -13,54 +10,21 @@ import { SESSION_TTL_SECONDS } from "./session.ts";
 const PASSWORD = "correct horse battery staple";
 const ORIGIN = "http://localhost";
 
-let miniflare: Miniflare;
+let d1: Awaited<ReturnType<typeof localD1>>;
 let env: Bindings;
 let clock = 1_800_000_000;
 let ids = 0;
 const app = createApp({ now: () => clock, newId: () => `id-${++ids}` });
 
-async function runSql(db: D1Database, statements: readonly string[]): Promise<void> {
-  await db.batch(statements.map((s) => db.prepare(s)));
-}
-
-/** Splits a migration file into statements; D1 prepares one statement at a time. */
-function splitStatements(sql: string): string[] {
-  return sql
-    .replace(/^\s*--.*$/gm, "")
-    .split(/;\s*$/m)
-    .map((s) => s.trim())
-    .filter((s) => s !== "");
-}
-
 beforeAll(async () => {
-  // The same local D1 that cf runs, in memory: cf has no API for using it from a test.
-  miniflare = new Miniflare({
-    workers: [
-      {
-        config: {
-          name: "hikam",
-          compatibilityDate: "2026-11-20",
-          env: { DB: bindings.d1() },
-          manifest: {
-            mainModule: "index.js",
-            modules: { "index.js": { type: "esm", contents: "export default {};" } },
-          },
-        },
-      },
-    ],
-  });
-  env = { DB: (await miniflare.getD1Database("DB")) as D1Database };
-  const migrations = resolve(import.meta.dir, "../migrations");
-  const schema = readdirSync(migrations)
-    .toSorted()
-    .map((file) => readFileSync(resolve(migrations, file), "utf8"))
-    .join("\n");
-  await runSql(env.DB, splitStatements(schema));
+  d1 = await localD1();
+  env = { DB: d1.db };
+  await migrate(env.DB);
   await runSql(env.DB, [await adminCredentialSql(PASSWORD, clock)]);
 });
 
 afterAll(async () => {
-  await miniflare.dispose();
+  await d1.dispose();
 });
 
 function request(path: string, init: RequestInit & { json?: unknown; cookie?: string } = {}) {
@@ -96,6 +60,8 @@ const anchor = {
   position: { start: 39, end: 56 },
 };
 const doc = { type: "doc", content: [{ type: "paragraph" }] };
+/** A note of the site's ḥawāshī, the margin notes. */
+const hawashi = { workId: "hawashi", kind: "note" };
 
 describe("auth", () => {
   test("a wrong password is refused without a cookie", async () => {
@@ -169,7 +135,7 @@ describe("write routes", () => {
   test("refuse requests without a session", async () => {
     const res = await request("/commentaries", {
       method: "POST",
-      json: { hikmahId: "hikmah-001", anchors: [anchor], body: doc },
+      json: { ...hawashi, hikmahId: "hikmah-001", anchors: [anchor], body: doc },
     });
     expect(res.status).toBe(401);
   });
@@ -227,9 +193,16 @@ async function glossary() {
   return ((await res.json()) as { terms: Array<Record<string, unknown>> }).terms;
 }
 
-async function listCommentaries(hikmahId: string) {
+type Listed = { works: Array<{ workId: string; segments: Array<Record<string, unknown>> }> };
+
+async function listWorks(hikmahId: string): Promise<Listed["works"]> {
   const res = await request(`/hikam/${hikmahId}/commentaries`);
-  return ((await res.json()) as { commentaries: Array<Record<string, unknown>> }).commentaries;
+  return ((await res.json()) as Listed).works;
+}
+
+/** Every segment on the aphorism, work by work. */
+async function listCommentaries(hikmahId: string) {
+  return (await listWorks(hikmahId)).flatMap((w) => w.segments);
 }
 
 describe("commentaries and the glossary", () => {
@@ -244,7 +217,7 @@ describe("commentaries and the glossary", () => {
     const created = await request("/commentaries", {
       method: "POST",
       cookie,
-      json: { hikmahId: "hikmah-001", anchors: [anchor], body },
+      json: { ...hawashi, hikmahId: "hikmah-001", anchors: [anchor], body },
     });
     expect(created.status).toBe(201);
     const { id } = (await created.json()) as { id: string };
@@ -253,6 +226,9 @@ describe("commentaries and the glossary", () => {
     const [listed] = await listCommentaries("hikmah-001");
     expect(listed).toMatchObject({
       id,
+      workId: "hawashi",
+      kind: "note",
+      position: 0,
       anchors: [anchor],
       body,
       bodyText: `On hope\n${GHAFIR_60.verses[0]}\n${GHAFIR_60.translation}`,
@@ -266,7 +242,7 @@ describe("commentaries and the glossary", () => {
       transliteration: "rajāʾ",
       rendering: "hope",
       note: null,
-      backlinks: [{ commentaryId: id, hikmahId: "hikmah-001" }],
+      backlinks: [{ commentaryId: id, hikmahId: "hikmah-001", workId: "hawashi" }],
     });
 
     const removed = await request(`/commentaries/${id}`, { method: "DELETE", cookie });
@@ -282,14 +258,14 @@ describe("commentaries and the glossary", () => {
     const created = await request("/commentaries", {
       method: "POST",
       cookie,
-      json: { hikmahId: "hikmah-004", anchors: [anchor], body: first },
+      json: { ...hawashi, hikmahId: "hikmah-004", anchors: [anchor], body: first },
     });
     const { id } = (await created.json()) as { id: string };
     const second = bodyWith({ type: "paragraph", content: [termText("trust", "tawakkul")] });
     const updated = await request(`/commentaries/${id}`, {
       method: "PUT",
       cookie,
-      json: { hikmahId: "hikmah-004", anchors: [anchor], body: second },
+      json: { ...hawashi, hikmahId: "hikmah-004", anchors: [anchor], body: second },
     });
     expect(updated.status).toBe(200);
     const [listed] = await listCommentaries("hikmah-004");
@@ -303,6 +279,7 @@ describe("commentaries and the glossary", () => {
       method: "POST",
       cookie,
       json: {
+        ...hawashi,
         hikmahId: "hikmah-003",
         anchors: [anchor],
         body: bodyWith({ type: "paragraph", content: [termText("patience", "sabr")] }),
@@ -318,7 +295,7 @@ describe("commentaries and the glossary", () => {
     const res = await request("/commentaries", {
       method: "POST",
       cookie,
-      json: { hikmahId: "hikmah-001", anchors: [anchor, anchor], body: doc },
+      json: { ...hawashi, hikmahId: "hikmah-001", anchors: [anchor, anchor], body: doc },
     });
     expect(res.status).toBe(400);
   });
@@ -329,6 +306,7 @@ describe("commentaries and the glossary", () => {
       method: "POST",
       cookie,
       json: {
+        ...hawashi,
         hikmahId: "hikmah-002",
         anchors: [anchor],
         body: bodyWith({ type: "paragraph", content: [termText("x", "no-such-term")] }),
@@ -349,11 +327,77 @@ describe("commentaries and the glossary", () => {
         request("/commentaries", {
           method: "POST",
           cookie,
-          json: { hikmahId: "hikmah-005", anchors: [anchor], body },
+          json: { ...hawashi, hikmahId: "hikmah-005", anchors: [anchor], body },
         }),
       ),
     );
     expect(responses.map((res) => res.status)).toEqual([400, 400]);
+  });
+});
+
+describe("commentary works and segments", () => {
+  const prose = { workId: "ajiba", kind: "prose" };
+
+  test("are grouped by work and listed in position order, a new one going last", async () => {
+    const cookie = await sessionCookie("10.0.2.7");
+    const post = (json: Record<string, unknown>) =>
+      request("/commentaries", {
+        method: "POST",
+        cookie,
+        json: { hikmahId: "hikmah-020", body: doc, ...json },
+      });
+    const segment = async (json: Record<string, unknown>) =>
+      ((await (await post(json)).json()) as { id: string }).id;
+    const first = await segment({ ...prose });
+    const third = await segment({ ...prose, position: 5 });
+    const second = await segment({ ...prose, kind: "note", anchors: [anchor], position: 3 });
+    const note = await segment({ ...hawashi, anchors: [anchor] });
+    const fourth = await segment({ ...prose });
+
+    const works = await listWorks("hikmah-020");
+    expect(works.map((w) => w.workId)).toEqual(["ajiba", "hawashi"]);
+    expect(works[0]?.segments.map((s) => [s.id, s.position, s.kind, s.anchors])).toEqual([
+      [first, 0, "prose", null],
+      [second, 3, "note", [anchor]],
+      [third, 5, "prose", null],
+      [fourth, 6, "prose", null],
+    ]);
+    expect(works[1]?.segments.map((s) => [s.id, s.position])).toEqual([[note, 0]]);
+  });
+
+  test("an edit that leaves out the position keeps it", async () => {
+    const cookie = await sessionCookie("10.0.2.8");
+    const created = await request("/commentaries", {
+      method: "POST",
+      cookie,
+      json: { ...prose, hikmahId: "hikmah-021", body: doc, position: 4 },
+    });
+    const { id } = (await created.json()) as { id: string };
+    const edited = await request(`/commentaries/${id}`, {
+      method: "PUT",
+      cookie,
+      json: { ...prose, kind: "note", hikmahId: "hikmah-021", body: doc, anchors: [anchor] },
+    });
+    expect(edited.status).toBe(200);
+    const [listed] = await listCommentaries("hikmah-021");
+    expect(listed).toMatchObject({ id, kind: "note", position: 4, anchors: [anchor] });
+  });
+
+  test.each([
+    ["a note without anchors", { ...hawashi }],
+    ["prose with anchors", { ...prose, anchors: [anchor] }],
+    ["prose in the ḥawāshī", { ...hawashi, kind: "prose" }],
+    ["a work not in data/commentary-works.ts", { ...prose, workId: "no-such-work" }],
+    ["no work", { kind: "prose" }],
+    ["an unknown kind", { ...prose, kind: "gloss" }],
+  ])("%s is rejected", async (_, json) => {
+    const cookie = await sessionCookie("10.0.2.9");
+    const res = await request("/commentaries", {
+      method: "POST",
+      cookie,
+      json: { hikmahId: "hikmah-022", body: doc, ...json },
+    });
+    expect(res.status).toBe(400);
   });
 });
 

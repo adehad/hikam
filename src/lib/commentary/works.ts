@@ -12,6 +12,26 @@ export const commentaryWorks: readonly CommentaryWork[] = CommentaryWorksFileSch
 for (const work of commentaryWorks)
   work.commentator.bioSources.forEach((ref) => sourceById(ref.source));
 
+/**
+ * The site's own ḥawāshī: notes on words of the aphorism, written in the
+ * editor and shown in the page's margin. Its segments are stored with the
+ * works' but it has no entry in data/commentary-works.ts, and holds notes only.
+ */
+export const HAWASHI = "hawashi";
+if (commentaryWorks.some((w) => w.id === HAWASHI)) {
+  throw new Error(`"${HAWASHI}" is the site's ḥawāshī, not a work id for data/commentary-works.ts`);
+}
+
+const WORK_IDS = new Set([HAWASHI, ...commentaryWorks.map((w) => w.id)]);
+
+export function isWorkId(id: string): boolean {
+  return WORK_IDS.has(id);
+}
+
+export function workById(id: string): CommentaryWork | undefined {
+  return commentaryWorks.find((w) => w.id === id);
+}
+
 /** Fragment id of a commentator's biography on the commentators page. */
 export function bioAnchor(work: Pick<CommentaryWork, "id">): string {
   return `bio-${work.id}`;

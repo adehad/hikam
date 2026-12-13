@@ -1,9 +1,5 @@
-import {
-  BaseTextResponseSchema,
-  CommentariesResponseSchema,
-  api,
-  type Commentary,
-} from "../../lib/api-client.ts";
+import { BaseTextResponseSchema, CommentariesResponseSchema, api } from "../../lib/api-client.ts";
+import { HAWASHI } from "../../lib/commentary/works.ts";
 import { roundel } from "../../lib/hikam/numerals.ts";
 import { arabicIndicDigits } from "../../lib/text/arabic.ts";
 import { SHEET_SIZES, fromSearchParams, toSearchParams } from "../../lib/print/options.ts";
@@ -144,7 +140,7 @@ async function loadItems(
       api(`/hikam/${entry.id}/text`, BaseTextResponseSchema),
       withCommentaries
         ? api(`/hikam/${entry.id}/commentaries`, CommentariesResponseSchema)
-        : Promise.resolve({ commentaries: [] as Commentary[] }),
+        : Promise.resolve({ works: [] }),
     ]);
     if (texts.status === "rejected" || commentaries.status === "rejected") apiOk = false;
     const revised =
@@ -164,7 +160,12 @@ async function loadItems(
       number: entry.number,
       arabic: revised.ar?.text ?? entry.arabic,
       english,
-      commentaries: commentaries.status === "fulfilled" ? commentaries.value.commentaries : [],
+      commentaries:
+        commentaries.status === "fulfilled"
+          ? (commentaries.value.works.find((w) => w.workId === HAWASHI)?.segments ?? []).filter(
+              (s) => s.kind === "note",
+            )
+          : [],
     };
   });
   return { items, apiOk };

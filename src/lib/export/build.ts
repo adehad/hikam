@@ -16,7 +16,10 @@ export type D1Rows = {
   commentaries: Array<{
     id: string;
     hikmah_id: string;
-    anchors: string;
+    work_id: string;
+    position: number;
+    kind: string;
+    anchors: string | null;
     body: string;
     created_at: number;
     updated_at: number;
@@ -49,13 +52,21 @@ export function buildExport(rows: D1Rows, repo: RepoData): Record<string, string
     .map((r) => ({
       id: r.id,
       hikmahId: r.hikmah_id,
-      anchors: JSON.parse(r.anchors) as unknown,
+      workId: r.work_id,
+      position: r.position,
+      kind: r.kind,
+      anchors: r.anchors === null ? null : (JSON.parse(r.anchors) as unknown),
       body: JSON.parse(r.body) as unknown,
       createdAt: r.created_at,
       updatedAt: r.updated_at,
     }))
     .toSorted(
-      (a, b) => compare(a.hikmahId, b.hikmahId) || a.createdAt - b.createdAt || compare(a.id, b.id),
+      (a, b) =>
+        compare(a.hikmahId, b.hikmahId) ||
+        compare(a.workId, b.workId) ||
+        a.position - b.position ||
+        a.createdAt - b.createdAt ||
+        compare(a.id, b.id),
     );
   z.array(CommentaryRecordSchema).parse(commentaries);
 

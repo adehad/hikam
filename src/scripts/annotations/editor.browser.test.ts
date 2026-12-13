@@ -89,7 +89,8 @@ beforeAll(async () => {
         return json({ ar: null, en, translatorNote: api.note });
       }
       if (path === "/api/hikam/hikmah-004/commentaries") {
-        return json({ commentaries: api.commentaries });
+        const segments = api.commentaries;
+        return json({ works: segments.length > 0 ? [{ workId: "hawashi", segments }] : [] });
       }
       if (path === "/api/hikam/hikmah-004/review-questions") return json({ questions: [] });
       if (request.method !== "GET") {
@@ -105,12 +106,16 @@ beforeAll(async () => {
           return json({ note, changed: true }, 201);
         }
         if (path === "/api/commentaries") {
-          const input = body as { anchors: unknown; body: unknown };
+          const input = body as { workId: string; kind: string; anchors: unknown; body: unknown };
           api.commentaries.push({
             id: "note1",
             hikmahId: "hikmah-004",
+            workId: input.workId,
+            position: 0,
+            kind: input.kind,
             anchors: input.anchors,
             body: input.body,
+            bodyText: "",
             createdAt: 1,
             updatedAt: 1,
           });

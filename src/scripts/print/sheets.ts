@@ -1,4 +1,4 @@
-import type { Commentary } from "../../lib/api-client.ts";
+import type { NoteSegment } from "../../schema/commentary.ts";
 import { renderDoc } from "../../lib/commentary/render.ts";
 import { SHEET_SIZES, type PrintOptions } from "../../lib/print/options.ts";
 import {
@@ -17,7 +17,8 @@ export type PrintItem = {
   number: number;
   arabic: string;
   english: { text: string; translator: string; notes: string | null } | null;
-  commentaries: Commentary[];
+  /** The notes of the site's ḥawāshī. */
+  commentaries: NoteSegment[];
 };
 
 export type SheetDeps = {
@@ -269,7 +270,7 @@ function grow(sheet: HTMLElement, min: number): boolean {
   return true;
 }
 
-function textBlocks(item: PrintItem, placed: PlacedNote<Commentary>[]): HTMLElement[] {
+function textBlocks(item: PrintItem, placed: PlacedNote<NoteSegment>[]): HTMLElement[] {
   const arabic = el("p", "b-arabic");
   arabic.lang = "ar";
   arabic.dir = "rtl";
@@ -315,7 +316,7 @@ function markInitial(paragraph: HTMLElement, at: number): void {
 }
 
 /** English highlights are inline spans: left-to-right runs keep their order in the PDF. */
-function markedEnglish(text: string, placed: PlacedNote<Commentary>[]): Node[] {
+function markedEnglish(text: string, placed: PlacedNote<NoteSegment>[]): Node[] {
   return segmentText(text, "en", placed).flatMap((segment) => {
     const nodes: Node[] = [];
     if (segment.kinds.length === 0) {
@@ -404,7 +405,7 @@ function translatorNote(text: string): HTMLElement {
   return note;
 }
 
-function noteBlock(note: PlacedNote<Commentary>, item: PrintItem): HTMLElement {
+function noteBlock(note: PlacedNote<NoteSegment>, item: PrintItem): HTMLElement {
   const block = el("aside", `b-note b-note-${note.kind}`);
   const head = el("p", "note-head");
   head.append(el("span", "note-number", String(note.number)), ` ${KIND_LABEL[note.kind]}`);
