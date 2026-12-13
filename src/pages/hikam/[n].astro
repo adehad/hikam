@@ -279,6 +279,18 @@ const pageData = {
     }
   }
 
+  @media print {
+    .folio {
+      max-width: none;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .text-block {
+      break-inside: avoid;
+    }
+  }
+
   @media (max-width: 760px) {
     .text-block {
       margin: 1rem var(--folio-margin);

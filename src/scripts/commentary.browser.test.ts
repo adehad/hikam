@@ -234,7 +234,9 @@ function marked(page: Page): Promise<string[]> {
 }
 
 function shownSegments(page: Page): Promise<string[]> {
-  return page.$$eval("[data-work]:not([hidden]) .segment", (nodes) => nodes.map((n) => n.id));
+  return page.$$eval("[data-work]:not([hidden]) .segment", (nodes) =>
+    nodes.filter((n) => n.checkVisibility()).map((n) => n.id),
+  );
 }
 
 test("a work's notes take the ḥawāshī's place on the text in the attached layout, and give it back", async () => {

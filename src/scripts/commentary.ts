@@ -257,10 +257,10 @@ export function initCommentaryPanel(page: AphorismPage): void {
     const body = article(workId)?.querySelector<HTMLElement>("[data-work-body]");
     if (!body) return;
     const segments = page.segments(workId);
-    const shown = state.layout === "full" ? segments : segments.filter((s) => s.kind === "prose");
+    // Notes stay in the attached layout too, hidden on screen, so the page prints in full prose.
     panel.dataset["layout"] = state.layout;
     const lang = body.lang === "ar" ? "ar" : "en";
-    body.replaceChildren(...shown.map((s) => segmentView(s, page.segmentActions(s), lang)));
+    body.replaceChildren(...segments.map((s) => segmentView(s, page.segmentActions(s), lang)));
     const notes = segments.length - segments.filter((s) => s.kind === "prose").length;
     if (segments.length === 0) {
       showWorkNote(

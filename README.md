@@ -196,7 +196,7 @@ Its colours are the `--s-*` tokens in `src/styles/tokens.css`, so it follows the
 
 ## Print and PDF
 
-`/export` picks the aphorisms (`12`, `1-12`, `3, 6, 21, 46` or `all`; a list keeps its order), the format, the theme and whether to include the commentaries and the translator's notes. On an aphorism page the export icon in the top bar opens it with that aphorism chosen. The form opens `/export/print`, which lays out one sheet per aphorism for the browser's print dialog, where Save as PDF gives the file.
+`/export` picks the aphorisms (`12`, `1-12`, `3, 6, 21, 46` or `all`; a list keeps its order), the format, the theme and whether to include the ḥawāshī and the translator's notes. The commentary works are not printed on the sheets. On an aphorism page the export icon in the top bar opens it with that aphorism chosen. The form opens `/export/print`, which lays out one sheet per aphorism for the browser's print dialog, where Save as PDF gives the file.
 
 | Format     | Sheet                  |
 | ---------- | ---------------------- |
@@ -204,7 +204,7 @@ Its colours are the `--s-*` tokens in `src/styles/tokens.css`, so it follows the
 | Slide 16:9 | 13.333 × 7.5 in        |
 | A4 page    | 210 × 297 mm, portrait |
 
-- The print view takes the newest site revision of each text, as the aphorism pages do, and the commentaries from the API.
+- The print view takes the newest site revision of each text, as the aphorism pages do, and the ḥawāshī from the API.
 - Type is scaled down until a sheet fits. Notes that do not fit beside the aphorism flow onto continuation sheets, and a long note splits between paragraphs.
 - `src/scripts/print/sheets.ts` does the layout and `src/styles/print.css` the look. The headpiece is the site's `src/components/Headpiece.astro`, rendered once per aphorism into a `<template>` on the print page.
 
@@ -215,6 +215,8 @@ bun run export:pdf -- --set 1-12 --size 4:3 --theme dark [--annotations] [--note
 ```
 
 It serves `dist/` locally, prints the view with headless Chromium at the CSS page size, and writes to `exports/`. Site revisions and commentaries come from `--api`: the deployed site, or `http://localhost:8787` from `bun run dev:worker`. Without it the repository text is used and `--annotations` is refused. It fails if any sheet still clips its text.
+
+Printing a page of the site from the browser gives the page alone, on light paper in either theme: the top bar, sidebar, settings, book icon and panel controls stay on screen, as do the open margin note and its leader line. An open commentary panel prints its work in full prose under the work's name, notes included, and the list of notes on the text is headed with the work they belong to. The rules are the `@media print` blocks beside each component's screen styles.
 
 ### Arabic in the PDF
 

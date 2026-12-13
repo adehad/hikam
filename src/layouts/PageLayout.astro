@@ -119,4 +119,16 @@ const { title, titleArabic, description } = Astro.props;
       font-size: 1.8rem;
     }
   }
+
+  @media print {
+    .page {
+      max-width: none;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .page-body :global(h2) {
+      break-after: avoid;
+    }
+  }
 </style>

@@ -775,3 +775,50 @@ mark.commentary-hit {
   font-size: 1rem;
   text-align: start;
 }
+
+/* Notes are on the words in the attached layout; print gives every segment, as the full prose does. */
+@media screen {
+  .commentary-panel[data-layout="attached"] .segment-note {
+    display: none;
+  }
+}
+
+/* On paper the work's own name heads it, set in from the edge as the folio's frame is. */
+@media print {
+  .commentary-toggle,
+  .commentary-bar,
+  .work-note[data-kind="hint"],
+  .segment-actions {
+    display: none !important;
+  }
+
+  .commentary-panel {
+    max-width: none;
+    margin-top: 1.5rem;
+    padding: 0 var(--folio-margin);
+    border: 0;
+    box-shadow: none;
+  }
+
+  .work {
+    max-width: 36rem;
+  }
+
+  .work-attribution {
+    margin-top: 0;
+    font-size: 1.3rem;
+    break-after: avoid;
+  }
+
+  .work-commentator {
+    text-decoration: none;
+  }
+
+  .segment {
+    break-inside: avoid;
+  }
+
+  .c-lemma {
+    break-after: avoid;
+  }
+}

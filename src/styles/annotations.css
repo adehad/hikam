@@ -453,6 +453,12 @@
   text-transform: uppercase;
 }
 
+.note-index .print-title {
+  display: none;
+  text-transform: none;
+  font-style: italic;
+}
+
 .note-index ol,
 .other-notes {
   margin: 0;
@@ -611,4 +617,25 @@
 /* The translator's note is on the English, which the Arabic reading view leaves out. */
 :root[data-view="ar"] :is([data-translator-note], [data-translator-note-open]) {
   display: none;
+}
+
+/*
+ * A printed aphorism keeps its highlights and the list of its notes; the open
+ * note, its leader line and the reader's buttons stay on screen.
+ */
+@media print {
+  .hashiya,
+  .leader,
+  .translator-note-open,
+  .master-tools {
+    display: none !important;
+  }
+
+  .note-index h2 {
+    break-after: avoid;
+  }
+
+  .note-index .print-title {
+    display: inline;
+  }
 }

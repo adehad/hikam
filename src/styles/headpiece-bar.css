@@ -152,3 +152,25 @@
     --crop-w: 284;
   }
 }
+
+/* On paper the bar does not stick, and is drawn in full whatever the scroll when printing began. */
+@media print {
+  .headpiece-bar {
+    position: static;
+    box-shadow: none !important;
+  }
+
+  .headpiece-bar[data-stuck] .sarlawh-frame {
+    --crop-y: 0;
+    --crop-h: 96;
+    --frame-h: calc(100cqi * var(--crop-h) / var(--crop-w));
+  }
+
+  .headpiece-give {
+    height: 0 !important;
+  }
+
+  .pager {
+    display: none;
+  }
+}

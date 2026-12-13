@@ -781,3 +781,43 @@ main:focus {
     }
   }
 }
+
+/*
+ * Printing a page of the site: the page alone, on light paper whatever the
+ * theme, without the app's chrome. The export sheets have their own print
+ * styles in print.css.
+ */
+@media print {
+  :root {
+    color-scheme: light !important;
+  }
+
+  body {
+    background: var(--paper);
+  }
+
+  @page {
+    margin: 14mm;
+  }
+
+  .app {
+    display: block;
+    min-height: 0;
+  }
+
+  .topbar,
+  .sidebar,
+  .drawer-backdrop,
+  .skip-link,
+  [popover] {
+    display: none !important;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  [data-tip]::after {
+    display: none;
+  }
+}

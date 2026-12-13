@@ -289,7 +289,9 @@ export class AphorismPage {
 
   private renderIndex(): void {
     const heading = this.index.querySelector("h2");
-    if (heading) heading.textContent = workById(this.noteWork)?.commentator.shortName ?? "Ḥawāshī";
+    const work = workById(this.noteWork);
+    heading?.replaceChildren(work?.commentator.shortName ?? "Ḥawāshī");
+    if (work) heading?.append(el("span", "print-title", `, ${work.title}`));
     this.index.querySelector("ol")?.replaceChildren(...this.notes.map((n) => indexItem(n)));
     this.index.hidden = this.notes.length === 0;
   }
