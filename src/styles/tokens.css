@@ -129,6 +129,10 @@
   --pair-ink: light-dark(#231b13, #e9cd8a);
   --gold-wash: light-dark(rgb(214 178 90 / 24%), rgb(212 178 106 / 10%));
   --gold-wash-strong: light-dark(rgb(214 178 90 / 42%), rgb(212 178 106 / 18%));
+  /* A chosen option. Solid in dark, where a gold wash over the indigo turns grey. */
+  --selected-bg: light-dark(rgb(214 178 90 / 42%), #3b2f15);
+  --selected-ink: light-dark(#231b13, #ecd08f);
+  --selected-edge: var(--gold);
   --lapis: light-dark(#22407a, #8ea6ec);
   --lapis-wash: light-dark(rgb(52 96 196 / 17%), rgb(142 166 236 / 22%));
   --verdigris: light-dark(#2c5e50, #8cc9b6);

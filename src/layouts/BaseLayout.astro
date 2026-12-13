@@ -4,12 +4,13 @@ import "../styles/base.css";
 import "../styles/layout.css";
 import Sidebar from "../components/Sidebar.astro";
 import SeoMeta from "../components/SeoMeta.astro";
+import SettingsMenu from "../components/SettingsMenu.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import Icon from "../components/Icon.astro";
 import PencilIcon from "../components/PencilIcon.astro";
 import { previewBranch } from "../lib/build/branch.ts";
 import { SITE, pageTitle } from "../lib/site.ts";
-import { SIDEBAR_KEY, THEME_KEY } from "../lib/ui-state.ts";
+import { SIDEBAR_KEY, THEME_KEY, VIEW_KEY } from "../lib/ui-state.ts";
 
 interface Props {
   /** The page's name; the home page has none and is titled with the book alone. */
@@ -71,15 +72,18 @@ const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     {!noindex && <SeoMeta title={fullTitle} description={description} image={image} />}
-    <script is:inline define:vars={{ THEME_KEY, SIDEBAR_KEY }}>
-      // Runs before first paint so the stored theme and sidebar state never flash.
+    <script is:inline define:vars={{ THEME_KEY, SIDEBAR_KEY, VIEW_KEY }}>
+      // Runs before first paint so the stored theme, sidebar state and reading view never flash.
       var root = document.documentElement;
       var theme = "auto";
       var sidebar = null;
+      var view = null;
       try {
         theme = localStorage.getItem(THEME_KEY) || "auto";
         sidebar = localStorage.getItem(SIDEBAR_KEY);
+        view = localStorage.getItem(VIEW_KEY);
       } catch (e) {}
+      if (view === "ar" || view === "en") root.dataset.view = view;
       if (theme === "light" || theme === "dark") root.dataset.theme = theme;
       else theme = "auto";
       root.dataset.themeChoice = theme;
@@ -181,6 +185,7 @@ const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${
             <Icon name="about" />
           </a>
         </nav>
+        <SettingsMenu />
         <ThemeToggle />
         <button
           type="button"

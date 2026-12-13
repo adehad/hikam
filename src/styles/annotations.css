@@ -586,3 +586,8 @@
 .folio [hidden] {
   display: none !important;
 }
+
+/* The translator's note is on the English, which the Arabic reading view leaves out. */
+:root[data-view="ar"] :is([data-translator-note], [data-translator-note-open]) {
+  display: none;
+}

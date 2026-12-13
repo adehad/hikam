@@ -146,6 +146,14 @@ const lines = `<span class="first-clause">${leadSpan}${escapeHtml(rest)}</span><
     text-align: center;
   }
 
+  /* The reading view from the settings; an aphorism with no English yet keeps its Arabic. */
+  :global(:root[data-view="ar"]) .hikmah-text > :not([data-base="ar"]),
+  :global(:root[data-view="en"])
+    .hikmah-text:has(> [data-base="en"]:not([hidden]))
+    > :not([data-base="en"]) {
+    display: none;
+  }
+
   @media (max-width: 760px) {
     .hikmah-arabic {
       font-size: 1.65rem;

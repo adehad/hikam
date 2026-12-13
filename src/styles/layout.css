@@ -408,6 +408,11 @@
   font-size: 0.9rem;
 }
 
+:root[data-view="ar"] .toc-en,
+:root[data-view="en"] .toc a:has(.toc-en) .toc-ar {
+  display: none;
+}
+
 .toc-note {
   color: var(--ink-soft);
   font-size: 0.85rem;

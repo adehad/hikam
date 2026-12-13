@@ -219,6 +219,10 @@ Chromium writes each shaped cluster (a letter with its harakat) with its Unicode
 uv run scripts/pdf_text.py exports/hikam-1_12-4x3-dark.pdf
 ```
 
+## Reading settings
+
+The eight-pointed-star cog beside the theme button opens the reading settings: the aphorisms in Arabic, English or both. The choice is kept in `localStorage` (keys in `src/lib/ui-state.ts`) and applied by the layout's inline script before first paint, as the theme is; `src/scripts/settings.ts` runs the popover.
+
 ## Search
 
 `scripts/build-search-index.ts` builds a FlexSearch index over both languages into `public/search-index.json`. The same fold (`src/lib/search/fold.ts`) runs on indexed text and queries:
