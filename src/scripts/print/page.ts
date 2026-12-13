@@ -8,6 +8,7 @@ import { roundel } from "../../lib/hikam/numerals.ts";
 import { arabicIndicDigits } from "../../lib/text/arabic.ts";
 import { SHEET_SIZES, fromSearchParams, toSearchParams } from "../../lib/print/options.ts";
 import { describeSelection, parseSelection } from "../../lib/print/selection.ts";
+import { pageTitle } from "../../lib/site.ts";
 import { buildSheets, clippedSheets, pageCss, type PrintItem } from "./sheets.ts";
 
 type RepoEntry = {
@@ -72,6 +73,8 @@ export async function initPrintView(): Promise<void> {
 
   const size = SHEET_SIZES[options.size];
   const what = `${chosen.length === 1 ? "Aphorism" : "Aphorisms"} ${describeSelection(selection.numbers)}`;
+  // Becomes the title of a PDF saved from the print dialog.
+  document.title = pageTitle(what);
   const notice =
     options.annotations && !apiOk ? " Commentaries could not be loaded from the site." : "";
   summary.textContent = `${what}: ${count} ${size.slide ? "slides" : "pages"}, ${size.label}, ${options.theme}.${notice}`;

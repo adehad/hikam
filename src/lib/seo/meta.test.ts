@@ -32,7 +32,7 @@ describe("buildMeta", () => {
   const origin = "https://add-content-hikam.adehad.workers.dev";
   const { canonical, tags } = buildMeta(
     {
-      title: "Aphorism 7 · al-Ḥikam",
+      title: "Aphorism 7 · Al-Ḥikam al-ʿAṭāʾiyya",
       description: "Let not the failure…",
       path: "/hikam/7.html",
       image: ogImagePath(7),

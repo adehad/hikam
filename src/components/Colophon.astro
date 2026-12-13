@@ -1,6 +1,7 @@
 ---
 import Finial from "./Finial.astro";
 import { hikam } from "../lib/hikam/data.ts";
+import { SITE } from "../lib/site.ts";
 import { taperLines } from "../lib/text/taper.ts";
 
 interface Props {
@@ -17,7 +18,7 @@ const WIDEST = 46;
 const lines = taperLines(
   [
     {
-      text: `Here end the ${hikam.length} aphorisms of Ibn ʿAṭāʾillāh al-Iskandarī, in Arabic and English. English translation by `,
+      text: `Here end the ${hikam.length} aphorisms of ${SITE.author}, in Arabic and English. English translation by `,
     },
     { text: translators, kind: "name" },
     { text: ". Arabic transcribed from " },

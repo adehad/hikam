@@ -70,12 +70,20 @@
 
 .brand {
   display: flex;
-  flex-shrink: 0;
-  align-items: baseline;
-  gap: 0.5rem;
+  flex-shrink: 1;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
   color: inherit;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.1;
 }
 
 @media (pointer: coarse) {
@@ -85,14 +93,33 @@
 }
 
 .brand-en {
+  overflow: hidden;
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.brand-sub {
+  overflow: hidden;
+  color: var(--ink-faint);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-style: italic;
+  text-overflow: ellipsis;
 }
 
 .brand-ar {
   color: var(--title-ink);
-  font-size: 1.4rem;
+  font-size: 1.35rem;
+  line-height: 1.6;
+}
+
+/* The subtitle line needs the room the sidebar and the top-bar icons leave. */
+@media (max-width: 1100px) {
+  .brand-sub {
+    display: none;
+  }
 }
 
 .topbar-status {
@@ -524,9 +551,12 @@ main:focus {
     padding-inline: 0.75rem;
   }
 
-  .topbar:has([data-editor-toggle]:not([hidden])) .brand-ar,
-  .topbar:has(.preview-chip) .brand-ar {
+  .brand-ar {
     display: none;
+  }
+
+  .brand-en {
+    font-size: 1.15rem;
   }
 }
 

@@ -11,6 +11,7 @@ import { catchword } from "../../lib/hikam/catchword.ts";
 import { hikam } from "../../lib/hikam/data.ts";
 import { ogDescription, ogImagePath } from "../../lib/seo/meta.ts";
 import { scriptJson } from "../../lib/script-json.ts";
+import { SITE } from "../../lib/site.ts";
 
 export const getStaticPaths = (() =>
   hikam.map((hikmah, i) => ({
@@ -38,7 +39,7 @@ const pageData = {
   description={ogDescription(hikmah.english?.text ?? hikmah.arabic)}
   image={{
     path: ogImagePath(hikmah.number),
-    alt: `Aphorism ${hikmah.number} of al-Ḥikam, in Arabic and English`,
+    alt: `Aphorism ${hikmah.number} of ${SITE.title}, in Arabic and English`,
   }}
   currentNumber={hikmah.number}
 >

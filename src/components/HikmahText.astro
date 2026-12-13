@@ -1,7 +1,8 @@
 ---
 import { translatorCaption } from "../lib/hikam/caption.ts";
-import { isSenseLined } from "../lib/hikam/sense-lines.ts";
 import { TORANJ } from "../lib/hikam/toranj.ts";
+import { escapeHtml } from "../lib/quran/verse.ts";
+import { clauseLines, firstClause, leadPunctuation } from "../lib/text/clauses.ts";
 import FasilaText from "./FasilaText.astro";
 import type { Hikmah } from "../schema/hikmah.ts";
 
@@ -10,7 +11,11 @@ interface Props {
 }
 
 const { hikmah } = Astro.props;
-const english = hikmah.english?.text ?? "";
+const [head, tail] = firstClause(clauseLines(hikmah.english?.text ?? ""));
+const [lead, rest] = leadPunctuation(head);
+const leadSpan = lead === "" ? "" : `<span class="initial-lead">${escapeHtml(lead)}</span>`;
+// Built as a string: any whitespace between the tags would be set as text under pre-line.
+const lines = `<span class="first-clause">${leadSpan}${escapeHtml(rest)}</span><span class="clauses">${escapeHtml(tail)}</span>`;
 ---
 
 <div class="hikmah-text">
@@ -30,13 +35,8 @@ const english = hikmah.english?.text ?? "";
       ))}
     </svg>
   </div>
-  <figure
-    class="base-text hikmah-english"
-    data-base="en"
-    data-sense-lines={isSenseLined(english) ? "" : undefined}
-    hidden={!hikmah.english}
-  >
-    <p data-anchor-lang="en">{english}</p>
+  <figure class="base-text hikmah-english" data-base="en" hidden={!hikmah.english}>
+    <p data-anchor-lang="en" set:html={lines} />
     <figcaption data-translator>
       {hikmah.english && translatorCaption(hikmah.english.translator)}
     </figcaption>
@@ -81,28 +81,60 @@ const english = hikmah.english?.text ?? "";
     margin: 0;
   }
 
+  /*
+   * Clause lines read down a ragged left edge, a wrapped line hanging, under a
+   * drop cap. The line breaks are in the text (lib/text/clauses.ts). The first
+   * clause wraps beside the cap, which already sets it in, so it does not hang.
+   * page.ts rebuilds the lines, hence the global class.
+   */
   .hikmah-english p {
-    margin: 0.5rem 0 0;
-    font-family: var(--font-display);
-    font-size: 1.55rem;
-    font-weight: 500;
+    width: fit-content;
+    max-width: 32rem;
+    margin: 0.5rem auto 0;
+    font-size: 1.35rem;
     line-height: 1.6;
-    text-align: center;
-    /* Line breaks in the translation are meaningful. */
+    text-indent: 1.5em hanging each-line;
     white-space: pre-line;
   }
 
-  /* Sense lines read down a ragged left edge, not centred; a wrapped line hangs. */
-  .hikmah-english[data-sense-lines] p {
-    width: fit-content;
-    max-width: 32rem;
-    margin-inline: auto;
-    font-family: var(--font-body);
-    font-size: 1.35rem;
-    font-weight: 400;
-    line-height: 1.55;
-    text-align: start;
-    text-indent: 1.5em hanging each-line;
+  .hikmah-english p > :global(:is(.first-clause, .clauses)) {
+    display: block;
+  }
+
+  .hikmah-english p > :global(.first-clause) {
+    text-indent: 0;
+  }
+
+  .hikmah-english p::first-letter {
+    float: inline-start;
+    margin: 0.06em 0.08em 0 0;
+    color: var(--rubric);
+    font-family: var(--font-display);
+    font-size: 2.4em;
+    font-weight: 700;
+    line-height: 0.9;
+  }
+
+  @supports (initial-letter: 2) {
+    .hikmah-english p::first-letter {
+      float: none;
+      margin: 0 0.1em 0 0;
+      font-size: inherit;
+      line-height: inherit;
+      initial-letter: 2;
+    }
+  }
+
+  /*
+   * Out of flow, so ::first-letter skips it and the initial is the letter
+   * alone. A float with no width, its content overflowing to the start, hangs
+   * it outside the initial.
+   */
+  .hikmah-english p :global(.initial-lead) {
+    float: inline-start;
+    display: flex;
+    justify-content: flex-end;
+    inline-size: 0;
   }
 
   .hikmah-english figcaption,
@@ -122,11 +154,7 @@ const english = hikmah.english?.text ?? "";
     }
 
     .hikmah-english p {
-      font-size: 1.25rem;
-    }
-
-    .hikmah-english[data-sense-lines] p {
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       text-indent: 1em hanging each-line;
     }
 

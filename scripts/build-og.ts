@@ -11,6 +11,7 @@ import { join, resolve } from "node:path";
 import { chromium, type Page } from "@playwright/test";
 import { hikam } from "../src/lib/hikam/data.ts";
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "../src/lib/seo/meta.ts";
+import { SITE } from "../src/lib/site.ts";
 import { serveSite } from "./export/serve.ts";
 import { CARD_CSS, layoutCard, type CardData } from "./og/card.ts";
 
@@ -51,11 +52,13 @@ for (const font of readdirSync(join(root, "public", "fonts")).toSorted()) {
 const shared = sourceHash.digest("hex");
 
 type Job = { name: string; data: CardData };
+const site = { title: SITE.title, subtitle: SITE.subtitle, author: SITE.author };
 const jobs: Job[] = [
-  { name: "site", data: { kind: "site" } },
+  { name: "site", data: { site, kind: "site" } },
   ...hikam.map((h): Job => ({
     name: String(h.number),
     data: {
+      site,
       kind: "hikmah",
       number: h.number,
       total: hikam.length,
@@ -70,14 +73,14 @@ function cacheKey(job: Job): string {
 }
 
 const started = performance.now();
-const site = serveSite(dist, null);
+const server = serveSite(dist, null);
 const browser = await chromium.launch();
 let rendered = 0;
 let cached = 0;
 
 async function renderCard(page: Page, job: Job, target: string): Promise<void> {
   const path = job.data.kind === "hikmah" ? `/hikam/${job.data.number}` : "/";
-  await page.goto(`${site.url}${path}`, { waitUntil: "load" });
+  await page.goto(`${server.url}${path}`, { waitUntil: "load" });
   await page.evaluate(layoutCard, { data: job.data, css: CARD_CSS });
   await page.screenshot({ path: target, type: "jpeg", quality: JPEG_QUALITY });
 }
@@ -112,7 +115,7 @@ try {
   await Promise.all(Array.from({ length: WORKERS }, worker));
 } finally {
   await browser.close();
-  site.stop();
+  server.stop();
 }
 const seconds = ((performance.now() - started) / 1000).toFixed(1);
 console.log(`og: ${jobs.length} cards, ${rendered} rendered, ${cached} cached, ${seconds}s`);

@@ -1,6 +1,6 @@
 # Hikam
 
-The Hikam (aphorisms) of Ibn ʿAṭāʾillāh al-Iskandarī, with Arabic and English side by side and a commentary layer.
+_Al-Ḥikam al-ʿAṭāʾiyya_ (الحِكَم العَطائِيّة), The Book of Wisdom: the aphorisms of Ibn ʿAṭāʾ Allāh al-Iskandarī (d. 709/1309), with Arabic and English side by side and a commentary layer. The title and author are `SITE` in `src/lib/site.ts`.
 
 | Part             | Where                      | What                                                                                   |
 | ---------------- | -------------------------- | -------------------------------------------------------------------------------------- |
@@ -103,7 +103,7 @@ uv run scripts/render_pages.py "<pdf>" out/pages 1 30 51
 
 ### English
 
-Each entry's `english` records its translator, an optional translator's note, and the glossary terms it renders. The translator's note is shown in the margin of the aphorism page, and in the bottom sheet on a phone. A revision on the site replaces the text; whatever is there stands.
+Each entry's `english` records its translator, an optional translator's note, and the glossary terms it renders. The English is set in clause lines under a drop cap: the translator's own line breaks where the text has any, otherwise a break after each clause (`clauseLines` in `src/lib/text/clauses.ts`). The translator's note is shown in the margin of the aphorism page, and in the bottom sheet on a phone. A revision on the site replaces the text; whatever is there stands.
 
 ### Translation review
 

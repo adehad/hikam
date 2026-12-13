@@ -6,6 +6,7 @@ import "../../styles/print.css";
 import Headpiece from "../../components/Headpiece.astro";
 import { hikam } from "../../lib/hikam/data.ts";
 import { scriptJson } from "../../lib/script-json.ts";
+import { pageTitle } from "../../lib/site.ts";
 
 const data = hikam.map((h) => ({
   id: h.id,
@@ -25,7 +26,7 @@ const data = hikam.map((h) => ({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Print · al-Ḥikam</title>
+    <title>{pageTitle("Print")}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       // The export chooses its own theme, independent of the site's stored one.

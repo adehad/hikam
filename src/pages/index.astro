@@ -4,26 +4,27 @@ import FasilaText from "../components/FasilaText.astro";
 import Icon from "../components/Icon.astro";
 import Unwan from "../components/Unwan.astro";
 import { hikam, preview } from "../lib/hikam/data.ts";
+import { SITE } from "../lib/site.ts";
 ---
 
 <BaseLayout
-  title="al-Ḥikam"
-  description="The aphorisms of Ibn ʿAṭāʾillāh al-Iskandarī, Arabic and English."
+  description={`${SITE.subtitle}: the aphorisms of ${SITE.author}, Arabic and English.`}
   sidebar="collapsed"
 >
   <article class="opening">
     <div class="jadwal">
       <header class="unwan-head">
         <h1>
-          <span class="visually-hidden">al-Ḥikam al-ʿAṭāʾiyya</span>
+          <span class="visually-hidden">{SITE.title}</span>
           <Unwan />
         </h1>
+        <p class="subtitle">{SITE.subtitle}</p>
         <p class="author">
           <span class="author-ar" lang="ar" dir="rtl">
             ابْنُ عَطاءِ اللهِ الإِسْكَنْدَرِيُّ
           </span>
           <span class="author-en">
-            Ibn ʿAṭāʾillāh al-Iskandarī <span class="nowrap">(d. 709/1309)</span>
+            {SITE.author} <span class="nowrap">({SITE.authorDates})</span>
           </span>
         </p>
       </header>
@@ -86,6 +87,17 @@ import { hikam, preview } from "../lib/hikam/data.ts";
 
   h1 {
     margin: 0;
+  }
+
+  .subtitle {
+    margin: 0.7rem 0 0;
+    color: var(--gold-ink);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-align: center;
+    text-transform: uppercase;
   }
 
   .author {

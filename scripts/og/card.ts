@@ -3,9 +3,13 @@
  * its fonts, theme tokens and the headpiece's scoped styles from the real
  * build. `layoutCard` runs in the browser and must stay self-contained.
  */
-export type CardData =
+export type CardData = {
+  /** The book's title and author, as in src/lib/site.ts. */
+  site: { title: string; subtitle: string; author: string };
+} & (
   | { kind: "hikmah"; number: number; total: number; arabic: string; english: string | undefined }
-  | { kind: "site" };
+  | { kind: "site" }
+);
 
 export const CARD_CSS = `
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
@@ -79,10 +83,13 @@ export async function layoutCard({ data, css }: { data: CardData; css: string })
   if (data.kind === "site") {
     head.style.width = "940px";
     body.append(
-      el("p", "title-en", "al-Ḥikam"),
-      el("p", "sub", "The aphorisms of Ibn ʿAṭāʾillāh al-Iskandarī, Arabic and English"),
+      el("p", "title-en", data.site.title),
+      el("p", "sub", `${data.site.subtitle} · ${data.site.author}`),
     );
-    await loadFonts(["38px 'Aref Ruqaa'", "64px 'Cormorant Garamond'"], "الحِكَم العَطائِيَّة al-Ḥikam");
+    await loadFonts(
+      ["38px 'Aref Ruqaa'", "64px 'Cormorant Garamond'", "italic 30px 'Cormorant Garamond'"],
+      `الحِكَم العَطائِيّة ${data.site.title} ${data.site.subtitle} ${data.site.author}`,
+    );
     return;
   }
 
@@ -96,7 +103,7 @@ export async function layoutCard({ data, css }: { data: CardData; css: string })
     if (ornament) rule.append(ornament);
     body.append(rule, english);
   }
-  const label = el("span", "", "Ibn ʿAṭāʾillāh al-Iskandarī");
+  const label = el("span", "", data.site.author);
   const count = el("span", "", `${data.number} of ${data.total}`);
   const foot = el("div", "foot");
   foot.append(label, count);

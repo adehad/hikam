@@ -7,8 +7,9 @@ import {
 } from "../../lib/api-client.ts";
 import { renderDoc } from "../../lib/commentary/render.ts";
 import { translatorCaption } from "../../lib/hikam/caption.ts";
-import { isSenseLined } from "../../lib/hikam/sense-lines.ts";
+import { SITE } from "../../lib/site.ts";
 import { arabicIndicDigits, splitAtStops } from "../../lib/text/arabic.ts";
+import { clauseLines, firstClause, leadPunctuation } from "../../lib/text/clauses.ts";
 import { EDITOR_HINT_KEY, readStored } from "../../lib/ui-state.ts";
 import type { Anchor, Language } from "../../schema/anchor.ts";
 import { clearLayer, setLayer, type Layer } from "./highlights.ts";
@@ -155,11 +156,12 @@ export class AphorismPage {
     );
     const english = this.containers.en.closest<HTMLElement>("[data-base]");
     const pending = document.querySelector<HTMLElement>("[data-english-pending]");
-    this.containers.en.textContent = this.texts.en ?? "";
-    if (english) {
-      english.hidden = this.texts.en === null;
-      english.toggleAttribute("data-sense-lines", isSenseLined(this.texts.en ?? ""));
-    }
+    const [head, tail] = firstClause(clauseLines(this.texts.en ?? ""));
+    const [lead, rest] = leadPunctuation(head);
+    const first = el("span", "first-clause", rest);
+    if (lead !== "") first.prepend(el("span", "initial-lead", lead));
+    this.containers.en.replaceChildren(first, el("span", "clauses", tail));
+    if (english) english.hidden = this.texts.en === null;
     if (pending) pending.hidden = this.texts.en !== null;
     const caption = document.querySelector<HTMLElement>("[data-translator]");
     if (caption) {
@@ -368,14 +370,14 @@ export class AphorismPage {
     const share = textButton("Share", async () => {
       if (typeof navigator.share === "function") {
         await navigator
-          .share({ title: `al-Ḥikam ${this.number}, note ${note.number}`, url })
+          .share({ title: `${SITE.title} ${this.number}, note ${note.number}`, url })
           .catch(() => {});
       } else {
         status.textContent = (await copy(url)) ? "Link copied" : url;
       }
     });
     const cite = textButton("Cite", async () => {
-      const citation = `Ibn ʿAṭāʾillāh, al-Ḥikam, aphorism ${this.number}, ḥāshiya ${note.number}. ${url}`;
+      const citation = `${SITE.author}, ${SITE.title}, aphorism ${this.number}, ḥāshiya ${note.number}. ${url}`;
       status.textContent = (await copy(citation)) ? "Citation copied" : citation;
     });
     foot.append(status, share, cite, ...this.noteActions(note));

@@ -8,10 +8,12 @@ import ThemeToggle from "../components/ThemeToggle.astro";
 import Icon from "../components/Icon.astro";
 import PencilIcon from "../components/PencilIcon.astro";
 import { previewBranch } from "../lib/build/branch.ts";
+import { SITE, pageTitle } from "../lib/site.ts";
 import { SIDEBAR_KEY, THEME_KEY } from "../lib/ui-state.ts";
 
 interface Props {
-  title: string;
+  /** The page's name; the home page has none and is titled with the book alone. */
+  title?: string;
   description?: string;
   currentNumber?: number;
   /** Keep the page out of search engines. */
@@ -30,7 +32,7 @@ const {
   image,
   sidebar = "expanded",
 } = Astro.props;
-const fullTitle = title === "al-Ḥikam" ? title : `${title} · al-Ḥikam`;
+const fullTitle = pageTitle(title);
 const branch = previewBranch(process.env);
 // With build.format "file" the static build sees paths such as /glossary.html.
 const path = Astro.url.pathname.replace(/(\.html|\/)$/, "");
@@ -115,9 +117,14 @@ const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${
           <Icon name="search" />
         </button>
         <a class="brand" href="/">
-          <span class="brand-en">al-Ḥikam</span>
           <span class="brand-ar" lang="ar" dir="rtl">
-            الحِكَم
+            {SITE.titleArabic}
+          </span>
+          <span class="brand-text">
+            <span class="brand-en">{SITE.title}</span>
+            <span class="brand-sub">
+              {SITE.subtitle} · {SITE.author} ({SITE.authorDates})
+            </span>
           </span>
         </a>
         <div class="topbar-status">

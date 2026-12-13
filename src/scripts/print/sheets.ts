@@ -8,9 +8,10 @@ import {
   type PlacedNote,
   type Segment,
 } from "../../lib/print/segments.ts";
-import { isSenseLined } from "../../lib/hikam/sense-lines.ts";
 import { toranjSvg } from "../../lib/hikam/toranj.ts";
+import { SITE } from "../../lib/site.ts";
 import { arabicIndicDigits, splitAtStops } from "../../lib/text/arabic.ts";
+import { clauseLines, leadPunctuation } from "../../lib/text/clauses.ts";
 
 export type PrintItem = {
   number: number;
@@ -41,7 +42,7 @@ const KIND_LABEL: Record<NoteKind, string> = {
   pair: "On both texts",
 };
 
-const SOURCE_LINE = "Ibn ʿAṭāʾillāh al-Iskandarī, al-Ḥikam";
+const SOURCE_LINE = `${SITE.author}, ${SITE.title}`;
 
 /** Highlight runs of each Arabic paragraph, drawn with its fāṣilas once the layout is final. */
 const arabicMarks = new WeakMap<HTMLElement, Segment[]>();
@@ -285,10 +286,32 @@ function textBlocks(item: PrintItem, placed: PlacedNote<Commentary>[]): HTMLElem
   english.append(divider);
   const text = el("p", "b-english-text");
   text.lang = "en";
-  text.classList.toggle("sense-lines", isSenseLined(item.english.text));
-  text.append(...markedEnglish(item.english.text, placed));
+  const [lead] = leadPunctuation(item.english.text);
+  text.dataset["initial"] = item.english.text.charAt(lead.length);
+  text.append(...markedEnglish(clauseLines(item.english.text), placed));
+  markInitial(text, lead.length);
   english.append(text);
   return [arabic, english];
+}
+
+/**
+ * Wraps the raised initial, the letter at `at` past any opening punctuation,
+ * in a span: ::first-letter would take that punctuation into the initial.
+ */
+function markInitial(paragraph: HTMLElement, at: number): void {
+  const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+  let offset = at;
+  for (let node = walker.nextNode(); node instanceof Text; node = walker.nextNode()) {
+    if (offset < node.length) {
+      const letter = node.splitText(offset);
+      letter.splitText(1);
+      const span = el("span", "b-initial");
+      letter.before(span);
+      span.append(letter);
+      return;
+    }
+    offset -= node.length;
+  }
 }
 
 /** English highlights are inline spans: left-to-right runs keep their order in the PDF. */
