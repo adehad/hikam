@@ -184,10 +184,19 @@
   line-height: 1.6;
 }
 
-.h-body blockquote {
+/* Set off like the words a note comments on: a gilt rule at the start. */
+.h-body blockquote,
+.commentary blockquote {
   margin: 0 0 0.75rem;
-  padding-inline-start: 0.75rem;
-  border-inline-start: 2px solid var(--rule);
+  padding-block: 0.1rem;
+  padding-inline: 0.9rem 0;
+  border-inline-start: 3px solid var(--gold);
+  color: var(--ink-soft);
+}
+
+.h-body blockquote > :last-child,
+.commentary blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 .term {

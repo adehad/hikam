@@ -16,6 +16,7 @@ const MarkSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("bold") }),
   z.object({ type: z.literal("italic") }),
   z.object({ type: z.literal("arabic") }),
+  z.object({ type: z.literal("english") }),
   z.object({ type: z.literal("link"), attrs: z.looseObject({ href: z.string().max(2048) }) }),
   z.object({ type: z.literal("term"), attrs: z.object({ slug: SlugSchema }) }),
 ]);

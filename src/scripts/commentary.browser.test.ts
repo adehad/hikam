@@ -6,6 +6,7 @@ import { chromium, type Browser, type Page } from "@playwright/test";
 import { createAnchor } from "../lib/anchors/anchor.ts";
 import { workSearchText } from "../lib/commentary/filter.ts";
 import { commentaryWorks } from "../lib/commentary/works.ts";
+import { surahsFromKfgqpc } from "../lib/quran/kfgqpc.ts";
 import type { Language } from "../schema/anchor.ts";
 
 /*
@@ -21,9 +22,11 @@ const TEXTS: Record<Language, string> = { ar: ARABIC, en: ENGLISH };
 
 setDefaultTimeout(20_000);
 
+let posts: Array<{ path: string; body: unknown }> = [];
 let dir: string;
 let browser: Browser;
 let server: ReturnType<typeof Bun.serve>;
+let surahs: ReturnType<typeof surahsFromKfgqpc>;
 
 function anchor(lang: Language, exact: string) {
   const start = TEXTS[lang].indexOf(exact);
@@ -83,7 +86,7 @@ data-language="${work.language}" data-search="${workSearchText(work)}">
 
 function article(id: string, lang: Language): string {
   return `<article data-work="${id}" data-language="${lang}" hidden><p data-work-note hidden></p>
-<div lang="${lang}" data-work-body></div></article>`;
+<div class="work-text work-body" lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}" data-work-body></div></article>`;
 }
 
 function html(script: string, css: string): string {
@@ -94,7 +97,9 @@ function html(script: string, css: string): string {
     english: { text: ENGLISH, translator: "Dr Yusuf Chaudhary", notes: null },
   });
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css}</style></head>
-<body><main><article class="folio" data-folio style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 20.5rem"><div class="text-block">
+<body><header class="topbar"><button type="button" data-editor-toggle hidden></button>
+<button type="button" data-editor-logout hidden></button></header>
+<main><article class="folio" data-folio style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 20.5rem"><div class="text-block">
 <div class="master-tools" data-master-tools hidden></div>
 <div class="hikmah-text">
   <div data-base="ar"><p lang="ar" dir="rtl" data-anchor-lang="ar">${ARABIC}</p></div>
@@ -147,16 +152,28 @@ beforeAll(async () => {
   const bundle = await Bun.build({ entrypoints: [entry], target: "browser", format: "esm" });
   if (!bundle.success) throw new AggregateError(bundle.logs, "bundle failed");
   const script = (await bundle.outputs.find((o) => o.kind === "entry-point")?.text()) ?? "";
+  surahs = surahsFromKfgqpc(
+    JSON.parse(readFileSync(join(ROOT, "data/quran/hafsData_v2-0.json"), "utf8")),
+  );
   const css = ["tokens.css", "base.css", "layout.css", "annotations.css", "commentary.css"]
     .map((file) => readFileSync(join(ROOT, "src/styles", file), "utf8"))
     .join("\n");
   server = Bun.serve({
     hostname: "127.0.0.1",
     port: 0,
-    fetch(request) {
+    async fetch(request) {
       const path = new URL(request.url).pathname;
+      if (path === "/api/auth/session") return Response.json({ authenticated: true });
+      if (path === "/api/hikam/hikmah-004/review-questions")
+        return Response.json({ questions: [] });
       if (path === "/api/hikam/hikmah-004/text") return Response.json({ ar: null, en: null });
       if (path === "/api/hikam/hikmah-004/commentaries") return Response.json({ works: WORKS });
+      if (request.method === "POST" && path === "/api/commentaries") {
+        posts.push({ path, body: await request.json() });
+        return Response.json({ id: "new" }, { status: 201 });
+      }
+      const surah = /^\/quran\/(\d+)\.json$/.exec(path)?.[1];
+      if (surah) return Response.json(surahs[Number(surah) - 1]);
       if (path !== "/") return new Response(null, { status: 404 });
       return new Response(html(script, css), {
         headers: { "content-type": "text/html; charset=utf-8" },
@@ -172,8 +189,20 @@ afterAll(async () => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-async function open(hash = "", panel?: object): Promise<Page> {
+/** Opens the page; with `fonts`, it loads the site's web fonts, which the other tests do without. */
+async function open(hash = "", panel?: object, master = false, fonts = false): Promise<Page> {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  if (fonts) {
+    await page.route("**/fonts/*", (route) =>
+      route.fulfill({ path: join(ROOT, "public", new URL(route.request().url()).pathname) }),
+    );
+  }
+  if (master) {
+    await page.addInitScript(() => {
+      localStorage.setItem("hikam-editor", "1");
+      localStorage.setItem("hikam-edit-tool", "annotate");
+    });
+  }
   if (panel) {
     await page.addInitScript((state) => {
       localStorage.setItem("hikam-commentary-panel", state);
@@ -418,5 +447,133 @@ test("switching commentary off closes the panel and restores the ḥawāshī", a
     () => document.querySelector(".note-marker")?.getAttribute("data-note-id") === "h-note",
   );
   expect(await page.isHidden("#commentary")).toBe(true);
+  await page.close();
+});
+
+test("the master adds prose to the chosen work", async () => {
+  posts = [];
+  const page = await open("", { open: true, work: "ajiba", layout: "attached" }, true);
+  await page.getByRole("button", { name: "Add prose" }).click();
+  const editor = page.locator(".prose-composer .composer-editor");
+  await editor.pressSequentially("On planning.");
+  await page.getByRole("button", { name: "Publish" }).click();
+  await page.waitForFunction(() => document.querySelector(".prose-composer") === null);
+  expect(posts.map((p) => p.body)).toMatchObject([
+    { hikmahId: "hikmah-004", workId: "ajiba", kind: "prose" },
+  ]);
+  expect(posts[0]?.body).not.toHaveProperty("anchors");
+  await page.close();
+});
+
+test("in an Arabic work's prose each block runs in the direction of its own words", async () => {
+  posts = [];
+  const page = await open("", { open: true, work: "sharnubi", layout: "full" }, true);
+  await page.getByRole("button", { name: "Add prose" }).click();
+  const editor = page.locator(".prose-composer .composer-editor");
+  const directions = () =>
+    editor.evaluate((root) =>
+      [...root.querySelectorAll(":scope > *")].map((block) =>
+        block.textContent
+          ? getComputedStyle(block).direction
+          : `empty ${getComputedStyle(block).direction}`,
+      ),
+    );
+  await editor.pressSequentially("The shaykh said:");
+  await editor.press("Enter");
+  expect(await directions()).toEqual(["ltr", "empty rtl"]);
+  await page.getByRole("button", { name: "Quotation" }).click();
+  await editor.pressSequentially("قال الشيخ");
+  expect(await directions()).toEqual(["ltr", "rtl", "empty rtl"]);
+  expect(await editor.locator("blockquote").count()).toBe(1);
+  await page.getByRole("button", { name: "Publish" }).click();
+  await page.waitForFunction(() => document.querySelector(".prose-composer") === null);
+  expect(posts[0]?.body).toMatchObject({
+    workId: "sharnubi",
+    body: {
+      content: [
+        { type: "paragraph", content: [{ text: "The shaykh said:" }] },
+        { type: "blockquote", content: [{ type: "paragraph", content: [{ text: "قال الشيخ" }] }] },
+      ],
+    },
+  });
+  await page.close();
+});
+
+test("an English run in an Arabic work's prose is marked English, left to right", async () => {
+  posts = [];
+  const page = await open("", { open: true, work: "sharnubi", layout: "full" }, true);
+  await page.getByRole("button", { name: "Add prose" }).click();
+  const editor = page.locator(".prose-composer .composer-editor");
+  await editor.pressSequentially("الصبر ");
+  await page.getByRole("button", { name: "English run" }).click();
+  await editor.pressSequentially("ṣabr");
+  expect(await editor.locator('span[lang="en"][dir="ltr"]').textContent()).toBe("ṣabr");
+  await page.getByRole("button", { name: "Publish" }).click();
+  await page.waitForFunction(() => document.querySelector(".prose-composer") === null);
+  expect(posts[0]?.body).toMatchObject({
+    body: {
+      content: [{ content: [{ text: "الصبر " }, { text: "ṣabr", marks: [{ type: "english" }] }] }],
+    },
+  });
+  await page.close();
+});
+
+test("a verse inserted in an Arabic work's prose is in the Qur'an face, its English caption in the body face", async () => {
+  const page = await open("", { open: true, work: "sharnubi", layout: "full" }, true, true);
+  await page.getByRole("button", { name: "Add prose" }).click();
+  await page.getByRole("button", { name: "Insert a Qur'an verse" }).click();
+  await page.getByLabel("To verse").fill("7");
+  await page.locator(".verse-preview .ayah-end").nth(6).waitFor();
+  await page.getByRole("button", { name: "Insert", exact: true }).click();
+  const verse = page.locator(".prose-composer .quran-node");
+  await verse.waitFor();
+  await page.evaluate(() => document.fonts.ready);
+
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("DOM.enable");
+  await cdp.send("CSS.enable");
+  const { root } = await cdp.send("DOM.getDocument");
+  const fontsOf = async (selector: string) => {
+    const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector });
+    const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId });
+    return fonts.map((f) => f.familyName);
+  };
+  // Amiri draws the ornamental brackets, which the Qur'an face lacks.
+  expect(await fontsOf(".quran-node .ayah-text")).toEqual(["Amiri", "KFGQPC HAFS Uthmanic Script"]);
+  expect(await fontsOf(".quran-node .ayah-cite")).toEqual(["EB Garamond"]);
+  await cdp.detach();
+
+  const styles = await verse.evaluate((node) => {
+    const style = (selector: string) => getComputedStyle(node.querySelector(selector)!);
+    return {
+      size: style(".ayah-text").fontSize,
+      caption: style("figcaption").direction,
+      root: getComputedStyle(document.documentElement).fontSize,
+    };
+  });
+  expect(parseFloat(styles.size)).toBeCloseTo(1.3 * parseFloat(styles.root));
+  expect(styles.caption).toBe("ltr");
+  await page.close();
+});
+
+test("a note written while a work's notes are on the text is a note of that work", async () => {
+  posts = [];
+  const page = await open("", { open: true, work: "ajiba", layout: "attached" }, true);
+  await page.locator("[data-master-tools]:not([hidden])").waitFor({ state: "attached" });
+  await page.evaluate(() => {
+    const lines = document.querySelector('[data-anchor-lang="en"]')!;
+    const walker = document.createTreeWalker(lines, NodeFilter.SHOW_TEXT);
+    let text = walker.nextNode() as Text;
+    while (!text.data.includes("planning")) text = walker.nextNode() as Text;
+    const at = text.data.indexOf("planning");
+    document.getSelection()!.setBaseAndExtent(text, at, text, at + "planning".length);
+  });
+  await page.getByRole("button", { name: "Write the ḥāshiya" }).click();
+  expect(await page.textContent("#hashiya .tag")).toBe("New note of Ibn ʿAjība");
+  const editor = page.locator(".composer-editor");
+  await editor.pressSequentially("On planning.");
+  await editor.press("Control+Enter");
+  await page.waitForFunction(() => document.querySelector(".composer-editor") === null);
+  expect(posts.map((p) => p.body)).toMatchObject([{ workId: "ajiba", kind: "note" }]);
   await page.close();
 });

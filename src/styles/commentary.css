@@ -596,6 +596,17 @@ details.muqaddima summary {
   line-height: 2.15;
 }
 
+/* A block in the other language than its work's, at the size of a work in that language. */
+.work-text[lang="ar"] .segment > .commentary > [lang="en"] {
+  font-size: 0.8em;
+  line-height: 1.8;
+}
+
+.work-text[lang="en"] .segment > .commentary > [lang="ar"] {
+  font-size: 1.25em;
+  line-height: 2.15;
+}
+
 .segment + .segment {
   margin-top: 1.25rem;
 }
@@ -722,4 +733,22 @@ mark.commentary-hit {
   position: absolute;
   inset-inline-end: var(--pad-inline);
   bottom: 1rem;
+}
+
+.segment-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.work-body > .segment-actions {
+  justify-content: flex-start;
+  margin-top: 1rem;
+}
+
+.prose-composer {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  text-align: start;
 }

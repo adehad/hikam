@@ -47,18 +47,18 @@ describe("renderDoc sanitises", () => {
         ],
       }),
     );
-    expect(html).toBe("<p>&lt;img src=x onerror=&quot;alert(1)&quot;&gt;</p>");
+    expect(html).toBe('<p dir="auto">&lt;img src=x onerror=&quot;alert(1)&quot;&gt;</p>');
   });
 
   test("scriptable link targets are dropped and the text kept", () => {
-    expect(link("javascript:alert(1)")).toBe("<p>go</p>");
-    expect(link(" JaVaScRiPt:alert(1)")).toBe("<p>go</p>");
-    expect(link("data:text/html,<script>")).toBe("<p>go</p>");
-    expect(link("//evil.example")).toBe("<p>go</p>");
+    expect(link("javascript:alert(1)")).toBe('<p dir="auto">go</p>');
+    expect(link(" JaVaScRiPt:alert(1)")).toBe('<p dir="auto">go</p>');
+    expect(link("data:text/html,<script>")).toBe('<p dir="auto">go</p>');
+    expect(link("//evil.example")).toBe('<p dir="auto">go</p>');
     expect(link('https://example.com/"><script>')).toBe(
-      '<p><a href="https://example.com/%22%3E%3Cscript%3E" rel="noopener noreferrer">go</a></p>',
+      '<p dir="auto"><a href="https://example.com/%22%3E%3Cscript%3E" rel="noopener noreferrer">go</a></p>',
     );
-    expect(link("/hikam/6#note-abc")).toBe('<p><a href="/hikam/6#note-abc">go</a></p>');
+    expect(link("/hikam/6#note-abc")).toBe('<p dir="auto"><a href="/hikam/6#note-abc">go</a></p>');
   });
 
   test("unknown nodes, marks and malformed term slugs are rejected by the schema", () => {
@@ -107,8 +107,84 @@ describe("renderDoc sanitises", () => {
       }),
     );
     expect(html).toBe(
-      '<p>The <em><a class="term" href="/glossary#ijaba">ijāba</a></em><br>' +
+      '<p dir="auto">The <em><a class="term" href="/glossary#ijaba">ijāba</a></em><br>' +
         '<span lang="ar" dir="rtl"><strong>الإجابة</strong></span></p>',
+    );
+  });
+});
+
+function p(text?: string) {
+  return {
+    type: "paragraph",
+    ...(text === undefined ? {} : { content: [{ type: "text", text }] }),
+  };
+}
+
+describe("block direction", () => {
+  test("each paragraph with text takes its direction from itself; an empty one inherits", () => {
+    const html = renderDoc(parse({ type: "doc", content: [p("Patience"), p("الصبر"), p()] }));
+    expect(html).toBe('<p dir="auto">Patience</p><p dir="auto">الصبر</p><p></p>');
+  });
+
+  test("a quote or list item is directed as a whole, its paragraphs inherit", () => {
+    const html = renderDoc(
+      parse({
+        type: "doc",
+        content: [
+          { type: "blockquote", content: [p("قال الشيخ"), p("and then")] },
+          { type: "blockquote", content: [p()] },
+          {
+            type: "orderedList",
+            content: [
+              { type: "listItem", content: [p("one")] },
+              { type: "listItem", content: [p(" ")] },
+            ],
+          },
+        ],
+      }),
+    );
+    expect(html).toBe(
+      '<blockquote dir="auto"><p>قال الشيخ</p><p>and then</p></blockquote>' +
+        "<blockquote><p></p></blockquote>" +
+        '<ol><li dir="auto"><p>one</p></li><li><p> </p></li></ol>',
+    );
+  });
+});
+
+describe("block language", () => {
+  test("a block in the other language than the text around it carries its own", () => {
+    const doc = parse({ type: "doc", content: [p("Patience"), p("الصبر"), p("12")] });
+    expect(renderDoc(doc, "ar")).toBe(
+      '<p dir="auto" lang="en">Patience</p><p dir="auto">الصبر</p><p dir="auto">12</p>',
+    );
+    expect(renderDoc(doc, "en")).toBe(
+      '<p dir="auto">Patience</p><p dir="auto" lang="ar">الصبر</p><p dir="auto">12</p>',
+    );
+    expect(renderDoc(doc)).toBe(
+      '<p dir="auto">Patience</p><p dir="auto">الصبر</p><p dir="auto">12</p>',
+    );
+  });
+
+  test("runs marked with a language are skipped, as dir=auto skips them", () => {
+    const html = renderDoc(
+      parse({
+        type: "doc",
+        content: [
+          {
+            type: "paragraph",
+            content: [
+              { type: "text", text: "ṣabr", marks: [{ type: "english" }] },
+              { type: "text", text: " هو الصبر" },
+            ],
+          },
+          { type: "blockquote", content: [p("قال"), p("said")] },
+        ],
+      }),
+      "en",
+    );
+    expect(html).toBe(
+      '<p dir="auto" lang="ar"><span lang="en" dir="ltr">ṣabr</span> هو الصبر</p>' +
+        '<blockquote dir="auto" lang="ar"><p>قال</p><p>said</p></blockquote>',
     );
   });
 });

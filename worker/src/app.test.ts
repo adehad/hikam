@@ -272,6 +272,26 @@ describe("commentaries and the glossary", () => {
     expect(listed).toMatchObject({ termSlugs: ["tawakkul"], bodyText: "trust" });
   });
 
+  test("a quotation in a work's prose is kept, and its terms linked", async () => {
+    const cookie = await sessionCookie("10.0.2.8");
+    await putTerm(cookie, "rida", "riḍā");
+    const body = bodyWith(
+      { type: "paragraph", content: [{ type: "text", text: "قال الشيخ" }] },
+      {
+        type: "blockquote",
+        content: [{ type: "paragraph", content: [termText("contentment", "rida")] }],
+      },
+    );
+    const created = await request("/commentaries", {
+      method: "POST",
+      cookie,
+      json: { workId: "sharnubi", kind: "prose", hikmahId: "hikmah-005", body },
+    });
+    expect(created.status).toBe(201);
+    const [listed] = await listCommentaries("hikmah-005");
+    expect(listed).toMatchObject({ body, bodyText: "قال الشيخ\ncontentment", termSlugs: ["rida"] });
+  });
+
   test("deleting a glossary term unlinks it from commentaries", async () => {
     const cookie = await sessionCookie("10.0.2.5");
     await putTerm(cookie, "sabr", "ṣabr");

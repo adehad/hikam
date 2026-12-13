@@ -17,7 +17,7 @@ import {
   type CommentaryLayout,
   type CommentaryPanelState,
 } from "../lib/ui-state.ts";
-import type { Anchor } from "../schema/anchor.ts";
+import type { Anchor, Language } from "../schema/anchor.ts";
 import type { CommentarySegment } from "../schema/commentary.ts";
 import { el, type AphorismPage } from "./annotations/page.ts";
 
@@ -39,14 +39,26 @@ function lemma(anchors: readonly Anchor[]): HTMLElement {
   return block;
 }
 
-function segmentView(segment: CommentarySegment): HTMLElement {
+function segmentView(
+  segment: CommentarySegment,
+  actions: HTMLElement[],
+  lang: Language,
+): HTMLElement {
   const block = el("div", `segment segment-${segment.kind}`);
   block.id = `segment-${segment.id}`;
   if (segment.kind === "note") block.append(lemma(segment.anchors));
   const body = el("div", "commentary");
-  body.innerHTML = renderDoc(segment.body);
+  body.innerHTML = renderDoc(segment.body, lang);
   block.append(body);
+  if (actions.length > 0) block.append(actionRow(actions));
   return block;
+}
+
+function actionRow(actions: HTMLElement[]): HTMLElement {
+  const row = el("div", "segment-actions");
+  row.dir = "ltr";
+  row.append(...actions);
+  return row;
 }
 
 /** The menu button's slots, filled from the chosen option's parts. */
@@ -239,13 +251,17 @@ export function initCommentaryPanel(page: AphorismPage): void {
     page.showNotesOf(workId !== null && state.layout === "attached" ? workId : HAWASHI);
     for (const work of panel.querySelectorAll<HTMLElement>("[data-work]")) {
       work.hidden = work.dataset["work"] !== workId;
+      if (work.hidden) work.querySelector("[data-work-body]")?.replaceChildren();
     }
     if (workId === null || !loaded) return;
     const body = article(workId)?.querySelector<HTMLElement>("[data-work-body]");
     if (!body) return;
     const segments = page.segments(workId);
     const shown = state.layout === "full" ? segments : segments.filter((s) => s.kind === "prose");
-    body.replaceChildren(...shown.map(segmentView));
+    const lang = body.lang === "ar" ? "ar" : "en";
+    body.replaceChildren(
+      ...shown.map((s) => segmentView(s, s.kind === "prose" ? page.proseActions(s) : [], lang)),
+    );
     const notes = segments.length - segments.filter((s) => s.kind === "prose").length;
     if (segments.length === 0) {
       showWorkNote(workId, "This commentary has nothing on this aphorism yet.");
@@ -258,6 +274,8 @@ export function initCommentaryPanel(page: AphorismPage): void {
         "hint",
       );
     } else showWorkNote(workId, null);
+    const actions = page.workActions(workId);
+    if (actions.length > 0) body.append(actionRow(actions));
     const terms = queryTerms(term);
     for (const segment of searched(workId)) {
       const text = body.querySelector<HTMLElement>(
@@ -394,6 +412,7 @@ export function initCommentaryPanel(page: AphorismPage): void {
     if (work && work.workId !== HAWASHI) showSegment(work.workId, id);
   };
 
+  page.renderWorks = render;
   page.onWorks = () => {
     loaded = true;
     filterMenu();

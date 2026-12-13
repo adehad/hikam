@@ -17,6 +17,7 @@ import { capturePairSelection } from "./draft.ts";
 import { icon, iconButton, toolbar as toolbarElement, type IconName } from "./icons.ts";
 import { el, textButton, type AphorismPage, type Note } from "./page.ts";
 import { rangeFromOffsets } from "./text-offsets.ts";
+import { workById } from "../../lib/commentary/works.ts";
 
 /**
  * A new note on the draft's anchors, or an existing note. `onDone` hands the
@@ -27,8 +28,8 @@ export type ComposerOptions =
   | { note: Note };
 
 const LANG_NAME: Record<Language, string> = { ar: "Arabic", en: "English" };
-const SAVE_KEYS = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘↵" : "Ctrl+Enter";
-const SavedSchema = z.object({ id: z.string() });
+export const SAVE_KEYS = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘↵" : "Ctrl+Enter";
+export const SavedSchema = z.object({ id: z.string() });
 
 let current: { editor: Editor; done: (published: boolean) => void } | null = null;
 
@@ -46,7 +47,10 @@ export function openComposer(page: AphorismPage, options: ComposerOptions): void
     if ("onDone" in options) options.onDone(published, [...anchors.values()]);
   };
 
-  const title = existing ? `Edit ḥāshiya ${existing.number}` : "New ḥāshiya";
+  const workId = existing?.commentary.workId ?? page.noteWork;
+  const name = workById(workId)?.commentator.shortName;
+  const noun = name === undefined ? "ḥāshiya" : `note of ${name}`;
+  const title = existing ? `Edit ${noun} ${existing.number}` : `New ${noun}`;
   const firstRange = () => {
     const first = [...anchors.values()][0];
     return first ? draftRange(page, first) : null;
@@ -198,7 +202,7 @@ export function openComposer(page: AphorismPage, options: ComposerOptions): void
     }
     const payload = {
       hikmahId: page.hikmahId,
-      workId: existing?.commentary.workId ?? page.noteWork,
+      workId,
       kind: "note",
       anchors: [...anchors.values()].toSorted((a, b) => a.lang.localeCompare(b.lang)),
       body: body.data,
@@ -227,7 +231,7 @@ export function openComposer(page: AphorismPage, options: ComposerOptions): void
   }
 
   async function remove(): Promise<void> {
-    if (!existing || !confirm(`Delete ḥāshiya ${existing.number}?`)) return;
+    if (!existing || !confirm(`Delete ${noun} ${existing.number}?`)) return;
     try {
       await api(`/commentaries/${existing.commentary.id}`, z.null(), { method: "DELETE" });
       capturePairSelection(null);
@@ -243,7 +247,7 @@ export function openComposer(page: AphorismPage, options: ComposerOptions): void
   }
 }
 
-function withoutTrailingEmpty(doc: JSONContent): JSONContent {
+export function withoutTrailingEmpty(doc: JSONContent): JSONContent {
   const content = [...(doc.content ?? [])];
   while (content.length > 0) {
     const last = content.at(-1);
@@ -297,11 +301,25 @@ const TOOLS: Tool[] = [
     run: (e) => e.chain().focus().toggleMark("arabic").run(),
   },
   {
+    label: "En",
+    title: "English run",
+    className: "tool-english",
+    active: (e) => e.isActive("english"),
+    run: (e) => e.chain().focus().toggleMark("english").run(),
+  },
+  {
     label: "",
     icon: "term",
     title: "Glossary term",
     active: (e) => e.isActive("term"),
     run: (e, popover) => void showTermPicker(e, popover),
+  },
+  {
+    label: "",
+    icon: "quote",
+    title: "Quotation",
+    active: (e) => e.isActive("blockquote"),
+    run: (e) => e.chain().focus().toggleBlockquote().run(),
   },
   {
     label: "",
@@ -311,7 +329,7 @@ const TOOLS: Tool[] = [
   },
 ];
 
-function buildToolbar(toolbar: HTMLElement, editor: Editor, popover: HTMLElement): void {
+export function buildToolbar(toolbar: HTMLElement, editor: Editor, popover: HTMLElement): void {
   const buttons = TOOLS.map((tool) => {
     const button = el("button", `tool ${tool.className ?? ""}`.trim(), tool.label);
     button.type = "button";

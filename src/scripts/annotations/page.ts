@@ -75,6 +75,12 @@ export class AphorismPage {
   onRender: () => void = () => {};
   /** Called after the commentary works are loaded. */
   onWorks: () => void = () => {};
+  /** Re-renders the commentary panel; the panel sets it. */
+  renderWorks: () => void = () => {};
+  /** Buttons under a work's segments in the panel; the editor adds Add prose here. */
+  workActions: (workId: string) => HTMLElement[] = () => [];
+  /** Buttons on a prose segment in the panel; the editor adds Edit here. */
+  proseActions: (segment: CommentarySegment) => HTMLElement[] = () => [];
 
   private readonly containers: Record<Language, HTMLElement>;
   private readonly index: HTMLElement;
@@ -397,7 +403,7 @@ export class AphorismPage {
       body.lang = "ar";
       body.dir = "rtl";
     }
-    body.innerHTML = renderDoc(note.commentary.body);
+    body.innerHTML = renderDoc(note.commentary.body, work?.language ?? "en");
     this.onNoteView(body, note);
     body.addEventListener("click", (event) => {
       const target = event.target instanceof Element ? event.target : null;

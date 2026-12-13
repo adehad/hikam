@@ -314,6 +314,16 @@ body.print-view {
   margin: 0 0 0.4em;
 }
 
+.note-body blockquote {
+  margin: 0 0 0.4em;
+  padding-inline-start: 0.6em;
+  border-inline-start: 2px solid var(--gold);
+}
+
+.note-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
 /* The ḥāshiya's قوله and اهـ, as on the aphorism page. */
 .note-head > .note-quote:not(.note-quote ~ .note-quote)::before {
   content: "قوله";
