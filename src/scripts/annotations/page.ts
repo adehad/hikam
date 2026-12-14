@@ -15,6 +15,7 @@ import { EDITOR_HINT_KEY, readStored } from "../../lib/ui-state.ts";
 import type { Anchor, Language } from "../../schema/anchor.ts";
 import type { CommentarySegment, NoteSegment } from "../../schema/commentary.ts";
 import { clearLayer, setLayer, type Layer } from "./highlights.ts";
+import { icon, type IconName } from "./icons.ts";
 import { rangeFromOffsets } from "./text-offsets.ts";
 
 type PageData = {
@@ -417,7 +418,7 @@ export class AphorismPage {
     const status = el("span", "h-status");
     status.setAttribute("role", "status");
     const url = `${location.origin}/hikam/${this.number}${this.noteHash(note.commentary.id)}`;
-    const share = textButton("Share", async () => {
+    const share = tipButton("share", "Share a link to this note", async () => {
       if (typeof navigator.share === "function") {
         await navigator
           .share({ title: `${SITE.title} ${this.number}, note ${note.number}`, url })
@@ -426,7 +427,7 @@ export class AphorismPage {
         status.textContent = (await copy(url)) ? "Link copied" : url;
       }
     });
-    const cite = textButton("Cite", async () => {
+    const cite = tipButton("cite", "Copy a citation", async () => {
       const citation = work
         ? `${work.commentator.name}, ${work.title}, on aphorism ${this.number} of ${SITE.title}. ${url}`
         : `${SITE.author}, ${SITE.title}, aphorism ${this.number}, ḥāshiya ${note.number}. ${url}`;
@@ -697,6 +698,22 @@ export function textButton(
 ): HTMLButtonElement {
   const button = el("button", `text-button ${className}`.trim(), label);
   button.type = "button";
+  button.addEventListener("click", () => void onClick());
+  return button;
+}
+
+/** An icon button named and tipped like the top bar's. */
+function tipButton(
+  name: IconName,
+  label: string,
+  onClick: () => void | Promise<void>,
+): HTMLButtonElement {
+  const button = el("button", "icon-button quiet");
+  button.type = "button";
+  button.setAttribute("aria-label", label);
+  button.dataset["tip"] = label;
+  button.dataset["tipAlign"] = "end";
+  button.innerHTML = icon(name);
   button.addEventListener("click", () => void onClick());
   return button;
 }
