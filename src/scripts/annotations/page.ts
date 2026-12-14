@@ -67,6 +67,7 @@ export class AphorismPage {
   private readonly containers: Record<Language, HTMLElement>;
   private readonly index: HTMLElement;
   private readonly leader: SVGSVGElement;
+  private readonly lemmaRules: HTMLElement;
   openId: string | null = null;
   private panelAnchor: Range | null = null;
   private returnFocus: HTMLElement | null = null;
@@ -89,6 +90,9 @@ export class AphorismPage {
       ar: required('[data-anchor-lang="ar"]'),
       en: required('[data-anchor-lang="en"]'),
     };
+    this.lemmaRules = el("div", "lemma-rules");
+    this.lemmaRules.setAttribute("aria-hidden", "true");
+    this.containers.ar.after(this.lemmaRules);
   }
 
   container(lang: Language): HTMLElement {
@@ -215,9 +219,31 @@ export class AphorismPage {
       this.notes
         .filter((n) => n.kind === kind)
         .flatMap((n) => n.spans.flatMap((s) => (s.range ? [s.range] : [])));
-    setLayer("note-ar", ranges("ar"));
     setLayer("note-en", ranges("en"));
     setLayer("note-pair", ranges("pair"));
+    this.drawLemmaRules();
+  }
+
+  /**
+   * An Arabic lemma is ruled above, as in a manuscript. A text decoration
+   * cannot do it: an overline sits at the font's ascent, through stacked
+   * harakat, and Chromium breaks a highlight's decoration around every glyph.
+   */
+  private drawLemmaRules(): void {
+    const origin = this.lemmaRules.getBoundingClientRect();
+    this.lemmaRules.style.fontSize = getComputedStyle(this.containers.ar).fontSize;
+    const lines = this.notes
+      .filter((n) => n.kind === "ar")
+      .flatMap((n) => n.spans.flatMap((s) => (s.range ? lineRects(s.range) : [])));
+    this.lemmaRules.replaceChildren(
+      ...lines.map((line) => {
+        const rule = el("span", "lemma-rule");
+        rule.style.left = `${line.left - origin.left}px`;
+        rule.style.top = `${line.top - origin.top}px`;
+        rule.style.width = `${line.width}px`;
+        return rule;
+      }),
+    );
   }
 
   private renderIndex(): void {
@@ -386,7 +412,7 @@ export class AphorismPage {
       return;
     }
     const marginBox = margin.getBoundingClientRect();
-    const first = this.panelAnchor ? firstLineRect(this.panelAnchor) : null;
+    const first = this.panelAnchor ? (lineRects(this.panelAnchor)[0] ?? null) : null;
     const minTop = 32;
     const maxTop = Math.max(minTop, marginBox.height - this.panel.offsetHeight - 16);
     const wanted = first ? first.top - marginBox.top - 20 : minTop;
@@ -507,7 +533,9 @@ export class AphorismPage {
       width = next;
       this.position();
     }).observe(this.folio);
+    new ResizeObserver(() => this.drawLemmaRules()).observe(this.containers.ar);
     void document.fonts.ready.then(() => this.position());
+    void document.fonts.ready.then(() => this.drawLemmaRules());
   }
 
   openFromHash(): void {
@@ -555,15 +583,22 @@ function coverHungNote(margin: HTMLElement): void {
   margin.style.minHeight = `${bottom + 32}px`;
 }
 
-/** The span's box on its first line, merged across bidi runs. */
-function firstLineRect(range: Range): DOMRect | null {
-  const rects = [...range.getClientRects()].filter((r) => r.width > 0);
-  const first = rects[0];
-  if (!first) return null;
-  const line = rects.filter((r) => Math.abs(r.top - first.top) < first.height / 2);
-  const left = Math.min(...line.map((r) => r.left));
-  const right = Math.max(...line.map((r) => r.right));
-  return new DOMRect(left, first.top, right - left, first.height);
+/** The span's box on each line it covers, merged across bidi runs and inline elements. */
+function lineRects(range: Range): DOMRect[] {
+  const lines: DOMRect[] = [];
+  for (const rect of range.getClientRects()) {
+    if (rect.width === 0) continue;
+    const i = lines.findIndex((l) => Math.abs(rect.top - l.top) < l.height / 2);
+    const line = lines[i];
+    if (!line) {
+      lines.push(DOMRect.fromRect(rect));
+      continue;
+    }
+    const left = Math.min(line.left, rect.left);
+    const right = Math.max(line.right, rect.right);
+    lines[i] = new DOMRect(left, line.top, right - left, line.height);
+  }
+  return lines;
 }
 
 /** The sheet covers the lower half of the viewport; keep the span in the upper part. */

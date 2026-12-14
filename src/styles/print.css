@@ -228,8 +228,10 @@ body.print-view {
   position: absolute;
 }
 
+/* Lifted clear of a shadda carrying a vowel, as .lemma-rule on the aphorism page. */
 .hl-box-ar {
-  border-top: 0.06em solid var(--rubric);
+  border-top: 1.5px solid var(--rubric);
+  translate: 0 -0.16em;
 }
 
 .hl-box-pair {

@@ -5,8 +5,22 @@
  * scripts/annotations/highlights.ts.
  */
 
-::highlight(note-ar) {
-  text-decoration: overline 2px var(--rubric);
+[data-base="ar"] {
+  position: relative;
+}
+
+/* AphorismPage.drawLemmaRules sets the layer's font size to the Arabic text's. */
+.lemma-rules {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Each rule starts at the top of the line's text box and is lifted clear of a shadda carrying a vowel. */
+.lemma-rule {
+  position: absolute;
+  border-top: 1.5px solid var(--rubric);
+  translate: 0 -0.16em;
 }
 
 ::highlight(note-en) {

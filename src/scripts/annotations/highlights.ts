@@ -3,18 +3,10 @@
  * layer paints its own ranges. Browsers without the Custom Highlight API keep
  * the note markers, which still open every note.
  */
-export const LAYERS = [
-  "note-ar",
-  "note-en",
-  "note-pair",
-  "note-hover",
-  "note-active",
-  "note-draft",
-] as const;
+export const LAYERS = ["note-en", "note-pair", "note-hover", "note-active", "note-draft"] as const;
 export type Layer = (typeof LAYERS)[number];
 
 const PRIORITY: Record<Layer, number> = {
-  "note-ar": 0,
   "note-en": 0,
   "note-pair": 1,
   "note-hover": 2,
