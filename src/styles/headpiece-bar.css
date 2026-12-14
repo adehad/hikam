@@ -26,12 +26,13 @@
 .headpiece-bar {
   position: sticky;
   top: var(--topbar-height);
-  z-index: 2;
+  /* Above the text's edit buttons (z-index 2), below the top bar. */
+  z-index: 3;
   display: grid;
   grid-template-columns: var(--pager-size) minmax(0, 1fr) var(--pager-size);
   align-items: center;
   margin: 0 calc(-1 * var(--pad-inline)) 0;
-  padding: 0.35rem max(0px, var(--pad-inline) - var(--pager-size)) 0;
+  padding: 0.35rem max(0px, var(--pad-inline) - var(--pager-size)) 0.3rem;
   background: var(--paper);
 }
 
@@ -64,6 +65,17 @@
 
 .headpiece-bar[data-stuck] {
   box-shadow: 0 1px 0 var(--rule);
+}
+
+/* While stuck, text scrolling up fades out under the hairline instead of being cut by it. */
+.headpiece-bar[data-stuck]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 1px);
+  height: 0.6rem;
+  background: linear-gradient(var(--paper), transparent);
+  pointer-events: none;
 }
 
 .headpiece-give {
