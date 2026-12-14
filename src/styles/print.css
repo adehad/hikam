@@ -184,9 +184,12 @@ body.print-view {
   white-space: pre-line;
 }
 
+/*
+ * A measure in inches rather than ems, which --fit scales, so the ragged
+ * English starts at the same left edge on every sheet of a size.
+ */
 .b-english-text.sense-lines {
-  width: fit-content;
-  max-width: 34em;
+  width: min(100%, 5.25in);
   margin-inline: auto;
   font-family: var(--font-body);
   font-size: 1.2em;
