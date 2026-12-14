@@ -38,7 +38,8 @@
 }
 
 ::highlight(note-active) {
-  background-color: var(--gold-wash-strong);
+  background-color: var(--selected-bg);
+  color: var(--selected-ink);
 }
 
 ::highlight(note-draft) {
