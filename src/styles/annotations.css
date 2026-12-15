@@ -252,6 +252,43 @@
   color: var(--lapis);
   font-size: 0.85rem;
   text-decoration: none;
+  --hizb-gold: var(--gold);
+  --hizb-line: var(--lapis);
+  --hizb-paper: var(--paper);
+}
+
+.ayah-cite .hizb {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.hizb-star,
+.hizb-eye {
+  stroke: var(--hizb-line);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+
+.hizb-star,
+.hizb-dots {
+  fill: var(--hizb-gold);
+}
+
+.hizb-eye {
+  fill: var(--hizb-paper);
+}
+
+.hizb-pupil {
+  fill: var(--hizb-line);
+}
+
+.ayah-cite .ext {
+  flex: none;
+  width: 0.6em;
+  height: 0.6em;
+  margin-inline-start: 0.1em;
+  opacity: 0.8;
 }
 
 @media (pointer: coarse) {

@@ -25,8 +25,17 @@ export function escapeHtml(text: string): string {
     .replaceAll("'", "&#39;");
 }
 
-const CITE_ICON =
-  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>';
+/** A rub al-ḥizb rosette; its colours come from custom properties on `.ayah-cite`. */
+const HIZB_ICON =
+  '<svg class="hizb" viewBox="0 0 22 22" aria-hidden="true">' +
+  '<g class="hizb-star"><rect x="5.2" y="5.2" width="11.6" height="11.6"/>' +
+  '<rect x="5.2" y="5.2" width="11.6" height="11.6" transform="rotate(45 11 11)"/></g>' +
+  '<circle class="hizb-eye" cx="11" cy="11" r="3.6"/>' +
+  '<circle class="hizb-pupil" cx="11" cy="11" r="1.5"/>' +
+  '<g class="hizb-dots"><circle cx="20.6" cy="11" r="0.9"/><circle cx="17.79" cy="17.79" r="0.9"/><circle cx="11" cy="20.6" r="0.9"/><circle cx="4.21" cy="17.79" r="0.9"/><circle cx="1.4" cy="11" r="0.9"/><circle cx="4.21" cy="4.21" r="0.9"/><circle cx="11" cy="1.4" r="0.9"/><circle cx="17.79" cy="4.21" r="0.9"/></g></svg>';
+
+const EXTERNAL_ICON =
+  '<svg class="ext" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l4-4M4 3h3v3"/></svg>';
 
 /**
  * A passage in the Qur'an font. Each verse ends with its number in
@@ -50,7 +59,7 @@ export function renderQuranVerse(q: QuranVerseAttrs): string {
     `<figure class="ayah">` +
     `<p class="ayah-text" lang="ar" dir="rtl">${OPEN}${verses.join(" ")}</p>` +
     `<figcaption lang="en" dir="ltr">${translation}` +
-    `<a class="ayah-cite" href="${escapeHtml(cite.href)}" rel="noopener noreferrer">${CITE_ICON}${escapeHtml(cite.label)}</a>` +
+    `<a class="ayah-cite" href="${escapeHtml(cite.href)}" rel="noopener noreferrer">${HIZB_ICON}${escapeHtml(cite.label)}${EXTERNAL_ICON}</a>` +
     `</figcaption></figure>`
   );
 }

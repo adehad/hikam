@@ -155,7 +155,14 @@ describe("Qur'an verse node", () => {
   test("cites the surah by name with a quran.com link", () => {
     const html = renderQuranVerse(GHAFIR_60);
     expect(html).toContain('href="https://quran.com/40/60"');
-    expect(html).toContain("Ghāfir 40:60</a>");
+    expect(html).toContain("Ghāfir 40:60");
+  });
+
+  test("marks the citation with a hizb rosette and an outbound arrow, both hidden from readers", () => {
+    const cite =
+      /<a class="ayah-cite"[^>]*>(.*)<\/a>/su.exec(renderQuranVerse(GHAFIR_60))?.[1] ?? "";
+    expect(cite).toMatch(/^<svg class="hizb"[^>]*aria-hidden="true"/u);
+    expect(cite).toMatch(/Ghāfir 40:60<svg class="ext"[^>]*aria-hidden="true"[^>]*>.*<\/svg>$/su);
   });
 
   test("marks the caption English, so a verse in an Arabic note keeps it left to right", () => {
