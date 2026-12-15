@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { Commentator } from "../../schema/commentary-work.ts";
-import { commentaryWorks, covers, formatLifespan } from "./works.ts";
+import { commentaryWorks, commentators, covers, formatLifespan } from "./works.ts";
 
 const died = { ah: 792, ce: 1390 };
 const commentator = (born?: Commentator["born"]): Commentator => ({
@@ -36,6 +36,17 @@ describe("covers", () => {
     const work = { coverage: { first: 1, last: 74 } };
     expect([1, 74, 75].map((n) => covers(work, n))).toEqual([true, true, false]);
   });
+
+  test("a work does not cover an aphorism its commentary skips", () => {
+    const work = { coverage: { first: 1, last: 264, missing: [61] } };
+    expect([60, 61, 62].map((n) => covers(work, n))).toEqual([true, false, true]);
+  });
+});
+
+test("a commentator with two works is listed once, with both", () => {
+  const ibnAjiba = commentators().find((c) => c.commentator.shortName === "Ibn ʿAjība");
+  expect(ibnAjiba?.works.map((w) => w.id)).toEqual(["ajiba", "ajiba-ar"]);
+  expect(commentators().filter((c) => c.commentator.shortName === "Ibn ʿAjība")).toHaveLength(1);
 });
 
 test("every aphorism note is on an aphorism its work covers", () => {

@@ -9,12 +9,12 @@ function listed(query: string): string[] {
 
 describe("matchesQuery", () => {
   test("plain typing finds accented commentator names", () => {
-    expect(listed("ajiba")).toEqual(["ajiba"]);
+    expect(listed("ajiba")).toEqual(["ajiba", "ajiba-ar"]);
     expect(listed("sharnubi")).toEqual(["sharnubi"]);
   });
 
   test("matches work titles and Arabic names without their vowelling", () => {
-    expect(listed("iqaz himam")).toEqual(["ajiba"]);
+    expect(listed("iqaz himam")).toEqual(["ajiba", "ajiba-ar"]);
     expect(listed("الشرنوبى")).toEqual(["sharnubi"]);
   });
 

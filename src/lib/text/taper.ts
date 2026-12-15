@@ -8,8 +8,12 @@ export type Word = Run[];
  * Break text into the lines of a colophon: each line no longer than the one
  * above, close to a straight taper from about `widest` characters down to
  * `apex`. Lengths are counted in characters, a proxy for width that holds
- * well enough in one face. Throws when the words cannot be set that way.
+ * well enough in one face, so when no strict taper exists a line may outrun
+ * the one above by up to `MAX_SLACK` characters, too little to see. Throws
+ * when the words cannot be set even then.
  */
+const MAX_SLACK = 2;
+
 export function taperLines(runs: Run[], widest: number, apex = 4): Word[][] {
   const words = splitWords(runs);
   const n = words.length;
@@ -19,12 +23,14 @@ export function taperLines(runs: Run[], widest: number, apex = 4): Word[][] {
   const guess = Math.max(1, Math.round((2 * length(0, n)) / (widest + apex)));
 
   let best: { score: number; lines: Word[][] } | null = null;
-  for (let count = 1; count <= guess + 3; count += 1) {
-    const breaks = solve(n, count, widest, apex, length);
-    if (breaks === null) continue;
-    const score = breaks.cost / count;
-    if (best === null || score < best.score) {
-      best = { score, lines: breaks.bounds.map(([i, j]) => words.slice(i, j)) };
+  for (let slack = 0; slack <= MAX_SLACK && best === null; slack += 1) {
+    for (let count = 1; count <= guess + 3; count += 1) {
+      const breaks = solve(n, count, widest, apex, slack, length);
+      if (breaks === null) continue;
+      const score = breaks.cost / count;
+      if (best === null || score < best.score) {
+        best = { score, lines: breaks.bounds.map(([i, j]) => words.slice(i, j)) };
+      }
     }
   }
   if (best === null) throw new Error(`cannot taper: ${runs.map((r) => r.text).join("")}`);
@@ -33,13 +39,14 @@ export function taperLines(runs: Run[], widest: number, apex = 4): Word[][] {
 
 /**
  * The cheapest way to set n words in `count` lines, none longer than the one
- * above, where a line costs the square of its distance from the straight taper.
+ * above by more than `slack`, where a line costs the square of its distance from the straight taper.
  */
 function solve(
   n: number,
   count: number,
   widest: number,
   apex: number,
+  slack: number,
   length: (i: number, j: number) => number,
 ): { cost: number; bounds: [number, number][] } | null {
   const side = n + 1;
@@ -59,7 +66,7 @@ function solve(
         if (line > widest) break;
         for (let h = 0; h < i; h += 1) {
           const before = cost[k - 1]![h * side + i]!;
-          if (before === Infinity || length(h, i) < line) continue;
+          if (before === Infinity || length(h, i) + slack < line) continue;
           const total = before + (line - target(k)) ** 2;
           if (total < cost[k]![i * side + j]!) {
             cost[k]![i * side + j] = total;

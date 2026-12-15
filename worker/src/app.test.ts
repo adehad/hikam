@@ -840,8 +840,10 @@ describe("seeding from the repository", () => {
       ...commentariesSql(files, clock),
     ]);
     expect((await glossary()).length).toBeGreaterThanOrEqual(glossaryTerms.length);
-    expect(await workIds("hikmah-074")).toEqual(["ajiba", "sharnubi"]);
-    expect(await workIds("hikmah-075")).toEqual(["sharnubi"]);
-    expect(await workIds("hikmah-264")).toEqual(["sharnubi"]);
-  });
+    const arabic = ["ajiba-ar", "ibn-abbad", "sharnubi", "sharqawi", "sindi", "zarruq"];
+    expect(await workIds("hikmah-074")).toEqual(["ajiba", ...arabic]);
+    expect(await workIds("hikmah-075")).toEqual(arabic);
+    expect(await workIds("hikmah-264")).toEqual(arabic);
+    expect(await workIds("hikmah-061")).not.toContain("sindi");
+  }, 60_000);
 });

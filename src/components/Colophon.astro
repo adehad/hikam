@@ -1,6 +1,6 @@
 ---
 import Finial from "./Finial.astro";
-import { commentaryWorks } from "../lib/commentary/works.ts";
+import { commentaryWorks, commentators } from "../lib/commentary/works.ts";
 import { hikam } from "../lib/hikam/data.ts";
 import { SITE } from "../lib/site.ts";
 import { taperLines, type Run } from "../lib/text/taper.ts";
@@ -14,14 +14,17 @@ const { heading: Heading = "h2" } = Astro.props;
 const translators = [
   ...new Set(hikam.flatMap((h) => (h.english ? [h.english.translator] : []))),
 ].join(" and ");
-const commentaries = commentaryWorks
-  .filter((w) => w.available)
-  .flatMap((w, i, all): Run[] => {
+const commentaries = commentators(commentaryWorks.filter((w) => w.available)).flatMap(
+  ({ commentator, works }, i, all): Run[] => {
     const lead = i === 0 ? ". Commentaries of " : i === all.length - 1 ? " and of " : ", of ";
-    const runs: Run[] = [{ text: lead }, { text: w.commentator.shortName, kind: "name" }];
-    if (w.translator) runs.push({ text: `, translated by ${w.translator}` });
+    const runs: Run[] = [{ text: lead }, { text: commentator.shortName, kind: "name" }];
+    const translator = works.find((w) => w.translator)?.translator;
+    if (translator && works.some((w) => !w.translator)) {
+      runs.push({ text: `, in Arabic and translated by ${translator}` });
+    } else if (translator) runs.push({ text: `, translated by ${translator}` });
     return runs;
-  });
+  },
+);
 /** Characters in the first line; the font scales so this fits the narrowest page. */
 const WIDEST = 46;
 const lines = taperLines(

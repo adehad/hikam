@@ -25,6 +25,11 @@ test("the lines keep every word, its style and the punctuation glued to it", () 
   expect(chaudhary).toEqual([{ text: "Chaudhary", kind: "name" }, { text: "." }]);
 });
 
+test("where no strict taper exists, a line outruns the one above by a character or two", () => {
+  expect(taperLines([{ text: "aaaa bbbbb" }], 6).map(text)).toEqual(["aaaa", "bbbbb"]);
+  expect(() => taperLines([{ text: "aaaa bbbbbbbb" }], 8)).toThrow();
+});
+
 test("a word longer than the widest line cannot be tapered", () => {
   expect(() => taperLines([{ text: "a".repeat(50) }], 46)).toThrow();
 });

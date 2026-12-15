@@ -326,7 +326,7 @@ test("the search finds works first, and the commentaries' text when no work matc
   const page = await open("", { open: true, work: "ajiba", layout: "attached" });
   await page.click("[data-work-button]");
   await page.fill("#commentary-query", "ajiba");
-  expect(await shownOptions(page)).toEqual(["work-option-ajiba"]);
+  expect(await shownOptions(page)).toEqual(["work-option-ajiba", "work-option-ajiba-ar"]);
 
   await page.fill("#commentary-query", "soul");
   expect(await shownOptions(page)).toEqual(["passage-a-prose"]);
@@ -351,8 +351,7 @@ test("the commentaries' text, once asked for, stays until it finds nothing and w
   await page.click("[data-work-button]");
   await page.fill("#commentary-query", "hikam");
   expect(await shownOptions(page)).toEqual([
-    "work-option-sharnubi",
-    "work-option-ajiba",
+    ...menuWorks.map((w) => `work-option-${w.id}`),
     "text-search-option",
   ]);
   await page.keyboard.press("ArrowUp");
@@ -361,7 +360,7 @@ test("the commentaries' text, once asked for, stays until it finds nothing and w
   expect(await shownOptions(page)).toEqual(["passage-a-note"]);
 
   await page.fill("#commentary-query", "hikam ajiba");
-  expect(await shownOptions(page)).toEqual(["work-option-ajiba"]);
+  expect(await shownOptions(page)).toEqual(["work-option-ajiba", "work-option-ajiba-ar"]);
   await page.fill("#commentary-query", "hikam");
   expect(await shownOptions(page)).toEqual(["passage-a-note"]);
   await page.close();
@@ -429,9 +428,11 @@ test("the search lists a work the language filter hides, and choosing it lifts t
   const page = await open("", { open: true, work: "ajiba", layout: "attached" });
   await page.check('input[name="language"][value="ar"]');
   await page.click("[data-work-button]");
-  expect(await shownOptions(page)).toEqual(["work-option-sharnubi"]);
+  expect(await shownOptions(page)).toEqual(
+    menuWorks.filter((w) => w.language === "ar").map((w) => `work-option-${w.id}`),
+  );
   await page.fill("#commentary-query", "ajiba");
-  expect(await shownOptions(page)).toEqual(["work-option-ajiba"]);
+  expect(await shownOptions(page)).toEqual(["work-option-ajiba", "work-option-ajiba-ar"]);
   expect(await page.isVisible("#work-option-ajiba [data-filtered-tag]")).toBe(true);
   await page.keyboard.press("Enter");
   expect(await page.isChecked('input[name="language"][value="all"]')).toBe(true);

@@ -49,8 +49,19 @@ export const CommentaryWorkSchema = z
       "The commentator's introduction; offered on the first aphorism.",
     ),
     coverage: z
-      .object({ first: z.int().positive(), last: z.int().positive() })
+      .object({
+        first: z.int().positive(),
+        last: z.int().positive(),
+        missing: z
+          .array(z.int().positive())
+          .min(1)
+          .optional()
+          .describe("Aphorisms in the range that the commentary has no section on."),
+      })
       .refine((c) => c.last >= c.first, { message: "last is before first" })
+      .refine((c) => (c.missing ?? []).every((n) => n > c.first && n < c.last), {
+        message: "a missing aphorism lies inside the range",
+      })
       .optional()
       .describe("The aphorisms the site has this commentary on so far; all of them when absent."),
     available: z.boolean().describe("False while the commentary is still being prepared."),

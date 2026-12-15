@@ -70,6 +70,11 @@ export const sources = [
     citation: "J.-L. Michon, *Le soufi marocain Aḥmad Ibn ʿAjība et son Miʿrāj* (Paris, 1973).",
   },
   {
+    id: "muradi-silk",
+    short: "al-Murādī",
+    citation: "al-Murādī, *Silk al-durar fī aʿyān al-qarn al-thānī ʿashar*.",
+  },
+  {
     id: "nwyia-ibn-abbad",
     short: "Nwyia, *Ibn ʿAbbād*",
     citation:
@@ -87,14 +92,33 @@ export const sources = [
     citation: "J. Renard, *Ibn ʿAbbād of Ronda: Letters on the Sufi Path* (New York, 1986).",
   },
   {
+    id: "sakhawi-daw",
+    short: "al-Sakhāwī",
+    citation: "al-Sakhāwī, *al-Ḍawʾ al-lāmiʿ li-ahl al-qarn al-tāsiʿ*.",
+  },
+  {
     id: "sharnubi-sharh",
     short: "al-Sharnūbī",
     citation: "al-Sharnūbī, *Sharḥ al-Ḥikam al-ʿAṭāʾiyya*.",
   },
   {
+    id: "sindi-sharh",
+    short: "al-Sindī",
+    citation:
+      "Muḥammad Ḥayāt al-Sindī, *Sharḥ al-Ḥikam al-ʿAṭāʾiyya*, ed. Nizār Ḥammādī (Beirut: Muʾassasat al-Maʿārif, 1431/2010).",
+    url: "https://archive.org/details/chorou7hikam",
+  },
+  {
     id: "taftazani",
     short: "al-Taftāzānī",
     citation: "Abū l-Wafā al-Taftāzānī, *Ibn ʿAṭāʾ Allāh al-Sakandarī wa-taṣawwufuhu*.",
+  },
+  {
+    id: "zarruq-sharh",
+    short: "Zarrūq",
+    citation:
+      "Aḥmad Zarrūq, *Sharḥ al-Ḥikam al-ʿAṭāʾiyya*, ed. ʿAbd al-Ḥalīm Maḥmūd (Cairo: Muʾassasat Dār al-Shaʿb, 1405/1985).",
+    url: "https://archive.org/details/chorou7hikam",
   },
   {
     id: "zirikli",

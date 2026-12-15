@@ -32,10 +32,25 @@ export function workById(id: string): CommentaryWork | undefined {
   return commentaryWorks.find((w) => w.id === id);
 }
 
+/** Each commentator once, with their works, in the order the works are listed. */
+export function commentators(
+  works: readonly CommentaryWork[] = commentaryWorks,
+): { commentator: Commentator; works: CommentaryWork[] }[] {
+  const groups = new Map<string, { commentator: Commentator; works: CommentaryWork[] }>();
+  for (const work of works) {
+    const group = groups.get(work.commentator.name);
+    if (group) group.works.push(work);
+    else groups.set(work.commentator.name, { commentator: work.commentator, works: [work] });
+  }
+  return [...groups.values()];
+}
+
 /** Whether the site has the work's commentary on this aphorism, or has yet to prepare it. */
 export function covers(work: Pick<CommentaryWork, "coverage">, aphorism: number): boolean {
   const { coverage } = work;
-  return coverage === undefined || (aphorism >= coverage.first && aphorism <= coverage.last);
+  if (coverage === undefined) return true;
+  const { first, last, missing = [] } = coverage;
+  return aphorism >= first && aphorism <= last && !missing.includes(aphorism);
 }
 
 /** Fragment id of a commentator's biography on the commentators page. */

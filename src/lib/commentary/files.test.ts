@@ -17,11 +17,12 @@ test("each commentary file is on aphorisms of the text, within its work's covera
   }
 });
 
-test("a work's coverage has a segment on every aphorism in it", () => {
+test("a work's coverage has a segment on every aphorism it covers", () => {
   for (const file of files) {
-    const coverage = workById(file.workId)?.coverage;
-    if (!coverage) continue;
-    for (let n = coverage.first; n <= coverage.last; n++) {
+    const work = workById(file.workId);
+    if (!work?.coverage) continue;
+    for (let n = work.coverage.first; n <= work.coverage.last; n++) {
+      if (!covers(work, n)) continue;
       expect(file.aphorisms[String(n)], `${file.workId} on ${n}`).toBeDefined();
     }
   }
