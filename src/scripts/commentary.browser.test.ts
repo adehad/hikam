@@ -86,8 +86,12 @@ data-language="${work.language}" data-search="${workSearchText(work)}">
 <span data-filtered-tag hidden>hidden by filter</span></li>`;
 }
 
+/** What the page is served: every work's segments, or the works whose commentary the site lacks. */
+let served = { works: WORKS, uncovered: [] as string[] };
+
 function article(id: string, lang: Language): string {
-  return `<article data-work="${id}" data-language="${lang}" hidden><p data-work-note hidden></p>
+  const covered = String(!served.uncovered.includes(id));
+  return `<article data-work="${id}" data-language="${lang}" data-covered="${covered}" hidden><p data-work-note hidden></p>
 <div class="work-text work-body" lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}" data-work-body></div></article>`;
 }
 
@@ -169,7 +173,8 @@ beforeAll(async () => {
       if (path === "/api/hikam/hikmah-004/review-questions")
         return Response.json({ questions: [] });
       if (path === "/api/hikam/hikmah-004/text") return Response.json({ ar: null, en: null });
-      if (path === "/api/hikam/hikmah-004/commentaries") return Response.json({ works: WORKS });
+      if (path === "/api/hikam/hikmah-004/commentaries")
+        return Response.json({ works: served.works });
       if (request.method === "PUT" && path === "/api/hikam/hikmah-004/commentaries/ajiba/order") {
         orders.push(await request.json());
         return orderStatus === 204
@@ -251,6 +256,19 @@ test("a work's notes take the ḥawāshī's place on the text in the attached la
   await page.click("[data-commentary-close]");
   expect(await marked(page)).toEqual(["h-note"]);
   await page.close();
+});
+
+test("a work the site has yet to prepare on the aphorism says so", async () => {
+  served = { works: WORKS.filter((w) => w.workId !== "ajiba"), uncovered: ["ajiba"] };
+  try {
+    const page = await open("", { open: true, work: "ajiba", layout: "full" });
+    const note = page.locator('[data-work="ajiba"] [data-work-note]');
+    await note.waitFor();
+    expect(await note.textContent()).toBe("Not yet prepared for this aphorism.");
+    await page.close();
+  } finally {
+    served = { works: WORKS, uncovered: [] };
+  }
 });
 
 test("a remembered work the menu does not offer gives way to the first it does", async () => {

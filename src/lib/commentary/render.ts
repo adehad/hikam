@@ -1,6 +1,6 @@
 import type { Language } from "../../schema/anchor.ts";
 import type { CommentaryDoc, DocBlock, DocInline, DocMark } from "../../schema/commentary-doc.ts";
-import { escapeHtml, renderQuranVerse } from "../quran/verse.ts";
+import { escapeHtml, renderQuranVerse, verseCitation } from "../quran/verse.ts";
 
 /**
  * Commentary HTML is built only from the whitelisted nodes and marks of
@@ -108,6 +108,10 @@ function wrap(html: string, mark: DocMark): string {
       return `<span lang="en" dir="ltr">${html}</span>`;
     case "term":
       return `<a class="term" href="/glossary#${escapeHtml(mark.attrs.slug)}">${html}</a>`;
+    case "quran": {
+      const cite = verseCitation(mark.attrs);
+      return `<a class="quran-quote" href="${escapeHtml(cite.href)}" title="${escapeHtml(cite.label)}" rel="noopener noreferrer">${html}</a>`;
+    }
     case "link": {
       const href = safeHref(mark.attrs.href);
       if (href === null) return html;

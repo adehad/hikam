@@ -9,10 +9,10 @@ import { HikmahSchema } from "../../src/schema/hikmah.ts";
 import {
   SlugSchema,
   docText,
+  quranReferenceId,
   quranVerses,
   termSlugs,
   type CommentaryDoc,
-  type QuranVerseAttrs,
 } from "../../src/schema/commentary-doc.ts";
 import {
   BaseTextInputSchema,
@@ -520,12 +520,6 @@ function anchorsJson(input: CommentaryInput): string | null {
 function shortId(): string {
   const alphabet = "abcdefghijklmnopqrstuvwxyz0123456789";
   return Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => alphabet[b % 36]).join("");
-}
-
-export function quranReferenceId(q: QuranVerseAttrs): string {
-  return q.ayahEnd === q.ayahStart
-    ? `${q.surah}:${q.ayahStart}`
-    : `${q.surah}:${q.ayahStart}-${q.ayahEnd}`;
 }
 
 /** Link rows for the glossary terms and Qur'an passages the body cites. */

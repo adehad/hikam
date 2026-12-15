@@ -1,6 +1,9 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { adminCredentialSql } from "../scripts/admin-credential-sql.ts";
-import { glossarySql, reviewQuestionsSql } from "../scripts/seed-sql.ts";
+import { resolve } from "node:path";
+import { readCommentaryFiles } from "../../src/lib/commentary/files.ts";
+import { CommentaryFileSchema } from "../../src/schema/commentary.ts";
+import { commentariesSql, glossarySql, reviewQuestionsSql } from "../scripts/seed-sql.ts";
 import { localD1, migrate, runSql } from "../test/d1.ts";
 import { reviewQuestions } from "../test/review-questions.fixture.ts";
 import { createApp, type Bindings } from "./app.ts";
@@ -407,6 +410,26 @@ describe("commentary works and segments", () => {
     expect(works[1]?.segments.map((s) => [s.id, s.position])).toEqual([[note, 0]]);
   });
 
+  test("a Qur'an quotation's citation is checked with the rest of the body", async () => {
+    const cookie = await sessionCookie("10.0.2.12");
+    const quoting = (attrs: object) =>
+      request("/commentaries", {
+        method: "POST",
+        cookie,
+        json: {
+          ...prose,
+          hikmahId: "hikmah-027",
+          body: bodyWith({
+            type: "paragraph",
+            content: [{ type: "text", text: "﴿ادعوني﴾", marks: [{ type: "quran", attrs }] }],
+          }),
+        },
+      });
+    expect((await quoting({ surah: 40, ayahStart: 60, ayahEnd: 60 })).status).toBe(201);
+    expect((await quoting({ surah: 40, ayahStart: 60, ayahEnd: 59 })).status).toBe(400);
+    expect((await quoting({ surah: 115, ayahStart: 1, ayahEnd: 1 })).status).toBe(400);
+  });
+
   test("an edit that leaves out the position keeps it", async () => {
     const cookie = await sessionCookie("10.0.2.8");
     const created = await request("/commentaries", {
@@ -660,6 +683,32 @@ function seedTerm(slug: string, rendering: string) {
   return { slug, arabic: "صبر", transliteration: slug, rendering };
 }
 
+function paragraphs(...texts: string[]) {
+  return bodyWith(
+    ...texts.map((text) => ({ type: "paragraph", content: [{ type: "text", text }] })),
+  );
+}
+
+function proseSegment(id: string, position: number, text: string) {
+  return { id, kind: "prose", position, anchors: null, body: paragraphs(text) };
+}
+
+async function segmentTexts(hikmahId: string) {
+  return (await listCommentaries(hikmahId)).map((s) => [s.id, s.position, s.bodyText]);
+}
+
+async function workIds(hikmahId: string) {
+  return (await listWorks(hikmahId)).map((w) => w.workId);
+}
+
+async function backlinks(slug: string) {
+  return (await glossary()).find((t) => t.slug === slug)?.["backlinks"];
+}
+
+function commentaryFile(aphorisms: Record<string, unknown[]>) {
+  return CommentaryFileSchema.parse({ workId: "sharnubi", aphorisms });
+}
+
 describe("seeding from the repository", () => {
   test("review questions are private to the master, who can resolve and reopen them", async () => {
     await runSql(env.DB, reviewQuestionsSql(reviewQuestions, clock));
@@ -725,13 +774,74 @@ describe("seeding from the repository", () => {
     });
   });
 
+  test("a reseed adds a work's segments only on aphorisms where the site has none of its", async () => {
+    const seeded = commentaryFile({
+      "250": [proseSegment("s-250-0", 0, "first"), proseSegment("s-250-1", 1, "second")],
+      "251": [proseSegment("s-251-0", 0, "only")],
+    });
+    await runSql(env.DB, commentariesSql([seeded], clock));
+    expect(await segmentTexts("hikmah-250")).toEqual([
+      ["s-250-0", 0, "first"],
+      ["s-250-1", 1, "second"],
+    ]);
+    expect(await segmentTexts("hikmah-251")).toEqual([["s-251-0", 0, "only"]]);
+
+    const cookie = await sessionCookie("10.0.4.3");
+    const edited = await request("/commentaries/s-250-0", {
+      method: "PUT",
+      cookie,
+      json: { hikmahId: "hikmah-250", workId: "sharnubi", kind: "prose", body: paragraphs("mine") },
+    });
+    expect(edited.status).toBe(200);
+
+    const changed = commentaryFile({
+      "250": [proseSegment("s-250-0", 0, "first, revised"), proseSegment("s-250-9", 1, "new")],
+      "251": [proseSegment("s-251-0", 0, "only")],
+      "252": [proseSegment("s-252-0", 0, "added")],
+    });
+    await runSql(env.DB, commentariesSql([changed], clock + 10));
+    expect(await segmentTexts("hikmah-250")).toEqual([
+      ["s-250-0", 0, "mine"],
+      ["s-250-1", 1, "second"],
+    ]);
+    expect(await segmentTexts("hikmah-251")).toEqual([["s-251-0", 0, "only"]]);
+    expect(await segmentTexts("hikmah-252")).toEqual([["s-252-0", 0, "added"]]);
+  });
+
+  test("a seeded segment links its glossary terms until the site changes its body", async () => {
+    const cookie = await sessionCookie("10.0.4.4");
+    await putTerm(cookie, "sabr", "ṣabr", "patience");
+    const body = bodyWith({ type: "paragraph", content: [termText("patience", "sabr")] });
+    const file = commentaryFile({
+      "253": [{ id: "t-253-0", kind: "prose", position: 0, anchors: null, body }],
+    });
+
+    await runSql(env.DB, commentariesSql([file], clock));
+    expect(await backlinks("sabr")).toEqual([
+      { commentaryId: "t-253-0", hikmahId: "hikmah-253", workId: "sharnubi" },
+    ]);
+
+    await request("/commentaries/t-253-0", {
+      method: "PUT",
+      cookie,
+      json: { hikmahId: "hikmah-253", workId: "sharnubi", kind: "prose", body: paragraphs("x") },
+    });
+    await runSql(env.DB, commentariesSql([file], clock + 10));
+    expect(await backlinks("sabr")).toEqual([]);
+  });
+
   test("the repository data seeds cleanly", async () => {
     const { glossaryTerms } = await import("../../data/glossary.ts");
     const repoQuestions = (await import("../../data/review-questions.ts")).reviewQuestions;
+    const files = readCommentaryFiles(resolve(import.meta.dir, "../.."));
     await runSql(env.DB, [
       ...glossarySql(glossaryTerms, clock),
       ...reviewQuestionsSql(repoQuestions, clock),
+      ...commentariesSql(files, clock),
     ]);
     expect((await glossary()).length).toBeGreaterThanOrEqual(glossaryTerms.length);
+    expect(await workIds("hikmah-074")).toEqual(["ajiba", "sharnubi"]);
+    expect(await workIds("hikmah-075")).toEqual(["sharnubi"]);
+    expect(await workIds("hikmah-264")).toEqual(["sharnubi"]);
   });
 });

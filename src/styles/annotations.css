@@ -214,6 +214,18 @@
   vertical-align: super;
 }
 
+/* A Qur'an quotation inside a sentence, or in English the citation after one. */
+.quran-quote {
+  color: var(--lapis);
+  text-decoration: underline dotted var(--gold);
+  text-underline-offset: 0.3em;
+}
+
+.quran-quote:lang(ar) {
+  color: var(--ink);
+  font-family: var(--font-quran);
+}
+
 .ayah {
   margin: 0.9rem 0;
   padding: 0.75rem 0.75rem 0.6rem;

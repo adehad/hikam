@@ -32,6 +32,12 @@ export function workById(id: string): CommentaryWork | undefined {
   return commentaryWorks.find((w) => w.id === id);
 }
 
+/** Whether the site has the work's commentary on this aphorism, or has yet to prepare it. */
+export function covers(work: Pick<CommentaryWork, "coverage">, aphorism: number): boolean {
+  const { coverage } = work;
+  return coverage === undefined || (aphorism >= coverage.first && aphorism <= coverage.last);
+}
+
 /** Fragment id of a commentator's biography on the commentators page. */
 export function bioAnchor(work: Pick<CommentaryWork, "id">): string {
   return `bio-${work.id}`;

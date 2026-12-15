@@ -3,10 +3,12 @@ import "../styles/commentary.css";
 import Icon from "./Icon.astro";
 import Prose from "./Prose.astro";
 import { workSearchText } from "../lib/commentary/filter.ts";
+import { renderDoc } from "../lib/commentary/render.ts";
 import {
   LANGUAGE_NAMES,
   bioAnchor,
   commentaryWorks,
+  covers,
   formatDeath,
 } from "../lib/commentary/works.ts";
 
@@ -244,6 +246,7 @@ const other = { ar: "en", en: "ar" } as const;
       class="work"
       data-work={work.id}
       data-language={work.language}
+      data-covered={String(covers(work, number))}
       aria-label={`${work.commentator.shortName}, ${work.title}`}
       hidden
     >
@@ -261,11 +264,12 @@ const other = { ar: "en", en: "ar" } as const;
       {work.muqaddima && number === 1 && (
         <details class="muqaddima">
           <summary>{work.commentator.shortName}’s introduction (muqaddima)</summary>
-          <div class="work-text" lang={work.language} dir={dir(work.language)}>
-            {work.muqaddima.map((paragraph) => (
-              <p>{paragraph}</p>
-            ))}
-          </div>
+          <div
+            class="work-text commentary"
+            lang={work.language}
+            dir={dir(work.language)}
+            set:html={renderDoc(work.muqaddima, work.language)}
+          />
         </details>
       )}
       <p class="work-missing" data-missing={other[work.language]}>

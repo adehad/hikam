@@ -5,7 +5,7 @@ import {
   quranVerses,
   termSlugs,
 } from "../../schema/commentary-doc.ts";
-import { renderQuranVerse } from "../quran/verse.ts";
+import { renderQuranVerse, verseCitation } from "../quran/verse.ts";
 import { renderDoc, safeHref } from "./render.ts";
 
 const GHAFIR_60 = {
@@ -32,6 +32,21 @@ function link(href: string) {
       ],
     }),
   );
+}
+
+function quranQuote(attrs: object) {
+  return {
+    type: "doc",
+    content: [
+      {
+        type: "paragraph",
+        content: [
+          { type: "text", text: "قال تعالى: " },
+          { type: "text", text: "﴿ادعوني أستجب لكم﴾", marks: [{ type: "quran", attrs }] },
+        ],
+      },
+    ],
+  };
 }
 
 describe("renderDoc sanitises", () => {
@@ -110,6 +125,21 @@ describe("renderDoc sanitises", () => {
       '<p dir="auto">The <em><a class="term" href="/glossary#ijaba">ijāba</a></em><br>' +
         '<span lang="ar" dir="rtl"><strong>الإجابة</strong></span></p>',
     );
+  });
+
+  test("a Qur'an quotation in a sentence links to its verses, named in its title", () => {
+    expect(renderDoc(parse(quranQuote({ surah: 40, ayahStart: 60, ayahEnd: 60 })))).toBe(
+      '<p dir="auto">قال تعالى: <a class="quran-quote" href="https://quran.com/40/60" ' +
+        `title="${verseCitation({ surah: 40, ayahStart: 60, ayahEnd: 60 }).label}" ` +
+        'rel="noopener noreferrer">﴿ادعوني أستجب لكم﴾</a></p>',
+    );
+    for (const attrs of [
+      { surah: 115, ayahStart: 1, ayahEnd: 1 },
+      { surah: 40, ayahStart: 60, ayahEnd: 59 },
+      { surah: 40, ayahStart: 0, ayahEnd: 1 },
+    ]) {
+      expect(CommentaryDocSchema.safeParse(quranQuote(attrs)).success).toBe(false);
+    }
   });
 });
 

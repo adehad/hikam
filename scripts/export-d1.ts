@@ -1,8 +1,8 @@
 /**
  * Carry the site's edits from D1 back into the repository: base-text
  * revisions and translator's notes into data/hikam.ts, glossary terms edited on the site into
- * data/glossary.ts, and all commentary segments and review resolutions into their
- * own modules. Review the diff and commit it like any other change.
+ * data/glossary.ts, each work's commentary segments into data/commentaries/,
+ * and review resolutions into their own module. Review the diff and commit it like any other change.
  *
  * Usage: bun scripts/export-d1.ts --local | --remote [--preview]
  */
@@ -20,7 +20,7 @@ const QUERIES: Record<keyof D1Rows, string> = {
   glossary:
     "SELECT slug, arabic, transliteration, rendering, note FROM glossary_terms WHERE site_edited = 1",
   commentaries:
-    "SELECT id, hikmah_id, work_id, position, kind, anchors, body, created_at, updated_at FROM commentaries",
+    "SELECT id, hikmah_id, work_id, position, kind, anchors, body, created_at FROM commentaries",
   resolutions:
     "SELECT id, resolution, resolved_at FROM review_questions WHERE resolved_at IS NOT NULL",
   notes: `SELECT n.hikmah_id, n.note FROM translator_note_revisions n

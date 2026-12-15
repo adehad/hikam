@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { Commentator } from "../../schema/commentary-work.ts";
-import { formatLifespan } from "./works.ts";
+import { commentaryWorks, covers, formatLifespan } from "./works.ts";
 
 const died = { ah: 792, ce: 1390 };
 const commentator = (born?: Commentator["born"]): Commentator => ({
@@ -25,4 +25,21 @@ describe("formatLifespan", () => {
   test("gives the death alone when the birth is unknown", () => {
     expect(formatLifespan(commentator())).toBe("d. 792/1390");
   });
+});
+
+describe("covers", () => {
+  test("a work with no coverage covers every aphorism", () => {
+    expect(covers({}, 264)).toBe(true);
+  });
+
+  test("a work covers the aphorisms of its range, both ends included", () => {
+    const work = { coverage: { first: 1, last: 74 } };
+    expect([1, 74, 75].map((n) => covers(work, n))).toEqual([true, true, false]);
+  });
+});
+
+test("every aphorism note is on an aphorism its work covers", () => {
+  for (const work of commentaryWorks)
+    for (const n of Object.keys(work.aphorismNotes ?? {}))
+      expect(covers(work, Number(n)), `${work.id} covers ${n}`).toBe(true);
 });

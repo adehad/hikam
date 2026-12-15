@@ -263,7 +263,12 @@ export function initCommentaryPanel(page: AphorismPage): void {
     body.replaceChildren(...shown.map((s) => segmentView(s, page.segmentActions(s), lang)));
     const notes = segments.length - segments.filter((s) => s.kind === "prose").length;
     if (segments.length === 0) {
-      showWorkNote(workId, "This commentary has nothing on this aphorism yet.");
+      showWorkNote(
+        workId,
+        article(workId)?.dataset["covered"] === "false"
+          ? "Not yet prepared for this aphorism."
+          : "This commentary has nothing on this aphorism yet.",
+      );
     } else if (state.layout === "attached" && notes > 0) {
       showWorkNote(
         workId,

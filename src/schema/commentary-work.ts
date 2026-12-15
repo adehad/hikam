@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { LanguageSchema } from "./anchor.ts";
+import { CommentaryDocSchema } from "./commentary-doc.ts";
 import { SourceRefSchema } from "./source.ts";
 
 /** Prose in which `*words*` are set in italics, for titles cited in it. */
@@ -44,11 +45,14 @@ export const CommentaryWorkSchema = z
       .describe(
         "Notes on the text of particular aphorisms, keyed by number; shown on that aphorism.",
       ),
-    muqaddima: z
-      .array(z.string().min(1))
-      .min(1)
+    muqaddima: CommentaryDocSchema.optional().describe(
+      "The commentator's introduction; offered on the first aphorism.",
+    ),
+    coverage: z
+      .object({ first: z.int().positive(), last: z.int().positive() })
+      .refine((c) => c.last >= c.first, { message: "last is before first" })
       .optional()
-      .describe("The commentator's introduction, as paragraphs; offered on the first aphorism."),
+      .describe("The aphorisms the site has this commentary on so far; all of them when absent."),
     available: z.boolean().describe("False while the commentary is still being prepared."),
   })
   .refine((w) => !w.available || w.sourceNote !== undefined, {

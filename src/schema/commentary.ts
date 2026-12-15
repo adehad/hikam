@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isWorkId } from "../lib/commentary/works.ts";
+import { HAWASHI, isWorkId } from "../lib/commentary/works.ts";
 import { AnchorSetSchema } from "./anchor.ts";
 import { CommentaryDocSchema } from "./commentary-doc.ts";
 
@@ -19,17 +19,49 @@ function segmentSchema<T extends z.ZodRawShape>(fields: T) {
   ]);
 }
 
-/** A commentary segment as exported from D1 into data/commentaries.ts. */
-export const CommentaryRecordSchema = segmentSchema({
-  id: z.string().min(1),
-  hikmahId: z.string().regex(/^hikmah-\d{3}$/),
-  workId: WorkIdSchema,
+/** Matches the `#segment-` and `#note-` links of the aphorism page. */
+export const SegmentIdSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+
+const FileSegmentSchema = segmentSchema({
+  id: SegmentIdSchema,
   position: z.int().nonnegative(),
   body: CommentaryDocSchema,
-  createdAt: z.int().describe("Seconds since the epoch."),
-  updatedAt: z.int(),
 });
-export type CommentaryRecordInput = z.input<typeof CommentaryRecordSchema>;
+export type FileSegment = z.infer<typeof FileSegmentSchema>;
+
+/**
+ * One work's segments as the repository keeps them in data/commentaries/,
+ * keyed by aphorism number, each aphorism's in position order. They are seeded
+ * into D1 and exported back from it.
+ */
+export const CommentaryFileSchema = z
+  .object({
+    $schema: z.string().optional(),
+    workId: WorkIdSchema,
+    aphorisms: z.record(
+      z.string().regex(/^[1-9]\d*$/),
+      z
+        .array(FileSegmentSchema)
+        .min(1)
+        .refine(
+          (segments) => segments.every((s, i) => i === 0 || s.position > segments[i - 1]!.position),
+          "segments must be in increasing position order",
+        ),
+    ),
+  })
+  .refine(
+    (file) => new Set(segmentsOf(file).map((s) => s.id)).size === segmentsOf(file).length,
+    "segment ids must be unique",
+  )
+  .refine((file) => file.workId !== HAWASHI || segmentsOf(file).every((s) => s.kind === "note"), {
+    message: "the ḥawāshī hold notes on words, not prose",
+    path: ["workId"],
+  });
+export type CommentaryFile = z.infer<typeof CommentaryFileSchema>;
+
+function segmentsOf(file: { aphorisms: Record<string, FileSegment[]> }): FileSegment[] {
+  return Object.values(file.aphorisms).flat();
+}
 
 /** A commentary segment as the API returns it. */
 export const CommentarySegmentSchema = segmentSchema({

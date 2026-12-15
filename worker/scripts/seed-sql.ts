@@ -1,14 +1,24 @@
 /**
- * Load the repository's glossary and per-aphorism review questions into D1. Reseeding
- * updates wording but keeps what the site owns: resolutions of questions, and
- * glossary terms edited on the site.
+ * Load the repository's glossary, per-aphorism review questions and commentary
+ * segments into D1. Reseeding updates wording but keeps what the site owns:
+ * resolutions of questions, glossary terms edited on the site, and a work's
+ * segments on any aphorism where the site already has some.
  *
  * Usage: bun worker/scripts/seed-sql.ts [--local | --remote] [--preview]
  * Without --local or --remote it prints the SQL instead of running it.
  * --preview targets the preview database.
  */
+import { resolve } from "node:path";
 import { glossaryTerms } from "../../data/glossary.ts";
 import { reviewQuestions } from "../../data/review-questions.ts";
+import { hikmahId, readCommentaryFiles } from "../../src/lib/commentary/files.ts";
+import type { CommentaryFile, FileSegment } from "../../src/schema/commentary.ts";
+import {
+  docText,
+  quranReferenceId,
+  quranVerses,
+  termSlugs,
+} from "../../src/schema/commentary-doc.ts";
 import { GlossaryFileSchema, type GlossaryTermInput } from "../../src/schema/glossary.ts";
 import { ReviewQuestionsFileSchema, type ReviewQuestionsInput } from "../../src/schema/review.ts";
 import { d1Target, execute } from "./cf.ts";
@@ -39,7 +49,7 @@ export function reviewQuestionsSql(input: ReviewQuestionsInput, now: number): st
   const rows = Object.entries(file.aphorisms).flatMap(([n, { questions }]) =>
     questions.map((q, position) => ({
       ...q,
-      hikmahId: `hikmah-${n.padStart(3, "0")}`,
+      hikmahId: hikmahId(n),
       position,
     })),
   );
@@ -54,11 +64,64 @@ ON CONFLICT (id) DO UPDATE SET hikmah_id = excluded.hikmah_id, position = exclud
   );
 }
 
+/**
+ * One statement per aphorism of each work, inserting its segments only where
+ * D1 has none of that work on the aphorism, so edits made on the site stand.
+ * Glossary terms and Qur'an passages are linked while the stored body is still
+ * the file's.
+ */
+export function commentariesSql(files: readonly CommentaryFile[], now: number): string[] {
+  return files.flatMap((file) =>
+    Object.entries(file.aphorisms).flatMap(([n, segments]) => {
+      const hikmah = literal(hikmahId(n));
+      const work = literal(file.workId);
+      const rows = segments.map((s) => {
+        const anchors = s.anchors === null ? "NULL" : literal(JSON.stringify(s.anchors));
+        return `(${literal(s.id)}, ${hikmah}, ${work}, ${s.position}, ${literal(s.kind)}, ${anchors}, ${literal(JSON.stringify(s.body))}, ${literal(docText(s.body))}, ${now}, ${now})`;
+      });
+      const insert = `INSERT INTO commentaries
+  (id, hikmah_id, work_id, position, kind, anchors, body, body_text, created_at, updated_at)
+SELECT * FROM (VALUES ${rows.join(",\n  ")})
+WHERE NOT EXISTS (SELECT 1 FROM commentaries WHERE hikmah_id = ${hikmah} AND work_id = ${work})
+ON CONFLICT (id) DO NOTHING;
+`;
+      return [insert].concat(segments.flatMap((s) => linkSql(s.id, s.body)));
+    }),
+  );
+}
+
+/** The worker's link rows for a segment, kept to a body the site has not changed. */
+function linkSql(id: string, body: FileSegment["body"]): string[] {
+  const unchanged = `EXISTS (SELECT 1 FROM commentaries WHERE id = ${literal(id)} AND body = ${literal(JSON.stringify(body))})`;
+  const terms = termSlugs(body).map(
+    (slug) => `INSERT INTO commentary_terms (commentary_id, term_slug)
+SELECT ${literal(id)}, ${literal(slug)} WHERE ${unchanged}
+ON CONFLICT DO NOTHING;
+`,
+  );
+  const verses = quranVerses(body).flatMap((q) => {
+    const ref = quranReferenceId(q);
+    return [
+      `INSERT INTO quran_references (id, surah, ayah_start, ayah_end, arabic, translation)
+SELECT ${literal(ref)}, ${q.surah}, ${q.ayahStart}, ${q.ayahEnd}, ${literal(q.verses.join(" "))}, ${literal(q.translation)}
+WHERE ${unchanged}
+ON CONFLICT (id) DO NOTHING;
+`,
+      `INSERT INTO commentary_quran_references (commentary_id, quran_reference_id)
+SELECT ${literal(id)}, ${literal(ref)} WHERE ${unchanged}
+ON CONFLICT DO NOTHING;
+`,
+    ];
+  });
+  return [...terms, ...verses];
+}
+
 if (import.meta.main) {
   const now = Math.floor(Date.now() / 1000);
   const statements = [
     ...glossarySql(glossaryTerms, now),
     ...reviewQuestionsSql(reviewQuestions, now),
+    ...commentariesSql(readCommentaryFiles(resolve(import.meta.dir, "../..")), now),
   ];
   const target = d1Target(process.argv.slice(2));
   if (target === undefined) process.stdout.write(statements.join(""));

@@ -3,8 +3,12 @@ import type { Node as PMNode } from "@tiptap/pm/model";
 import { Plugin } from "@tiptap/pm/state";
 import { Decoration, DecorationSet } from "@tiptap/pm/view";
 import { StarterKit } from "@tiptap/starter-kit";
-import { QuranVerseAttrsSchema, type QuranVerseAttrs } from "../../schema/commentary-doc.ts";
-import { renderQuranVerse } from "../../lib/quran/verse.ts";
+import {
+  QuranVerseAttrsSchema,
+  type QuranRef,
+  type QuranVerseAttrs,
+} from "../../schema/commentary-doc.ts";
+import { renderQuranVerse, verseCitation } from "../../lib/quran/verse.ts";
 import { AUTO_DIR_NODES, safeHref } from "../../lib/commentary/render.ts";
 
 /** An Arabic run inside English commentary, so it shapes and orders right to left. */
@@ -50,6 +54,34 @@ export const TermMark = Mark.create({
     0,
   ],
 });
+
+/** A Qur'an quotation inside a sentence, linked to the verses it cites. */
+export const QuranMark = Mark.create({
+  name: "quran",
+  inclusive: false,
+  addAttributes: () => ({
+    surah: quranRefAttribute("surah", "data-surah"),
+    ayahStart: quranRefAttribute("ayahStart", "data-ayah-start"),
+    ayahEnd: quranRefAttribute("ayahEnd", "data-ayah-end"),
+  }),
+  parseHTML: () => [{ tag: "a[data-surah]" }],
+  renderHTML: ({ mark, HTMLAttributes }) => {
+    const cite = verseCitation(mark.attrs as QuranRef);
+    return [
+      "a",
+      mergeAttributes(HTMLAttributes, { class: "quran-quote", href: cite.href, title: cite.label }),
+      0,
+    ];
+  },
+});
+
+function quranRefAttribute(attr: keyof QuranRef, htmlName: string) {
+  return {
+    default: 1,
+    parseHTML: (element: HTMLElement) => Number(element.getAttribute(htmlName)),
+    renderHTML: (attrs: Record<string, unknown>) => ({ [htmlName]: String(attrs[attr]) }),
+  };
+}
 
 /** A Qur'an passage, shown exactly as the reader renders it. */
 export const QuranVerseNode = Node.create({
@@ -130,6 +162,7 @@ export const commentaryExtensions = [
   ArabicMark,
   EnglishMark,
   TermMark,
+  QuranMark,
   QuranVerseNode,
   AutoDirection,
 ];

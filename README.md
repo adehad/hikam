@@ -7,7 +7,8 @@ _Al-Ḥikam al-ʿAṭāʾiyya_ (الحِكَم العَطائِيّة), The Book
 | Base text        | `data/hikam.ts`            | One entry per aphorism: Arabic, English and the glossary terms its translation uses                                         |
 | Glossary         | `data/glossary.ts`         | Terms with Arabic, transliteration, rendering and note                                                                      |
 | Review questions | `data/review-questions.ts` | Open questions for the translator, keyed by aphorism number                                                                 |
-| Commentary works | `data/commentary-works.ts` | Each commentary on the Ḥikam and its commentator; the commentary text itself is in D1                                       |
+| Commentary works | `data/commentary-works.ts` | Each commentary on the Ḥikam and its commentator                                                                            |
+| Commentary text  | `data/commentaries/`       | Each work's segments, one JSON file per work, seeded into D1 and exported back from it                                      |
 | Sources          | `data/sources.ts`          | Works cited on the Author, Works and Commentators pages, each listed once                                                   |
 | Qur'an text      | `data/quran/`              | KFGQPC Hafs data, split per surah into `public/quran/` at build                                                             |
 | Site             | `src/`                     | Static Astro site: index, `/hikam/[n]`, `/glossary`, `/about`, `/export`, `/edit`, and `/author`, `/works`, `/commentators` |
@@ -55,7 +56,7 @@ bun run dev:worker     # cf dev: the built site and the API on http://localhost:
 
 The Worker is its own package in `worker/`, configured by `worker/cloudflare.config.ts`. cf builds it with the Cloudflare Vite plugin (`worker/vite.config.ts`), which takes the Astro build in `dist/` as the static assets, so run `bun run build` first. The database IDs are in `worker/d1.ts`.
 
-Prepare the local D1 before using the API locally: apply the migrations, store a password, and seed the glossary and review questions.
+Prepare the local D1 before using the API locally: apply the migrations, store a password, and seed the glossary, review questions and commentaries.
 
 ```sh
 bun run migrate --local
@@ -115,7 +116,7 @@ The translator reviews the English in the Cloudflare D1 database through the edi
 
 ### Commentary works
 
-`data/commentary-works.ts` lists the commentaries on the Ḥikam: each work's title, language, translator, source and availability, and its commentator's dates and biography (`*words*` in its prose are italic). A work still being prepared has `available: false`. The commentary text is not in the repository: it is stored in D1 as segments of a work, keyed by the work's `id`. `/commentators` shows the biographies, `/works` the author's own works, and `/author` his life; the sidebar links all three. `data/sources.ts` lists the works these pages cite, once each: a biography cites them by id with an optional locator such as a volume and page, as a short linked citation, and each page ends with a list of the sources it cites.
+`data/commentary-works.ts` lists the commentaries on the Ḥikam: each work's title, language, translator, source and availability, and its commentator's dates and biography (`*words*` in its prose are italic). A work's `sourceNote` is shown under it on `/commentators`; a note on the text of one aphorism goes in `aphorismNotes`, keyed by its number, and the panel shows it at the foot of the work on that aphorism. A work still being prepared has `available: false`, and one the site has on only some aphorisms so far gives them as its `coverage`; on the others the panel says it is not yet prepared. A work's `muqaddima`, its commentator's introduction, is offered on the first aphorism. The commentary text is stored in D1 as segments of a work, keyed by the work's `id`, and kept in the repository as `data/commentaries/<id>.json` (`schemas/commentary.schema.json`): each aphorism's segments in order, with the ids that `#segment-` links use. `/commentators` shows the biographies, `/works` the author's own works, and `/author` his life; the sidebar links all three. `data/sources.ts` lists the works these pages cite, once each: a biography cites them by id with an optional locator such as a volume and page, as a short linked citation, and each page ends with a list of the sources it cites.
 
 ### Glossary
 
@@ -158,18 +159,19 @@ The layout renders the editor controls hidden on every page: `edit-mode.ts` bind
 - Commentaries keep the editor document as JSON. The server derives the plain text, the glossary links and the Qur'an references from it, and rejects any node or mark the editor does not offer. The reader renders the document to HTML through a whitelist that escapes every text and attribute (`src/lib/commentary/render.ts`).
 - The newest base-text revision for an aphorism and language replaces the repository text on the page. Anchors re-attach by quote, so notes survive rewording; a note whose quote is gone is listed as "text changed".
 - Translator's notes are revisions too (`translator_note_revisions`): the newest per aphorism replaces the repository note, and a blank one removes it. `GET /api/hikam/:id/text` returns it as `translatorNote`; `PUT /api/hikam/:id/translator-note` saves one.
-- Each deploy seeds the glossary and review questions from `data/`. A seed updates the wording but keeps resolutions, and keeps glossary terms edited on the site.
+- Each deploy seeds the glossary, review questions and commentaries from `data/`. A seed updates the wording but keeps resolutions, and keeps glossary terms edited on the site. It adds a work's segments on an aphorism only where D1 has none of that work's, so the site's edits stand.
+- A Qur'an quotation inside a sentence carries a `quran` mark with its surah and verses, and links to them on quran.com; a verse node, by contrast, holds the verses' own text.
 
 ### Export
 
 `bun run export:d1 --remote` (or `--local`, and `--preview` for the preview database) reads D1 through `cf d1 raw` and rewrites the data modules:
 
-| Module                       | Receives                                                 |
-| ---------------------------- | -------------------------------------------------------- |
-| `data/hikam.ts`              | The newest revision of each text and translator's note   |
-| `data/glossary.ts`           | Terms created or edited on the site, by slug             |
-| `data/commentaries.ts`       | Every commentary segment, by aphorism, work and position |
-| `data/review-resolutions.ts` | Resolved review questions, by id                         |
+| Module                        | Receives                                                                          |
+| ----------------------------- | --------------------------------------------------------------------------------- |
+| `data/hikam.ts`               | The newest revision of each text and translator's note                            |
+| `data/glossary.ts`            | Terms created or edited on the site, by slug                                      |
+| `data/commentaries/<id>.json` | Every segment of each work D1 holds, by aphorism and position, replacing the file |
+| `data/review-resolutions.ts`  | Resolved review questions, by id                                                  |
 
 Every module is validated with its zod schema before anything is written, then formatted with oxfmt. The output depends only on the data, so running the export twice changes nothing. Review the diff and commit it like any other change.
 
@@ -273,7 +275,7 @@ Every page carries Open Graph and Twitter card tags, written by `src/components/
 
 ## Deployment
 
-`.github/workflows/deploy.yml` runs on every push. Both paths run the CI gates, build, apply the D1 migrations, store the master password hash, and seed the glossary and review questions.
+`.github/workflows/deploy.yml` runs on every push. Both paths run the CI gates, build, apply the D1 migrations, store the master password hash, and seed the glossary, review questions and commentaries.
 
 | Branch    | Deploys                                                                                                     | Database        | Notice                                         |
 | --------- | ----------------------------------------------------------------------------------------------------------- | --------------- | ---------------------------------------------- |
