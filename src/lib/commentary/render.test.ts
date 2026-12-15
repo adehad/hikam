@@ -158,6 +158,10 @@ describe("Qur'an verse node", () => {
     expect(html).toContain("Ghāfir 40:60</a>");
   });
 
+  test("marks the caption English, so a verse in an Arabic note keeps it left to right", () => {
+    expect(renderQuranVerse(GHAFIR_60)).toContain('<figcaption lang="en" dir="ltr">');
+  });
+
   test("the schema refuses verse text carrying U+06DD or its own number", () => {
     const withSign = { ...GHAFIR_60, verses: ["لَكُمۡ ۝٦٠"] };
     const withDigits = { ...GHAFIR_60, verses: ["لَكُمۡ ٦٠"] };

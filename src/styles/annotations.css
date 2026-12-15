@@ -213,7 +213,8 @@
   text-align: center;
 }
 
-.ayah-text {
+/* Outranks the prose paragraph rules of the note it sits in. */
+.ayah > .ayah-text {
   margin: 0;
   color: var(--ink);
   font-family: var(--font-quran);
@@ -229,10 +230,12 @@
   color: var(--gold);
 }
 
+/* English even in an Arabic note, so it must not inherit the note's Arabic face. */
 .ayah figcaption {
   display: flex;
   flex-direction: column;
   align-items: center;
+  font-family: var(--font-body);
 }
 
 .ayah-tr {

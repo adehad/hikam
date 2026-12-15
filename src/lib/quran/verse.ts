@@ -49,7 +49,7 @@ export function renderQuranVerse(q: QuranVerseAttrs): string {
   return (
     `<figure class="ayah">` +
     `<p class="ayah-text" lang="ar" dir="rtl">${OPEN}${verses.join(" ")}</p>` +
-    `<figcaption>${translation}` +
+    `<figcaption lang="en" dir="ltr">${translation}` +
     `<a class="ayah-cite" href="${escapeHtml(cite.href)}" rel="noopener noreferrer">${CITE_ICON}${escapeHtml(cite.label)}</a>` +
     `</figcaption></figure>`
   );
