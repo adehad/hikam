@@ -1,6 +1,7 @@
 ---
 import { buildMeta, SITE_IMAGE_PATH, type PageMeta } from "../lib/seo/meta.ts";
 import { siteOrigin } from "../lib/seo/origin.ts";
+import { SITE } from "../lib/site.ts";
 
 interface Props {
   title: string;
@@ -14,7 +15,7 @@ const page: PageMeta = {
   description,
   path: Astro.url.pathname,
   image: image?.path ?? SITE_IMAGE_PATH,
-  imageAlt: image?.alt ?? "al-Ḥikam, the aphorisms of Ibn ʿAṭāʾillāh al-Iskandarī",
+  imageAlt: image?.alt ?? `${SITE.title}, ${SITE.subtitle}, by ${SITE.author}`,
 };
 const { canonical, tags } = buildMeta(page, siteOrigin(process.env));
 ---

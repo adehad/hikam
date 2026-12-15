@@ -4,14 +4,17 @@ import "../styles/base.css";
 import "../styles/layout.css";
 import Sidebar from "../components/Sidebar.astro";
 import SeoMeta from "../components/SeoMeta.astro";
+import SettingsMenu from "../components/SettingsMenu.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import Icon from "../components/Icon.astro";
 import PencilIcon from "../components/PencilIcon.astro";
 import { previewBranch } from "../lib/build/branch.ts";
-import { SIDEBAR_KEY, THEME_KEY } from "../lib/ui-state.ts";
+import { SITE, pageTitle } from "../lib/site.ts";
+import { COMMENTARY_KEY, SIDEBAR_KEY, THEME_KEY, VIEW_KEY } from "../lib/ui-state.ts";
 
 interface Props {
-  title: string;
+  /** The page's name; the home page has none and is titled with the book alone. */
+  title?: string;
   description?: string;
   currentNumber?: number;
   /** Keep the page out of search engines. */
@@ -30,7 +33,7 @@ const {
   image,
   sidebar = "expanded",
 } = Astro.props;
-const fullTitle = title === "al-Ḥikam" ? title : `${title} · al-Ḥikam`;
+const fullTitle = pageTitle(title);
 const branch = previewBranch(process.env);
 // With build.format "file" the static build sees paths such as /glossary.html.
 const path = Astro.url.pathname.replace(/(\.html|\/)$/, "");
@@ -69,15 +72,21 @@ const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     {!noindex && <SeoMeta title={fullTitle} description={description} image={image} />}
-    <script is:inline define:vars={{ THEME_KEY, SIDEBAR_KEY }}>
-      // Runs before first paint so the stored theme and sidebar state never flash.
+    <script is:inline define:vars={{ THEME_KEY, SIDEBAR_KEY, VIEW_KEY, COMMENTARY_KEY }}>
+      // Runs before first paint so the stored theme, sidebar state and reading settings never flash.
       var root = document.documentElement;
       var theme = "auto";
       var sidebar = null;
+      var view = null;
+      var commentary = null;
       try {
         theme = localStorage.getItem(THEME_KEY) || "auto";
         sidebar = localStorage.getItem(SIDEBAR_KEY);
+        view = localStorage.getItem(VIEW_KEY);
+        commentary = localStorage.getItem(COMMENTARY_KEY);
       } catch (e) {}
+      if (view === "ar" || view === "en") root.dataset.view = view;
+      if (commentary === "off") root.dataset.commentary = "off";
       if (theme === "light" || theme === "dark") root.dataset.theme = theme;
       else theme = "auto";
       root.dataset.themeChoice = theme;
@@ -115,9 +124,14 @@ const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${
           <Icon name="search" />
         </button>
         <a class="brand" href="/">
-          <span class="brand-en">al-Ḥikam</span>
           <span class="brand-ar" lang="ar" dir="rtl">
-            الحِكَم
+            {SITE.titleArabic}
+          </span>
+          <span class="brand-text">
+            <span class="brand-en">{SITE.title}</span>
+            <span class="brand-sub">
+              {SITE.subtitle} · {SITE.author} ({SITE.authorDates})
+            </span>
           </span>
         </a>
         <div class="topbar-status">
@@ -174,6 +188,7 @@ const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${
             <Icon name="about" />
           </a>
         </nav>
+        <SettingsMenu />
         <ThemeToggle />
         <button
           type="button"

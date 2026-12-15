@@ -48,6 +48,11 @@ body {
   font-family: var(--font-arabic);
 }
 
+/* English inside Arabic text: a run marked English, or a block set left to right by its own words. */
+[lang="ar"] :is([lang="en"], [dir="auto"]:dir(ltr)) {
+  font-family: var(--font-body);
+}
+
 /*
  * A sentence stop drawn as a fāṣila, a gilt roundel. The stop character stays
  * in the text, invisible, so copying, search and anchor offsets are unchanged.

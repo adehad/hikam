@@ -50,7 +50,7 @@ jobs:
         env:
           MASTER_PASSWORD: ${{ secrets.HIKAM_MASTER_PASSWORD }}
         run: bun run password --remote
-      - name: Seed the glossary and review questions
+      - name: Seed the glossary, review questions and commentaries
         run: bun run seed --remote
       - run: bun run deploy
 
@@ -89,7 +89,7 @@ jobs:
         env:
           MASTER_PASSWORD: ${{ secrets.HIKAM_MASTER_PASSWORD }}
         run: bun run password --remote --preview
-      - name: Seed the glossary and review questions
+      - name: Seed the glossary, review questions and commentaries
         run: bun run seed --remote --preview
       # cf names the Preview after the branch it reads from GitHub Actions.
       - name: Deploy the Preview

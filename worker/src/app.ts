@@ -4,22 +4,25 @@ import type { z } from "zod";
 import { verifyPassword, type PasswordHash } from "./password.ts";
 import { clearFailedLogins, isLoginBlocked, recordFailedLogin } from "./rate-limit.ts";
 import { LanguageSchema, type Language } from "../../src/schema/anchor.ts";
+import { WorkIdSchema } from "../../src/schema/commentary.ts";
 import { HikmahSchema } from "../../src/schema/hikmah.ts";
 import {
   SlugSchema,
   docText,
+  quranReferenceId,
   quranVerses,
   termSlugs,
   type CommentaryDoc,
-  type QuranVerseAttrs,
 } from "../../src/schema/commentary-doc.ts";
 import {
   BaseTextInputSchema,
   CommentaryInputSchema,
+  type CommentaryInput,
   GlossaryTermInputSchema,
   HikmahIdSchema,
   LoginSchema,
   ReviewResolutionSchema,
+  SegmentOrderSchema,
   TranslatorNoteInputSchema,
 } from "./schemas.ts";
 import {
@@ -112,16 +115,18 @@ export function createApp(options: AppOptions = {}): Hono<Env> {
     const hikmahId = HikmahIdSchema.safeParse(c.req.param("hikmahId"));
     if (!hikmahId.success) return c.json({ error: "unknown aphorism" }, 404);
     const { results } = await c.env.DB.prepare(
-      `SELECT c.id, c.hikmah_id, c.anchors, c.body, c.body_text, c.created_at, c.updated_at,
+      `SELECT c.id, c.hikmah_id, c.work_id, c.position, c.kind, c.anchors, c.body, c.body_text,
+         c.created_at, c.updated_at,
          (SELECT json_group_array(term_slug) FROM commentary_terms
             WHERE commentary_id = c.id) AS term_slugs,
          (SELECT json_group_array(quran_reference_id) FROM commentary_quran_references
             WHERE commentary_id = c.id) AS quran_reference_ids
-       FROM commentaries c WHERE c.hikmah_id = ? ORDER BY c.created_at, c.id`,
+       FROM commentaries c WHERE c.hikmah_id = ?
+       ORDER BY c.work_id, c.position, c.created_at, c.id`,
     )
       .bind(hikmahId.data)
       .all<CommentaryRow>();
-    return c.json({ commentaries: results.map(toCommentary) });
+    return c.json({ works: groupByWork(results) });
   });
 
   app.post("/commentaries", requireAdmin, async (c) => {
@@ -130,14 +135,29 @@ export function createApp(options: AppOptions = {}): Hono<Env> {
     const id = newId();
     const t = now();
     const db = c.env.DB;
-    const { hikmahId, anchors, body } = input.data;
+    const { hikmahId, workId, position, kind, body } = input.data;
     const saved = await batchWithLinks(db, [
       db
         .prepare(
-          `INSERT INTO commentaries (id, hikmah_id, anchors, body, body_text, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?)`,
+          `INSERT INTO commentaries
+             (id, hikmah_id, work_id, position, kind, anchors, body, body_text, created_at, updated_at)
+           VALUES (?, ?, ?, coalesce(?, (SELECT coalesce(max(position) + 1, 0) FROM commentaries
+             WHERE hikmah_id = ? AND work_id = ?)), ?, ?, ?, ?, ?, ?)`,
         )
-        .bind(id, hikmahId, JSON.stringify(anchors), JSON.stringify(body), docText(body), t, t),
+        .bind(
+          id,
+          hikmahId,
+          workId,
+          position ?? null,
+          hikmahId,
+          workId,
+          kind,
+          anchorsJson(input.data),
+          JSON.stringify(body),
+          docText(body),
+          t,
+          t,
+        ),
       ...linkStatements(db, id, body),
     ]);
     if (!saved) return c.json({ error: "unknown glossary term" }, 400);
@@ -151,20 +171,62 @@ export function createApp(options: AppOptions = {}): Hono<Env> {
     const db = c.env.DB;
     const exists = await db.prepare("SELECT 1 FROM commentaries WHERE id = ?").bind(id).first();
     if (exists === null) return c.json({ error: "not found" }, 404);
-    const { hikmahId, anchors, body } = input.data;
+    const { hikmahId, workId, position, kind, body } = input.data;
     const saved = await batchWithLinks(db, [
       db
         .prepare(
-          `UPDATE commentaries SET hikmah_id = ?, anchors = ?, body = ?, body_text = ?, updated_at = ?
+          `UPDATE commentaries SET hikmah_id = ?, work_id = ?, position = coalesce(?, position),
+             kind = ?, anchors = ?, body = ?, body_text = ?, updated_at = ?
            WHERE id = ?`,
         )
-        .bind(hikmahId, JSON.stringify(anchors), JSON.stringify(body), docText(body), now(), id),
+        .bind(
+          hikmahId,
+          workId,
+          position ?? null,
+          kind,
+          anchorsJson(input.data),
+          JSON.stringify(body),
+          docText(body),
+          now(),
+          id,
+        ),
       db.prepare("DELETE FROM commentary_terms WHERE commentary_id = ?").bind(id),
       db.prepare("DELETE FROM commentary_quran_references WHERE commentary_id = ?").bind(id),
       ...linkStatements(db, id, body),
     ]);
     if (!saved) return c.json({ error: "unknown glossary term" }, 400);
     return c.json({ id });
+  });
+
+  app.put("/hikam/:hikmahId/commentaries/:workId/order", requireAdmin, async (c) => {
+    const hikmahId = HikmahIdSchema.safeParse(c.req.param("hikmahId"));
+    const workId = WorkIdSchema.safeParse(c.req.param("workId"));
+    if (!hikmahId.success || !workId.success) return c.json({ error: "not found" }, 404);
+    const input = await parseJson(c, SegmentOrderSchema);
+    if (!input.success) return invalid(c, "invalid order", input.error);
+    const db = c.env.DB;
+    const { results } = await db
+      .prepare("SELECT id FROM commentaries WHERE hikmah_id = ? AND work_id = ?")
+      .bind(hikmahId.data, workId.data)
+      .all<{ id: string }>();
+    const { ids } = input.data;
+    const stored = new Set(results.map((r) => r.id));
+    if (ids.length !== stored.size || !ids.every((id) => stored.has(id))) {
+      return c.json(
+        { error: "the order must list every segment of the work, and only those" },
+        409,
+      );
+    }
+    await db.batch(
+      ids.map((id, position) =>
+        db
+          .prepare(
+            "UPDATE commentaries SET position = ? WHERE id = ? AND hikmah_id = ? AND work_id = ?",
+          )
+          .bind(position, id, hikmahId.data, workId.data),
+      ),
+    );
+    return c.body(null, 204);
   });
 
   app.delete("/commentaries/:id", requireAdmin, async (c) => {
@@ -178,8 +240,9 @@ export function createApp(options: AppOptions = {}): Hono<Env> {
   app.get("/glossary", async (c) => {
     const { results } = await c.env.DB.prepare(
       `SELECT g.slug, g.arabic, g.transliteration, g.rendering, g.note,
-         (SELECT json_group_array(json_object('commentaryId', id, 'hikmahId', hikmah_id))
-            FROM (SELECT c.id, c.hikmah_id FROM commentary_terms ct
+         (SELECT json_group_array(
+              json_object('commentaryId', id, 'hikmahId', hikmah_id, 'workId', work_id))
+            FROM (SELECT c.id, c.hikmah_id, c.work_id FROM commentary_terms ct
                     JOIN commentaries c ON c.id = ct.commentary_id
                     WHERE ct.term_slug = g.slug ORDER BY c.hikmah_id, c.id)) AS backlinks
        FROM glossary_terms g ORDER BY g.slug`,
@@ -187,7 +250,11 @@ export function createApp(options: AppOptions = {}): Hono<Env> {
     return c.json({
       terms: results.map((r) =>
         Object.assign(toGlossaryTerm(r), {
-          backlinks: JSON.parse(r.backlinks) as Array<{ commentaryId: string; hikmahId: string }>,
+          backlinks: JSON.parse(r.backlinks) as Array<{
+            commentaryId: string;
+            hikmahId: string;
+            workId: string;
+          }>,
         }),
       ),
     });
@@ -365,7 +432,10 @@ export function createApp(options: AppOptions = {}): Hono<Env> {
 type CommentaryRow = {
   id: string;
   hikmah_id: string;
-  anchors: string;
+  work_id: string;
+  position: number;
+  kind: "prose" | "note";
+  anchors: string | null;
   body: string;
   body_text: string;
   created_at: number;
@@ -411,11 +481,28 @@ function toRevision(row: RevisionRow) {
   };
 }
 
-function toCommentary(row: CommentaryRow) {
+/** Rows arrive ordered by work, so each work's segments are contiguous and in order. */
+function groupByWork(rows: CommentaryRow[]) {
+  const works: Array<{ workId: string; segments: ReturnType<typeof toSegment>[] }> = [];
+  for (const row of rows) {
+    let group = works.at(-1);
+    if (group?.workId !== row.work_id) {
+      group = { workId: row.work_id, segments: [] };
+      works.push(group);
+    }
+    group.segments.push(toSegment(row));
+  }
+  return works;
+}
+
+function toSegment(row: CommentaryRow) {
   return {
     id: row.id,
     hikmahId: row.hikmah_id,
-    anchors: JSON.parse(row.anchors) as unknown,
+    workId: row.work_id,
+    position: row.position,
+    kind: row.kind,
+    anchors: row.anchors === null ? null : (JSON.parse(row.anchors) as unknown),
     body: JSON.parse(row.body) as unknown,
     bodyText: row.body_text,
     termSlugs: JSON.parse(row.term_slugs) as string[],
@@ -425,16 +512,14 @@ function toCommentary(row: CommentaryRow) {
   };
 }
 
+function anchorsJson(input: CommentaryInput): string | null {
+  return input.anchors === null ? null : JSON.stringify(input.anchors);
+}
+
 /** Ten lowercase letters and digits: short enough for a readable #note- link. */
 function shortId(): string {
   const alphabet = "abcdefghijklmnopqrstuvwxyz0123456789";
   return Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => alphabet[b % 36]).join("");
-}
-
-export function quranReferenceId(q: QuranVerseAttrs): string {
-  return q.ayahEnd === q.ayahStart
-    ? `${q.surah}:${q.ayahStart}`
-    : `${q.surah}:${q.ayahStart}-${q.ayahEnd}`;
 }
 
 /** Link rows for the glossary terms and Qur'an passages the body cites. */

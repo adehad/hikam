@@ -87,6 +87,11 @@
   color: var(--rubric);
 }
 
+.edit-icon:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 .edit-icon[aria-disabled="true"] {
   opacity: 0.5;
   cursor: progress;
@@ -101,7 +106,7 @@
 }
 
 @media (hover: hover) {
-  .edit-icon:hover {
+  .edit-icon:hover:not(:disabled) {
     border-color: var(--gold);
     color: var(--rubric);
   }

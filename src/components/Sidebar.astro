@@ -7,6 +7,13 @@ interface Props {
 }
 
 const { currentNumber } = Astro.props;
+// With build.format "file" the static build sees paths such as /author.html.
+const path = Astro.url.pathname.replace(/\.html$/, "");
+const pages = [
+  { href: "/author", label: "Author", arabic: "المؤلِّف" },
+  { href: "/works", label: "Works", arabic: "مؤلَّفاته" },
+  { href: "/commentators", label: "Commentators", arabic: "الشُّرّاح" },
+];
 ---
 
 <aside class="sidebar" id="sidebar" aria-label="Aphorisms">
@@ -65,6 +72,16 @@ const { currentNumber } = Astro.props;
       </li>
     ))}
   </ol>
+  <nav class="sidebar-pages" aria-label="About the Ḥikam">
+    {pages.map((page) => (
+      <a href={page.href} aria-current={page.href === path ? "page" : undefined}>
+        <span>{page.label}</span>
+        <span lang="ar" dir="rtl">
+          {page.arabic}
+        </span>
+      </a>
+    ))}
+  </nav>
 </aside>
 
 <script>

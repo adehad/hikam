@@ -1,6 +1,5 @@
 import { z } from "zod";
-import { AnchorSetSchema } from "../schema/anchor.ts";
-import { CommentaryDocSchema } from "../schema/commentary-doc.ts";
+import { CommentarySegmentSchema } from "../schema/commentary.ts";
 
 /** Shapes returned by the API in worker/. */
 export const GlossaryEntrySchema = z.object({
@@ -9,23 +8,19 @@ export const GlossaryEntrySchema = z.object({
   transliteration: z.string(),
   rendering: z.string(),
   note: z.string().nullable(),
-  backlinks: z.array(z.object({ commentaryId: z.string(), hikmahId: z.string() })),
+  backlinks: z.array(
+    z.object({ commentaryId: z.string(), hikmahId: z.string(), workId: z.string() }),
+  ),
 });
 export type GlossaryEntry = z.infer<typeof GlossaryEntrySchema>;
 
 export const GlossaryResponseSchema = z.object({ terms: z.array(GlossaryEntrySchema) });
 
-export const CommentarySchema = z.object({
-  id: z.string(),
-  hikmahId: z.string(),
-  anchors: AnchorSetSchema,
-  body: CommentaryDocSchema,
-  createdAt: z.number(),
-  updatedAt: z.number(),
+/** The commentary segments on an aphorism, work by work, each work's in position order. */
+export const CommentariesResponseSchema = z.object({
+  works: z.array(z.object({ workId: z.string(), segments: z.array(CommentarySegmentSchema) })),
 });
-export type Commentary = z.infer<typeof CommentarySchema>;
-
-export const CommentariesResponseSchema = z.object({ commentaries: z.array(CommentarySchema) });
+export type CommentaryWorks = z.infer<typeof CommentariesResponseSchema>["works"];
 
 export const RevisionSchema = z.object({
   id: z.number(),

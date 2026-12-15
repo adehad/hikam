@@ -5,6 +5,7 @@ import { glossaryTerms } from "../../../data/glossary.ts";
 import { arabicSource, hikam } from "../../../data/hikam.ts";
 import { format } from "../../../scripts/export-d1.ts";
 import type { HikmahInput } from "../../schema/hikmah.ts";
+import { hikmahId, readCommentaryFiles } from "../commentary/files.ts";
 import { buildExport, type D1Rows } from "./build.ts";
 
 const root = resolve(import.meta.dir, "../../..");
@@ -17,6 +18,8 @@ const none: D1Rows = {
   notes: [],
 };
 
+/** A note of the site's ḥawāshī at the given position. */
+const hawashi = (position: number) => ({ work_id: "hawashi", position, kind: "note" });
 const anchors = JSON.stringify([
   {
     lang: "en",
@@ -39,9 +42,40 @@ const rows: D1Rows = {
     { slug: "aaa-new", arabic: "قديم", transliteration: "qadīm", rendering: "old", note: "n" },
   ],
   commentaries: [
-    { id: "b", hikmah_id: "hikmah-004", anchors, body, created_at: 20, updated_at: 20 },
-    { id: "a", hikmah_id: "hikmah-004", anchors, body, created_at: 10, updated_at: 30 },
-    { id: "c", hikmah_id: "hikmah-001", anchors, body, created_at: 50, updated_at: 50 },
+    {
+      id: "b",
+      ...hawashi(1),
+      hikmah_id: "hikmah-004",
+      anchors,
+      body,
+      created_at: 20,
+    },
+    {
+      id: "a",
+      ...hawashi(0),
+      hikmah_id: "hikmah-004",
+      anchors,
+      body,
+      created_at: 10,
+    },
+    {
+      id: "c",
+      ...hawashi(0),
+      hikmah_id: "hikmah-001",
+      anchors,
+      body,
+      created_at: 50,
+    },
+    {
+      id: "d",
+      work_id: "ajiba",
+      position: 0,
+      kind: "prose",
+      hikmah_id: "hikmah-001",
+      anchors: null,
+      body,
+      created_at: 60,
+    },
   ],
   resolutions: [
     { id: "4-ghayruka", resolution: "Keep lower case.", resolved_at: 5 },
@@ -75,13 +109,53 @@ describe("export from D1", () => {
     expect(buildExport(reversed(rows), repo)).toEqual(buildExport(rows, repo));
   });
 
-  test("orders commentaries by aphorism, then creation, and resolutions by id", () => {
+  test("writes a file per work, by aphorism then position, and resolutions by id", () => {
     const files = buildExport(rows, repo);
-    const ids = [...(files["data/commentaries.ts"] ?? "").matchAll(/"id": "(\w)"/g)].map(
-      (m) => m[1],
-    );
-    expect(ids).toEqual(["c", "a", "b"]);
+    const segments = (path: string) => {
+      const file = JSON.parse(files[path] ?? "{}") as {
+        aphorisms: Record<string, Array<{ id: string; position: number }>>;
+      };
+      return Object.entries(file.aphorisms).map(([n, s]) => [n, s.map((x) => x.id)]);
+    };
+    expect(segments("data/commentaries/hawashi.json")).toEqual([
+      ["1", ["c"]],
+      ["4", ["a", "b"]],
+    ]);
+    expect(segments("data/commentaries/ajiba.json")).toEqual([["1", ["d"]]]);
+    expect(files["data/commentaries/sharnubi.json"]).toBeUndefined();
     expect(files["data/review-resolutions.ts"]).toMatch(/3-sawabiq[\s\S]*4-ghayruka/);
+  });
+
+  test("the repository's commentary files come back byte for byte from the D1 they seed", () => {
+    const seeded = readCommentaryFiles(root).flatMap((file) =>
+      Object.entries(file.aphorisms).flatMap(([n, segments]) =>
+        segments.map((s) => ({
+          id: s.id,
+          hikmah_id: hikmahId(n),
+          work_id: file.workId,
+          position: s.position,
+          kind: s.kind,
+          anchors: s.anchors === null ? null : JSON.stringify(s.anchors),
+          body: JSON.stringify(s.body),
+          created_at: 1,
+        })),
+      ),
+    );
+    const files = buildExport({ ...none, commentaries: seeded }, repo);
+    for (const path of ["data/commentaries/sharnubi.json", "data/commentaries/ajiba.json"]) {
+      expect(format(path, files[path] ?? "")).toBe(readFileSync(resolve(root, path), "utf8"));
+    }
+  });
+
+  test("a work's segments on an aphorism are numbered from zero in their order", () => {
+    const gapped = [rows.commentaries[0]!, { ...rows.commentaries[1]!, position: 7 }];
+    const file = JSON.parse(
+      buildExport({ ...none, commentaries: gapped }, repo)["data/commentaries/hawashi.json"] ?? "",
+    ) as { aphorisms: Record<string, Array<{ id: string; position: number }>> };
+    expect(file.aphorisms["4"]?.map((s) => [s.id, s.position])).toEqual([
+      ["b", 0],
+      ["a", 1],
+    ]);
   });
 
   test("applies the newest revisions", () => {

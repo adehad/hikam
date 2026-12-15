@@ -1,0 +1,824 @@
+/*
+ * The commentary panel under an aphorism. Global, not scoped: the panel
+ * script builds the segments at runtime.
+ */
+:root[data-commentary="off"] .commentary-toggle,
+:root[data-commentary="off"] .commentary-panel {
+  display: none;
+}
+
+.commentary-toggle[aria-expanded="true"] {
+  border-color: var(--gold);
+  background: var(--gold-wash);
+  color: var(--rubric);
+}
+
+/* The text starts where the folio's does: inside its frame's margin and padding. */
+.commentary-panel {
+  max-width: 68rem;
+  margin: 1.25rem auto 0;
+  padding: clamp(1rem, 3vw, 2rem) calc(var(--folio-margin) + var(--folio-pad) + 1px);
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  box-shadow: var(--shadow);
+}
+
+.commentary-panel[hidden],
+.commentary-panel [hidden] {
+  display: none;
+}
+
+.commentary-bar {
+  display: grid;
+  grid-template-areas: "title work . filter layout close";
+  grid-template-columns: auto minmax(0, auto) 1fr auto auto auto;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+  anchor-name: --commentary-bar;
+  container-type: inline-size;
+}
+
+.commentary-close {
+  grid-area: close;
+  justify-self: end;
+}
+
+.filter-button {
+  grid-area: filter;
+}
+
+/* Under the title, the chosen work beside the filter and layout controls, and the search under them. */
+@media (max-width: 760px) {
+  .commentary-bar {
+    grid-template-areas:
+      "title title close"
+      "work filter layout";
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0.5rem 0.4rem;
+  }
+
+  .commentary-bar:has(.search-chip:not([hidden])) {
+    grid-template-areas:
+      "title title close"
+      "work filter layout"
+      "chip chip chip";
+  }
+}
+
+.commentary-title {
+  grid-area: title;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--rubric);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  font-variant-caps: all-small-caps;
+}
+
+.commentary-title [lang="ar"] {
+  color: var(--gold-ink);
+  font-family: var(--font-arabic);
+  font-size: 1.1rem;
+  letter-spacing: 0;
+}
+
+.layout-toggle,
+.commentary-filter .segmented {
+  display: inline-grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.layout-toggle label,
+.commentary-filter .segmented label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.6rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.layout-toggle label + label,
+.commentary-filter .segmented label + label {
+  border-inline-start: 1px solid var(--rule);
+}
+
+.layout-toggle input,
+.commentary-filter .segmented input {
+  position: absolute;
+  opacity: 0;
+}
+
+.layout-toggle {
+  grid-area: layout;
+}
+
+.layout-toggle label:has(:checked),
+.commentary-filter .segmented label:has(:checked) {
+  background: var(--selected-bg);
+  color: var(--selected-ink);
+  box-shadow: inset 0 -2px 0 var(--selected-edge);
+}
+
+.layout-toggle label:has(:focus-visible),
+.commentary-filter .segmented label:has(:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.commentary-filter,
+.work-menu {
+  width: 17rem;
+  padding: 1rem;
+  border: 1px solid var(--gold);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.work-menu {
+  width: 24rem;
+  max-height: min(28rem, 70dvh);
+  padding: 0.75rem 0;
+  overflow-y: auto;
+}
+
+@supports (position-area: block-end) {
+  .commentary-filter,
+  .work-menu {
+    inset: auto;
+    margin: 0.4rem 0 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-inline, flip-block;
+  }
+
+  .work-menu {
+    position-area: block-end span-inline-end;
+  }
+
+  /* On a phone both open under the whole bar, as wide as it. */
+  @media (max-width: 760px) {
+    .commentary-filter,
+    .work-menu {
+      position-anchor: --commentary-bar;
+      position-area: block-end;
+      width: anchor-size(width);
+      position-try-fallbacks: flip-block;
+    }
+  }
+}
+
+/* The chosen work and, beside it, the words searched for. */
+.work-pick {
+  grid-area: work;
+  display: flex;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.work-button {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.work-button:has(+ :popover-open),
+.work-button[aria-expanded="true"] {
+  border-color: var(--gold);
+}
+
+.work-button > span {
+  white-space: nowrap;
+}
+
+.work-button .work-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A phone's bar has room for the name and its language only. */
+@media (max-width: 760px) {
+  .work-button .work-name-ar {
+    display: none;
+  }
+}
+
+/* So does a narrow bar beside the search. */
+@container (max-width: 52rem) {
+  .work-pick:has(> .search-chip:not([hidden])) .work-name-ar {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .work-pick {
+    display: contents;
+  }
+
+  .work-button {
+    grid-area: work;
+  }
+
+  .search-chip {
+    grid-area: chip;
+  }
+}
+
+/* Gives up its room before the work's name does, down to the icon, a letter or two and the count. */
+.search-chip {
+  display: inline-flex;
+  flex: 0 100 auto;
+  min-width: 9rem;
+  border: 1px solid var(--selected-edge);
+  border-radius: 4px;
+  background: var(--selected-bg);
+  color: var(--selected-ink);
+}
+
+.search-again {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0 0.2rem 0 0.6rem;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.search-again > :not(.search-words) {
+  flex: none;
+}
+
+.search-words {
+  display: flex;
+  min-width: 0;
+}
+
+.search-words::before {
+  content: "“" / "";
+}
+
+.search-words::after {
+  content: "”" / "";
+}
+
+.search-term {
+  min-width: 0;
+  overflow: hidden;
+  font-style: italic;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-term:dir(rtl) {
+  font-family: var(--font-arabic);
+  font-style: normal;
+}
+
+.search-count {
+  margin-inline-start: 0.3rem;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A narrow desktop bar gives the count as a number alone; the word stays for screen readers. */
+@media (min-width: 761px) {
+  @container (max-width: 52rem) {
+    .count-word {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+
+.search-clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .search-again {
+    min-height: 2.75rem;
+  }
+
+  .search-clear {
+    width: 2.75rem;
+  }
+}
+
+@media (hover: hover) {
+  .search-again:hover,
+  .search-clear:hover {
+    background: var(--hover);
+  }
+}
+
+.search-again:focus-visible,
+.search-clear:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.work-button .caret {
+  flex: none;
+  align-self: center;
+  color: var(--ink-faint);
+}
+
+.lang-tag {
+  padding: 0 0.3rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  color: var(--ink-faint);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.commentary-search {
+  margin: 0 1rem 0.5rem;
+}
+
+.commentary-search input {
+  width: 100%;
+  padding: 0.4rem 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--ink-faint);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+/* The browser's own clear button, drawn in the page's ink so it holds in both themes. */
+.commentary-search input::-webkit-search-cancel-button {
+  width: 1rem;
+  height: 1rem;
+  background: var(--ink-faint);
+  cursor: pointer;
+  appearance: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 5l10 10M15 5 5 15' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.commentary-search input::placeholder {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* The underline is the field, so focus thickens it rather than boxing it. */
+.commentary-search input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--gold-ink);
+  box-shadow: 0 1px 0 var(--gold-ink);
+}
+
+.work-options ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-option,
+.text-search-option,
+.passage-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+  padding: 0.45rem 1rem;
+  border-inline-start: 3px solid transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.work-option[aria-selected="true"] {
+  border-inline-start-color: var(--selected-edge);
+  background: var(--selected-bg);
+  color: var(--selected-ink);
+}
+
+.work-option.active,
+.text-search-option.active,
+.passage-option.active {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.work-option .work-title {
+  flex-basis: 100%;
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+}
+
+.filtered-tag {
+  color: var(--rubric);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.text-search-option {
+  flex-wrap: nowrap;
+  align-items: center;
+  color: var(--lapis);
+}
+
+.text-search-option .icon {
+  flex: none;
+}
+
+.passages::before {
+  content: "Passages on this aphorism" / "";
+  display: block;
+  padding: 0 1rem 0.25rem;
+  color: var(--rubric);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.passage {
+  flex: 1 1 100%;
+  font-size: 0.95rem;
+}
+
+.passage[lang="ar"] {
+  font-family: var(--font-arabic);
+  font-size: 1.1rem;
+}
+
+.passage-work {
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.commentary-filter .segmented {
+  display: grid;
+  width: 100%;
+}
+
+.commentary-status:empty {
+  display: none;
+}
+
+.commentary-status {
+  margin: 0.5rem 1rem 0;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* A comfortable measure, centred under the bar. */
+.work {
+  max-width: 38rem;
+  margin-inline: auto;
+}
+
+.work-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.work-name-ar {
+  color: var(--gold-ink);
+  font-family: var(--font-arabic);
+}
+
+.work-attribution {
+  margin: 1rem 0;
+  color: var(--rubric);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.work-commentator {
+  color: inherit;
+  text-decoration: underline 1px var(--gold);
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+  .work-commentator:hover {
+    text-decoration-color: currentcolor;
+  }
+}
+
+.work-attribution-sub {
+  display: block;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-style: italic;
+  font-weight: 400;
+}
+
+details.muqaddima {
+  margin-bottom: 1.1rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--gold-wash);
+}
+
+details.muqaddima summary {
+  color: var(--lapis);
+  font-family: var(--font-display);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.work-text {
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+  line-height: 1.8;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.work-text p:not(.ayah-text) {
+  margin: 0 0 0.9em;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.work-text[lang="ar"] {
+  color: var(--ink);
+  font-family: var(--font-arabic);
+  font-size: 1.35rem;
+  line-height: 2.15;
+}
+
+/* A block in the other language than its work's, at the size of a work in that language. */
+.work-text[lang="ar"] .segment > .commentary > [lang="en"] {
+  font-size: 0.8em;
+  line-height: 1.8;
+}
+
+.work-text[lang="en"] .segment > .commentary > [lang="ar"] {
+  font-size: 1.25em;
+  line-height: 2.15;
+}
+
+.segment + .segment {
+  margin-top: 1.25rem;
+}
+
+.segment-found {
+  outline: 2px solid var(--gold);
+  outline-offset: 0.4rem;
+}
+
+mark.commentary-hit {
+  border-radius: 2px;
+  background: var(--selected-bg);
+  color: var(--selected-ink);
+}
+
+/* A search's marks and the passage it found are for the screen; the page prints plain. */
+@media print {
+  mark.commentary-hit {
+    background: none;
+    color: inherit;
+  }
+
+  .segment-found {
+    outline: none;
+  }
+}
+
+.c-lemma {
+  margin: 0 0 0.8em;
+  padding-block: 0.25rem;
+  padding-inline: 0.9rem 0;
+  border-inline-start: 3px solid var(--gold);
+  color: var(--lapis);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.7;
+  text-align: start;
+}
+
+.c-lemma span {
+  display: block;
+}
+
+/* Every line of a lemma starts at its rule, whatever the line's own direction. */
+.work-text[dir="ltr"] .c-lemma span {
+  text-align: left;
+}
+
+.work-text[dir="rtl"] .c-lemma span {
+  text-align: right;
+}
+
+.c-lemma [lang="ar"] {
+  font-family: var(--font-arabic);
+  font-size: 1.3rem;
+}
+
+/* Outside the work's text, so it keeps the page's face whatever the work's language. */
+.work-note {
+  margin: 0 0 1rem;
+  color: var(--ink-faint);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* The reading view asks for the language this work is not given in. */
+.work-missing {
+  display: none;
+  margin: 0 0 1rem;
+  padding: 1.25rem;
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+  background: var(--gold-wash);
+  color: var(--ink-soft);
+  font-style: italic;
+  text-align: center;
+}
+
+.work-missing strong {
+  display: block;
+  color: var(--rubric);
+  font-style: normal;
+}
+
+:root[data-view="en"] .work-missing[data-missing="en"],
+:root[data-view="ar"] .work-missing[data-missing="ar"] {
+  display: block;
+}
+
+:root[data-view="en"] .work[data-language="ar"] :is(.work-body, .muqaddima),
+:root[data-view="ar"] .work[data-language="en"] :is(.work-body, .muqaddima) {
+  display: none;
+}
+
+.work-source {
+  margin: 1rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.commentary-filter fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.commentary-filter legend {
+  margin-bottom: 0.45rem;
+  padding: 0;
+  color: var(--rubric);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* At the foot of the text block, across from the catchword. */
+.commentary-toggle {
+  position: absolute;
+  inset-inline-end: var(--pad-inline);
+  bottom: 1rem;
+}
+
+.segment-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+/* The moves reorder the full prose; in the attached layout the notes are not in the list to move past. */
+.commentary-panel[data-layout="attached"] .segment-move,
+.work-body:has(.prose-composer) .segment-move {
+  display: none;
+}
+
+.segment:has(.move-status) > .segment-actions {
+  align-items: center;
+}
+
+.segment-actions .move-status {
+  flex: 1;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: start;
+  hyphens: manual;
+}
+
+.move-error {
+  color: var(--rubric);
+}
+
+.work-body > .segment-actions {
+  justify-content: flex-start;
+  margin-top: 1rem;
+}
+
+.prose-composer {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  text-align: start;
+}
+
+/* Notes are on the words in the attached layout; print gives every segment, as the full prose does. */
+@media screen {
+  .commentary-panel[data-layout="attached"] .segment-note {
+    display: none;
+  }
+}
+
+/* On paper the work's own name heads it, set in from the edge as the folio's frame is. */
+@media print {
+  .commentary-toggle,
+  .commentary-bar,
+  .work-note[data-kind="hint"],
+  .segment-actions {
+    display: none !important;
+  }
+
+  .commentary-panel {
+    max-width: none;
+    margin-top: 1.5rem;
+    padding: 0 var(--folio-margin);
+    border: 0;
+    box-shadow: none;
+  }
+
+  .work {
+    max-width: 36rem;
+  }
+
+  .work-attribution {
+    margin-top: 0;
+    font-size: 1.3rem;
+    break-after: avoid;
+  }
+
+  .work-commentator {
+    text-decoration: none;
+  }
+
+  .segment {
+    break-inside: avoid;
+  }
+
+  .c-lemma {
+    break-after: avoid;
+  }
+}

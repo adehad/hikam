@@ -1,7 +1,8 @@
 ---
 import Finial from "./Finial.astro";
+import { bioAnchor, commentaryWorks, commentators } from "../lib/commentary/works.ts";
 import { hikam } from "../lib/hikam/data.ts";
-import { taperLines } from "../lib/text/taper.ts";
+import { SITE } from "../lib/site.ts";
 
 interface Props {
   /** The heading level the colophon's تمّت takes on its page. */
@@ -9,51 +10,74 @@ interface Props {
 }
 
 const { heading: Heading = "h2" } = Astro.props;
-const translators = [
-  ...new Set(hikam.flatMap((h) => (h.english ? [h.english.translator] : []))),
-].join(" and ");
-/** Characters in the first line; the font scales so this fits the narrowest page. */
-const WIDEST = 46;
-const lines = taperLines(
-  [
-    {
-      text: `Here end the ${hikam.length} aphorisms of Ibn ʿAṭāʾillāh al-Iskandarī, in Arabic and English. English translation by `,
-    },
-    { text: translators, kind: "name" },
-    { text: ". Arabic transcribed from " },
-    { text: "Al-Hikam of Ibn Ata Illah Iskandari (English & Arabic)", kind: "title" },
-    {
-      text: ". Qurʾān text and font by the King Fahd Glorious Qurʾān Printing Complex, Madinah. Set in Cormorant Garamond, EB Garamond, Aref Ruqaa and Amiri.",
-    },
-  ],
-  WIDEST,
-);
+const translators = [...new Set(hikam.flatMap((h) => (h.english ? [h.english.translator] : [])))];
+const commentaries = commentators(commentaryWorks.filter((w) => w.available))
+  .toSorted((a, b) => a.commentator.died.ah - b.commentator.died.ah)
+  .map(({ commentator, works }) => {
+    const translator = works.find((w) => w.translator)?.translator;
+    const inArabic = works.some((w) => !w.translator);
+    return {
+      name: commentator.shortName,
+      href: `/commentators#${bioAnchor(works[0]!)}`,
+      note: translator && `(${inArabic ? "also " : ""}in English, by ${translator})`,
+    };
+  });
+const google = (family: string) =>
+  `https://fonts.google.com/specimen/${family.replaceAll(" ", "+")}`;
+const fonts = [
+  { use: "English text", name: "EB Garamond", href: google("EB Garamond") },
+  { use: "English titles", name: "Cormorant Garamond", href: google("Cormorant Garamond") },
+  { use: "Arabic text", name: "Amiri", href: google("Amiri") },
+  { use: "Arabic titles", name: "Aref Ruqaa", href: google("Aref Ruqaa") },
+  { use: "Qurʾān", name: "KFGQPC Uthmanic Hafs", href: "https://qurancomplex.gov.sa" },
+];
 ---
 
 <section class="colophon" aria-labelledby="colophon-title">
   <Heading class="colophon-title" id="colophon-title" lang="ar" dir="rtl">
     تَمَّتِ الحِكَمُ
   </Heading>
-  <p class="taper" style={`--widest: ${WIDEST}`}>
-    {lines.map((line) => (
-      <span class="line">
-        {line.map((word, i) => (
-          <>
-            {i > 0 && " "}
-            {word.map((run) =>
-              run.kind === "name" ? (
-                <b>{run.text}</b>
-              ) : run.kind === "title" ? (
-                <i>{run.text}</i>
-              ) : (
-                run.text
-              ),
-            )}
-          </>
-        ))}
-      </span>
-    ))}
+  <p class="lead">
+    Here end the {hikam.length} aphorisms of {SITE.author}, in Arabic and English.
   </p>
+  <dl>
+    <dt>Translation</dt>
+    {translators.map((name) => (
+      <dd>
+        <b>{name}</b>
+      </dd>
+    ))}
+    <dt>Arabic text</dt>
+    <dd>
+      Transcribed from <i>Al-Hikam of Ibn Ata Illah Iskandari (English &amp; Arabic)</i>
+    </dd>
+    <dt>Commentaries</dt>
+    {commentaries.map(({ name, href, note }) => (
+      <dd>
+        <a class="name" href={href}>
+          <b>{name}</b>
+        </a>
+        {note && <span class="note">{note}</span>}
+      </dd>
+    ))}
+    <dt>Qurʾān</dt>
+    <dd>Text and font by the King Fahd Glorious Qurʾān Printing Complex, Madinah</dd>
+    <dt>Type</dt>
+    <dd>
+      <table class="fonts">
+        <tbody>
+          {fonts.map(({ use, name, href }) => (
+            <tr>
+              <th scope="row">{use}</th>
+              <td>
+                <a href={href}>{name}</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </dd>
+  </dl>
   <span class="apex">
     <Finial direction="down" />
   </span>
@@ -70,6 +94,10 @@ const lines = taperLines(
     background: var(--paper);
     border: 1px solid var(--paper-edge);
     box-shadow: var(--shadow);
+    color: var(--ink-soft);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    line-height: 1.45;
     text-align: center;
     container: colophon / inline-size;
   }
@@ -83,22 +111,36 @@ const lines = taperLines(
     line-height: 1.7;
   }
 
-  /*
-   * The lines are broken at build time to shorten one after another; the font
-   * scales with the page so the widest line never wraps and the taper holds.
-   * A character of Cormorant averages about 0.42em.
-   */
-  .taper {
-    margin: 0;
-    color: var(--ink-soft);
-    font-family: var(--font-display);
-    font-size: min(1.15rem, 100cqi / (var(--widest) * 0.43));
-    line-height: 1.5;
+  .lead {
+    margin: 0 0 0.4rem;
+    max-width: 26em;
+    font-style: italic;
   }
 
-  .line {
-    display: block;
-    white-space: nowrap;
+  dl {
+    margin: 0;
+  }
+
+  dt {
+    margin-top: 1rem;
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* A four-pointed star either side of a stacked heading. */
+  dt::before,
+  dt::after {
+    content: "✦";
+    margin: 0 0.6em;
+    font-size: 0.6em;
+    vertical-align: 0.2em;
+  }
+
+  dd {
+    margin: 0;
   }
 
   b {
@@ -106,9 +148,78 @@ const lines = taperLines(
     font-weight: 600;
   }
 
+  .name {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 0.18em;
+  }
+
+  .name:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .note {
+    margin-inline-start: 0.3em;
+    color: var(--ink-faint);
+  }
+
+  .fonts {
+    margin: 0.1rem auto 0;
+    border-collapse: collapse;
+    font-size: 0.95em;
+  }
+
+  .fonts th {
+    padding: 0 0.7em 0 0;
+    color: var(--ink-faint);
+    font-style: italic;
+    font-weight: 400;
+    text-align: end;
+  }
+
+  .fonts td {
+    padding: 0;
+    text-align: start;
+  }
+
+  /* With room for two columns, the headings move into a column of their own. */
+  @container colophon (min-width: 32rem) {
+    dl {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      column-gap: 1.2rem;
+      text-align: start;
+    }
+
+    dt {
+      grid-column: 1;
+      margin-top: 0.75rem;
+      padding-top: 0.3em;
+      text-align: end;
+    }
+
+    dt::before,
+    dt::after {
+      content: none;
+    }
+
+    dd {
+      grid-column: 2;
+    }
+
+    dt + dd {
+      margin-top: 0.75rem;
+    }
+
+    .fonts {
+      margin: 0;
+    }
+  }
+
   /* The taper ends in a hanging pendant. */
   .apex {
-    margin-top: 1rem;
+    margin-top: 1.4rem;
   }
 
   @media (max-width: 760px) {

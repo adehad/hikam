@@ -12,12 +12,24 @@ export const SlugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const VERSE_END_SIGN = "۝";
 const ARABIC_INDIC_DIGITS = /[٠-٩]/;
 
+/** Verses of one surah, cited by a Qur'an quotation inside a sentence. */
+export const QuranRefSchema = z
+  .object({
+    surah: z.int().min(1).max(114),
+    ayahStart: z.int().min(1),
+    ayahEnd: z.int().min(1),
+  })
+  .refine((q) => q.ayahEnd >= q.ayahStart, { message: "ayahEnd is before ayahStart" });
+export type QuranRef = z.infer<typeof QuranRefSchema>;
+
 const MarkSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("bold") }),
   z.object({ type: z.literal("italic") }),
   z.object({ type: z.literal("arabic") }),
+  z.object({ type: z.literal("english") }),
   z.object({ type: z.literal("link"), attrs: z.looseObject({ href: z.string().max(2048) }) }),
   z.object({ type: z.literal("term"), attrs: z.object({ slug: SlugSchema }) }),
+  z.object({ type: z.literal("quran"), attrs: QuranRefSchema }),
 ]);
 export type DocMark = z.infer<typeof MarkSchema>;
 
@@ -116,6 +128,13 @@ export function quranVerses(doc: CommentaryDoc): QuranVerseAttrs[] {
   const verses: QuranVerseAttrs[] = [];
   for (const node of walkDoc(doc)) if (node.type === "quranVerse") verses.push(node.attrs);
   return verses;
+}
+
+/** The key of a passage in quran_references, such as "40:60" or "92:5-10". */
+export function quranReferenceId(q: QuranRef): string {
+  return q.ayahEnd === q.ayahStart
+    ? `${q.surah}:${q.ayahStart}`
+    : `${q.surah}:${q.ayahStart}-${q.ayahEnd}`;
 }
 
 function inlineText(nodes: DocInline[] | undefined): string {

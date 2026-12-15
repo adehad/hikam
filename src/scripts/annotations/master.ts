@@ -9,13 +9,16 @@ import {
   setEditTool,
   type EditTool,
 } from "../edit-mode.ts";
+import { workById } from "../../lib/commentary/works.ts";
 import { initBaseTextTools } from "./base-text.ts";
 import type { ComposerOptions } from "./composer.ts";
+import type { ProseOptions } from "./prose-composer.ts";
 import { initDraft } from "./draft.ts";
 import { icon, iconButton, type IconName } from "./icons.ts";
 import { isInlineEditing } from "./inline-edit.ts";
 import { trackKeyboardInset } from "./keyboard.ts";
 import { el, type AphorismPage } from "./page.ts";
+import { segmentMoves } from "./reorder.ts";
 import { initReviewFlag } from "./review.ts";
 import { initTranslatorNoteTools } from "./translator-note.ts";
 
@@ -38,6 +41,32 @@ export async function initMaster(page: AphorismPage): Promise<void> {
     if (isEditing() && !isInlineEditing()) void openComposer({ note });
   };
 
+  const openProse = async (options: ProseOptions) => {
+    const composer = await import("./prose-composer.ts");
+    composer.openProseComposer(page, options);
+  };
+  page.workActions = (workId) =>
+    isEditing()
+      ? [iconButton("plus", "Add prose", () => openProse({ workId }), "master-only")]
+      : [];
+  const moves = segmentMoves(page);
+  page.segmentActions = (segment) => {
+    if (!isEditing()) return [];
+    const actions = moves(segment);
+    if (segment.kind === "prose") {
+      actions.push(
+        iconButton(
+          "pencil",
+          "Edit prose",
+          () => openProse({ workId: segment.workId, segment }),
+          "master-only",
+        ),
+      );
+    }
+    return actions;
+  };
+  page.renderWorks();
+
   trackKeyboardInset();
   initToolSwitch(page);
   page.masterTools.append(hint());
@@ -47,6 +76,7 @@ export async function initMaster(page: AphorismPage): Promise<void> {
   initEmptyState(page);
   document.addEventListener(EDITING_EVENT, () => {
     if (page.openId !== null) page.openNote(page.openId, { focus: false });
+    page.renderWorks();
   });
   if (page.openId !== null) page.openNote(page.openId, { focus: false });
   await initReviewFlag(page);
@@ -105,9 +135,14 @@ function hint(): HTMLElement {
 /** The margin's prompt while an aphorism has no notes yet. */
 function initEmptyState(page: AphorismPage): void {
   const empty = el("div", "notes-empty master-only");
-  empty.innerHTML = `${icon("annotate", 20)}<p>No ḥawāshī yet. Select words in the Arabic or the English to write one.</p>`;
+  const message = el("p");
+  empty.innerHTML = icon("annotate", 20);
+  empty.append(message);
   page.panel.parentElement?.append(empty);
   const sync = () => {
+    const name = workById(page.noteWork)?.commentator.shortName;
+    const none = name === undefined ? "No ḥawāshī yet" : `No notes of ${name} yet`;
+    message.textContent = `${none}. Select words in the Arabic or the English to write one.`;
     empty.hidden = page.notes.length > 0;
   };
   const previous = page.onRender;

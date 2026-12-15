@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { CommentaryRecordSchema, ReviewResolutionRecordSchema } from "../../schema/commentary.ts";
+import { COMMENTARY_FILE_SCHEMA, commentaryFilePath, hikmahId } from "../commentary/files.ts";
+import { CommentaryFileSchema, ReviewResolutionRecordSchema } from "../../schema/commentary.ts";
 import { GlossaryFileSchema, type GlossaryTermInput } from "../../schema/glossary.ts";
 import { HikamFileSchema, type HikmahInput } from "../../schema/hikmah.ts";
 
@@ -16,10 +17,12 @@ export type D1Rows = {
   commentaries: Array<{
     id: string;
     hikmah_id: string;
-    anchors: string;
+    work_id: string;
+    position: number;
+    kind: string;
+    anchors: string | null;
     body: string;
     created_at: number;
-    updated_at: number;
   }>;
   resolutions: Array<{ id: string; resolution: string | null; resolved_at: number }>;
   /** The newest translator's note per aphorism; null where it was removed. */
@@ -34,7 +37,7 @@ export type RepoData = {
 
 /**
  * The data modules that carry the site's edits back into the repository, as
- * unformatted TypeScript keyed by path (run oxfmt on them). The output depends
+ * unformatted TypeScript or JSON keyed by path (run oxfmt on them). The output depends
  * only on the data, never on row order, so exporting twice changes nothing.
  * Every module is validated with its zod schema before it is returned.
  */
@@ -45,19 +48,7 @@ export function buildExport(rows: D1Rows, repo: RepoData): Record<string, string
   const glossaryTerms = mergeGlossary(repo.glossaryTerms, rows.glossary);
   GlossaryFileSchema.parse({ terms: glossaryTerms });
 
-  const commentaries = rows.commentaries
-    .map((r) => ({
-      id: r.id,
-      hikmahId: r.hikmah_id,
-      anchors: JSON.parse(r.anchors) as unknown,
-      body: JSON.parse(r.body) as unknown,
-      createdAt: r.created_at,
-      updatedAt: r.updated_at,
-    }))
-    .toSorted(
-      (a, b) => compare(a.hikmahId, b.hikmahId) || a.createdAt - b.createdAt || compare(a.id, b.id),
-    );
-  z.array(CommentaryRecordSchema).parse(commentaries);
+  const commentaryFiles = commentaryFilesFrom(rows.commentaries);
 
   const reviewResolutions = rows.resolutions
     .map((r) => ({ id: r.id, resolution: r.resolution, resolvedAt: r.resolved_at }))
@@ -73,15 +64,60 @@ export function buildExport(rows: D1Rows, repo: RepoData): Record<string, string
       'import type { GlossaryTermInput } from "../src/schema/glossary.ts";',
       [["glossaryTerms", glossaryTerms, "readonly GlossaryTermInput[]"]],
     ),
-    "data/commentaries.ts": module(
-      'import type { CommentaryRecordInput } from "../src/schema/commentary.ts";',
-      [["commentaries", commentaries, "readonly CommentaryRecordInput[]"]],
-    ),
+    ...commentaryFiles,
     "data/review-resolutions.ts": module(
       'import type { ReviewResolutionRecordInput } from "../src/schema/commentary.ts";',
       [["reviewResolutions", reviewResolutions, "readonly ReviewResolutionRecordInput[]"]],
     ),
   };
+}
+
+/**
+ * A file in data/commentaries/ for each work D1 holds segments of, replacing
+ * the repository's: D1 is seeded from these files, so it holds every segment
+ * of a work and what the site removed is gone. Positions are renumbered from
+ * zero in their order.
+ */
+function commentaryFilesFrom(rows: D1Rows["commentaries"]): Record<string, string> {
+  const works = new Map<string, Map<number, D1Rows["commentaries"]>>();
+  for (const row of rows) {
+    const aphorisms = works.get(row.work_id) ?? new Map<number, D1Rows["commentaries"]>();
+    const n = Number(row.hikmah_id.slice("hikmah-".length));
+    if (row.hikmah_id !== hikmahId(n))
+      throw new Error(`${row.id}: unknown aphorism ${row.hikmah_id}`);
+    aphorisms.set(n, [...(aphorisms.get(n) ?? []), row]);
+    works.set(row.work_id, aphorisms);
+  }
+  const files: Record<string, string> = {};
+  for (const [workId, aphorisms] of works) {
+    const file = {
+      $schema: COMMENTARY_FILE_SCHEMA,
+      workId,
+      aphorisms: Object.fromEntries(
+        [...aphorisms]
+          .toSorted(([a], [b]) => a - b)
+          .map(([n, segments]) => [
+            String(n),
+            segments
+              .toSorted(
+                (a, b) =>
+                  a.position - b.position || a.created_at - b.created_at || compare(a.id, b.id),
+              )
+              .map((r, position) => ({
+                id: r.id,
+                kind: r.kind,
+                position,
+                anchors: r.anchors === null ? null : JSON.parse(r.anchors),
+                body: JSON.parse(r.body),
+              })),
+          ]),
+      ),
+    };
+    // Validated, but written as built: the schema's output orders a segment's keys otherwise.
+    CommentaryFileSchema.parse(file);
+    files[commentaryFilePath(workId)] = `${JSON.stringify(file, null, 2)}\n`;
+  }
+  return files;
 }
 
 /** Code-unit order, so the result never depends on the machine's locale. */

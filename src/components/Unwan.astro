@@ -1,5 +1,6 @@
 ---
 import { ISLIMI } from "../lib/hikam/islimi.ts";
+import { SITE } from "../lib/site.ts";
 import Shamsa from "./Shamsa.astro";
 
 /**
@@ -56,7 +57,7 @@ const scroll = 94 / (ISLIMI.height * 2);
       <path class="line" d={cartouche} stroke-width=".55"></path>
     </g>
     <text class="title" x="300" y="81" text-anchor="middle" font-size="38" direction="rtl">
-      الحِكَم العَطائِيَّة
+      {SITE.titleArabic}
     </text>
     {[92, 508].map((x) => (
       <g transform={`translate(${x} 68)`}>

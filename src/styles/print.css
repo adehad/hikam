@@ -174,28 +174,35 @@ body.print-view {
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
+/*
+ * Clause lines, as on the aphorism page, but with a raised initial rather than
+ * a drop cap: a cap dropped below the first line's baseline is written to the
+ * PDF as a line of its own, so its text would read back as "S hould".
+ * The measure is in inches rather than ems, which --fit scales, so the ragged
+ * English starts at the same left edge on every sheet of a size.
+ */
 .b-english-text {
-  margin: 0.3em 0 0;
-  font-family: var(--font-display);
-  font-size: 1.4em;
-  font-weight: 500;
+  width: min(100%, 5.25in);
+  margin: 0.3em auto 0;
+  font-size: 1.2em;
   line-height: 1.45;
-  text-align: center;
+  text-indent: 1.5em hanging each-line;
   white-space: pre-line;
 }
 
-/*
- * A measure in inches rather than ems, which --fit scales, so the ragged
- * English starts at the same left edge on every sheet of a size.
- */
-.b-english-text.sense-lines {
-  width: min(100%, 5.25in);
-  margin-inline: auto;
-  font-family: var(--font-body);
-  font-size: 1.2em;
-  font-weight: 400;
-  text-align: start;
-  text-indent: 1.5em hanging each-line;
+.b-initial {
+  color: var(--rubric);
+  font-family: var(--font-display);
+  font-size: 2.2em;
+  font-weight: 700;
+  line-height: 0;
+  margin-inline-end: -0.03em;
+}
+
+/* Capitals whose arms overhang their foot open a gap after the raised initial. */
+.b-english-text:is([data-initial="T"], [data-initial="V"], [data-initial="W"], [data-initial="Y"])
+  .b-initial {
+  margin-inline-end: -0.1em;
 }
 
 /* ---------- Commentary highlights and notes ---------- */
@@ -305,6 +312,16 @@ body.print-view {
 
 .note-body p {
   margin: 0 0 0.4em;
+}
+
+.note-body blockquote {
+  margin: 0 0 0.4em;
+  padding-inline-start: 0.6em;
+  border-inline-start: 2px solid var(--gold);
+}
+
+.note-body blockquote p:last-child {
+  margin-bottom: 0;
 }
 
 /* The ḥāshiya's قوله and اهـ, as on the aphorism page. */

@@ -1,0 +1,75 @@
+---
+import Bibliography from "../components/Bibliography.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+import { SITE } from "../lib/site.ts";
+---
+
+<PageLayout
+  title={SITE.author}
+  titleArabic="ابن عطاء الله السكندري"
+  description={`The life of ${SITE.author} (${SITE.authorDates}), author of the Ḥikam.`}
+>
+  <p class="page-dates" slot="head">
+    Tāj al-Dīn Abū l-Faḍl Aḥmad b. Muḥammad b. ʿAbd al-Karīm b. ʿAṭāʾ Allāh al-Judhāmī al-Iskandarī
+    al-Shādhilī · d. 709/1309
+  </p>
+
+  <h2>Family and early training</h2>
+  <p>
+    Ibn ʿAṭāʾ Allāh was born in Alexandria in the middle of the seventh/thirteenth century; the
+    dates proposed for his birth range from about 650/1252 to 658/1260. His family belonged to the
+    Arab tribe of Judhām and had produced Mālikī jurists in Alexandria. His grandfather, ʿAbd
+    al-Karīm, was a jurist and opposed the Sufis of the city. Ibn ʿAṭāʾ Allāh studied jurisprudence,
+    ḥadīth, Arabic grammar and the principles of law with the Mālikī scholars of Alexandria, and in
+    his youth he shared his grandfather’s hostility to Sufism.
+  </p>
+  <h2>Abū l-ʿAbbās al-Mursī</h2>
+  <p>
+    The leading Sufi of Alexandria was Abū l-ʿAbbās al-Mursī (d. 686/1287), an Andalusian from
+    Murcia, the principal disciple of Abū l-Ḥasan al-Shādhilī (d. 656/1258) and his successor at the
+    head of the Shādhiliyya. Ibn ʿAṭāʾ Allāh disputed with al-Mursī’s followers before meeting him.
+    In <em>Laṭāʾif al-minan</em> he records that he went to al-Mursī in 674/1276 intending to test
+    him and left as his disciple. He remained in al-Mursī’s company for twelve years, until
+    al-Mursī’s death in 686/1287, and continued to teach law alongside the Sufi path. He became the
+    third master of the Shādhiliyya after al-Shādhilī and al-Mursī.
+  </p>
+  <h2>Cairo</h2>
+  <p>
+    Ibn ʿAṭāʾ Allāh moved to Cairo, where he preached at al-Azhar and taught Mālikī law at the
+    Manṣūriyya madrasa. His sermons and lessons drew large audiences. In 707/1308 he was among the
+    Sufis of Cairo who brought a complaint before the Mamluk authorities against Ibn Taymiyya (d.
+    728/1328), whose attacks on Ibn ʿArabī and on Sufi practices had provoked them.
+  </p>
+  <h2>Death</h2>
+  <p>
+    He died at the Manṣūriyya madrasa in Jumādā II 709/November 1309, about sixty years of age, and
+    was buried in the Qarāfa cemetery at the foot of al-Muqaṭṭam. His tomb is still visited. His
+    disciples included Dāwūd b. ʿUmar al-Bākhilī of Alexandria, a Mālikī jurist, through whom the
+    Shādhilī teaching passed to Muḥammad Wafāʾ and the Wafāʾiyya of Cairo.
+  </p>
+  <h2>Place in the Shādhiliyya</h2>
+  <p>
+    Neither al-Shādhilī nor al-Mursī wrote books. Ibn ʿAṭāʾ Allāh’s <em>Laṭāʾif al-minan</em> is the
+    principal source for their lives and sayings, and his own works are the first written statements
+    of Shādhilī teaching. The circulation of these works, above all the <em>Ḥikam</em>, carried the
+    Shādhiliyya across Egypt and the Maghrib, where it gave rise to many later branches.
+  </p>
+  <Bibliography
+    refs={[
+      { source: "ibn-ata-allah-lataif" },
+      { source: "ibn-hajar-durar" },
+      { source: "taftazani" },
+      { source: "nwyia-ibn-ata-allah" },
+      { source: "danner" },
+    ]}
+  />
+</PageLayout>
+
+<style>
+  .page-dates {
+    margin: 0.5rem auto 0;
+    max-width: 36rem;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+</style>

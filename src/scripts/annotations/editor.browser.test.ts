@@ -3,6 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { chromium, devices, type Browser, type Page } from "@playwright/test";
+import { clauseLines } from "../../lib/text/clauses.ts";
 
 /*
  * Loads the aphorism page scripts as the signed-in master, against an API
@@ -88,7 +89,8 @@ beforeAll(async () => {
         return json({ ar: null, en, translatorNote: api.note });
       }
       if (path === "/api/hikam/hikmah-004/commentaries") {
-        return json({ commentaries: api.commentaries });
+        const segments = api.commentaries;
+        return json({ works: segments.length > 0 ? [{ workId: "hawashi", segments }] : [] });
       }
       if (path === "/api/hikam/hikmah-004/review-questions") return json({ questions: [] });
       if (request.method !== "GET") {
@@ -104,12 +106,16 @@ beforeAll(async () => {
           return json({ note, changed: true }, 201);
         }
         if (path === "/api/commentaries") {
-          const input = body as { anchors: unknown; body: unknown };
+          const input = body as { workId: string; kind: string; anchors: unknown; body: unknown };
           api.commentaries.push({
             id: "note1",
             hikmahId: "hikmah-004",
+            workId: input.workId,
+            position: 0,
+            kind: input.kind,
             anchors: input.anchors,
             body: input.body,
+            bodyText: "",
             createdAt: 1,
             updatedAt: 1,
           });
@@ -181,7 +187,9 @@ async function wordPoint(page: Page, lang: "ar" | "en", word: string) {
   return page.evaluate(
     (target) => {
       const p = document.querySelector(`[data-anchor-lang="${target.lang}"]`)!;
-      const text = p.firstChild as Text;
+      const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      let text = walker.nextNode() as Text;
+      while (!text.data.includes(target.word)) text = walker.nextNode() as Text;
       const range = document.createRange();
       const at = text.data.indexOf(target.word);
       range.setStart(text, at + 1);
@@ -211,9 +219,19 @@ async function selectWord(
 ) {
   await page.evaluate(
     (target) => {
-      const text = document.querySelector(`[data-anchor-lang="${target.lang}"]`)!.firstChild!;
-      const at = (text as Text).data.indexOf(target.phrase);
-      document.getSelection()!.setBaseAndExtent(text, at + target.from, text, at + target.to);
+      const p = document.querySelector(`[data-anchor-lang="${target.lang}"]`)!;
+      const at = p.textContent!.indexOf(target.phrase);
+      // The phrase may run across the lines' text nodes.
+      const point = (offset: number): [Text, number] => {
+        const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode() as Text; ; node = walker.nextNode() as Text) {
+          if (offset <= node.data.length) return [node, offset];
+          offset -= node.data.length;
+        }
+      };
+      document
+        .getSelection()!
+        .setBaseAndExtent(...point(at + target.from), ...point(at + target.to));
     },
     { lang, phrase, from, to },
   );
@@ -286,19 +304,17 @@ test("a click on the English opens it for editing in place, and Ctrl+Enter saves
   expect(api.posts.at(-1)?.body).toMatchObject({ text: `${ENGLISH} Revised.` });
   await page.waitForFunction(
     (text) => document.querySelector('[data-anchor-lang="en"]')?.textContent === text,
-    `${ENGLISH} Revised.`,
+    clauseLines(`${ENGLISH} Revised.`),
   );
   await page.close();
 });
 
-test("Enter breaks the English into sense lines, which save and render as lines", async () => {
+test("Enter breaks the English into lines of the translator's, which replace the clause lines", async () => {
   const page = await open();
-  const figure = page.locator('[data-base="en"]');
-  expect(await figure.getAttribute("data-sense-lines")).toBeNull();
   await clickWord(page, "en", "planning");
   const field = page.locator(".inline-editor-field");
   await field.waitFor();
-  const at = ENGLISH.indexOf(" do not");
+  const at = ENGLISH.indexOf(" from planning");
   await field.evaluate((f: HTMLTextAreaElement, i) => f.setSelectionRange(i, i + 1), at);
   await field.press("Enter");
   await field.press("Control+Enter");
@@ -309,7 +325,6 @@ test("Enter breaks the English into sense lines, which save and render as lines"
     (text) => document.querySelector('[data-anchor-lang="en"]')?.textContent === text,
     lined,
   );
-  expect(await figure.getAttribute("data-sense-lines")).toBe("");
   await page.close();
 });
 
@@ -616,8 +631,9 @@ test("on a phone a closed bar leaves a pill that brings the bar and the draft ba
 
 test("on a phone a quote too long for the bar keeps its first and last words", async () => {
   const page = await open({ phone: true, tool: "annotate" });
-  await selectWord(page, "en", ENGLISH.slice(0, -1));
-  await draftIs(page, [ENGLISH.slice(0, -1)]);
+  const shown = clauseLines(ENGLISH).slice(0, -1);
+  await selectWord(page, "en", shown);
+  await draftIs(page, [shown]);
   expect(await page.locator('.draft-row[data-lang="en"] .draft-quote').textContent()).toBe(
     "Give … yourself",
   );

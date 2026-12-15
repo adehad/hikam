@@ -29,7 +29,7 @@ const { count, size, warnings } = await injectManifest({
   swDest: swPath,
   globDirectory: dist,
   globPatterns: [
-    "{index,glossary,about,offline}.html",
+    "{index,glossary,about,author,works,commentators,offline}.html",
     "_astro/*.{js,css}",
     "fonts/*.woff2",
     "*.{png,svg,ico,webmanifest}",

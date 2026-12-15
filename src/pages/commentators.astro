@@ -1,0 +1,139 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import Bibliography from "../components/Bibliography.astro";
+import Prose from "../components/Prose.astro";
+import SourceCitations from "../components/SourceCitations.astro";
+import {
+  LANGUAGE_NAMES,
+  bioAnchor,
+  commentators,
+  formatLifespan,
+} from "../lib/commentary/works.ts";
+import { SITE } from "../lib/site.ts";
+
+const byDeath = commentators().toSorted((a, b) => a.commentator.died.ah - b.commentator.died.ah);
+---
+
+<PageLayout
+  title="The commentators"
+  titleArabic="شُرّاح الحكم"
+  description={`The commentators on the Ḥikam of ${SITE.author}, and their commentaries.`}
+>
+  <nav class="page-toc" slot="head" aria-label="Commentators">
+    {byDeath.map(({ commentator, works }) => (
+      <a href={`#${bioAnchor(works[0]!)}`}>{commentator.name}</a>
+    ))}
+  </nav>
+
+  {byDeath.map(({ commentator, works }) => (
+    <section class="bio" id={bioAnchor(works[0]!)}>
+      <h2>
+        <span lang="ar" dir="rtl">
+          {commentator.nameArabic}
+        </span>
+        {commentator.name}
+        <span class="dates">{formatLifespan(commentator)}</span>
+      </h2>
+      {works.map((work, i) => (
+        <p class="bio-work" id={i === 0 ? undefined : bioAnchor(work)}>
+          <em>{work.title}</em>
+          <span lang="ar" dir="rtl">
+            {work.titleArabic}
+          </span>
+          <span class="bio-work-meta">
+            {LANGUAGE_NAMES[work.language]}
+            {work.translator && ` · translated by ${work.translator}`}
+            {!work.available && " · in preparation"}
+          </span>
+          {work.sourceNote && (
+            <span class="bio-work-source">
+              <Prose text={work.sourceNote} />
+            </span>
+          )}
+        </p>
+      ))}
+      {commentator.bio.map((paragraph) => (
+        <p>
+          <Prose text={paragraph} />
+        </p>
+      ))}
+      <SourceCitations refs={commentator.bioSources} />
+    </section>
+  ))}
+
+  <Bibliography refs={byDeath.flatMap(({ commentator }) => commentator.bioSources)} />
+</PageLayout>
+
+<style>
+  .page-toc {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .page-toc a {
+    padding: 0.2rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .page-toc a:hover {
+      border-color: var(--gold);
+      color: var(--rubric);
+    }
+  }
+
+  .bio {
+    scroll-margin-top: calc(var(--topbar-height) + 1rem);
+  }
+
+  .bio + .bio {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .dates {
+    margin-inline-start: 0.5rem;
+    color: var(--ink-faint);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .bio-work {
+    scroll-margin-top: calc(var(--topbar-height) + 1rem);
+    margin: 0 0 1rem;
+    padding-inline-start: 0.9rem;
+    border-inline-start: 3px solid var(--gold);
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .bio-work [lang="ar"] {
+    display: block;
+    font-size: 1.1rem;
+    text-align: start;
+  }
+
+  .bio-work-meta {
+    display: block;
+    color: var(--ink-faint);
+    font-size: 0.88rem;
+  }
+
+  .bio-work-source {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--ink-faint);
+    font-size: 0.88rem;
+    font-style: italic;
+  }
+</style>

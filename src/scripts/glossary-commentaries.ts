@@ -1,4 +1,5 @@
 import { GlossaryResponseSchema, api, type GlossaryEntry } from "../lib/api-client.ts";
+import { HAWASHI } from "../lib/commentary/works.ts";
 
 /**
  * The glossary page is built from the repository; commentaries live in D1.
@@ -57,7 +58,8 @@ function backlinks(links: GlossaryEntry["backlinks"]): HTMLElement {
   links.forEach((link, i) => {
     const number = Number(link.hikmahId.replace("hikmah-", ""));
     const a = document.createElement("a");
-    a.href = `/hikam/${number}#note-${link.commentaryId}`;
+    const fragment = link.workId === HAWASHI ? "note" : "segment";
+    a.href = `/hikam/${number}#${fragment}-${link.commentaryId}`;
     a.textContent = String(number);
     if (i > 0) dd.append(", ");
     dd.append(a);

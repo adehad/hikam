@@ -38,7 +38,8 @@
 }
 
 ::highlight(note-active) {
-  background-color: var(--gold-wash-strong);
+  background-color: var(--selected-bg);
+  color: var(--selected-ink);
 }
 
 ::highlight(note-draft) {
@@ -184,10 +185,19 @@
   line-height: 1.6;
 }
 
-.h-body blockquote {
+/* Set off like the words a note comments on: a gilt rule at the start. */
+.h-body blockquote,
+.commentary blockquote {
   margin: 0 0 0.75rem;
-  padding-inline-start: 0.75rem;
-  border-inline-start: 2px solid var(--rule);
+  padding-block: 0.1rem;
+  padding-inline: 0.9rem 0;
+  border-inline-start: 3px solid var(--gold);
+  color: var(--ink-soft);
+}
+
+.h-body blockquote > :last-child,
+.commentary blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 .term {
@@ -203,6 +213,18 @@
   font-size: 0.62em;
   font-style: normal;
   vertical-align: super;
+}
+
+/* A Qur'an quotation inside a sentence, or in English the citation after one. */
+.quran-quote {
+  color: var(--lapis);
+  text-decoration: underline dotted var(--gold);
+  text-underline-offset: 0.3em;
+}
+
+.quran-quote:lang(ar) {
+  color: var(--ink);
+  font-family: var(--font-quran);
 }
 
 .ayah {
@@ -432,6 +454,12 @@
   text-transform: uppercase;
 }
 
+.note-index .print-title {
+  display: none;
+  text-transform: none;
+  font-style: italic;
+}
+
 .note-index ol,
 .other-notes {
   margin: 0;
@@ -585,4 +613,30 @@
 /* Scoped styles set display on these; the hidden attribute must still win. */
 .folio [hidden] {
   display: none !important;
+}
+
+/* The translator's note is on the English, which the Arabic reading view leaves out. */
+:root[data-view="ar"] :is([data-translator-note], [data-translator-note-open]) {
+  display: none;
+}
+
+/*
+ * A printed aphorism keeps its highlights and the list of its notes; the open
+ * note, its leader line and the reader's buttons stay on screen.
+ */
+@media print {
+  .hashiya,
+  .leader,
+  .translator-note-open,
+  .master-tools {
+    display: none !important;
+  }
+
+  .note-index h2 {
+    break-after: avoid;
+  }
+
+  .note-index .print-title {
+    display: inline;
+  }
 }

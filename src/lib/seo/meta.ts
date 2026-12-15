@@ -1,8 +1,8 @@
 import { preview } from "../hikam/data.ts";
+import { SITE } from "../site.ts";
 
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
-export const SITE_NAME = "al-Ḥikam";
 export const SITE_IMAGE_PATH = "/og/site.jpg";
 const DESCRIPTION_LENGTH = 200;
 
@@ -41,7 +41,7 @@ export function buildMeta(page: PageMeta, origin: string): { canonical: string; 
   const canonical = absoluteUrl(pagePath(page.path), origin);
   const tags: MetaTag[] = [
     { property: "og:type", content: "website" },
-    { property: "og:site_name", content: SITE_NAME },
+    { property: "og:site_name", content: SITE.title },
     { property: "og:title", content: page.title },
     ...(page.description ? [{ property: "og:description", content: page.description }] : []),
     { property: "og:url", content: canonical },

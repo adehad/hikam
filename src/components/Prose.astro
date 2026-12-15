@@ -1,0 +1,11 @@
+---
+import { proseParts } from "../lib/text/prose.ts";
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+{proseParts(text).map((part) => (part.italic ? <em>{part.text}</em> : part.text))}

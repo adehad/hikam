@@ -1,8 +1,15 @@
-import { Mark, Node, mergeAttributes } from "@tiptap/core";
+import { Extension, Mark, Node, mergeAttributes } from "@tiptap/core";
+import type { Node as PMNode } from "@tiptap/pm/model";
+import { Plugin } from "@tiptap/pm/state";
+import { Decoration, DecorationSet } from "@tiptap/pm/view";
 import { StarterKit } from "@tiptap/starter-kit";
-import { QuranVerseAttrsSchema, type QuranVerseAttrs } from "../../schema/commentary-doc.ts";
-import { renderQuranVerse } from "../../lib/quran/verse.ts";
-import { safeHref } from "../../lib/commentary/render.ts";
+import {
+  QuranVerseAttrsSchema,
+  type QuranRef,
+  type QuranVerseAttrs,
+} from "../../schema/commentary-doc.ts";
+import { renderQuranVerse, verseCitation } from "../../lib/quran/verse.ts";
+import { AUTO_DIR_NODES, safeHref } from "../../lib/commentary/render.ts";
 
 /** An Arabic run inside English commentary, so it shapes and orders right to left. */
 export const ArabicMark = Mark.create({
@@ -11,6 +18,17 @@ export const ArabicMark = Mark.create({
   renderHTML: ({ HTMLAttributes }) => [
     "span",
     mergeAttributes(HTMLAttributes, { lang: "ar", dir: "rtl" }),
+    0,
+  ],
+});
+
+/** An English run inside Arabic commentary, so it orders left to right. */
+export const EnglishMark = Mark.create({
+  name: "english",
+  parseHTML: () => [{ tag: 'span[lang="en"]' }],
+  renderHTML: ({ HTMLAttributes }) => [
+    "span",
+    mergeAttributes(HTMLAttributes, { lang: "en", dir: "ltr" }),
     0,
   ],
 });
@@ -36,6 +54,34 @@ export const TermMark = Mark.create({
     0,
   ],
 });
+
+/** A Qur'an quotation inside a sentence, linked to the verses it cites. */
+export const QuranMark = Mark.create({
+  name: "quran",
+  inclusive: false,
+  addAttributes: () => ({
+    surah: quranRefAttribute("surah", "data-surah"),
+    ayahStart: quranRefAttribute("ayahStart", "data-ayah-start"),
+    ayahEnd: quranRefAttribute("ayahEnd", "data-ayah-end"),
+  }),
+  parseHTML: () => [{ tag: "a[data-surah]" }],
+  renderHTML: ({ mark, HTMLAttributes }) => {
+    const cite = verseCitation(mark.attrs as QuranRef);
+    return [
+      "a",
+      mergeAttributes(HTMLAttributes, { class: "quran-quote", href: cite.href, title: cite.label }),
+      0,
+    ];
+  },
+});
+
+function quranRefAttribute(attr: keyof QuranRef, htmlName: string) {
+  return {
+    default: 1,
+    parseHTML: (element: HTMLElement) => Number(element.getAttribute(htmlName)),
+    renderHTML: (attrs: Record<string, unknown>) => ({ [htmlName]: String(attrs[attr]) }),
+  };
+}
 
 /** A Qur'an passage, shown exactly as the reader renders it. */
 export const QuranVerseNode = Node.create({
@@ -74,6 +120,30 @@ export const QuranVerseNode = Node.create({
     },
 });
 
+/** Gives blocks `dir="auto"` while typing, by the rule renderDoc applies to the saved text. */
+export const AutoDirection = Extension.create({
+  name: "autoDirection",
+  addProseMirrorPlugins: () => [
+    new Plugin({
+      props: {
+        decorations: ({ doc }) => DecorationSet.create(doc, autoDirDecorations(doc)),
+      },
+    }),
+  ],
+});
+
+function autoDirDecorations(doc: PMNode): Decoration[] {
+  const decorations: Decoration[] = [];
+  doc.descendants((node, pos) => {
+    if (!AUTO_DIR_NODES.has(node.type.name)) return true;
+    if (node.textContent.trim() !== "") {
+      decorations.push(Decoration.node(pos, pos + node.nodeSize, { dir: "auto" }));
+    }
+    return false;
+  });
+  return decorations;
+}
+
 export const commentaryExtensions = [
   StarterKit.configure({
     heading: false,
@@ -90,6 +160,9 @@ export const commentaryExtensions = [
     },
   }),
   ArabicMark,
+  EnglishMark,
   TermMark,
+  QuranMark,
   QuranVerseNode,
+  AutoDirection,
 ];

@@ -1,0 +1,184 @@
+---
+const views = [
+  { value: "ar", label: "العربية", lang: "ar" },
+  { value: "both", label: "Both", lang: "en" },
+  { value: "en", label: "English", lang: "en" },
+] as const;
+const commentary = [
+  { value: "on", label: "Shown" },
+  { value: "off", label: "Hidden" },
+] as const;
+---
+
+<button
+  type="button"
+  class="icon-button settings-toggle"
+  popovertarget="settings"
+  aria-label="Reading settings"
+  data-tip="Reading settings"
+  data-tip-align="end"
+>
+  <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+      <rect x="5" y="5" width="12" height="12"></rect>
+      <rect x="5" y="5" width="12" height="12" transform="rotate(45 11 11)"></rect>
+      <circle cx="11" cy="11" r="2.6"></circle>
+    </g>
+  </svg>
+</button>
+
+<div id="settings" class="settings" popover role="dialog" aria-label="Reading settings">
+  <form class="settings-body" data-settings>
+    <fieldset class="settings-view">
+      <legend>Show the aphorisms in</legend>
+      <div class="segmented">
+        {views.map((view) => (
+          <label>
+            <input type="radio" name="view" value={view.value} />
+            <span lang={view.lang}>{view.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset class="settings-view">
+      <legend>Commentaries</legend>
+      <div class="segmented">
+        {commentary.map((choice) => (
+          <label>
+            <input type="radio" name="commentary" value={choice.value} />
+            <span>{choice.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  </form>
+</div>
+
+<script>
+  import { initSettings } from "../scripts/settings.ts";
+  initSettings();
+</script>
+
+<style>
+  .settings {
+    width: 17rem;
+    padding: 0;
+    border: 1px solid var(--gold);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  /*
+   * The arabesque frame: a band of linked outline eight-pointed stars, masked
+   * out of a gold fill so it takes the theme.
+   */
+  .settings::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 14px;
+    background: var(--gold);
+    pointer-events: none;
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cg fill='none' stroke='%23000' stroke-width='0.9'%3E%3Cpath d='M3.2 3.2h7.6v7.6H3.2zM7 1.6 12.4 7 7 12.4 1.6 7z'/%3E%3Cpath d='M0 7h1.6M12.4 7H14M7 0v1.6M7 12.4V14'/%3E%3C/g%3E%3Ccircle cx='7' cy='7' r='1.1'/%3E%3C/svg%3E")
+        0 0 / 14px 14px round,
+      linear-gradient(#000 0 0) content-box;
+    mask-composite: subtract;
+  }
+
+  .settings-body {
+    margin: 15px;
+    padding: 0.9rem 1rem 1rem;
+    border: 1px solid var(--gold);
+  }
+
+  /* Hangs under the cog, kept on screen by flipping toward the start edge. */
+  @supports (position-area: block-end) {
+    .settings {
+      inset: auto;
+      margin: 0.4rem 0 0;
+      position-area: block-end span-inline-start;
+      position-try-fallbacks: flip-inline;
+    }
+  }
+
+  /* The cog sits nearly at the screen edge on a phone, so the popover keeps its own inset. */
+  @media (max-width: 760px) {
+    .settings {
+      position-area: none;
+      inset: calc(var(--topbar-height) + 0.25rem) 8px auto auto;
+      max-width: calc(100vw - 16px);
+      margin: 0;
+    }
+  }
+
+  .settings-view {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .settings-view + .settings-view {
+    margin-top: 0.9rem;
+  }
+
+  .settings-view legend {
+    margin-bottom: 0.45rem;
+    padding: 0;
+    color: var(--rubric);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .segmented {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+
+  .segmented label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+
+  .segmented label + label {
+    border-inline-start: 1px solid var(--rule);
+  }
+
+  .segmented input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .segmented [lang="ar"] {
+    font-size: 1.1rem;
+  }
+
+  .segmented label:has(:checked) {
+    background: var(--selected-bg);
+    color: var(--selected-ink);
+    box-shadow: inset 0 -2px 0 var(--selected-edge);
+  }
+
+  .segmented label:has(:focus-visible) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+
+  @media (hover: hover) {
+    .segmented label:hover {
+      color: var(--rubric);
+    }
+  }
+</style>

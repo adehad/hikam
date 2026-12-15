@@ -1,15 +1,18 @@
 # Hikam
 
-The Hikam (aphorisms) of Ibn ʿAṭāʾillāh al-Iskandarī, with Arabic and English side by side and a commentary layer.
+_Al-Ḥikam al-ʿAṭāʾiyya_ (الحِكَم العَطائِيّة), The Book of Wisdom: the aphorisms of Ibn ʿAṭāʾ Allāh al-Iskandarī (d. 709/1309), with Arabic and English side by side and a commentary layer. The title and author are `SITE` in `src/lib/site.ts`.
 
-| Part             | Where                      | What                                                                                   |
-| ---------------- | -------------------------- | -------------------------------------------------------------------------------------- |
-| Base text        | `data/hikam.ts`            | One entry per aphorism: Arabic, English and the glossary terms its translation uses    |
-| Glossary         | `data/glossary.ts`         | Terms with Arabic, transliteration, rendering and note                                 |
-| Review questions | `data/review-questions.ts` | Open questions for the translator, keyed by aphorism number                            |
-| Qur'an text      | `data/quran/`              | KFGQPC Hafs data, split per surah into `public/quran/` at build                        |
-| Site             | `src/`                     | Static Astro site: index, `/hikam/[n]`, `/glossary`, `/about`, `/export`, `/edit`      |
-| API              | `worker/`                  | Cloudflare Worker (Hono) over D1: commentaries, base-text revisions, glossary, sign-in |
+| Part             | Where                      | What                                                                                                                        |
+| ---------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Base text        | `data/hikam.ts`            | One entry per aphorism: Arabic, English and the glossary terms its translation uses                                         |
+| Glossary         | `data/glossary.ts`         | Terms with Arabic, transliteration, rendering and note                                                                      |
+| Review questions | `data/review-questions.ts` | Open questions for the translator, keyed by aphorism number                                                                 |
+| Commentary works | `data/commentary-works.ts` | Each commentary on the Ḥikam and its commentator                                                                            |
+| Commentary text  | `data/commentaries/`       | Each work's segments, one JSON file per work, seeded into D1 and exported back from it                                      |
+| Sources          | `data/sources.ts`          | Works cited on the Author, Works and Commentators pages, each listed once                                                   |
+| Qur'an text      | `data/quran/`              | KFGQPC Hafs data, split per surah into `public/quran/` at build                                                             |
+| Site             | `src/`                     | Static Astro site: index, `/hikam/[n]`, `/glossary`, `/about`, `/export`, `/edit`, and `/author`, `/works`, `/commentators` |
+| API              | `worker/`                  | Cloudflare Worker (Hono) over D1: commentaries, base-text revisions, glossary, sign-in                                      |
 
 One Worker serves both: static files from `dist/`, and everything under `/api/*`. The site installs as an app and keeps the aphorisms a reader has opened available offline.
 
@@ -53,7 +56,7 @@ bun run dev:worker     # cf dev: the built site and the API on http://localhost:
 
 The Worker is its own package in `worker/`, configured by `worker/cloudflare.config.ts`. cf builds it with the Cloudflare Vite plugin (`worker/vite.config.ts`), which takes the Astro build in `dist/` as the static assets, so run `bun run build` first. The database IDs are in `worker/d1.ts`.
 
-Prepare the local D1 before using the API locally: apply the migrations, store a password, and seed the glossary and review questions.
+Prepare the local D1 before using the API locally: apply the migrations, store a password, and seed the glossary, review questions and commentaries.
 
 ```sh
 bun run migrate --local
@@ -103,13 +106,17 @@ uv run scripts/render_pages.py "<pdf>" out/pages 1 30 51
 
 ### English
 
-Each entry's `english` records its translator, an optional translator's note, and the glossary terms it renders. The translator's note is shown in the margin of the aphorism page, and in the bottom sheet on a phone. A revision on the site replaces the text; whatever is there stands.
+Each entry's `english` records its translator, an optional translator's note, and the glossary terms it renders. The English is set in clause lines under a drop cap: the translator's own line breaks where the text has any, otherwise a break after each clause (`clauseLines` in `src/lib/text/clauses.ts`). The translator's note is shown in the margin of the aphorism page, and in the bottom sheet on a phone. A revision on the site replaces the text; whatever is there stands.
 
 ### Translation review
 
 The translator reviews the English in the Cloudflare D1 database through the editor. An export script then writes his changes back into `data/hikam.ts` and `data/glossary.ts`. The repository stays the source of truth for the published site. See [Editing on the site](#editing-on-the-site).
 
 `data/review-questions.ts` holds his open questions, each with options whose first is the current English. Questions on one aphorism are seeded into D1 and shown on that aphorism's page. Questions about the whole translation (`general`) are not on the site; they go in the pull request description. `bun run review-doc` writes all of them as `docs/translation-review.md`.
+
+### Commentary works
+
+`data/commentary-works.ts` lists the commentaries on the Ḥikam: each work's title, language, translator, source and availability, and its commentator's dates and biography (`*words*` in its prose are italic). A work's `sourceNote` is shown under it on `/commentators`; a note on the text of one aphorism goes in `aphorismNotes`, keyed by its number, and the panel shows it at the foot of the work on that aphorism. A work still being prepared has `available: false`, and one the site has on only some aphorisms so far gives them as its `coverage`; on the others the panel says it is not yet prepared. A work's `muqaddima`, its commentator's introduction, is offered on the first aphorism. The commentary text is stored in D1 as segments of a work, keyed by the work's `id`, and kept in the repository as `data/commentaries/<id>.json` (`schemas/commentary.schema.json`): each aphorism's segments in order, with the ids that `#segment-` links use. `/commentators` shows the biographies, `/works` the author's own works, and `/author` his life; the sidebar links all three. `data/sources.ts` lists the works these pages cite, once each: a biography cites them by id with an optional locator such as a volume and page, as a short linked citation, and each page ends with a list of the sources it cites.
 
 ### Glossary
 
@@ -137,7 +144,9 @@ Edit mode has two tools, used one at a time, so a press on the text means one th
 | Annotate                   | With Annotate, select words in the Arabic or the English (a double-click or a long press selects one word). The selection becomes a draft: it snaps to whole words, stays drawn once the selection clears, and a bar docked at the foot of the screen shows it.                                                                                                                                                                                                                                                         |
 | Shape the draft            | A later selection asks whether to Replace or Add; on a touch screen, with the bar open, a tap on a word offers that word the same way. Replace swaps the span in that language, or starts the draft again when that language has none. Add pairs a selection in the other language (a synced pair), or widens the span to cover both in the same one. The plus and minus beside each span add or drop a word at that end; an Arabic word moves with its ḥarakāt. A pair's span that is down to one word can be removed. |
 | Write the ḥāshiya          | Write opens the commentary editor on the draft's spans; cancelling it returns to the draft. Discard drops the draft. Escape or the cross closes the bar and keeps the draft; a pill at the foot of the screen, or a click on the draft, brings the bar back.                                                                                                                                                                                                                                                            |
-| Edit a ḥāshiya             | Open it and click its text, or its pencil. The commentary editor is Tiptap: bold, italic, links, Arabic runs, glossary terms (pick one or create it inline) and Qur'an verses.                                                                                                                                                                                                                                                                                                                                          |
+| Edit a ḥāshiya             | Open it and click its text, or its pencil. The commentary editor is Tiptap: bold, italic, links, Arabic and English runs, glossary terms (pick one or create it inline), quotations and Qur'an verses. Each paragraph, quotation or list item runs in the direction of its own first words, and one in the other language than its work's is marked with its language.                                                                                                                                                  |
+| Notes of a commentary work | Open the commentary panel on a work in the "notes on the words" layout: Annotate then writes that work's notes, which open and edit as ḥawāshī do.                                                                                                                                                                                                                                                                                                                                                                      |
+| A work's prose             | In the commentary panel, the plus under a work's segments adds prose after its last, and the pencil on a prose segment edits or deletes it, in the same editor. In the full prose layout the arrows on each segment move it up or down; the move shows at once, and if it cannot be saved the order goes back with the reason beside the segment.                                                                                                                                                                       |
 | Answer review questions    | The flag above the text lists the open questions on the aphorism; each can be resolved with a note, or reopened.                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 Every editor saves with the check button or Ctrl+Enter (⌘↵ on a Mac), and the translator's note also with Enter. Escape or the cross cancels; with unsaved changes it asks for a second press. Editor controls are icons, each named for screen readers and with a tooltip.
@@ -146,21 +155,23 @@ The layout renders the editor controls hidden on every page: `edit-mode.ts` bind
 
 ### How it is stored
 
+- Every commentary row is a segment of one work (`work_id`): a work in `data/commentary-works.ts`, or `hawashi`, the site's own ḥawāshī shown in the margin (`HAWASHI` in `src/lib/commentary/works.ts`). A segment is a `note` anchored to words of the aphorism or, outside the ḥawāshī, `prose` with no anchors, and its `position` orders the work's segments on the aphorism. `GET /api/hikam/:id/commentaries` returns them grouped by work, each work's in position order; a segment posted without a position goes after the work's last. `PUT /api/hikam/:id/commentaries/:workId/order` takes every one of a work's segment ids on the aphorism, in their new order, and renumbers them in one batch.
 - Commentaries keep the editor document as JSON. The server derives the plain text, the glossary links and the Qur'an references from it, and rejects any node or mark the editor does not offer. The reader renders the document to HTML through a whitelist that escapes every text and attribute (`src/lib/commentary/render.ts`).
 - The newest base-text revision for an aphorism and language replaces the repository text on the page. Anchors re-attach by quote, so notes survive rewording; a note whose quote is gone is listed as "text changed".
 - Translator's notes are revisions too (`translator_note_revisions`): the newest per aphorism replaces the repository note, and a blank one removes it. `GET /api/hikam/:id/text` returns it as `translatorNote`; `PUT /api/hikam/:id/translator-note` saves one.
-- Each deploy seeds the glossary and review questions from `data/`. A seed updates the wording but keeps resolutions, and keeps glossary terms edited on the site.
+- Each deploy seeds the glossary, review questions and commentaries from `data/`. A seed updates the wording but keeps resolutions, and keeps glossary terms edited on the site. It adds a work's segments on an aphorism only where D1 has none of that work's, so the site's edits stand.
+- A Qur'an quotation inside a sentence carries a `quran` mark with its surah and verses, and links to them on quran.com; a verse node, by contrast, holds the verses' own text.
 
 ### Export
 
 `bun run export:d1 --remote` (or `--local`, and `--preview` for the preview database) reads D1 through `cf d1 raw` and rewrites the data modules:
 
-| Module                       | Receives                                               |
-| ---------------------------- | ------------------------------------------------------ |
-| `data/hikam.ts`              | The newest revision of each text and translator's note |
-| `data/glossary.ts`           | Terms created or edited on the site, by slug           |
-| `data/commentaries.ts`       | Every commentary, by aphorism and creation time        |
-| `data/review-resolutions.ts` | Resolved review questions, by id                       |
+| Module                        | Receives                                                                          |
+| ----------------------------- | --------------------------------------------------------------------------------- |
+| `data/hikam.ts`               | The newest revision of each text and translator's note                            |
+| `data/glossary.ts`            | Terms created or edited on the site, by slug                                      |
+| `data/commentaries/<id>.json` | Every segment of each work D1 holds, by aphorism and position, replacing the file |
+| `data/review-resolutions.ts`  | Resolved review questions, by id                                                  |
 
 Every module is validated with its zod schema before anything is written, then formatted with oxfmt. The output depends only on the data, so running the export twice changes nothing. Review the diff and commit it like any other change.
 
@@ -185,7 +196,7 @@ Its colours are the `--s-*` tokens in `src/styles/tokens.css`, so it follows the
 
 ## Print and PDF
 
-`/export` picks the aphorisms (`12`, `1-12`, `3, 6, 21, 46` or `all`; a list keeps its order), the format, the theme and whether to include the commentaries and the translator's notes. On an aphorism page the export icon in the top bar opens it with that aphorism chosen. The form opens `/export/print`, which lays out one sheet per aphorism for the browser's print dialog, where Save as PDF gives the file.
+`/export` picks the aphorisms (`12`, `1-12`, `3, 6, 21, 46` or `all`; a list keeps its order), the format, the theme and whether to include the ḥawāshī and the translator's notes. The commentary works are not printed on the sheets. On an aphorism page the export icon in the top bar opens it with that aphorism chosen. The form opens `/export/print`, which lays out one sheet per aphorism for the browser's print dialog, where Save as PDF gives the file.
 
 | Format     | Sheet                  |
 | ---------- | ---------------------- |
@@ -193,7 +204,7 @@ Its colours are the `--s-*` tokens in `src/styles/tokens.css`, so it follows the
 | Slide 16:9 | 13.333 × 7.5 in        |
 | A4 page    | 210 × 297 mm, portrait |
 
-- The print view takes the newest site revision of each text, as the aphorism pages do, and the commentaries from the API.
+- The print view takes the newest site revision of each text, as the aphorism pages do, and the ḥawāshī from the API.
 - Type is scaled down until a sheet fits. Notes that do not fit beside the aphorism flow onto continuation sheets, and a long note splits between paragraphs.
 - `src/scripts/print/sheets.ts` does the layout and `src/styles/print.css` the look. The headpiece is the site's `src/components/Headpiece.astro`, rendered once per aphorism into a `<template>` on the print page.
 
@@ -205,6 +216,8 @@ bun run export:pdf -- --set 1-12 --size 4:3 --theme dark [--annotations] [--note
 
 It serves `dist/` locally, prints the view with headless Chromium at the CSS page size, and writes to `exports/`. Site revisions and commentaries come from `--api`: the deployed site, or `http://localhost:8787` from `bun run dev:worker`. Without it the repository text is used and `--annotations` is refused. It fails if any sheet still clips its text.
 
+Printing a page of the site from the browser gives the page alone, on light paper in either theme: the top bar, sidebar, settings, book icon and panel controls stay on screen, as do the open margin note and its leader line. An open commentary panel prints its work in full prose under the work's name, notes included, and the list of notes on the text is headed with the work they belong to. The rules are the `@media print` blocks beside each component's screen styles.
+
 ### Arabic in the PDF
 
 Chromium writes each shaped cluster (a letter with its harakat) with its Unicode in logical order as `/ActualText`, inside `/ReversedChars` runs in visual order. General extractors (MuPDF, Poppler, Xpdf) reorder the glyphs by position and misplace the marks, so `scripts/pdf_text.py` reads the content stream as the PDF specification defines those markers. `src/scripts/print/sheets.pdf.test.ts` prints sheets and checks that their Arabic reads back unchanged after NFC.
@@ -212,6 +225,21 @@ Chromium writes each shaped cluster (a letter with its harakat) with its Unicode
 ```sh
 uv run scripts/pdf_text.py exports/hikam-1_12-4x3-dark.pdf
 ```
+
+## Reading settings
+
+The eight-pointed-star cog beside the theme button opens the reading settings: the aphorisms in Arabic, English or both. It also hides or shows the commentaries. The choices are kept in `localStorage` (keys in `src/lib/ui-state.ts`) and applied by the layout's inline script before first paint, as the theme is; `src/scripts/settings.ts` runs the popover.
+
+## Commentaries
+
+The book icon at the foot of an aphorism opens its commentary panel (`src/components/CommentaryPanel.astro`, run by `src/scripts/commentary.ts`) under the folio:
+
+- **Choosing a work.** The button in the panel's bar names the chosen work and opens a menu of the available works of `data/commentary-works.ts`; works still in preparation are only on `/works` and `/commentators`. The search box at the top of the menu matches commentator names and work titles in either script, with the search fold, and the arrow keys, Enter and Escape work the menu from it. The filter menu limits the menu by language.
+- **Searching the text.** The search lists the works it matches, tagging any the language filter hides; choosing one lifts the filter. When no work matches, or after "Search the commentaries for …", it lists the passages of this aphorism's commentaries that hold every word of the search, in the works the reading view shows, and goes back to works when no passage matches. Choosing a passage opens it in the current layout and keeps the search: a chip beside the work's button gives the words and their count, every match in the shown work's commentary is marked, on the page and in the margin, whichever work is chosen, the chip reopens the menu with the search, and its × clears it. The marks come from `src/lib/search/hits.ts`, which maps the folded text back to the original characters, one text node at a time, so a word split by inline markup is not found.
+- **Notes on the words.** The work's notes take the place of the ḥawāshī on the text and in the margin, and open as ḥawāshī do; its prose is listed in the panel.
+- **Full prose.** Every segment in order, each note led by the words it comments on.
+
+The panel's state (open, work and layout) carries from one aphorism to the next. A link to `#segment-<id>` opens the panel at that segment; the glossary links commentaries of the works that way.
 
 ## Search
 
@@ -226,12 +254,12 @@ uv run scripts/pdf_text.py exports/hikam-1_12-4x3-dark.pdf
 
 `sw/sw.ts` is the service worker. `scripts/build-sw.ts` bundles it into `dist/sw.js` at the end of `bun run build` and injects the precache list with Workbox:
 
-| What                                                               | How it is cached                                            |
-| ------------------------------------------------------------------ | ----------------------------------------------------------- |
-| Home, glossary, about, offline page, scripts, styles, fonts, icons | Precached at install                                        |
-| Aphorism pages                                                     | On first read; network first, the cached copy offline       |
-| Search index, Qur'an files                                         | On first use; served from the cache and refreshed behind it |
-| Any other page, offline                                            | The offline page                                            |
+| What                                                                                            | How it is cached                                            |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Home, glossary, about, author, works, commentators, offline page, scripts, styles, fonts, icons | Precached at install                                        |
+| Aphorism pages                                                                                  | On first read; network first, the cached copy offline       |
+| Search index, Qur'an files                                                                      | On first use; served from the cache and refreshed behind it |
+| Any other page, offline                                                                         | The offline page                                            |
 
 The API is never cached, so commentaries need a connection.
 
@@ -249,7 +277,7 @@ Every page carries Open Graph and Twitter card tags, written by `src/components/
 
 ## Deployment
 
-`.github/workflows/deploy.yml` runs on every push. Both paths run the CI gates, build, apply the D1 migrations, store the master password hash, and seed the glossary and review questions.
+`.github/workflows/deploy.yml` runs on every push. Both paths run the CI gates, build, apply the D1 migrations, store the master password hash, and seed the glossary, review questions and commentaries.
 
 | Branch    | Deploys                                                                                                     | Database        | Notice                                         |
 | --------- | ----------------------------------------------------------------------------------------------------------- | --------------- | ---------------------------------------------- |
