@@ -4,10 +4,10 @@ ci:
 
 repos:
   - repo: https://github.com/oxc-project/mirrors-oxfmt
-    rev: v0.82.0
+    rev: v0.83.0
     hooks:
       - id: oxfmt
-        additional_dependencies: &oxfmt-deps [oxfmt@0.82.0, "@astrojs/compiler-rs@0.5.3"]
+        additional_dependencies: &oxfmt-deps [oxfmt@0.83.0]
         types_or: []
         files: \.(ts|js|mjs|astro|json|jsonc|css|md|yml|yaml)$
       - id: oxfmt
