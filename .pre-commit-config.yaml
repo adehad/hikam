@@ -1,0 +1,41 @@
+ci:
+  # pre-commit.ci has no Bun.
+  skip: [typecheck, test]
+
+repos:
+  - repo: https://github.com/oxc-project/mirrors-oxfmt
+    rev: v0.83.0
+    hooks:
+      - id: oxfmt
+        additional_dependencies: &oxfmt-deps [oxfmt@0.83.0]
+        types_or: []
+        files: \.(ts|js|mjs|astro|json|jsonc|css|md|yml|yaml)$
+      - id: oxfmt
+        alias: oxfmt-check
+        name: oxfmt --check
+        additional_dependencies: *oxfmt-deps
+        args: [--check]
+        types_or: []
+        files: \.(ts|js|mjs|astro|json|jsonc|css|md|yml|yaml)$
+        stages: [manual]
+  - repo: https://github.com/oxc-project/mirrors-oxlint
+    rev: v1.97.0
+    hooks:
+      - id: oxlint
+        args: [--deny-warnings]
+        types_or: []
+        files: \.(ts|js|mjs|astro)$
+  - repo: local
+    hooks:
+      - id: typecheck
+        name: bun run check
+        entry: bun run check
+        language: system
+        files: \.(ts|astro|json)$
+        pass_filenames: false
+      - id: test
+        name: bun test
+        entry: bun test
+        language: system
+        files: \.(ts|json)$
+        pass_filenames: false

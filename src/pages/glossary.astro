@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { glossary, termUsage } from "../lib/glossary/data.ts";
+
+const usage = termUsage();
+---
+
+<BaseLayout title="Glossary" description="Terms of al-Ḥikam and how the translation renders them.">
+  <article class="glossary">
+    <h1>Glossary</h1>
+    <dl>
+      {glossary.map((term) => (
+        <div class="term" id={term.slug}>
+          <dt>
+            <span class="translit">{term.transliteration}</span>
+            <span lang="ar" dir="rtl">
+              {term.arabic}
+            </span>
+          </dt>
+          <dd class="rendering">{term.rendering}</dd>
+          {term.note && <dd class="note">{term.note}</dd>}
+          <dd class="usage">
+            {(usage.get(term.slug) ?? []).map(({ rendering, numbers }) => (
+              <p>
+                {rendering === term.rendering ? (
+                  "Aphorisms "
+                ) : (
+                  <span class="variant">As “{rendering}”: </span>
+                )}
+                {numbers.map((n, i) => (
+                  <>
+                    {i > 0 && ", "}
+                    <a href={`/hikam/${n}`}>{n}</a>
+                  </>
+                ))}
+              </p>
+            ))}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </article>
+</BaseLayout>
+
+<script>
+  import { addCommentaryBacklinks } from "../scripts/glossary-commentaries.ts";
+  void addCommentaryBacklinks();
+</script>
+
+<style>
+  .glossary {
+    max-width: var(--content-width);
+    margin: 0 auto;
+  }
+
+  h1 {
+    color: var(--title-ink);
+    font-family: var(--font-display);
+  }
+
+  .term {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  dt {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: baseline;
+    font-weight: 600;
+  }
+
+  dt [lang="ar"] {
+    font-size: 1.3rem;
+    font-weight: normal;
+  }
+
+  dd {
+    margin: 0.25rem 0 0;
+  }
+
+  .rendering {
+    font-family: var(--font-display);
+  }
+
+  .note,
+  .usage {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  .usage p {
+    margin: 0;
+  }
+
+  .variant {
+    font-style: italic;
+  }
+</style>

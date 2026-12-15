@@ -1,0 +1,44 @@
+/** localStorage keys, shared by the pre-paint inline script and the client modules. */
+export const THEME_KEY = "hikam-theme";
+export const SIDEBAR_KEY = "hikam-sidebar";
+export const SEARCH_NOTES_KEY = "hikam-search-notes";
+/** The number of the aphorism last opened, for the home page's "continue reading" link. */
+export const LAST_READ_KEY = "hikam-last-read";
+/**
+ * Set at sign-in so only the master's browser asks the API about its session;
+ * the session itself is an HttpOnly cookie that scripts cannot see.
+ */
+export const EDITOR_HINT_KEY = "hikam-editor";
+/** "off" while the signed-in master has switched editing off to read the page as a reader. */
+export const EDITING_KEY = "hikam-editing";
+/** The editing tool last chosen: "text" or "annotate". */
+export const EDIT_TOOL_KEY = "hikam-edit-tool";
+
+export const THEME_CHOICES = ["auto", "light", "dark"] as const;
+export type ThemeChoice = (typeof THEME_CHOICES)[number];
+
+export function isThemeChoice(value: unknown): value is ThemeChoice {
+  return THEME_CHOICES.some((choice) => choice === value);
+}
+
+export function nextThemeChoice(choice: ThemeChoice): ThemeChoice {
+  return THEME_CHOICES[(THEME_CHOICES.indexOf(choice) + 1) % THEME_CHOICES.length] ?? "auto";
+}
+
+/** Storage can throw when site data is blocked; the UI must still work without it. */
+export function writeStored(key: string, value: string | null): void {
+  try {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  } catch {
+    // Preference simply isn't remembered.
+  }
+}
+
+export function readStored(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}

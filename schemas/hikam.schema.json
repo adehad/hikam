@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "arabicSource": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Edition the Arabic was transcribed from."
+    },
+    "hikam": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^hikmah-\\d{3}$",
+            "description": "Stable identifier; commentaries reference it."
+          },
+          "number": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "pages": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "description": "Pages of the source PDF that print the Arabic, in reading order."
+          },
+          "arabic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "english": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Line breaks are meaningful and kept as \n."
+                  },
+                  "translator": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "notes": {
+                    "description": "Translator's note on the reading or rendering.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "terms": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "slug": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                          "description": "Stable identifier: the folded transliteration without the article."
+                        },
+                        "rendering": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "How this translation renders the term here."
+                        }
+                      },
+                      "required": [
+                        "slug",
+                        "rendering"
+                      ]
+                    },
+                    "description": "Glossary terms in this aphorism."
+                  },
+                  "source": {
+                    "description": "Publication or draft the text comes from.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "text",
+                  "translator",
+                  "terms"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "pages",
+          "arabic",
+          "english"
+        ]
+      }
+    }
+  },
+  "required": [
+    "arabicSource",
+    "hikam"
+  ]
+}

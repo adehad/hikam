@@ -1,0 +1,276 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Headpiece from "../../components/Headpiece.astro";
+import Colophon from "../../components/Colophon.astro";
+import Finial from "../../components/Finial.astro";
+import HikmahText from "../../components/HikmahText.astro";
+import "../../styles/annotations.css";
+import "../../styles/headpiece-bar.css";
+import { catchword } from "../../lib/hikam/catchword.ts";
+import { hikam } from "../../lib/hikam/data.ts";
+import { ogDescription, ogImagePath } from "../../lib/seo/meta.ts";
+import { scriptJson } from "../../lib/script-json.ts";
+
+export const getStaticPaths = (() =>
+  hikam.map((hikmah, i) => ({
+    params: { n: String(hikmah.number) },
+    props: { hikmah, prev: hikam[i - 1]?.number, next: hikam[i + 1] },
+  }))) satisfies GetStaticPaths;
+
+const { hikmah, prev, next: nextHikmah } = Astro.props;
+const next = nextHikmah?.number;
+const translatorNote = hikmah.english?.notes;
+const pageData = {
+  id: hikmah.id,
+  number: hikmah.number,
+  arabic: hikmah.arabic,
+  english: hikmah.english && {
+    text: hikmah.english.text,
+    translator: hikmah.english.translator,
+    notes: hikmah.english.notes ?? null,
+  },
+};
+---
+
+<BaseLayout
+  title={`Aphorism ${hikmah.number}`}
+  description={ogDescription(hikmah.english?.text ?? hikmah.arabic)}
+  image={{
+    path: ogImagePath(hikmah.number),
+    alt: `Aphorism ${hikmah.number} of al-Ḥikam, in Arabic and English`,
+  }}
+  currentNumber={hikmah.number}
+>
+  <article class="folio" data-folio>
+    <div class="text-block">
+      <div class="headpiece-sentinel" data-headpiece-sentinel aria-hidden="true"></div>
+      <div class="headpiece-bar" data-headpiece-bar>
+        <Headpiece number={hikmah.number} />
+        <nav class="pager" aria-label="Aphorisms">
+          {prev !== undefined && (
+            <a
+              class="icon-button pager-link"
+              href={`/hikam/${prev}`}
+              rel="prev"
+              aria-label={`Previous: aphorism ${prev}`}
+              data-tip={`Aphorism ${prev}`}
+              data-tip-align="start"
+            >
+              <Finial direction="prev" />
+            </a>
+          )}
+          {next !== undefined && (
+            <a
+              class="icon-button pager-link"
+              href={`/hikam/${next}`}
+              rel="next"
+              aria-label={`Next: aphorism ${next}`}
+              data-tip={`Aphorism ${next}`}
+              data-tip-align="end"
+            >
+              <Finial direction="next" />
+            </a>
+          )}
+        </nav>
+      </div>
+      <div class="headpiece-give" data-headpiece-give aria-hidden="true"></div>
+      <div class="master-tools" data-master-tools hidden></div>
+      <HikmahText hikmah={hikmah} />
+      <div class="legend" data-legend hidden aria-label="Annotation key">
+        <span>
+          <i class="lg lg-ar"></i>Arabic note
+        </span>
+        <span>
+          <i class="lg lg-en"></i>English note
+        </span>
+        <span>
+          <i class="lg lg-pair"></i>Note on both
+        </span>
+      </div>
+      {nextHikmah && (
+        <a
+          class="catchword"
+          href={`/hikam/${nextHikmah.number}`}
+          rel="next"
+          aria-label={`Next: aphorism ${nextHikmah.number}`}
+          data-tip={`Aphorism ${nextHikmah.number}`}
+          data-tip-align="start"
+          lang="ar"
+          dir="rtl"
+        >
+          {catchword(nextHikmah.arabic)}
+        </a>
+      )}
+    </div>
+    <aside class="margin" aria-label="Commentary">
+      <section class="hashiya" id="hashiya" tabindex="-1" hidden></section>
+      <section
+        class="translator-note"
+        data-translator-note
+        aria-labelledby="translator-note-title"
+        hidden={!translatorNote}
+      >
+        <h2 id="translator-note-title">Translator's note</h2>
+        <p data-translator-note-text>{translatorNote}</p>
+      </section>
+      <button
+        type="button"
+        class="translator-note-open"
+        data-translator-note-open
+        aria-controls="hashiya"
+        aria-expanded="false"
+        hidden={!translatorNote}
+      >
+        Translator's note
+      </button>
+      <nav class="note-index" data-note-index aria-label="Notes on this aphorism" hidden>
+        <h2>Ḥawāshī</h2>
+        <ol></ol>
+      </nav>
+    </aside>
+    <svg class="leader" data-leader aria-hidden="true"></svg>
+  </article>
+  {next === undefined && <Colophon />}
+  <script type="application/json" id="hikmah-data" set:html={scriptJson(pageData)} />
+</BaseLayout>
+
+<script>
+  import { initAphorismPage } from "../../scripts/annotations/page.ts";
+  import { initArrowNavigation } from "../../scripts/arrow-nav.ts";
+  import { initStickyHeadpiece } from "../../scripts/sticky-headpiece.ts";
+  initStickyHeadpiece();
+  initArrowNavigation();
+  void initAphorismPage();
+</script>
+
+<style>
+  .folio {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20.5rem;
+    max-width: 68rem;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid var(--paper-edge);
+    box-shadow: var(--shadow);
+  }
+
+  .text-block {
+    --pad-inline: 2.5rem;
+
+    position: relative;
+    margin: 2.1rem 0 2.1rem 2.1rem;
+    padding: 1.6rem var(--pad-inline) 2.1rem;
+    /* The headpiece changes size as it sticks; anchoring would fight that. */
+    overflow-anchor: none;
+    border: 1px solid var(--ink-faint);
+    outline: 3px solid var(--gold-leaf);
+    outline-offset: 3px;
+    box-shadow:
+      0 0 0 8px var(--paper),
+      0 0 0 9px var(--frame-outer);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    justify-content: center;
+    margin-top: 1.6rem;
+    color: var(--ink-faint);
+    font-size: 0.85rem;
+  }
+
+  .lg {
+    display: inline-block;
+    width: 1.4rem;
+    height: 0.75rem;
+    margin-inline-end: 0.4rem;
+    vertical-align: -1px;
+  }
+
+  .lg-ar {
+    border-top: 2px solid var(--rubric);
+  }
+
+  .lg-en {
+    border-bottom: 2px dotted var(--rubric);
+  }
+
+  .lg-pair {
+    background: var(--gold-wash-strong);
+    border-bottom: 1px solid var(--gold);
+  }
+
+  /* The taʿqība: the next aphorism's opening words at the foot of the page, bottom left. */
+  .catchword {
+    display: block;
+    width: fit-content;
+    margin: 1.4rem auto -0.6rem 0;
+    padding: 0.1rem 0.3rem;
+    color: var(--ink-soft);
+    font-family: var(--font-arabic);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .catchword:hover {
+      color: var(--rubric);
+    }
+  }
+
+  .margin {
+    position: relative;
+    padding: 2.1rem 1.75rem 2.1rem 1.6rem;
+  }
+
+  .leader {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  /*
+   * Where the folio is too narrow for the text and the margin side by side,
+   * the margin drops under the text and notes open in a bottom sheet. Keep the
+   * width in sync with the sheet rules in annotations.css and editor.css;
+   * scripts/annotations/page.ts reads --margin-sheet.
+   */
+  @container main (max-width: 52rem) {
+    .folio {
+      --margin-sheet: 1;
+
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .text-block {
+      margin-inline-end: 2.1rem;
+    }
+
+    .margin {
+      padding-top: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .text-block {
+      --pad-inline: 1rem;
+
+      margin: 1rem 0.9rem;
+      padding: 1rem var(--pad-inline) 1.4rem;
+      box-shadow:
+        0 0 0 6px var(--paper),
+        0 0 0 7px var(--frame-outer);
+    }
+
+    .margin {
+      padding: 0 0.9rem 1.4rem;
+    }
+  }
+</style>

@@ -1,0 +1,283 @@
+---
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/layout.css";
+import Sidebar from "../components/Sidebar.astro";
+import SeoMeta from "../components/SeoMeta.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import Icon from "../components/Icon.astro";
+import PencilIcon from "../components/PencilIcon.astro";
+import { previewBranch } from "../lib/build/branch.ts";
+import { SIDEBAR_KEY, THEME_KEY } from "../lib/ui-state.ts";
+
+interface Props {
+  title: string;
+  description?: string;
+  currentNumber?: number;
+  /** Keep the page out of search engines. */
+  noindex?: boolean;
+  /** Link-preview card; defaults to the site card. */
+  image?: { path: string; alt: string };
+  /** The sidebar's state until the reader picks one. */
+  sidebar?: "expanded" | "collapsed";
+}
+
+const {
+  title,
+  description,
+  currentNumber,
+  noindex = false,
+  image,
+  sidebar = "expanded",
+} = Astro.props;
+const fullTitle = title === "al-Ḥikam" ? title : `${title} · al-Ḥikam`;
+const branch = previewBranch(process.env);
+// With build.format "file" the static build sees paths such as /glossary.html.
+const path = Astro.url.pathname.replace(/(\.html|\/)$/, "");
+const section = ["/glossary", "/export", "/about"].includes(path) ? path.slice(1) : null;
+const exportHref = currentNumber === undefined ? "/export" : `/export?set=${currentNumber}`;
+/** Prerender a page when the pointer rests on its link, so it opens fully drawn. */
+const speculationRules = {
+  prerender: [
+    {
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: ["/edit", "/export/print", "/api/*"] } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
+};
+const exportLabel = currentNumber === undefined ? "Export" : `Export aphorism ${currentNumber}`;
+---
+
+<!doctype html>
+<html lang="en" data-sidebar-default={sidebar}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script is:inline type="speculationrules" set:html={JSON.stringify(speculationRules)} />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f4ea" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1329" />
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    {!noindex && <SeoMeta title={fullTitle} description={description} image={image} />}
+    <script is:inline define:vars={{ THEME_KEY, SIDEBAR_KEY }}>
+      // Runs before first paint so the stored theme and sidebar state never flash.
+      var root = document.documentElement;
+      var theme = "auto";
+      var sidebar = null;
+      try {
+        theme = localStorage.getItem(THEME_KEY) || "auto";
+        sidebar = localStorage.getItem(SIDEBAR_KEY);
+      } catch (e) {}
+      if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      else theme = "auto";
+      root.dataset.themeChoice = theme;
+      if ((sidebar || root.dataset.sidebarDefault) === "collapsed")
+        root.dataset.sidebar = "collapsed";
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <div class="app">
+      <header class="topbar">
+        <button
+          type="button"
+          class="icon-button"
+          id="sidebar-toggle"
+          aria-controls="sidebar"
+          aria-expanded="true"
+          aria-label="Aphorisms"
+          data-tip="Aphorisms"
+          data-tip-align="start"
+        >
+          <Icon name="aphorisms" />
+        </button>
+        <button
+          type="button"
+          class="icon-button search-open"
+          data-search-open
+          aria-controls="sidebar"
+          aria-label="Search"
+          data-tip="Search"
+          data-tip-align="start"
+        >
+          <Icon name="search" />
+        </button>
+        <a class="brand" href="/">
+          <span class="brand-en">al-Ḥikam</span>
+          <span class="brand-ar" lang="ar" dir="rtl">
+            الحِكَم
+          </span>
+        </a>
+        <div class="topbar-status">
+          {branch && (
+            <p
+              class="preview-chip"
+              role="note"
+              data-tip={`Preview of branch ${branch}: unreviewed changes`}
+            >
+              <Icon name="preview" size={16} />
+              <span class="preview-chip-text">
+                Preview <code>{branch}</code>
+                <span class="visually-hidden">: unreviewed changes</span>
+              </span>
+            </p>
+          )}
+          <button
+            type="button"
+            class="icon-button quiet editor-toggle"
+            data-editor-toggle
+            hidden
+            aria-label="Edit mode"
+            data-tip="Edit mode"
+          >
+            <PencilIcon size={18} />
+          </button>
+        </div>
+        <nav class="topnav" aria-label="Site">
+          <a
+            class="icon-button"
+            href="/glossary"
+            aria-label="Glossary"
+            data-tip="Glossary"
+            aria-current={section === "glossary" ? "page" : undefined}
+          >
+            <Icon name="glossary" />
+          </a>
+          <a
+            class="icon-button"
+            href={exportHref}
+            aria-label={exportLabel}
+            data-tip={exportLabel}
+            aria-current={section === "export" ? "page" : undefined}
+          >
+            <Icon name="export" />
+          </a>
+          <a
+            class="icon-button"
+            href="/about"
+            aria-label="About"
+            data-tip="About"
+            aria-current={section === "about" ? "page" : undefined}
+          >
+            <Icon name="about" />
+          </a>
+        </nav>
+        <ThemeToggle />
+        <button
+          type="button"
+          class="icon-button menu-toggle"
+          data-menu-open
+          aria-controls="site-menu"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-label="Menu"
+          data-tip="Menu"
+          data-tip-align="end"
+        >
+          <Icon name="menu" />
+        </button>
+      </header>
+      <Sidebar {...(currentNumber === undefined ? {} : { currentNumber })} />
+      <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+      <main id="main" tabindex="-1" data-current={currentNumber}>
+        <slot />
+      </main>
+    </div>
+    <dialog class="site-menu" id="site-menu" aria-labelledby="site-menu-title">
+      <div class="site-menu-panel">
+        <div class="site-menu-head">
+          <h2 id="site-menu-title">Menu</h2>
+          <button
+            type="button"
+            class="icon-button"
+            data-menu-close
+            aria-label="Close menu"
+            autofocus
+          >
+            <Icon name="close" size={18} />
+          </button>
+        </div>
+        {branch && (
+          <p class="menu-section menu-notice">
+            <Icon name="preview" size={16} />
+            <span>
+              Preview of branch <code>{branch}</code>: unreviewed changes
+            </span>
+          </p>
+        )}
+        <nav class="menu-section menu-site" aria-label="Site">
+          <a
+            class="menu-item"
+            href="/glossary"
+            aria-current={section === "glossary" ? "page" : undefined}
+          >
+            <Icon name="glossary" />
+            Glossary
+          </a>
+          <a
+            class="menu-item"
+            href={exportHref}
+            aria-current={section === "export" ? "page" : undefined}
+          >
+            <Icon name="export" />
+            {exportLabel}
+          </a>
+          <a
+            class="menu-item"
+            href="/about"
+            aria-current={section === "about" ? "page" : undefined}
+          >
+            <Icon name="about" />
+            About
+          </a>
+        </nav>
+        <section
+          class="menu-section"
+          data-menu-section="editor"
+          hidden
+          aria-labelledby="menu-editor-title"
+        >
+          <h3 id="menu-editor-title">
+            <PencilIcon size={16} />
+            Editor
+          </h3>
+          <button type="button" class="menu-item" data-editor-logout hidden>
+            <Icon name="sign-out" />
+            Sign out
+          </button>
+        </section>
+      </div>
+    </dialog>
+  </body>
+</html>
+
+<script>
+  import { EDITOR_HINT_KEY, LAST_READ_KEY, readStored, writeStored } from "../lib/ui-state.ts";
+  import { initSiteMenu } from "../scripts/site-menu.ts";
+  import { initTooltips } from "../scripts/tooltips.ts";
+
+  initSiteMenu();
+  initTooltips();
+
+  const current = document.getElementById("main")?.dataset["current"];
+  if (current) writeStored(LAST_READ_KEY, current);
+
+  if (readStored(EDITOR_HINT_KEY) !== null) {
+    void import("../scripts/edit-mode.ts").then((m) => m.editSession());
+  }
+  if (import.meta.env.PROD && "serviceWorker" in navigator) {
+    void navigator.serviceWorker.register("/sw.js");
+  }
+</script>

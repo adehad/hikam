@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "minItems": 1,
+  "maxItems": 2,
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "lang": {
+        "type": "string",
+        "enum": [
+          "ar",
+          "en"
+        ]
+      },
+      "quote": {
+        "type": "object",
+        "properties": {
+          "exact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "suffix": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "exact",
+          "prefix",
+          "suffix"
+        ]
+      },
+      "position": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "end": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ]
+      }
+    },
+    "required": [
+      "lang",
+      "quote",
+      "position"
+    ]
+  }
+}

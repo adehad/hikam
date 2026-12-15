@@ -1,0 +1,173 @@
+/*
+ * Theme tokens. Every colour is a light-dark() pair, so one block serves both
+ * palettes: light is the manuscript folio, dark is night and ink.
+ *
+ * The scheme follows the OS unless <html data-theme="light|dark"> pins it;
+ * the inline script in BaseLayout sets that attribute before first paint.
+ */
+@font-face {
+  font-family: "Amiri";
+  src: url("/fonts/amiri-v30-arabic-regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aref Ruqaa";
+  src: url("/fonts/aref-ruqaa-arabic-400.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400 800;
+  src: url("/fonts/eb-garamond-latin-wght.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400 800;
+  src: url("/fonts/eb-garamond-italic-latin-wght.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 300 700;
+  src: url("/fonts/cormorant-garamond-latin-wght.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 300 700;
+  src: url("/fonts/cormorant-garamond-italic-latin-wght.woff2") format("woff2");
+  font-display: swap;
+}
+
+/*
+ * Georgia scaled to the metrics of the web faces, so text keeps its size and
+ * line breaks if it paints before they load. Values from the fonts' hhea and
+ * advance widths over a sample sentence.
+ */
+@font-face {
+  font-family: "EB Garamond Fallback";
+  src: local("Georgia");
+  size-adjust: 86.74%;
+  ascent-override: 116.1%;
+  descent-override: 34.36%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond Fallback";
+  src: local("Georgia");
+  size-adjust: 88.81%;
+  ascent-override: 104.05%;
+  descent-override: 32.32%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Uthmanic Hafs";
+  src: url("/fonts/UthmanicHafs_v22.woff2") format("woff2");
+  font-display: block;
+}
+
+/* Registered so scripts/sticky-headpiece.ts reads it in pixels. */
+@property --headpiece-compact {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 48px;
+}
+
+/* The stuck headpiece's crop, registered so it can transition (headpiece-bar.css). */
+@property --frame-h {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --crop-w {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 600;
+}
+
+@property --crop-y {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --crop-h {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 96;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --surround: light-dark(#f5f0e4, #0c1022);
+  --paper: light-dark(#fbf8f1, #121833);
+  --paper-side: light-dark(#f8f4ea, #0e1329);
+  --paper-edge: light-dark(#e3d9c3, rgb(212 178 106 / 20%));
+  --ink: light-dark(#231b13, #ece4d0);
+  --ink-soft: light-dark(#4b3f31, #c7bfab);
+  --ink-faint: light-dark(#6b5c48, #a29b88);
+  --rubric: light-dark(#9a2e1c, #e39a88);
+  --gold: light-dark(#b08a3e, #d4b26a);
+  --gold-ink: light-dark(#7a5c1f, #d4b26a);
+  --gold-leaf: light-dark(#d3b061, #c9a75e);
+  --frame-outer: light-dark(#22407a, rgb(142 166 236 / 55%));
+  --ayah-bg: light-dark(rgb(214 178 90 / 8%), rgb(0 0 0 / 22%));
+  --pair-ink: light-dark(#231b13, #e9cd8a);
+  --gold-wash: light-dark(rgb(214 178 90 / 24%), rgb(212 178 106 / 10%));
+  --gold-wash-strong: light-dark(rgb(214 178 90 / 42%), rgb(212 178 106 / 18%));
+  --lapis: light-dark(#22407a, #8ea6ec);
+  --lapis-wash: light-dark(rgb(52 96 196 / 17%), rgb(142 166 236 / 22%));
+  --verdigris: light-dark(#2c5e50, #8cc9b6);
+  --rule: light-dark(rgb(80 62 36 / 16%), rgb(212 178 106 / 16%));
+  --hover: light-dark(rgb(154 46 28 / 6%), rgb(255 255 255 / 4%));
+  --title-ink: light-dark(#9a2e1c, #e9cd8a);
+  /* Sarlawh, the illuminated headpiece above each aphorism. */
+  --s-ground: light-dark(#22407a, #18245a);
+  --s-scroll: light-dark(#d8b45c, #c9a75e);
+  --s-gold-1: light-dark(#e6c873, #e9cd8a);
+  --s-gold-2: light-dark(#c9a24c, #c9a75e);
+  --s-gold-3: light-dark(#a98436, #8f7438);
+  --s-cartouche: light-dark(#fbf8f1, #0e1329);
+  --s-line: light-dark(#231b13, #050814);
+  --s-num: light-dark(#22407a, #e9cd8a);
+  --s-ground-hover: light-dark(#9a2e1c, #7a2a1c);
+  --backdrop: light-dark(rgb(35 27 19 / 45%), rgb(0 0 0 / 60%));
+  --shadow-color: light-dark(rgb(60 40 10 / 30%), rgb(0 0 0 / 80%));
+  --shadow: 0 18px 40px -26px var(--shadow-color);
+  --focus-ring: var(--gold);
+
+  --scroll-thumb: light-dark(rgb(107 92 72 / 38%), rgb(212 178 106 / 30%));
+  --scroll-thumb-hover: light-dark(rgb(176 138 62 / 75%), rgb(212 178 106 / 60%));
+
+  --font-body: "EB Garamond", "EB Garamond Fallback", Georgia, serif;
+  --font-display: "Cormorant Garamond", "Cormorant Garamond Fallback", Georgia, serif;
+  --font-arabic: "Amiri", "Scheherazade New", serif;
+  --font-arabic-head: "Aref Ruqaa", "Amiri", serif;
+  --font-quran: "Uthmanic Hafs", "Amiri", serif;
+
+  --sidebar-width: 300px;
+  --topbar-height: 3.5rem;
+  --content-width: 72rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

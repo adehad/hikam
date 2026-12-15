@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "terms": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "description": "Stable identifier: the folded transliteration without the article."
+          },
+          "arabic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transliteration": {
+            "type": "string",
+            "minLength": 1,
+            "description": "IJMES-style, with full diacritics."
+          },
+          "rendering": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Usual English rendering in the translation."
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "slug",
+          "arabic",
+          "transliteration",
+          "rendering"
+        ]
+      }
+    }
+  },
+  "required": [
+    "terms"
+  ]
+}

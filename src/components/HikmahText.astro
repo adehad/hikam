@@ -1,0 +1,137 @@
+---
+import { translatorCaption } from "../lib/hikam/caption.ts";
+import { isSenseLined } from "../lib/hikam/sense-lines.ts";
+import { TORANJ } from "../lib/hikam/toranj.ts";
+import FasilaText from "./FasilaText.astro";
+import type { Hikmah } from "../schema/hikmah.ts";
+
+interface Props {
+  hikmah: Hikmah;
+}
+
+const { hikmah } = Astro.props;
+const english = hikmah.english?.text ?? "";
+---
+
+<div class="hikmah-text">
+  <div class="base-text" data-base="ar">
+    <p class="hikmah-arabic" lang="ar" dir="rtl" data-anchor-lang="ar">
+      <FasilaText text={hikmah.arabic} />
+    </p>
+  </div>
+  <div class="divider" aria-hidden="true">
+    <svg viewBox={`0 0 ${TORANJ.width} ${TORANJ.height}`}>
+      {TORANJ.gilt.map((d) => (
+        <path d={d} fill="currentColor"></path>
+      ))}
+      <path d={TORANJ.ground} style="fill: var(--s-ground)"></path>
+      {[0, 90, 180, 270].map((turn) => (
+        <path d={TORANJ.petal} fill="currentColor" transform={`rotate(${turn} 24 8)`}></path>
+      ))}
+    </svg>
+  </div>
+  <figure
+    class="base-text hikmah-english"
+    data-base="en"
+    data-sense-lines={isSenseLined(english) ? "" : undefined}
+    hidden={!hikmah.english}
+  >
+    <p data-anchor-lang="en">{english}</p>
+    <figcaption data-translator>
+      {hikmah.english && translatorCaption(hikmah.english.translator)}
+    </figcaption>
+  </figure>
+  <p class="hikmah-english-pending" data-english-pending hidden={Boolean(hikmah.english)}>
+    English translation forthcoming.
+  </p>
+</div>
+
+<style>
+  /* Centred and balanced: Chromium justifies Arabic by widening word spaces, not by kashida. */
+  .hikmah-arabic {
+    margin: 0.5rem 0;
+    font-size: 2.1rem;
+    line-height: 2.05;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0.5rem 2.5rem;
+    color: var(--gold);
+  }
+
+  .divider svg {
+    flex: none;
+    width: 3.5rem;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hikmah-english {
+    margin: 0;
+  }
+
+  .hikmah-english p {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+    /* Line breaks in the translation are meaningful. */
+    white-space: pre-line;
+  }
+
+  /* Sense lines read down a ragged left edge, not centred; a wrapped line hangs. */
+  .hikmah-english[data-sense-lines] p {
+    width: fit-content;
+    max-width: 32rem;
+    margin-inline: auto;
+    font-family: var(--font-body);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.55;
+    text-align: start;
+    text-indent: 1.5em hanging each-line;
+  }
+
+  .hikmah-english figcaption,
+  .hikmah-english-pending {
+    margin-top: 0.9rem;
+    color: var(--ink-faint);
+    font-size: 0.9rem;
+    font-style: italic;
+    text-align: center;
+  }
+
+  @media (max-width: 760px) {
+    .hikmah-arabic {
+      font-size: 1.65rem;
+      line-height: 2.15;
+      text-align: center;
+    }
+
+    .hikmah-english p {
+      font-size: 1.25rem;
+    }
+
+    .hikmah-english[data-sense-lines] p {
+      font-size: 1.05rem;
+      text-indent: 1em hanging each-line;
+    }
+
+    .divider {
+      margin: 0.5rem 0.6rem;
+    }
+  }
+</style>

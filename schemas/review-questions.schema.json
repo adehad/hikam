@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "general": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "description": "Stable identifier, unique across the file."
+          },
+          "topic": {
+            "type": "string",
+            "enum": [
+              "rendering",
+              "arabic-reading",
+              "convention"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "options": {
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Choices for the translator; the first is the current English."
+          }
+        },
+        "required": [
+          "id",
+          "topic",
+          "question",
+          "options"
+        ]
+      },
+      "description": "Questions about the whole translation."
+    },
+    "aphorisms": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[1-9]\\d*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "questions": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                  "description": "Stable identifier, unique across the file."
+                },
+                "topic": {
+                  "type": "string",
+                  "enum": [
+                    "rendering",
+                    "arabic-reading",
+                    "convention"
+                  ]
+                },
+                "question": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "options": {
+                  "minItems": 2,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": "Choices for the translator; the first is the current English."
+                }
+              },
+              "required": [
+                "id",
+                "topic",
+                "question",
+                "options"
+              ]
+            }
+          }
+        },
+        "required": [
+          "confidence",
+          "questions"
+        ]
+      },
+      "description": "Keyed by aphorism number; confidence is in the current English."
+    }
+  },
+  "required": [
+    "general",
+    "aphorisms"
+  ]
+}
