@@ -1,17 +1,32 @@
-# The same checks as lefthook.yml, for running with pre-commit or prek.
+ci:
+  # pre-commit.ci has no Bun.
+  skip: [typecheck, test]
+
 repos:
+  - repo: https://github.com/oxc-project/mirrors-oxfmt
+    rev: v0.82.0
+    hooks:
+      - id: oxfmt
+        additional_dependencies: &oxfmt-deps [oxfmt@0.82.0, "@astrojs/compiler-rs@0.5.3"]
+        types_or: []
+        files: \.(ts|js|mjs|astro|json|jsonc|css|md|yml|yaml)$
+      - id: oxfmt
+        alias: oxfmt-check
+        name: oxfmt --check
+        additional_dependencies: *oxfmt-deps
+        args: [--check]
+        types_or: []
+        files: \.(ts|js|mjs|astro|json|jsonc|css|md|yml|yaml)$
+        stages: [manual]
+  - repo: https://github.com/oxc-project/mirrors-oxlint
+    rev: v1.97.0
+    hooks:
+      - id: oxlint
+        args: [--deny-warnings]
+        types_or: []
+        files: \.(ts|js|mjs|astro)$
   - repo: local
     hooks:
-      - id: format
-        name: oxfmt
-        entry: bunx oxfmt
-        language: system
-        files: \.(ts|js|mjs|astro|json|jsonc|css|md|yml|yaml)$
-      - id: lint
-        name: oxlint
-        entry: bunx oxlint --deny-warnings
-        language: system
-        files: \.(ts|js|mjs|astro)$
       - id: typecheck
         name: bun run check
         entry: bun run check

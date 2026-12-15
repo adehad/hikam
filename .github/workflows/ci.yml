@@ -20,6 +20,10 @@ jobs:
           node-version-file: .node-version
       - uses: astral-sh/setup-uv@v6
       - run: bun install --frozen-lockfile
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/prek
+          key: prek-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
       - run: bunx playwright install --with-deps chromium
       - run: bun run format:check
       - run: bun run lint

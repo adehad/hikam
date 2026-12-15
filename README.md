@@ -45,7 +45,7 @@ Requires:
 - Chromium through Playwright for the PDF test and export: install it once with `bunx playwright install chromium`.
 
 ```sh
-bun install            # also installs the lefthook pre-commit hooks
+bun install            # also installs the pre-commit hooks with prek
 bun run dev            # Astro dev server (the API is not served here)
 bun run build          # data JSON, search index, Qur'an files, then static site into dist/
 bun run dev:worker     # cf dev: the built site and the API on http://localhost:8787, with a local D1
@@ -69,13 +69,13 @@ The pre-commit hook and CI run the same checks:
 
 | Command                | Checks                                                                    |
 | ---------------------- | ------------------------------------------------------------------------- |
-| `bun run format:check` | oxfmt                                                                     |
-| `bun run lint`         | oxlint, warnings fail                                                     |
+| `bun run format:check` | oxfmt, through prek                                                       |
+| `bun run lint`         | oxlint through prek, warnings fail                                        |
 | `bun run check`        | `astro check` for the site, `tsc` for the Worker and service worker       |
 | `bun test`             | unit tests, and Worker tests against an in-memory local D1                |
 | `bun run deploy:check` | CI only: `cf deploy --dry-run` builds the Worker and validates its config |
 
-`.pre-commit-config.yaml` runs the same hooks as `lefthook.yml` for anyone using `pre-commit` or `prek`.
+The hooks are in `.pre-commit-config.yaml`, run by [prek](https://prek.j178.dev). oxfmt and oxlint come from the oxc pre-commit mirrors at the versions pinned there, not from `package.json`, so pre-commit.ci runs them too; it skips the type check and tests, which need Bun. `bun run format` rewrites every file.
 
 The Worker tests get their D1 from [Miniflare](https://www.npmjs.com/package/miniflare), the local runtime that cf itself runs, because cf has no API for using a local database from a test.
 

@@ -28,8 +28,18 @@ const QUERIES: Record<keyof D1Rows, string> = {
 
 const root = resolve(import.meta.dir, "..");
 
+/** The oxfmt the pre-commit hook pins, so the export formats exactly as the hook does. */
+function pinnedOxfmt(): string {
+  const config = readFileSync(resolve(root, ".pre-commit-config.yaml"), "utf8");
+  const pin = /\boxfmt@\d+\.\d+\.\d+/.exec(config)?.[0];
+  if (pin === undefined) throw new Error("no pinned oxfmt in .pre-commit-config.yaml");
+  return pin;
+}
+
+const oxfmt = pinnedOxfmt();
+
 export function format(path: string, source: string): string {
-  const proc = Bun.spawnSync(["bunx", "oxfmt", `--stdin-filepath=${path}`], {
+  const proc = Bun.spawnSync(["bunx", oxfmt, `--stdin-filepath=${path}`], {
     cwd: root,
     stdin: new TextEncoder().encode(source),
     stderr: "inherit",
